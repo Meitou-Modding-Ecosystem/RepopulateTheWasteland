@@ -35,9 +35,15 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     /// </summary>
     CharacterId _born = CharacterId.None;
 
+    /// <summary>
+    /// The character editor's sire and birth boxes.
+    /// </summary>
+    readonly EditorRoles _roles = new(system);
+
     public void Register(UiRegistration registration)
     {
         Styles(registration);
+        _roles.Register(registration);
         _close = registration.RegisterAction("families-close", _ => _shown = CharacterId.None);
         _name = registration.RegisterAction("families-name", _ => NameChild());
         _later = registration.RegisterAction("families-later", _ => _born = CharacterId.None);
@@ -115,6 +121,7 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     /// </summary>
     UiNode Overlay(UiFrameContext frame)
     {
+        if (!_roles.Opened.IsNone && !context.Interface.IsOpen(ModScreen.CharacterEditor)) _roles.Opened = CharacterId.None;
         if (_born.IsNone && system()?.Births.TryDequeue(out var child) == true) _born = child;
         if (!_born.IsNone) return BirthPopup();
         if (!_shown.IsNone && system()?.View.Of(_shown) is { } person) return Window(person);
@@ -141,7 +148,10 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     /// </summary>
     void NameChild()
     {
-        if (context.Interface.OpenScreen(ModScreen.CharacterEditor, ScreenTarget.Of(_born))) _born = CharacterId.None;
+        if (!context.Interface.OpenScreen(ModScreen.CharacterEditor, ScreenTarget.Of(_born))) return;
+
+        _roles.Opened = _born;
+        _born = CharacterId.None;
     }
 
     /// <summary>

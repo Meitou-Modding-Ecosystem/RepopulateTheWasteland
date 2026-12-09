@@ -36,7 +36,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - The base game's playable races are registered by this mod. Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>`
   in the late data pass: that race, half girls.
 - Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).
-- A per-character override (sire, birth or both) sits on top of the race's flags.
+- A per-character override sits on top of the race's flags: the character editor shows **Can sire** and **Can birth** right of its name panel
+  for a living player character, each cycling the race's default, yes and no. The boxes follow the editor's character on Meitou with the
+  editor screen-control fix (MeitouClientSandbox, upstream pending) and on the newborn the birth pop-up opened it on; on an older Meitou they
+  follow the selected character otherwise.
 
 ## Conception
 

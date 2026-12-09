@@ -401,7 +401,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The family view of every living character the book names.
+    /// The family view of every living character the book names and every living player character (the editor's tick boxes need their roles).
     /// </summary>
     FamilyView Views(World world, FamilySettings settings, double now)
     {
@@ -411,6 +411,15 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             if (Resolve(world, id) is not { } who) continue;
 
             people[who] = PersonOf(world, settings, id, who, now);
+        }
+
+        var table = world.Characters;
+        for (int s = 0; s < table.HighWater; s++)
+        {
+            if (!table.Next[s].Alive || table.Cold(s) is not { IsPlayer: true, Medical.Dead: false } cold) continue;
+
+            var who = table.IdOf(s);
+            if (!people.ContainsKey(who)) people[who] = PersonOf(world, settings, cold.LastingId, who, now);
         }
 
         return new FamilyView(people.ToFrozenDictionary());
