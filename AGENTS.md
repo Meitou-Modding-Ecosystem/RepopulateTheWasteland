@@ -61,5 +61,6 @@ read-only token (`WorkshopWatcher.ps1 set-token`), as the repo is private.
 
 - Repopulate The Wasteland (`RepopulateTheWasteland/`, mod id `repopulate.the.wasteland`, slug `repopulate-the-wasteland`): pregnancy,
   children and families. No frameworks.
-- Clean room: it replaces the Workshop mod Happy Families (3800064617, no licence) and its Meitou port (3845650757). Never copy their code,
-  text, numbers or data; take ideas only. Timings, chances and inheritance rules are the owner's numbers: ask, don't invent them.
+- Clean room, built from scratch: it uses nothing from other pregnancy mods (Happy Families, Workshop 3800064617, and its Meitou port
+  3845650757 included) and depends on none of them. Never read, copy or port their code, text, numbers, data or save formats. Timings,
+  chances and inheritance rules are the owner's numbers: ask, don't invent them.
