@@ -60,6 +60,11 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - 18 days (setting). Status effect "Pregnant" for the first third; from a third, athletics and strength ×0.8; from two thirds ×0.6
   (setting "Pregnancy penalties" turns the drops off). The character's status line shows the days left.
 
+- **Belly** (setting "Show the belly", on): hidden for the first sixth, then grows in 8 steps to full size at the end, taken off at the birth.
+  One look bulge in front of `Bip01 Spine` (`Families/Belly.cs`: centre 0.3 up and 1.0 forward, reach 3.0, full push 1.3 model units; first
+  values, to be tuned in game), pushing the body and worn clothes and armour together, so nothing clips. Needs the engine's look bulges
+  (`CharacterCold.LookBulges`, MeitouClientSandbox, not yet upstream), found by reflection; without them no belly shows.
+
 ## Birth
 
 - The child spawns beside the carrier in the carrier's squad, of the carrier's race, from the race's child record. It waits, with one

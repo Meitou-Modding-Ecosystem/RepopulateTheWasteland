@@ -50,6 +50,12 @@ public sealed class FamilySettings
     public bool Penalties { get; set; } = true;
 
     /// <summary>
+    /// Whether a pregnant character shows a growing belly (<see cref="Families.Belly"/>).
+    /// </summary>
+    [Setting("Show the belly", Hint = "A growing belly from a sixth of the way in. Needs a Meitou with look bulges; otherwise nothing shows.")]
+    public bool ShowBelly { get; set; } = true;
+
+    /// <summary>
     /// A newborn's body-part health, in percent of an adult's, rising to full as it grows (100: children are as sturdy as adults).
     /// </summary>
     [Setting("Newborn health (%)", Hint = "Body-part health of a newborn, rising to full as the child grows.", Min = 10, Max = 100, Step = 5)]

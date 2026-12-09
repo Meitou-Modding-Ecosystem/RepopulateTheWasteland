@@ -265,7 +265,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         {
             if (world.LastingIds.Find(p.Carrier) is not { IsNone: false } carrier || !world.Characters.IsAlive(carrier)) continue;
 
-            ShowStage(world, carrier, Stages.StageAt(Stages.Progress(p.Conceived, now, settings.PregnancyDays)), settings.Penalties);
+            double progress = Stages.Progress(p.Conceived, now, settings.PregnancyDays);
+            ShowStage(world, carrier, Stages.StageAt(progress), settings.Penalties);
+            Belly.Show(world.Characters.Cold(carrier.Slot)!, settings.ShowBelly ? Belly.Step(progress) : 0);
             if (Stages.Due(p.Conceived, now, settings.PregnancyDays)) Birth(world, settings, p, carrier, now);
         }
     }
@@ -290,6 +292,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public static void ClearStage(World world, CharacterId carrier)
     {
         foreach (var effect in (StatusEffect[])[Pregnant, PregnantMiddle, PregnantLate]) effect.Remove(world, carrier);
+        if (world.Characters.Cold(carrier.Slot) is { } cold) Belly.Show(cold, 0);
     }
 
     /// <summary>
