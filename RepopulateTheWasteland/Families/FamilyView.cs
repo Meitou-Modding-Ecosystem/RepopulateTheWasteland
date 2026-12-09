@@ -22,7 +22,8 @@ public sealed record PersonView(
     IReadOnlyList<Relative> Children,
     IReadOnlyList<Relative> Siblings,
     RoleOverride Override,
-    OffspringRole? Role);
+    OffspringRole? Role,
+    string? Animation = null);
 
 /// <summary>
 /// Every character with family in this world, by character id; replaced whole at each check.

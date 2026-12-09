@@ -18,7 +18,7 @@ namespace RepopulateTheWasteland.Families;
 /// child's learning bonus. Its serial step (<see cref="Inputs"/>) does all the work a few times a game minute; the filters read only what that
 /// step published.
 /// </summary>
-public sealed class FamilySystem(PopulationData data, PopulationSystem? population, RaceBook races, RngPurpose purpose, Action<string> log)
+public sealed class FamilySystem(PopulationData data, PopulationSystem? population, RaceBook races, AnimationBook animations, RngPurpose purpose, Action<string> log)
     : ITickSystem, IModSaveData, IWorldReady, IExperienceFilter, IPartMaxFilter, IStateHashed
 {
     /// <summary>
@@ -93,6 +93,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         PregnantMiddle = Effect("rtw.pregnant.middle", "Pregnant (middle)", Stages.MiddleFactor),
         PregnantLate = Effect("rtw.pregnant.late", "Pregnant (late)", Stages.LateFactor);
 
+    /// <summary>
+    /// The couple animations players can choose from.
+    /// </summary>
+    public AnimationBook Animations => animations;
+
     #region Serial step
 
     public void Inputs(World world, IReadOnlyList<SimCommand> commands)
@@ -166,12 +171,27 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         long day = Conception.Day(now);
         foreach (var couple in Book.Couples)
         {
-            if (couple.RolledDay == day || !couple.Trying) continue;
             if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b || !SharedDoubleBed(world, a, b)) continue;
+
+            Cuddle(world, couple, a, b);
+            if (couple.RolledDay == day || !couple.Trying) continue;
 
             couple.RolledDay = day;
             Night(world, settings, couple, a, b, now);
         }
+    }
+
+    /// <summary>
+    /// Plays the couple's chosen animation on both until the next check and a little past it (each clip set again every check while they lie
+    /// together, so it stops on its own once they get up).
+    /// </summary>
+    void Cuddle(World world, Couple couple, CharacterId a, CharacterId b)
+    {
+        if (animations.Find(couple.Animation) is not { } animation) return;
+
+        long until = world.Tick + CheckTicks + 1;
+        world.Characters.Cold(a.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(animation.ClipA, until);
+        world.Characters.Cold(b.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(animation.ClipB, until);
     }
 
     /// <summary>
@@ -457,7 +477,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             [.. Kinship.Children(Book, id).Select(c => RelativeOf(world, c))],
             [.. Kinship.Siblings(Book, id).Select(c => RelativeOf(world, c))],
             Book.Overrides.GetValueOrDefault(id),
-            Conception.RoleOf(Book, races, PartnerOf(world, who, id)));
+            Conception.RoleOf(Book, races, PartnerOf(world, who, id)),
+            animations.Find(couple?.Animation)?.Id);
     }
 
     /// <summary>

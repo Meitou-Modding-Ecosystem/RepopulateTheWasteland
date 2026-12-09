@@ -24,6 +24,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     RaceBook _races = new();
 
     /// <summary>
+    /// The couple animations other mods added.
+    /// </summary>
+    readonly AnimationBook _animations = new();
+
+    /// <summary>
     /// The system of the latest world.
     /// </summary>
     FamilySystem? _latest;
@@ -60,11 +65,13 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             context.AddStatusEffect(effect);
 
         var purpose = context.RngPurpose;
-        context.AddSystem("families", build => _latest = new FamilySystem(build.Data, build.Find<PopulationSystem>(), _races, purpose,
+        context.AddSystem("families", build => _latest = new FamilySystem(build.Data, build.Find<PopulationSystem>(), _races, _animations, purpose,
             context.Log), SystemAnchor.End);
         context.AddUi(new FamilyUi(() => _latest, context));
         context.AddDebugCommand("Families: couples and pregnancies", _ => _latest?.Describe() ?? "no world yet");
     }
 
     public void RegisterRace(RaceOffspring race) => _races.Register(race);
+
+    public void AddCoupleAnimation(CoupleAnimation animation) => _animations.Register(animation);
 }

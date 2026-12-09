@@ -22,6 +22,13 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - The character panel shows the partner, a Trying line (press to toggle) and a Family line that opens the family window (also a key
   action, "Families: window", no default key).
 
+## Couple animations
+
+- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`); the mod ships none. A partnered character's panel shows "Together in
+  bed" once any is added: press to cycle Sleep (the game's own), then each animation.
+- While both lie in the same Double Bed, the couple's lower-id partner plays the first clip and the other the second (`ModClip`, renewed
+  every check, so it ends soon after they get up).
+
 ## Races
 
 - A race can have children once registered. The data way, for any mod's RACE record in its data phase (`Families/Offspring.cs`):

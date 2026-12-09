@@ -14,4 +14,10 @@ public interface IRepopulateApi
     /// are made from (a race registered here after the data phase has no child record of the mod's own: give one).
     /// </summary>
     void RegisterRace(RaceOffspring race);
+
+    /// <summary>
+    /// Adds a couple animation players can choose for a couple (or replaces one with the same id): two clips, one per partner, played while they
+    /// lie together in a Double Bed.
+    /// </summary>
+    void AddCoupleAnimation(CoupleAnimation animation);
 }

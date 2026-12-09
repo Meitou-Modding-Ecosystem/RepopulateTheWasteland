@@ -22,3 +22,13 @@ families.RegisterRace(new RaceOffspring("my-race-id", Male: OffspringRole.Sire, 
 
 A race registered in code has no child record of the mod's own: pass `ChildRecord`, a CHARACTER of that race. A later registration of the same
 race replaces an earlier one, the data's included.
+
+## Couple animations
+
+```csharp
+families.AddCoupleAnimation(new CoupleAnimation("my.mod.spoon", "Spoon", ClipA: "my-spoon-front", ClipB: "my-spoon-back"));
+```
+
+The couple's lower-id partner plays `ClipA`, the other `ClipB`, while both lie in the same Double Bed. Clip names are animation names the game
+knows: the game's own or ones your mod adds (Kenshi Animations' library included). Players pick per couple; ids must be unique across mods, so
+prefix them with your mod id.

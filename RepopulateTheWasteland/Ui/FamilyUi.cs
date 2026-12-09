@@ -93,6 +93,13 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
             yield return new UiCharacterLine("Partner", partner.Name);
             yield return new UiCharacterLine("Trying for a child", trying ? "Yes" : "No",
                 Press: () => c.Enqueue(new TryingCommand(c.Id, !trying) { Tick = c.Tick }));
+            if (system()?.Animations is { All.Count: > 0 } animations)
+            {
+                string? chosen = person.Animation;
+                yield return new UiCharacterLine("Together in bed", animations.Find(chosen)?.Name ?? "Sleep",
+                    Tooltip: "Click to choose how the couple lies together in a Double Bed.",
+                    Press: () => c.Enqueue(new AnimationCommand(c.Id, animations.Next(chosen)) { Tick = c.Tick }));
+            }
         }
 
         yield return new UiCharacterLine("Family", "Open", Press: () => Toggle(c.Id));
