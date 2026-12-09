@@ -13,3 +13,64 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - With no deployed look (a build without the structure import) or no game Bed, the data phase adds nothing and logs why.
 - On Meitou without the shared-bed fix (MeitouClientSandbox, upstream pending), each sleeper takes the node nearest itself, so two can end
   up on one half.
+
+## Couples
+
+- Right-click a player character with another selected: **Pair as a couple**, **Try for a child** / **Stop trying for a child**, **Unpair**.
+  Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
+  cousins can.
+- The character panel shows the partner, a Trying line (press to toggle) and a Family line that opens the family window (also a key
+  action, "Families: window", no default key).
+
+## Races
+
+- A race can have children once registered. The data way, for any mod's RACE record in its data phase (`Families/Offspring.cs`):
+
+  | Bool / string key | Default | Meaning |
+  | --- | --- | --- |
+  | `rtw offspring` | false | the race is registered |
+  | `rtw male sires` / `rtw male births` | true / false | men can sire / carry |
+  | `rtw female sires` / `rtw female births` | false / true | women can sire / carry |
+  | `rtw child` | `rtw.child.<race>` | CHARACTER record a child of this race spawns from |
+
+- The base game's playable races are registered by this mod. Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>`
+  in the late data pass: that race, half girls.
+- Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).
+- A per-character override (sire, birth or both) sits on top of the race's flags.
+
+## Conception
+
+- Once a game day per couple, while both lie in the same Double Bed and are trying: the rules, room for a child, then the chance
+  (setting, 10%). The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
+- Refused (logged once per couple and reason): not trying or conception off, a race not registered, nobody can birth for a siring partner,
+  a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the squad.
+
+## Pregnancy
+
+- 18 days (setting). Status effect "Pregnant" for the first third; from a third, athletics and strength ×0.8; from two thirds ×0.6
+  (setting "Pregnancy penalties" turns the drops off). The character's status line shows the days left.
+
+## Birth
+
+- The child spawns beside the carrier in the carrier's squad, of the carrier's race, from the race's child record. It waits, with one
+  notice, while the squad or faction is full.
+- Skills: 20% of each parent's stored level (a parent gone counts 0). Looks: each slider and colour at a random point between the
+  parents' (the one parent's where only one has it), applied as the editor would, so the race's limits hold.
+- A pop-up names the child: **Name the child** opens the character editor on it.
+- Both parents wait 6 days (setting) before another conception. Optional knock-out after the birth (setting "Rest after giving birth",
+  0 h by default) and newborn body-part health (setting, 100% by default, rising to full while growing).
+
+## Growing up
+
+- 30 days (setting). The child starts at its race's least height and grows to its blended adult height in twentieths.
+- Until grown: +50% experience in every skill while a living parent stands within 400 m; it can't pair.
+
+## Settings
+
+Conception, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, rest after giving
+birth (`Families/FamilySettings.cs`).
+
+## Saving
+
+Couples, pregnancies, children, waits and overrides save with the game in the mod's own save data (`FamilyBook`, version 1). The status
+effects save with the character and are put right on load.

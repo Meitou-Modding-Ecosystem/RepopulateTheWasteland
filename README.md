@@ -4,6 +4,7 @@ A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient) code 
 GPL-3.0-or-later.
 
 - What the mod adds: [docs/repopulate-the-wasteland.md](docs/repopulate-the-wasteland.md).
+- Registering a race from another mod: [docs/depending-on-repopulate-the-wasteland.md](docs/depending-on-repopulate-the-wasteland.md).
 - Build and run locally with Visual Studio, VS Code or the terminal: [docs/play.md](docs/play.md).
 - Setting up the repos on your machine: [docs/local-development.md](docs/local-development.md).
 - Agent rules for the engine pin, versions and releases: [CLAUDE.md](CLAUDE.md) (same as `AGENTS.md`).
