@@ -40,6 +40,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   | `rtw female sires` / `rtw female births` | false / true | women can sire / carry |
   | `rtw child` | `rtw.child.<race>` | CHARACTER record a child of this race spawns from |
 
+- Robots never have children: a RACE with the game's `is robot` (the Skeleton and every race copied from it, such as Kenshi Races' beepbot,
+  Kat-Lon, chibot and cat lady) is never registered, whatever its keys or a code mod say.
 - The base game's playable races are registered by this mod. Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>`
   in the late data pass: that race, half girls.
 - Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).

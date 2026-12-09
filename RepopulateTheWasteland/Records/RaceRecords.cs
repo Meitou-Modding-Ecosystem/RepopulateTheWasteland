@@ -12,14 +12,15 @@ namespace RepopulateTheWasteland.Records;
 public static class RaceRecords
 {
     /// <summary>
-    /// A change to each playable RACE the base game files define, setting <see cref="OffspringKeys.Registered"/>; a race some mod registered
-    /// already keeps its own keys.
+    /// A change to each playable RACE the base game files define, setting <see cref="OffspringKeys.Registered"/>, robots (the Skeleton) left
+    /// out; a race some mod registered already keeps its own keys.
     /// </summary>
     public static IReadOnlyList<FcsRecord> RegisterVanilla(GameDatabase game) =>
     [
         .. PlayableRaces.Of(game)
             .SelectMany(g => g.Races)
-            .Where(r => LoadOrder.BaseFiles.Contains(r.DefinedBy) && !r.Bools.ContainsKey(OffspringKeys.Registered))
+            .Where(r => LoadOrder.BaseFiles.Contains(r.DefinedBy) && !r.Bools.ContainsKey(OffspringKeys.Registered)
+                && !r.GetBool(OffspringKeys.Robot))
             .DistinctBy(r => r.StringId)
             .OrderBy(r => r.StringId, StringComparer.Ordinal)
             .Select(Registered),

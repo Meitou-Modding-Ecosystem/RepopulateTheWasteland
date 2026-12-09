@@ -60,11 +60,17 @@ public static class OffspringKeys
     public const string ChildRecord = "rtw child";
 
     /// <summary>
+    /// The game's RACE bool marking a robot (the Skeleton and every race copied from it). Robots never have children (decided), whatever the
+    /// keys above say.
+    /// </summary>
+    public const string Robot = "is robot";
+
+    /// <summary>
     /// The race's registration from its record, null when it is not registered.
     /// </summary>
     public static RaceOffspring? Read(GameRecord race)
     {
-        if (!race.GetBool(Registered)) return null;
+        if (!race.GetBool(Registered) || race.GetBool(Robot)) return null;
 
         var male = Role(race.GetBool(MaleSires, true), race.GetBool(MaleBirths));
         var female = Role(race.GetBool(FemaleSires), race.GetBool(FemaleBirths, true));
@@ -95,21 +101,34 @@ public sealed class RaceBook
     readonly Dictionary<string, RaceOffspring> _races = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// The races registered in the data.
+    /// The robot races in the data (<see cref="OffspringKeys.Robot"/>), which <see cref="Register"/> refuses.
+    /// </summary>
+    readonly HashSet<string> _robots = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// The races registered in the data; robot races are never registered.
     /// </summary>
     public static RaceBook FromData(GameDatabase db)
     {
         var book = new RaceBook();
         foreach (var race in db.OfType(FcsRecordType.Race))
-            if (OffspringKeys.Read(race) is { } entry) book.Register(entry);
+        {
+            if (race.GetBool(OffspringKeys.Robot)) book._robots.Add(race.StringId);
+            else if (OffspringKeys.Read(race) is { } entry) book.Register(entry);
+        }
 
         return book;
     }
 
     /// <summary>
-    /// Registers or replaces a race.
+    /// Registers or replaces a race; a robot race is refused.
     /// </summary>
-    public void Register(RaceOffspring race) => _races[race.Race] = race;
+    public void Register(RaceOffspring race)
+    {
+        if (_robots.Contains(race.Race)) return;
+
+        _races[race.Race] = race;
+    }
 
     /// <summary>
     /// The race's registration, null when it is not registered.

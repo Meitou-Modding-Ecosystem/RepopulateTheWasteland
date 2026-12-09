@@ -326,7 +326,7 @@ public sealed class FamiliesTests
     #region Races
 
     /// <summary>
-    /// A database with two RACE records: one registered with women siring too, one not.
+    /// A database with three RACE records: one registered with women siring too, one not, and a robot race that sets the key anyway.
     /// </summary>
     static GameDatabase RaceData()
     {
@@ -334,8 +334,11 @@ public sealed class FamiliesTests
         registered.Bools[OffspringKeys.Registered] = true;
         registered.Bools[OffspringKeys.FemaleSires] = true;
         var plain = new FcsRecord { StringId = "2-race", Flags = 0x10, Name = "Plain", RecordType = FcsRecordType.Race };
+        var robot = new FcsRecord { StringId = "3-race", Flags = 0x10, Name = "Robot", RecordType = FcsRecordType.Race };
+        robot.Bools[OffspringKeys.Registered] = true;
+        robot.Bools[OffspringKeys.Robot] = true;
         var file = new FcsFile();
-        file.Records.AddRange([registered, plain]);
+        file.Records.AddRange([registered, plain, robot]);
         var db = new GameDatabase();
         db.Apply(file, "test.mod");
         return db;
@@ -354,6 +357,19 @@ public sealed class FamiliesTests
         Assert.Equal(OffspringRole.Sire, wolf.Male);
         Assert.Equal(OffspringRole.Sire | OffspringRole.Birth, wolf.Female);
         Assert.Equal(RaceBook.ChildPrefix + "1-race", races.ChildRecordOf("1-race"));
+    }
+
+    /// <summary>
+    /// A robot race is never registered: not by its keys, not by a code mod, and it gets no child record.
+    /// </summary>
+    [Fact]
+    public void RobotsHaveNoChildren()
+    {
+        var races = RaceBook.FromData(RaceData());
+        races.Register(new RaceOffspring("3-race", OffspringRole.Sire, OffspringRole.Birth));
+
+        Assert.Null(races.Find("3-race"));
+        Assert.DoesNotContain(RaceRecords.Children(RaceData()), c => c.StringId == RaceBook.ChildPrefix + "3-race");
     }
 
     /// <summary>
