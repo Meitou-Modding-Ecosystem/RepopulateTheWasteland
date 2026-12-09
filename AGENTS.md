@@ -1,16 +1,16 @@
 # Agent instructions
 
-A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient) code mod repo in the Meitou-Modding-Ecosystem org. GPL-3.0-or-later.
-`CLAUDE.md` is canonical; keep `AGENTS.md` identical. Everything above `## This repo` is shared by the org's mod repos: change it in
-MeitouModTemplate and copy it to the others. Procedures (local build broken, new Meitou release, compat issue, release): skill
-`.claude/skills/meitou-engine-release`.
+A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient) code mod repo: a private repo under TheIvoryDisaster, made from
+MeitouModTemplate but outside the Meitou-Modding-Ecosystem org, so the org's gates, bots and shared workflows don't apply. GPL-3.0-or-later.
+`CLAUDE.md` is canonical; keep `AGENTS.md` identical. Procedures (local build broken, new Meitou release): skill
+`.claude/skills/meitou-engine-release`, skipping its CI, bot and gate steps.
 
 ## Branches and PRs
 
-- Work on your own branch, open a PR into `beta`, merge it yourself once CI is green. Never push to `beta`, `main` or `release`.
-- `beta` -> `main` -> `release` are promotion PRs. Main and release require one approval including code owners ([GutenStructure docs/branch-policy.md](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/branch-policy.md)). Open them, and push release tags, only when the
-  repo owner asks.
-- One piece of work per PR, with a description that says what changed and why. Tests in this repo need no permission: add them.
+- Work on your own branch, open a PR into `beta` and merge it yourself; nothing gates a merge and no CI runs. Build and test locally
+  (`dotnet build`, `dotnet test`) before merging. Never push to `beta` or `release` directly.
+- A release is a PR from `beta` into `release`, opened only when the owner asks; `main` is unused.
+- One piece of work per PR, with a description that says what changed and why. Add tests with every change.
 
 ## Engine
 
@@ -19,8 +19,8 @@ MeitouModTemplate and copy it to the others. Procedures (local build broken, new
   (VlcekM/MeitouClient) releases them and the pin moves.
 - What `engine` is pinned to:
   - with frameworks in `meitou.lock.json`: the locked frameworks' engine commit (framework-update moves both together);
-  - without: the newest upstream Meitou tag (VlcekM/MeitouClient, nightly or full release). `engine-update.yml` moves it with the rsp
-    stamp and the floors within hours of each upstream build; don't hold it back or pin a fork commit.
+  - without: an upstream Meitou tag (VlcekM/MeitouClient, nightly or full release), never a fork commit. No workflow moves it here:
+    move it by hand (with the rsp stamp and the floors) when the mod needs a newer engine or a release must support the newest Meitou.
 - The pin, `Directory.Build.rsp` and each `gameVersion` floor move together (Versioning below).
 - `git pull` does not move submodules. After every pull, and whenever a build can't find engine types, run
   `powershell -ExecutionPolicy Bypass -File tools\Update-Local.ps1 -Clean -Build` (docs/local-development.md, "Keep clones current").
@@ -43,31 +43,23 @@ bite:
 
 ## CI and automation
 
-| Workflow | What it does | What you do |
-| --- | --- | --- |
-| `ci.yml` | Development readiness requires builds, tests and Play deploy against the pin. Release readiness adds upstream compatibility and package validation on release PRs. | beta needs zero approvals; main/release need one including code owners |
-| `meitou-compat.yml` | daily RefCheck against the newest Meitou release, nightly and each floor; one `meitou-compat` issue; opens `Meitou: Admit <tag>` cap-lift PRs | a missing member is a port (skill); a nightly-only problem is a warning |
-| `engine-update.yml` | without frameworks: moves `engine`, `Directory.Build.rsp` and each `gameVersion` floor to the newest upstream Meitou tag, PR into `beta`, merges when green | a red PR is a port: fix it in that PR (skill) |
-| `framework-update.yml` | moves `meitou.lock.json` (and `engine`, rsp and floors) to new framework releases, PR into `beta` | a red PR is a regression report: fix it in that PR |
-| `beta.yml` (a framework: `<slug>-beta.yml`) | on each merge into `beta`, publishes prerelease `<slug>-<version>-beta.<commit>` and rolling `<slug>-beta`, so every engine move has a mod build to play | nothing; point testers at the newest beta |
-| `release.yml` | on each merge into `release`, tags it `<slug>-v<version>` from `meitou.json` and publishes `<Mod>-<version>.zip` via GutenStructure (skips an existing tag) | bump the version to release; `tools\Tag-Release.ps1` only as a fallback when asked |
-| `promotion-description.yml` | on each PR into `main` or `release`, rewrites its description from its commit messages (GutenStructure docs/promotion-description.md) | write notes below the end marker; never a required check |
-
-The template has every workflow; a repo may not have them all yet (`.github/workflows/`).
-
-A `needs-release` label means the merged change only reaches players after promotion and a tag: tell the owner.
+The only workflow is `release.yml`: on each push to `release` it builds the mod, tags `repopulate-the-wasteland-v<version>` from
+`meitou.json` and publishes `RepopulateTheWasteland-<version>.zip` (skips an existing tag). It is self-contained: GutenStructure's
+publisher refuses repos outside the org. Bump the version to release. The owner's Workshop watcher reads the release with a saved
+read-only token (`WorkshopWatcher.ps1 set-token`), as the repo is private.
 
 ## Docs
 
 - Keep docs short: facts and instructions, one place per fact, no progress notes. Update the doc a change affects in the same PR.
 - Setup guides: no `cd` unless the directory changes; bold each directory change; with more than two directories, list them first as
   PowerShell variables and use the variables in every command; precise wording.
-- Task types and dialogue codes: claim only inside the mod's block of 100
-  ([GutenStructure docs/numbers.md](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/numbers.md)) and list each one in the
-  README's `## Numbers` table (`NumbersTests` checks it).
+- Task types and dialogue codes: claim only inside the mod's block of 100 (ask the owner for one; GutenStructure docs/numbers.md) and
+  list each one in the README's `## Numbers` table (`NumbersTests` checks it).
 - Working across repos (engine, framework, mod in one change): [docs/agents-across-repos.md](docs/agents-across-repos.md).
 
 ## This repo
 
-This is the template. A repo created from it keeps this file and replaces this section with its own notes: the mod's folder and slug,
-the frameworks it locks, its docs.
+- Repopulate The Wasteland (`RepopulateTheWasteland/`, mod id `repopulate.the.wasteland`, slug `repopulate-the-wasteland`): pregnancy,
+  children and families. No frameworks.
+- Clean room: it replaces the Workshop mod Happy Families (3800064617, no licence) and its Meitou port (3845650757). Never copy their code,
+  text, numbers or data; take ideas only. Timings, chances and inheritance rules are the owner's numbers: ask, don't invent them.

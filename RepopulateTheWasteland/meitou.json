@@ -1,0 +1,10 @@
+{
+  "id": "repopulate.the.wasteland",
+  "version": "0.1.0",
+  "apiVersion": 2,
+  "gameVersion": ">=0.27.1",
+  "assemblies": [
+    "RepopulateTheWasteland.dll"
+  ],
+  "entry": "RepopulateTheWasteland.RepopulateTheWastelandEntry"
+}

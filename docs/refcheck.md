@@ -26,7 +26,7 @@ CACHE=<dir> tools/refcheck.sh       # where downloaded release DLLs are kept
 Output, one line per release and assembly:
 
 ```
-v0.21.0 ExampleMod/ExampleMod.dll: 1 engine references checked, 0 missing
+v0.21.0 RepopulateTheWasteland/RepopulateTheWasteland.dll: 1 engine references checked, 0 missing
 ```
 
 or, for a break:
@@ -35,10 +35,9 @@ or, for a break:
 MISSING Meitou.Simulation.Items.Inventory::Add(Meitou.Simulation.Items.ItemInstance)
 ```
 
-## In CI
+## Before a release
 
-The `Engine references` job runs `tools/refcheck.sh` against the newest release on every PR and push, and `Release readiness` waits for
-it. A mod that ships a DLL built against an older engine should also check that DLL against each release its `meitou.json` allows.
+No CI runs it here: run `tools/refcheck.sh` before a release, against the newest release and the `gameVersion` floor.
 
 ## When it finds something
 
