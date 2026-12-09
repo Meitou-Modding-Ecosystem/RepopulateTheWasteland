@@ -22,10 +22,11 @@ public static class BedRecords
     public const float SideOffset = 4.2f;
 
     /// <summary>
-    /// Ground units a sleeper lies above the game Bed's node: the model's mattress is higher than the Bed's. Taken from the Bathhouse massage bed
-    /// (its mattress 0.13 m above this one lies its sleeper 5 units above the Bed's node); check it in game.
+    /// Ground units a sleeper lies above the game Bed's node. The Bed's nodes sit at ground height (y 0 in gamedata.base, 3460-otto.mod) and its
+    /// sleeping clip lifts the body onto a mattress; this model's mattress lies at about the Bed's height, so no raise (4 units lay sleepers
+    /// twice as high as the mattress in game).
     /// </summary>
-    public const float LieRaise = 4;
+    public const float LieRaise = 0;
 
     /// <summary>
     /// The Double Bed and the change to <c>_Default Start</c> that unlocks it; none when the data lacks the look (tests and tools that read
