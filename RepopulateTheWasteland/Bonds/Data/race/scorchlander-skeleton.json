@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Scorchlander",
+  "Skeleton"
+ ],
+ "exchanges": [
+  {
+   "id": "scsk-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Can I look at your arm? Just the joints."
+    },
+    {
+     "s": "B",
+     "t": "You want to take me apart."
+    },
+    {
+     "s": "A",
+     "t": "A little. Purely out of love for good engineering."
+    }
+   ]
+  },
+  {
+   "id": "scsk-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your people built cleverly once. Before the empire fell."
+    },
+    {
+     "s": "A",
+     "t": "Some of us still do."
+    },
+    {
+     "s": "B",
+     "t": "I have noticed. You fixed my ankle with a cooking pot."
+    }
+   ]
+  },
+  {
+   "id": "scsk-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Does the heat bother you?"
+    },
+    {
+     "s": "B",
+     "t": "My casing gets hot. My mind stays cool."
+    },
+    {
+     "s": "A",
+     "t": "I'd trade you for that."
+    }
+   ]
+  },
+  {
+   "id": "scsk-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You talk to machines while you work."
+    },
+    {
+     "s": "A",
+     "t": "Machines listen better than people."
+    },
+    {
+     "s": "B",
+     "t": "Some of us listen very well."
+    }
+   ]
+  },
+  {
+   "id": "scsk-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you remember who made you?"
+    },
+    {
+     "s": "B",
+     "t": "A workshop. Bright lamps. Hands like yours. The rest is lost."
+    },
+    {
+     "s": "A",
+     "t": "Maybe my ancestors had a hand in it."
+    }
+   ]
+  },
+  {
+   "id": "scsk-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You carry a repair kit even though you have no use for it."
+    },
+    {
+     "s": "A",
+     "t": "I have a use for it. You."
+    },
+    {
+     "s": "B",
+     "t": "I find that pleasing."
+    }
+   ]
+  },
+  {
+   "id": "scsk-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Tell me something from the old days."
+    },
+    {
+     "s": "B",
+     "t": "There were towers that hummed with power. Lights on all night."
+    },
+    {
+     "s": "A",
+     "t": "I'd give anything to see that."
+    }
+   ]
+  },
+  {
+   "id": "scsk-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your hands know my body better than my own memory does."
+    },
+    {
+     "s": "A",
+     "t": "I've had a lot of practice."
+    },
+    {
+     "s": "B",
+     "t": "I would allow no one else to have it."
+    }
+   ]
+  },
+  {
+   "id": "scsk-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "One day I'll find you the parts you've been missing."
+    },
+    {
+     "s": "B",
+     "t": "You have already found the most important one."
+    },
+    {
+     "s": "A",
+     "t": "That's terribly romantic for a skeleton."
+    }
+   ]
+  },
+  {
+   "id": "scsk-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When you are gone, I will remember you exactly."
+    },
+    {
+     "s": "A",
+     "t": "Don't talk about that."
+    },
+    {
+     "s": "B",
+     "t": "Then I will only say this. Every day you exist is recorded."
+    }
+   ]
+  }
+ ]
+}

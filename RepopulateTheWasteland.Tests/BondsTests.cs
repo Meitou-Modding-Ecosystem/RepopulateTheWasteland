@@ -241,6 +241,27 @@ public sealed class BondsTests
         }
     }
 
+    /// <summary>
+    /// Every pair of the five races has exchanges with unique ids and A and B speakers only, some fit before a pair is close.
+    /// </summary>
+    [Fact]
+    public void ShippedRaceExchangesAreWhole()
+    {
+        var lines = BondLines.Embedded();
+        var kin = Enum.GetValues<Kin>().Where(k => k != Kin.Other).ToList();
+        foreach (var a in kin)
+        {
+            foreach (var b in kin.Where(b => b >= a))
+            {
+                var chats = lines.RaceFor(a, b);
+                Assert.NotEmpty(chats);
+                Assert.Equal(chats.Count, chats.Select(c => c.Id).Distinct().Count());
+                Assert.Contains(chats, c => c.Suits(BondLevel.Friendly));
+                Assert.All(chats, c => Assert.All(c.Lines, l => Assert.Contains(l.Speaker, (string[])["A", "B"])));
+            }
+        }
+    }
+
     static void ArcIsWhole(BondArc arc)
     {
         Assert.Equal(10, arc.Beats.Count);

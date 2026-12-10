@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Shek",
+  "Shek"
+ ],
+ "exchanges": [
+  {
+   "id": "shsh-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You fought well today."
+    },
+    {
+     "s": "B",
+     "t": "I fought adequately. You fought well."
+    },
+    {
+     "s": "A",
+     "t": "We'll argue about it over a drink."
+    }
+   ]
+  },
+  {
+   "id": "shsh-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your horns are chipped."
+    },
+    {
+     "s": "A",
+     "t": "Bandit with a hammer. He's not around to apologise."
+    },
+    {
+     "s": "B",
+     "t": "Good."
+    }
+   ]
+  },
+  {
+   "id": "shsh-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you still pray to Kral?"
+    },
+    {
+     "s": "B",
+     "t": "Before every fight. You?"
+    },
+    {
+     "s": "A",
+     "t": "After. To thank him I'm still standing."
+    }
+   ]
+  },
+  {
+   "id": "shsh-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "These soft races need too much rest."
+    },
+    {
+     "s": "A",
+     "t": "And too much food."
+    },
+    {
+     "s": "B",
+     "t": "And they cry when they lose an arm. We just pick it up."
+    }
+   ]
+  },
+  {
+   "id": "shsh-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My father died with his sword in his hand."
+    },
+    {
+     "s": "B",
+     "t": "The best death there is."
+    },
+    {
+     "s": "A",
+     "t": "I used to believe that. Now I want a few more years first."
+    }
+   ]
+  },
+  {
+   "id": "shsh-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Spar with me before the sun goes down."
+    },
+    {
+     "s": "A",
+     "t": "You'll lose."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll lose to a worthy Shek. That's no shame."
+    }
+   ]
+  },
+  {
+   "id": "shsh-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Have you ever been to the Shek capital?"
+    },
+    {
+     "s": "B",
+     "t": "Admag. Once. The walls made me feel small."
+    },
+    {
+     "s": "A",
+     "t": "Nothing makes you feel small."
+    }
+   ]
+  },
+  {
+   "id": "shsh-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'd die beside you without a second thought."
+    },
+    {
+     "s": "A",
+     "t": "I'd rather live beside you."
+    },
+    {
+     "s": "B",
+     "t": "That's not a very Shek thing to say."
+    }
+   ]
+  },
+  {
+   "id": "shsh-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Our ancestors would be proud of us."
+    },
+    {
+     "s": "B",
+     "t": "For our battles?"
+    },
+    {
+     "s": "A",
+     "t": "For finding each other in all this dust."
+    }
+   ]
+  },
+  {
+   "id": "shsh-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Our children will have horns like mountains."
+    },
+    {
+     "s": "A",
+     "t": "And tempers like volcanoes."
+    },
+    {
+     "s": "B",
+     "t": "The Shek line goes on, then."
+    }
+   ]
+  }
+ ]
+}

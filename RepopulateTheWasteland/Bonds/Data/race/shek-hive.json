@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Shek",
+  "Hive"
+ ],
+ "exchanges": [
+  {
+   "id": "shhi-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Shek warriors have crushed many hives. This one remembers."
+    },
+    {
+     "s": "A",
+     "t": "I never crushed yours."
+    },
+    {
+     "s": "B",
+     "t": "This one will keep its distance until it is sure."
+    }
+   ]
+  },
+  {
+   "id": "shhi-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You flinch every time I draw my sword."
+    },
+    {
+     "s": "B",
+     "t": "Your kind draws it very fast and very often."
+    },
+    {
+     "s": "A",
+     "t": "Only at enemies. You're not one."
+    }
+   ]
+  },
+  {
+   "id": "shhi-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do your kind seek death in battle?"
+    },
+    {
+     "s": "A",
+     "t": "It's the only honest way to go."
+    },
+    {
+     "s": "B",
+     "t": "The hive does not understand this. This one does not understand it either."
+    }
+   ]
+  },
+  {
+   "id": "shhi-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You work harder than any soldier I've known."
+    },
+    {
+     "s": "B",
+     "t": "This one does what the squad needs."
+    },
+    {
+     "s": "A",
+     "t": "That's a kind of honour, you know."
+    }
+   ]
+  },
+  {
+   "id": "shhi-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You stood in front of this one when the bandits came."
+    },
+    {
+     "s": "A",
+     "t": "You were unarmed."
+    },
+    {
+     "s": "B",
+     "t": "A Shek has never protected this one before."
+    }
+   ]
+  },
+  {
+   "id": "shhi-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you still think I'll turn on you?"
+    },
+    {
+     "s": "B",
+     "t": "Less. This one watches you less now."
+    },
+    {
+     "s": "A",
+     "t": "I'll take less."
+    }
+   ]
+  },
+  {
+   "id": "shhi-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your horns are very sharp. This one used to fear them."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now this one polishes them for you. It is strange."
+    }
+   ]
+  },
+  {
+   "id": "shhi-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You called me by my name today. Not just Shek."
+    },
+    {
+     "s": "B",
+     "t": "This one forgot to be afraid of you."
+    },
+    {
+     "s": "A",
+     "t": "Good. Keep forgetting."
+    }
+   ]
+  },
+  {
+   "id": "shhi-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "This one would stand in front of you now, if bandits came."
+    },
+    {
+     "s": "A",
+     "t": "You'd get yourself killed."
+    },
+    {
+     "s": "B",
+     "t": "Then this one would die well. You taught it that."
+    }
+   ]
+  },
+  {
+   "id": "shhi-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My ancestors would laugh at me, loving a hiver."
+    },
+    {
+     "s": "B",
+     "t": "Then they did not know this one."
+    },
+    {
+     "s": "A",
+     "t": "No. They didn't. Their loss."
+    }
+   ]
+  }
+ ]
+}

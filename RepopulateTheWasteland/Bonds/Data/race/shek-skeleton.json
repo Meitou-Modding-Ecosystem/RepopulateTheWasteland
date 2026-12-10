@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Shek",
+  "Skeleton"
+ ],
+ "exchanges": [
+  {
+   "id": "shsk-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You don't bleed, you don't tire. Do you even feel pain?"
+    },
+    {
+     "s": "B",
+     "t": "I register damage. It is not the same."
+    },
+    {
+     "s": "A",
+     "t": "Must make you fearless."
+    }
+   ]
+  },
+  {
+   "id": "shsk-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fight with great noise and little defence."
+    },
+    {
+     "s": "A",
+     "t": "The best defence is a dead enemy."
+    },
+    {
+     "s": "B",
+     "t": "I have recorded several of yours. You are not wrong."
+    }
+   ]
+  },
+  {
+   "id": "shsk-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Did the old empire have warriors like me?"
+    },
+    {
+     "s": "B",
+     "t": "Some. They were remembered. Most were not."
+    },
+    {
+     "s": "A",
+     "t": "I'll make sure I'm remembered."
+    }
+   ]
+  },
+  {
+   "id": "shsk-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your horns scrape my casing when you pass."
+    },
+    {
+     "s": "A",
+     "t": "Then step aside faster."
+    },
+    {
+     "s": "B",
+     "t": "I am considering the possibility that you do it on purpose."
+    }
+   ]
+  },
+  {
+   "id": "shsk-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You'd make a fine Shek, you know."
+    },
+    {
+     "s": "B",
+     "t": "I lack horns."
+    },
+    {
+     "s": "A",
+     "t": "You've got the stubbornness. That's the important part."
+    }
+   ]
+  },
+  {
+   "id": "shsk-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When you fight, I log every move. You are very efficient."
+    },
+    {
+     "s": "A",
+     "t": "That's the closest thing to praise I've heard from you."
+    },
+    {
+     "s": "B",
+     "t": "It is praise. I do not give it often."
+    }
+   ]
+  },
+  {
+   "id": "shsk-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you ever want to die in battle?"
+    },
+    {
+     "s": "B",
+     "t": "I have lived long enough to want something else."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll keep the battles off you while you find it."
+    }
+   ]
+  },
+  {
+   "id": "shsk-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your life will be short compared to mine."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll make it loud."
+    },
+    {
+     "s": "B",
+     "t": "I will remember every loud moment of it."
+    }
+   ]
+  },
+  {
+   "id": "shsk-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'd go into any fight with you beside me."
+    },
+    {
+     "s": "B",
+     "t": "I would go into any fight to keep you beside me."
+    },
+    {
+     "s": "A",
+     "t": "That's the most Shek thing a skeleton has ever said."
+    }
+   ]
+  },
+  {
+   "id": "shsk-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I have stood for centuries waiting for a reason."
+    },
+    {
+     "s": "A",
+     "t": "Did you find one?"
+    },
+    {
+     "s": "B",
+     "t": "It has horns and it snores."
+    }
+   ]
+  }
+ ]
+}
