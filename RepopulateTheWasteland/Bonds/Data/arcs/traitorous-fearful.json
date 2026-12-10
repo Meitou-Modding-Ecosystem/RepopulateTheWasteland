@@ -63,8 +63,7 @@
    "lines": [
     {
      "s": "A",
-     "t": "Try it. Someone stops you at a gate. Why are you there?",
-     "hive": "Try it. Someone stops you at a gate. Why are you there?"
+     "t": "Try it. Someone stops you at a gate. Why are you there?"
     },
     {
      "s": "B",
@@ -172,8 +171,7 @@
     "lines": [
      {
       "s": "B",
-      "t": "When the next fight starts, where will you be?",
-      "hive": "When the next fight starts, where will you be?"
+      "t": "When the next fight starts, where will you be?"
      },
      {
       "s": "A",

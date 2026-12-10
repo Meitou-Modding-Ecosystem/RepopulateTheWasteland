@@ -1,0 +1,664 @@
+{
+ "pair": [
+  "Dumb",
+  "Brave"
+ ],
+ "chats": [
+  {
+   "id": "dubr-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You ran at those bandits like they owed you cats."
+    },
+    {
+     "s": "B",
+     "t": "Someone has to go first."
+    },
+    {
+     "s": "A",
+     "t": "Can I go second?",
+     "hive": "Can this one go second?"
+    },
+    {
+     "s": "B",
+     "t": "Stay close and swing at whatever I'm not hitting.",
+     "hive": "Stay close and swing at whatever this one isn't hitting."
+    }
+   ]
+  },
+  {
+   "id": "dubr-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your armour's on backwards."
+    },
+    {
+     "s": "A",
+     "t": "It felt roomier."
+    },
+    {
+     "s": "B",
+     "t": "Turn it round before the next fight."
+    },
+    {
+     "s": "A",
+     "t": "But then it'll be tight again."
+    }
+   ]
+  },
+  {
+   "id": "dubr-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you never run away?"
+    },
+    {
+     "s": "B",
+     "t": "Running is just a slow way to get stabbed in the back."
+    },
+    {
+     "s": "A",
+     "t": "I never thought about that.",
+     "hive": "This one never thought about that."
+    },
+    {
+     "s": "B",
+     "t": "Most people don't."
+    }
+   ]
+  },
+  {
+   "id": "dubr-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Grip the blade lower. Like this."
+    },
+    {
+     "s": "A",
+     "t": "Like this?"
+    },
+    {
+     "s": "B",
+     "t": "That's the sharp end."
+    },
+    {
+     "s": "A",
+     "t": "Oh. That explains a lot."
+    }
+   ]
+  },
+  {
+   "id": "dubr-05",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I punched a goat today.",
+     "hive": "This one punched a goat today."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "It looked at me funny.",
+     "hive": "It looked at this one funny."
+    },
+    {
+     "s": "B",
+     "t": "Did you win?"
+    },
+    {
+     "s": "A",
+     "t": "It's thinking about what it did."
+    }
+   ]
+  },
+  {
+   "id": "dubr-06",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Stop eating the travel rations."
+    },
+    {
+     "s": "A",
+     "t": "I'm travelling.",
+     "hive": "This one is travelling."
+    },
+    {
+     "s": "B",
+     "t": "We're standing still."
+    },
+    {
+     "s": "A",
+     "t": "I'm travelling on the inside.",
+     "hive": "This one is travelling on the inside."
+    }
+   ]
+  },
+  {
+   "id": "dubr-07",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Can you teach me to yell like you do before a fight?"
+    },
+    {
+     "s": "B",
+     "t": "Deep breath. From the belly. Then let it out."
+    },
+    {
+     "s": "A",
+     "t": "Raaagh."
+    },
+    {
+     "s": "B",
+     "t": "Better than most. Scared a bird off."
+    }
+   ]
+  },
+  {
+   "id": "dubr-08",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You stood your ground back there."
+    },
+    {
+     "s": "A",
+     "t": "I didn't know which way to go.",
+     "hive": "This one didn't know which way to go."
+    },
+    {
+     "s": "B",
+     "t": "Still counts."
+    }
+   ]
+  },
+  {
+   "id": "dubr-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I like following you. You always know where the fight is.",
+     "hive": "This one likes following you. You always know where the fight is."
+    },
+    {
+     "s": "B",
+     "t": "Sometimes I'm guessing.",
+     "hive": "Sometimes this one is guessing."
+    },
+    {
+     "s": "A",
+     "t": "You guess really loud. It sounds sure."
+    }
+   ]
+  },
+  {
+   "id": "dubr-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You covered my left side today."
+    },
+    {
+     "s": "A",
+     "t": "Was that the left?"
+    },
+    {
+     "s": "B",
+     "t": "It was. Good work."
+    },
+    {
+     "s": "A",
+     "t": "I'll remember that one. Left.",
+     "hive": "This one will remember that one. Left."
+    }
+   ]
+  },
+  {
+   "id": "dubr-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Are you ever scared?"
+    },
+    {
+     "s": "B",
+     "t": "Sometimes. I just don't stop for it.",
+     "hive": "Sometimes. This one just doesn't stop for it."
+    },
+    {
+     "s": "A",
+     "t": "I'm scared of spiders.",
+     "hive": "This one is scared of spiders."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll go first at the spiders.",
+     "hive": "Then this one will go first at the spiders."
+    }
+   ]
+  },
+  {
+   "id": "dubr-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "People underestimate you."
+    },
+    {
+     "s": "A",
+     "t": "People say I'm slow.",
+     "hive": "People say this one is slow."
+    },
+    {
+     "s": "B",
+     "t": "You hit like a falling rock. Slow doesn't matter."
+    }
+   ]
+  },
+  {
+   "id": "dubr-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I carried your pack so you could fight better.",
+     "hive": "This one carried your pack so you could fight better."
+    },
+    {
+     "s": "B",
+     "t": "I noticed. Thank you."
+    },
+    {
+     "s": "A",
+     "t": "It's heavy. What's in it?"
+    },
+    {
+     "s": "B",
+     "t": "Mostly your rocks."
+    }
+   ]
+  },
+  {
+   "id": "dubr-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you keep picking up rocks?"
+    },
+    {
+     "s": "A",
+     "t": "In case we need to throw things."
+    },
+    {
+     "s": "B",
+     "t": "That's actually not a bad idea."
+    },
+    {
+     "s": "A",
+     "t": "I have those sometimes.",
+     "hive": "This one has those sometimes."
+    }
+   ]
+  },
+  {
+   "id": "dubr-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You talk to me like I'm smart.",
+     "hive": "You talk to this one like it's smart."
+    },
+    {
+     "s": "B",
+     "t": "You're honest. That's rarer than smart."
+    },
+    {
+     "s": "A",
+     "t": "What's rare mean?"
+    },
+    {
+     "s": "B",
+     "t": "Worth a lot."
+    }
+   ]
+  },
+  {
+   "id": "dubr-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Watch my back at the ruin tomorrow."
+    },
+    {
+     "s": "A",
+     "t": "Which part of your back?"
+    },
+    {
+     "s": "B",
+     "t": "All of it."
+    },
+    {
+     "s": "A",
+     "t": "That's a lot of back. I'll try.",
+     "hive": "That's a lot of back. This one will try."
+    }
+   ]
+  },
+  {
+   "id": "dubr-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'd follow you anywhere.",
+     "hive": "This one would follow you anywhere."
+    },
+    {
+     "s": "B",
+     "t": "Even into a cannibal camp?"
+    },
+    {
+     "s": "A",
+     "t": "Especially there. You'd need someone to throw rocks."
+    }
+   ]
+  },
+  {
+   "id": "dubr-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You make me laugh in the worst moments.",
+     "hive": "You make this one laugh in the worst moments."
+    },
+    {
+     "s": "A",
+     "t": "Is that bad?"
+    },
+    {
+     "s": "B",
+     "t": "No. It's the best thing that happens to me.",
+     "hive": "No. It's the best thing that happens to this one."
+    }
+   ]
+  },
+  {
+   "id": "dubr-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "When you got hurt I didn't know what to do.",
+     "hive": "When you got hurt this one didn't know what to do."
+    },
+    {
+     "s": "B",
+     "t": "You stayed. That's all that matters."
+    },
+    {
+     "s": "A",
+     "t": "I held your hand very hard.",
+     "hive": "This one held your hand very hard."
+    },
+    {
+     "s": "B",
+     "t": "I know. I still can't feel two fingers.",
+     "hive": "This one knows. It still can't feel two fingers."
+    }
+   ]
+  },
+  {
+   "id": "dubr-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're braver than you think."
+    },
+    {
+     "s": "A",
+     "t": "I don't think very much.",
+     "hive": "This one doesn't think very much."
+    },
+    {
+     "s": "B",
+     "t": "Maybe that's the secret."
+    }
+   ]
+  },
+  {
+   "id": "dubr-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Can we stop for a bit? Just sit?"
+    },
+    {
+     "s": "B",
+     "t": "You want to rest?"
+    },
+    {
+     "s": "A",
+     "t": "I want to sit next to you. Resting's extra.",
+     "hive": "This one wants to sit next to you. Resting's extra."
+    }
+   ]
+  },
+  {
+   "id": "dubr-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've fought beside a lot of people.",
+     "hive": "This one has fought beside a lot of people."
+    },
+    {
+     "s": "A",
+     "t": "Am I the worst?"
+    },
+    {
+     "s": "B",
+     "t": "You're the one I'd pick.",
+     "hive": "You're the one this one would pick."
+    }
+   ]
+  },
+  {
+   "id": "dubr-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I learned a new word today.",
+     "hive": "This one learned a new word today."
+    },
+    {
+     "s": "B",
+     "t": "Which one?"
+    },
+    {
+     "s": "A",
+     "t": "Valiant. It means you."
+    },
+    {
+     "s": "B",
+     "t": "Who told you that?"
+    },
+    {
+     "s": "A",
+     "t": "Nobody. I decided.",
+     "hive": "Nobody. This one decided."
+    }
+   ]
+  },
+  {
+   "id": "dubr-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Don't charge in ahead of me again.",
+     "hive": "Don't charge in ahead of this one again."
+    },
+    {
+     "s": "A",
+     "t": "You do it all the time."
+    },
+    {
+     "s": "B",
+     "t": "I know what I'm doing.",
+     "hive": "This one knows what it's doing."
+    },
+    {
+     "s": "A",
+     "t": "So do I. I'm doing whatever you do.",
+     "hive": "So does this one. It's doing whatever you do."
+    },
+    {
+     "s": "B",
+     "t": "That's not the same thing. But I'll allow it.",
+     "hive": "That's not the same thing. But this one will allow it."
+    }
+   ]
+  },
+  {
+   "id": "dubr-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What do brave people do when there's no fighting?"
+    },
+    {
+     "s": "B",
+     "t": "Sit around feeling strange."
+    },
+    {
+     "s": "A",
+     "t": "I can keep you company while you feel strange.",
+     "hive": "This one can keep you company while you feel strange."
+    }
+   ]
+  },
+  {
+   "id": "dubr-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fixed my sword hilt."
+    },
+    {
+     "s": "A",
+     "t": "I wrapped string round it. Lots of string.",
+     "hive": "This one wrapped string round it. Lots of string."
+    },
+    {
+     "s": "B",
+     "t": "It's the best grip it's ever had."
+    }
+   ]
+  },
+  {
+   "id": "dubr-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If you die first, I'll be very angry at you.",
+     "hive": "If you die first, this one will be very angry at you."
+    },
+    {
+     "s": "B",
+     "t": "Then I won't. Simple.",
+     "hive": "Then this one won't. Simple."
+    }
+   ]
+  },
+  {
+   "id": "dubr-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The others think you just copy me."
+    },
+    {
+     "s": "A",
+     "t": "I do. You're good to copy.",
+     "hive": "This one does. You're good to copy."
+    },
+    {
+     "s": "B",
+     "t": "Lately I've been copying you too.",
+     "hive": "Lately this one has been copying you too."
+    },
+    {
+     "s": "A",
+     "t": "Which part?"
+    },
+    {
+     "s": "B",
+     "t": "The part where you're happy for no reason."
+    }
+   ]
+  },
+  {
+   "id": "dubr-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I like your scars. They're like a map.",
+     "hive": "This one likes your scars. They're like a map."
+    },
+    {
+     "s": "B",
+     "t": "Of what?"
+    },
+    {
+     "s": "A",
+     "t": "Of all the times you didn't run."
+    }
+   ]
+  },
+  {
+   "id": "dubr-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Stay beside me. Whatever comes.",
+     "hive": "Stay beside this one. Whatever comes."
+    },
+    {
+     "s": "A",
+     "t": "Where else would I go?",
+     "hive": "Where else would this one go?"
+    },
+    {
+     "s": "B",
+     "t": "Good answer."
+    }
+   ]
+  }
+ ]
+}

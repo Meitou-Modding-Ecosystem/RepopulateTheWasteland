@@ -221,6 +221,26 @@ public sealed class BondsTests
         }
     }
 
+    /// <summary>
+    /// Every personality pair has small talk with unique ids and A and B speakers only, some of it fit for a pair not yet close.
+    /// </summary>
+    [Fact]
+    public void ShippedSmallTalkIsWhole()
+    {
+        var lines = BondLines.Embedded();
+        foreach (var a in Enum.GetValues<Temper>())
+        {
+            foreach (var b in Enum.GetValues<Temper>().Where(b => b >= a))
+            {
+                var chats = lines.ChatsFor(a, b);
+                Assert.NotEmpty(chats);
+                Assert.Equal(chats.Count, chats.Select(c => c.Id).Distinct().Count());
+                Assert.Contains(chats, c => c.Suits(BondLevel.Friendly));
+                Assert.All(chats, c => Assert.All(c.Lines, l => Assert.Contains(l.Speaker, (string[])["A", "B"])));
+            }
+        }
+    }
+
     static void ArcIsWhole(BondArc arc)
     {
         Assert.Equal(10, arc.Beats.Count);

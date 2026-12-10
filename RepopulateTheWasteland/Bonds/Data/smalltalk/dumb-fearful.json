@@ -1,0 +1,676 @@
+{
+ "pair": [
+  "Dumb",
+  "Fearful"
+ ],
+ "chats": [
+  {
+   "id": "dufe-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Don't touch that."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "It's a dead beak thing. It might not be dead."
+    },
+    {
+     "s": "A",
+     "t": "It smells very dead."
+    },
+    {
+     "s": "B",
+     "t": "That's what they want you to think."
+    }
+   ]
+  },
+  {
+   "id": "dufe-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Want to see me jump off this rock?",
+     "hive": "Want to see this one jump off this rock?"
+    },
+    {
+     "s": "B",
+     "t": "No. Please no."
+    },
+    {
+     "s": "A",
+     "t": "It's only a little rock."
+    },
+    {
+     "s": "B",
+     "t": "People die off little rocks all the time."
+    }
+   ]
+  },
+  {
+   "id": "dufe-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What was that noise?"
+    },
+    {
+     "s": "A",
+     "t": "Me. I sneezed.",
+     "hive": "This one. It sneezed."
+    },
+    {
+     "s": "B",
+     "t": "You sneezed like a bonedog."
+    },
+    {
+     "s": "A",
+     "t": "Thank you."
+    }
+   ]
+  },
+  {
+   "id": "dufe-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why are you always looking behind us?"
+    },
+    {
+     "s": "B",
+     "t": "Something might be following."
+    },
+    {
+     "s": "A",
+     "t": "I'll look too. Two of us looking is double.",
+     "hive": "This one will look too. Two of us looking is double."
+    }
+   ]
+  },
+  {
+   "id": "dufe-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You walked straight past that hungry bandit."
+    },
+    {
+     "s": "A",
+     "t": "He looked sad. I gave him a bit of bread.",
+     "hive": "He looked sad. This one gave him a bit of bread."
+    },
+    {
+     "s": "B",
+     "t": "He could have killed you."
+    },
+    {
+     "s": "A",
+     "t": "He said thank you instead."
+    }
+   ]
+  },
+  {
+   "id": "dufe-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Is the dark scary?"
+    },
+    {
+     "s": "B",
+     "t": "Yes."
+    },
+    {
+     "s": "A",
+     "t": "Even the little bits under rocks?"
+    },
+    {
+     "s": "B",
+     "t": "Those are the worst bits."
+    }
+   ]
+  },
+  {
+   "id": "dufe-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Stop poking the fire with your hand."
+    },
+    {
+     "s": "A",
+     "t": "It's faster than a stick."
+    },
+    {
+     "s": "B",
+     "t": "It's also hotter."
+    },
+    {
+     "s": "A",
+     "t": "That's true. Ow."
+    }
+   ]
+  },
+  {
+   "id": "dufe-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I found a way across the river.",
+     "hive": "This one found a way across the river."
+    },
+    {
+     "s": "B",
+     "t": "Where?"
+    },
+    {
+     "s": "A",
+     "t": "Through it."
+    },
+    {
+     "s": "B",
+     "t": "I was hoping for a bridge.",
+     "hive": "This one was hoping for a bridge."
+    }
+   ]
+  },
+  {
+   "id": "dufe-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How are you never afraid?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know what to be afraid of.",
+     "hive": "This one doesn't know what to be afraid of."
+    },
+    {
+     "s": "B",
+     "t": "I could give you a list.",
+     "hive": "This one could give you a list."
+    },
+    {
+     "s": "A",
+     "t": "Keep it. You look after it better."
+    }
+   ]
+  },
+  {
+   "id": "dufe-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're good at seeing danger."
+    },
+    {
+     "s": "B",
+     "t": "I see it everywhere.",
+     "hive": "This one sees it everywhere."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll stand in front and you tell me where to hit.",
+     "hive": "Then this one will stand in front and you tell it where to hit."
+    }
+   ]
+  },
+  {
+   "id": "dufe-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You make the scary parts seem silly."
+    },
+    {
+     "s": "A",
+     "t": "Is that good?"
+    },
+    {
+     "s": "B",
+     "t": "It's very good. I laughed during a fight today.",
+     "hive": "It's very good. This one laughed during a fight today."
+    }
+   ]
+  },
+  {
+   "id": "dufe-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hold my hand when we go past the swamp.",
+     "hive": "Hold this one's hand when we go past the swamp."
+    },
+    {
+     "s": "B",
+     "t": "Are you scared?"
+    },
+    {
+     "s": "A",
+     "t": "No. You are. This way you don't have to ask."
+    }
+   ]
+  },
+  {
+   "id": "dufe-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fell in the river and just laughed."
+    },
+    {
+     "s": "A",
+     "t": "The water was nice."
+    },
+    {
+     "s": "B",
+     "t": "There could have been fish with teeth."
+    },
+    {
+     "s": "A",
+     "t": "There was one. We're friends now."
+    }
+   ]
+  },
+  {
+   "id": "dufe-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What's the scariest thing you've ever seen?"
+    },
+    {
+     "s": "B",
+     "t": "Fogmen in the mist. All those heads turning at once."
+    },
+    {
+     "s": "A",
+     "t": "I'd run.",
+     "hive": "This one would run."
+    },
+    {
+     "s": "B",
+     "t": "You? Really?"
+    },
+    {
+     "s": "A",
+     "t": "Yes. Toward you. Then we'd run together."
+    }
+   ]
+  },
+  {
+   "id": "dufe-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Thank you for checking behind the crates for me.",
+     "hive": "Thank you for checking behind the crates for this one."
+    },
+    {
+     "s": "A",
+     "t": "There was a beetle. I ate it.",
+     "hive": "There was a beetle. This one ate it."
+    },
+    {
+     "s": "B",
+     "t": "Please don't tell me that."
+    }
+   ]
+  },
+  {
+   "id": "dufe-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You were very brave today."
+    },
+    {
+     "s": "B",
+     "t": "I hid behind a cart.",
+     "hive": "This one hid behind a cart."
+    },
+    {
+     "s": "A",
+     "t": "For a while. Then you came out. That's brave."
+    }
+   ]
+  },
+  {
+   "id": "dufe-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Sometimes I'm scared you'll do something stupid and get hurt.",
+     "hive": "Sometimes this one is scared you'll do something stupid and get hurt."
+    },
+    {
+     "s": "A",
+     "t": "I'll do lots of stupid things.",
+     "hive": "This one will do lots of stupid things."
+    },
+    {
+     "s": "B",
+     "t": "That's what scares me.",
+     "hive": "That's what scares this one."
+    },
+    {
+     "s": "A",
+     "t": "But I'll always come back. That's the clever thing I do.",
+     "hive": "But this one will always come back. That's the clever thing it does."
+    }
+   ]
+  },
+  {
+   "id": "dufe-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I like it when you talk about your worries.",
+     "hive": "This one likes it when you talk about your worries."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "You talk a lot. Your voice is nice. I don't follow all of it.",
+     "hive": "You talk a lot. Your voice is nice. This one doesn't follow all of it."
+    }
+   ]
+  },
+  {
+   "id": "dufe-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When you're beside me, I forget to be afraid.",
+     "hive": "When you're beside this one, it forgets to be afraid."
+    },
+    {
+     "s": "A",
+     "t": "Where does the afraid go?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. Somewhere far.",
+     "hive": "This one doesn't know. Somewhere far."
+    },
+    {
+     "s": "A",
+     "t": "Good. It can stay there."
+    }
+   ]
+  },
+  {
+   "id": "dufe-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made you a lucky charm.",
+     "hive": "This one made you a lucky charm."
+    },
+    {
+     "s": "B",
+     "t": "It's a bone."
+    },
+    {
+     "s": "A",
+     "t": "A lucky bone. Nothing bad happens to people with lucky bones."
+    },
+    {
+     "s": "B",
+     "t": "Is that true?"
+    },
+    {
+     "s": "A",
+     "t": "It is now."
+    }
+   ]
+  },
+  {
+   "id": "dufe-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You'd fight anything for me, wouldn't you?",
+     "hive": "You'd fight anything for this one, wouldn't you?"
+    },
+    {
+     "s": "A",
+     "t": "Anything. Even a big thing."
+    },
+    {
+     "s": "B",
+     "t": "Please pick small things."
+    }
+   ]
+  },
+  {
+   "id": "dufe-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why are you smiling?"
+    },
+    {
+     "s": "B",
+     "t": "I didn't check behind us once in the last hour.",
+     "hive": "This one didn't check behind us once in the last hour."
+    },
+    {
+     "s": "A",
+     "t": "I did. Nothing there but me being happy.",
+     "hive": "This one did. Nothing there but it being happy."
+    }
+   ]
+  },
+  {
+   "id": "dufe-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to think everyone would leave me.",
+     "hive": "This one used to think everyone would leave it."
+    },
+    {
+     "s": "A",
+     "t": "I'm not good at leaving. I always get lost on the way.",
+     "hive": "This one isn't good at leaving. It always gets lost on the way."
+    },
+    {
+     "s": "B",
+     "t": "That's the sweetest thing anyone's said to me.",
+     "hive": "That's the sweetest thing anyone has said to this one."
+    }
+   ]
+  },
+  {
+   "id": "dufe-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Teach me to worry."
+    },
+    {
+     "s": "B",
+     "t": "You don't want that."
+    },
+    {
+     "s": "A",
+     "t": "I want to worry with you so you're not doing it all alone.",
+     "hive": "This one wants to worry with you so you're not doing it all alone."
+    }
+   ]
+  },
+  {
+   "id": "dufe-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You never laugh at me for being scared.",
+     "hive": "You never laugh at this one for being scared."
+    },
+    {
+     "s": "A",
+     "t": "Being scared is like being hungry. Everyone gets it."
+    },
+    {
+     "s": "B",
+     "t": "That's wise."
+    },
+    {
+     "s": "A",
+     "t": "I know. It surprised me too.",
+     "hive": "This one knows. It surprised this one too."
+    }
+   ]
+  },
+  {
+   "id": "dufe-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The thunder's loud tonight."
+    },
+    {
+     "s": "B",
+     "t": "I hate thunder.",
+     "hive": "This one hates thunder."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll be louder. Hoooo.",
+     "hive": "Then this one will be louder. Hoooo."
+    },
+    {
+     "s": "B",
+     "t": "Stop. Stop, you'll wake everyone."
+    },
+    {
+     "s": "A",
+     "t": "You're laughing though."
+    }
+   ]
+  },
+  {
+   "id": "dufe-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I walked through the dark alone to bring you water.",
+     "hive": "This one walked through the dark alone to bring you water."
+    },
+    {
+     "s": "A",
+     "t": "Were you scared?"
+    },
+    {
+     "s": "B",
+     "t": "Terrified. I did it anyway.",
+     "hive": "Terrified. This one did it anyway."
+    },
+    {
+     "s": "A",
+     "t": "That's the bravest thing I ever saw.",
+     "hive": "That's the bravest thing this one ever saw."
+    }
+   ]
+  },
+  {
+   "id": "dufe-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you think I'm stupid?",
+     "hive": "Do you think this one is stupid?"
+    },
+    {
+     "s": "B",
+     "t": "I think you're kind. Kind people look stupid to cruel ones.",
+     "hive": "This one thinks you're kind. Kind people look stupid to cruel ones."
+    },
+    {
+     "s": "A",
+     "t": "That's good. I'll be kind louder.",
+     "hive": "That's good. This one will be kind louder."
+    }
+   ]
+  },
+  {
+   "id": "dufe-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Promise me you'll be careful tomorrow.",
+     "hive": "Promise this one you'll be careful tomorrow."
+    },
+    {
+     "s": "A",
+     "t": "I promise to try to remember to be careful.",
+     "hive": "This one promises to try to remember to be careful."
+    },
+    {
+     "s": "B",
+     "t": "That's the best I'll get, isn't it?",
+     "hive": "That's the best this one will get, isn't it?"
+    },
+    {
+     "s": "A",
+     "t": "It's a very good promise for me.",
+     "hive": "It's a very good promise for this one."
+    }
+   ]
+  },
+  {
+   "id": "dufe-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We're a good pair. You see the danger and I walk into it.",
+     "hive": "We're a good pair. You see the danger and this one walks into it."
+    },
+    {
+     "s": "B",
+     "t": "That's a terrible pair."
+    },
+    {
+     "s": "A",
+     "t": "Then why are you holding my hand?",
+     "hive": "Then why are you holding this one's hand?"
+    },
+    {
+     "s": "B",
+     "t": "Because it's ours."
+    }
+   ]
+  }
+ ]
+}

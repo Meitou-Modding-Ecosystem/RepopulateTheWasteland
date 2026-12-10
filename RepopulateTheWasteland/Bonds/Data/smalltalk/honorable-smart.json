@@ -1,0 +1,521 @@
+{
+ "pair": [
+  "Honorable",
+  "Smart"
+ ],
+ "chats": [
+  {
+   "id": "hosm-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You could have charged him double. He had no idea what the job was worth."
+    },
+    {
+     "s": "A",
+     "t": "I knew what it was worth. That's what I charged.",
+     "hive": "This one knew what it was worth. That is what it charged."
+    }
+   ]
+  },
+  {
+   "id": "hosm-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What are you scribbling?"
+    },
+    {
+     "s": "B",
+     "t": "Water used, distance walked, days of food left. Someone has to."
+    }
+   ]
+  },
+  {
+   "id": "hosm-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a faster road through Bandit country."
+    },
+    {
+     "s": "A",
+     "t": "Faster for us. Not for the people we'd fight on the way."
+    },
+    {
+     "s": "B",
+     "t": "That's a very expensive way to think."
+    }
+   ]
+  },
+  {
+   "id": "hosm-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you read every contract twice?"
+    },
+    {
+     "s": "B",
+     "t": "Because the first time I read what they want me to see. The second time I read what they meant.",
+     "hive": "Because the first time this one reads what they want it to see. The second time it reads what they meant."
+    }
+   ]
+  },
+  {
+   "id": "hosm-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You trust people too easily."
+    },
+    {
+     "s": "A",
+     "t": "I trust them once. After that, they choose.",
+     "hive": "This one trusts them once. After that, they choose."
+    }
+   ]
+  },
+  {
+   "id": "hosm-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Is there anything you don't know?"
+    },
+    {
+     "s": "B",
+     "t": "How you sleep so well with a conscience that loud."
+    }
+   ]
+  },
+  {
+   "id": "hosm-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You could have lied to the guard and saved us an hour of questions."
+    },
+    {
+     "s": "A",
+     "t": "An hour is cheap. My word isn't.",
+     "hive": "An hour is cheap. This one's word is not."
+    }
+   ]
+  },
+  {
+   "id": "hosm-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What's that?"
+    },
+    {
+     "s": "B",
+     "t": "A map of everywhere we've been. With notes on who owes us."
+    },
+    {
+     "s": "A",
+     "t": "You keep a list of who owes us?"
+    },
+    {
+     "s": "B",
+     "t": "You keep a list of who we owe. Someone has to do the other half."
+    }
+   ]
+  },
+  {
+   "id": "hosm-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Read me that line again."
+    },
+    {
+     "s": "A",
+     "t": "\"The road east was old before the cities.\" There. Every word."
+    },
+    {
+     "s": "B",
+     "t": "Every word. You're getting fast."
+    }
+   ]
+  },
+  {
+   "id": "hosm-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You look tired."
+    },
+    {
+     "s": "B",
+     "t": "I was up working out how to get us through the pass without a fight.",
+     "hive": "This one was up working out how to get us through the pass without a fight."
+    },
+    {
+     "s": "A",
+     "t": "For me?",
+     "hive": "For this one?"
+    },
+    {
+     "s": "B",
+     "t": "You hate killing people who don't need killing. So yes."
+    }
+   ]
+  },
+  {
+   "id": "hosm-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've started asking myself what you'd do before I decide things.",
+     "hive": "This one has started asking itself what you would do before it decides things."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "It slows me down terribly. It's also usually right."
+    }
+   ]
+  },
+  {
+   "id": "hosm-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Teach me another letter.",
+     "hive": "Teach this one another letter."
+    },
+    {
+     "s": "B",
+     "t": "That's an S. It sounds like a snake and looks like one too."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll remember it. I've met a lot of snakes.",
+     "hive": "Then this one will remember it. It has met a lot of snakes."
+    }
+   ]
+  },
+  {
+   "id": "hosm-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever wonder if being good is worth it? Out here?"
+    },
+    {
+     "s": "A",
+     "t": "Every day. I decide it is. Every day.",
+     "hive": "Every day. This one decides it is. Every day."
+    }
+   ]
+  },
+  {
+   "id": "hosm-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You found a loophole today and didn't use it."
+    },
+    {
+     "s": "B",
+     "t": "I thought about your face if I did. It wasn't worth it.",
+     "hive": "This one thought about your face if it did. It was not worth it."
+    }
+   ]
+  },
+  {
+   "id": "hosm-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Most people bore me. You don't.",
+     "hive": "Most people bore this one. You do not."
+    },
+    {
+     "s": "A",
+     "t": "I'm simple.",
+     "hive": "This one is simple."
+    },
+    {
+     "s": "B",
+     "t": "You're the least simple simple person I've ever met."
+    }
+   ]
+  },
+  {
+   "id": "hosm-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Explain the stars again. The ones that move."
+    },
+    {
+     "s": "B",
+     "t": "They don't move. We do. Everything we stand on is turning."
+    },
+    {
+     "s": "A",
+     "t": "That's horrible."
+    },
+    {
+     "s": "B",
+     "t": "It's wonderful. It means nothing stays where it is forever."
+    }
+   ]
+  },
+  {
+   "id": "hosm-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I wrote your name today. In the corner of the map. Next to mine.",
+     "hive": "This one wrote your name today. In the corner of the map. Next to its own."
+    },
+    {
+     "s": "A",
+     "t": "Can I read it?",
+     "hive": "Can this one read it?"
+    },
+    {
+     "s": "B",
+     "t": "You can read anything now."
+    }
+   ]
+  },
+  {
+   "id": "hosm-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I wrote you something. It took me all day.",
+     "hive": "This one wrote you something. It took all day."
+    },
+    {
+     "s": "B",
+     "t": "\"You are the cleverest person I know and I like you.\" Four mistakes."
+    },
+    {
+     "s": "A",
+     "t": "Which four?"
+    },
+    {
+     "s": "B",
+     "t": "None of the important ones."
+    }
+   ]
+  },
+  {
+   "id": "hosm-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to plan every hour of every day. Now I leave some empty. In case you want them.",
+     "hive": "This one used to plan every hour of every day. Now it leaves some empty. In case you want them."
+    }
+   ]
+  },
+  {
+   "id": "hosm-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You let the merchant win that haggle."
+    },
+    {
+     "s": "B",
+     "t": "He had five children and a cough. You'd have done it anyway, so I saved us the argument.",
+     "hive": "He had five children and a cough. You would have done it anyway, so this one saved us the argument."
+    }
+   ]
+  },
+  {
+   "id": "hosm-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Hold still. You've got ink on your nose."
+    },
+    {
+     "s": "A",
+     "t": "From the lessons."
+    },
+    {
+     "s": "B",
+     "t": "From the lessons. It suits you."
+    }
+   ]
+  },
+  {
+   "id": "hosm-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What are you thinking about?"
+    },
+    {
+     "s": "B",
+     "t": "You. It's very inefficient. I think about you instead of things I should be thinking about.",
+     "hive": "You. It is very inefficient. This one thinks about you instead of things it should be thinking about."
+    }
+   ]
+  },
+  {
+   "id": "hosm-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we ever settle, I want a room full of books.",
+     "hive": "If we ever settle, this one wants a room full of books."
+    },
+    {
+     "s": "A",
+     "t": "And I'll read every one of them to you. Slowly. With four mistakes each.",
+     "hive": "And this one will read every one of them to you. Slowly. With four mistakes each."
+    }
+   ]
+  },
+  {
+   "id": "hosm-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're smiling at nothing."
+    },
+    {
+     "s": "B",
+     "t": "I'm smiling at you. You're not nothing.",
+     "hive": "This one is smiling at you. You are not nothing."
+    }
+   ]
+  },
+  {
+   "id": "hosm-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you know what I like about you? You make the right thing look simple.",
+     "hive": "Do you know what this one likes about you? You make the right thing look simple."
+    },
+    {
+     "s": "A",
+     "t": "And you make the simple thing look clever."
+    }
+   ]
+  },
+  {
+   "id": "hosm-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You stayed up again."
+    },
+    {
+     "s": "B",
+     "t": "Working out how to keep you safe on tomorrow's road."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "Stay close to me. That's the whole plan.",
+     "hive": "Stay close to this one. That is the whole plan."
+    }
+   ]
+  },
+  {
+   "id": "hosm-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Honest is clever, if you're clever enough about it. I keep coming back to that."
+    },
+    {
+     "s": "A",
+     "t": "Did I teach you that?"
+    },
+    {
+     "s": "B",
+     "t": "You taught me most of the things worth knowing. I just knew the rest.",
+     "hive": "You taught this one most of the things worth knowing. It just knew the rest."
+    }
+   ]
+  },
+  {
+   "id": "hosm-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Read with me tonight?",
+     "hive": "Read with this one tonight?"
+    },
+    {
+     "s": "B",
+     "t": "Always. You do the voices."
+    }
+   ]
+  },
+  {
+   "id": "hosm-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If I ever cheat anyone again, I want you to know it'll be for you.",
+     "hive": "If this one ever cheats anyone again, you should know it will be for you."
+    },
+    {
+     "s": "A",
+     "t": "Don't cheat anyone for me."
+    },
+    {
+     "s": "B",
+     "t": "Then I won't cheat anyone at all. It's simpler.",
+     "hive": "Then this one will not cheat anyone at all. It is simpler."
+    }
+   ]
+  },
+  {
+   "id": "hosm-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight."
+    },
+    {
+     "s": "B",
+     "t": "Goodnight. I've planned tomorrow. It starts with you.",
+     "hive": "Goodnight. This one has planned tomorrow. It starts with you."
+    }
+   ]
+  }
+ ]
+}

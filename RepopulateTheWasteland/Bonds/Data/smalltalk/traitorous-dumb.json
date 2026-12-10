@@ -1,0 +1,590 @@
+{
+ "pair": [
+  "Traitorous",
+  "Dumb"
+ ],
+ "chats": [
+  {
+   "id": "trdu-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You know everything about everywhere."
+    },
+    {
+     "s": "A",
+     "t": "I've been everywhere. Twice. Once officially.",
+     "hive": "This one has been everywhere. Twice. Once officially."
+    }
+   ]
+  },
+  {
+   "id": "trdu-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Want to see a magic trick? Watch the coin."
+    },
+    {
+     "s": "B",
+     "t": "It's gone! Where did it go?"
+    },
+    {
+     "s": "A",
+     "t": "Into my pocket. Out of yours.",
+     "hive": "Into this one's pocket. Out of yours."
+    },
+    {
+     "s": "B",
+     "t": "That's the best trick ever."
+    }
+   ]
+  },
+  {
+   "id": "trdu-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you have so many hats?"
+    },
+    {
+     "s": "A",
+     "t": "Different hats for different names."
+    },
+    {
+     "s": "B",
+     "t": "How many names have you got?"
+    },
+    {
+     "s": "A",
+     "t": "More than hats, sadly."
+    }
+   ]
+  },
+  {
+   "id": "trdu-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Don't tell anyone I was in the storeroom.",
+     "hive": "Do not tell anyone this one was in the storeroom."
+    },
+    {
+     "s": "B",
+     "t": "You weren't in the storeroom. You were with me.",
+     "hive": "You were not in the storeroom. You were with this one."
+    },
+    {
+     "s": "A",
+     "t": "Exactly. Perfect. Keep saying that."
+    }
+   ]
+  },
+  {
+   "id": "trdu-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The trader said I have an honest face.",
+     "hive": "The trader said this one has an honest face."
+    },
+    {
+     "s": "A",
+     "t": "You do. It's priceless. I'd never waste it on small jobs.",
+     "hive": "You do. It is priceless. This one would never waste it on small jobs."
+    }
+   ]
+  },
+  {
+   "id": "trdu-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What's that?"
+    },
+    {
+     "s": "B",
+     "t": "A rock. It looks like you.",
+     "hive": "A rock. This one thinks it looks like you."
+    },
+    {
+     "s": "A",
+     "t": "It does a bit. Handsome rock."
+    }
+   ]
+  },
+  {
+   "id": "trdu-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Teach me to lie.",
+     "hive": "Teach this one to lie."
+    },
+    {
+     "s": "A",
+     "t": "Say something untrue."
+    },
+    {
+     "s": "B",
+     "t": "The sky is green."
+    },
+    {
+     "s": "A",
+     "t": "Good. Now say it so I believe you."
+    },
+    {
+     "s": "B",
+     "t": "The sky is... very green?"
+    },
+    {
+     "s": "A",
+     "t": "We'll stick to the honest face."
+    }
+   ]
+  },
+  {
+   "id": "trdu-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've got stew on your chin."
+    },
+    {
+     "s": "B",
+     "t": "I'm saving it for later.",
+     "hive": "This one is saving it for later."
+    }
+   ]
+  },
+  {
+   "id": "trdu-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Someone in town called you a thief."
+    },
+    {
+     "s": "A",
+     "t": "Did they?"
+    },
+    {
+     "s": "B",
+     "t": "I told them you were my friend. Then I stood on their foot.",
+     "hive": "This one told them you were its friend. Then it stood on their foot."
+    }
+   ]
+  },
+  {
+   "id": "trdu-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You still haven't asked for your cats back."
+    },
+    {
+     "s": "B",
+     "t": "You're looking after them. You said."
+    },
+    {
+     "s": "A",
+     "t": "I did say that.",
+     "hive": "This one did say that."
+    }
+   ]
+  },
+  {
+   "id": "trdu-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever get tired of being clever all the time?"
+    },
+    {
+     "s": "A",
+     "t": "Every day. Then I look at you and remember there's another way.",
+     "hive": "Every day. Then this one looks at you and remembers there is another way."
+    }
+   ]
+  },
+  {
+   "id": "trdu-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You shared your water with me in the desert. Even though you were thirsty.",
+     "hive": "You shared your water with this one in the desert. Even though you were thirsty."
+    },
+    {
+     "s": "B",
+     "t": "You looked thirstier. Your lips were all cracked."
+    },
+    {
+     "s": "A",
+     "t": "Nobody's ever done that for me without wanting something.",
+     "hive": "Nobody has ever done that for this one without wanting something."
+    }
+   ]
+  },
+  {
+   "id": "trdu-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's your real name?"
+    },
+    {
+     "s": "A",
+     "t": "Which one?"
+    },
+    {
+     "s": "B",
+     "t": "The one you'd want me to call you.",
+     "hive": "The one you would want this one to call you."
+    },
+    {
+     "s": "A",
+     "t": "...You can call me whatever you like. I'll answer.",
+     "hive": "You can call this one whatever you like. It will answer."
+    }
+   ]
+  },
+  {
+   "id": "trdu-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That man tried to sell you a map to buried treasure."
+    },
+    {
+     "s": "B",
+     "t": "It had a big X!"
+    },
+    {
+     "s": "A",
+     "t": "I've drawn a hundred of those maps. I'll draw you one for free.",
+     "hive": "This one has drawn a hundred of those maps. It will draw you one for free."
+    }
+   ]
+  },
+  {
+   "id": "trdu-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you look at me funny sometimes?",
+     "hive": "Why do you look at this one funny sometimes?"
+    },
+    {
+     "s": "A",
+     "t": "Because you're the strangest thing I've ever found. I keep wondering what you're worth.",
+     "hive": "Because you are the strangest thing this one has ever found. It keeps wondering what you are worth."
+    },
+    {
+     "s": "B",
+     "t": "How much?"
+    },
+    {
+     "s": "A",
+     "t": "I'm still counting.",
+     "hive": "This one is still counting."
+    }
+   ]
+  },
+  {
+   "id": "trdu-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You forgave the cook for burning your dinner."
+    },
+    {
+     "s": "B",
+     "t": "He didn't mean to. People mostly don't mean to."
+    },
+    {
+     "s": "A",
+     "t": "People mostly do. I'm a person, I'd know.",
+     "hive": "People mostly do. This one would know."
+    }
+   ]
+  },
+  {
+   "id": "trdu-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made you a necklace. From the shiny bits you dropped.",
+     "hive": "This one made you a necklace. From the shiny bits you dropped."
+    },
+    {
+     "s": "A",
+     "t": "Those were stolen rings."
+    },
+    {
+     "s": "B",
+     "t": "Now they're a present. That's better."
+    }
+   ]
+  },
+  {
+   "id": "trdu-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I gave back the cats I took from the merchant. All of them.",
+     "hive": "This one gave back the cats it took from the merchant. All of them."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "I imagined you watching. I couldn't do it.",
+     "hive": "This one imagined you watching. It could not do it."
+    }
+   ]
+  },
+  {
+   "id": "trdu-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're the cleverest person in the world."
+    },
+    {
+     "s": "A",
+     "t": "And you're the kindest."
+    },
+    {
+     "s": "B",
+     "t": "So between us, we're everything."
+    }
+   ]
+  },
+  {
+   "id": "trdu-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Stop following me into shops.",
+     "hive": "Stop following this one into shops."
+    },
+    {
+     "s": "B",
+     "t": "But I like watching you work.",
+     "hive": "But this one likes watching you work."
+    },
+    {
+     "s": "A",
+     "t": "That's exactly the problem. I keep paying for things.",
+     "hive": "That is exactly the problem. This one keeps paying for things."
+    }
+   ]
+  },
+  {
+   "id": "trdu-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Is it true you love me? The cook said so.",
+     "hive": "Is it true you love this one? The cook said so."
+    },
+    {
+     "s": "A",
+     "t": "The cook lies."
+    },
+    {
+     "s": "B",
+     "t": "Oh."
+    },
+    {
+     "s": "A",
+     "t": "Not about that."
+    }
+   ]
+  },
+  {
+   "id": "trdu-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hold my hand in the market. People leave you alone if you're holding someone's hand.",
+     "hive": "Hold this one's hand in the market. People leave you alone if you are holding someone's hand."
+    },
+    {
+     "s": "B",
+     "t": "Is that the only reason?"
+    },
+    {
+     "s": "A",
+     "t": "No. It's not even a good reason. I just wanted to.",
+     "hive": "No. It is not even a good reason. This one just wanted to."
+    }
+   ]
+  },
+  {
+   "id": "trdu-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Tell me a story. A true one.",
+     "hive": "Tell this one a story. A true one."
+    },
+    {
+     "s": "A",
+     "t": "Once there was a liar who met someone too good to lie to."
+    },
+    {
+     "s": "B",
+     "t": "What happened?"
+    },
+    {
+     "s": "A",
+     "t": "They lived happily. Mostly. With a lot of hats."
+    }
+   ]
+  },
+  {
+   "id": "trdu-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You asked for nothing. Ever. Do you know how rare that is?"
+    },
+    {
+     "s": "B",
+     "t": "I've got you. What else would I ask for?",
+     "hive": "This one has you. What else would it ask for?"
+    }
+   ]
+  },
+  {
+   "id": "trdu-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If someone tried to take you away, I'd fight them.",
+     "hive": "If someone tried to take you away, this one would fight them."
+    },
+    {
+     "s": "A",
+     "t": "And I'd lie to them until they went cross eyed.",
+     "hive": "And this one would lie to them until they went cross eyed."
+    },
+    {
+     "s": "B",
+     "t": "We're a good team."
+    }
+   ]
+  },
+  {
+   "id": "trdu-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're wearing my hat.",
+     "hive": "You are wearing this one's hat."
+    },
+    {
+     "s": "B",
+     "t": "I'm being you today. Hello, I'm a famous chef from Heng.",
+     "hive": "This one is being you today. Hello, this one is a famous chef from Heng."
+    },
+    {
+     "s": "A",
+     "t": "That's terrifyingly accurate."
+    }
+   ]
+  },
+  {
+   "id": "trdu-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why are you crying?"
+    },
+    {
+     "s": "A",
+     "t": "I'm not. There's dust in my eye. Both eyes. A lot of dust.",
+     "hive": "This one is not. There is dust in its eye. Both eyes. A lot of dust."
+    },
+    {
+     "s": "B",
+     "t": "It's alright. I'll hold you till the dust goes.",
+     "hive": "It is alright. This one will hold you till the dust goes."
+    }
+   ]
+  },
+  {
+   "id": "trdu-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I counted your cats this morning. You've got more than you started with.",
+     "hive": "This one counted your cats this morning. You have more than you started with."
+    },
+    {
+     "s": "B",
+     "t": "How?"
+    },
+    {
+     "s": "A",
+     "t": "Interest. I told you. It's what clever people do."
+    }
+   ]
+  },
+  {
+   "id": "trdu-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're my favourite person.",
+     "hive": "You are this one's favourite person."
+    },
+    {
+     "s": "A",
+     "t": "You're mine. Don't tell anyone. I've got a reputation.",
+     "hive": "You are this one's. Tell no one. It has a reputation."
+    }
+   ]
+  },
+  {
+   "id": "trdu-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight. Your cats are safe."
+    },
+    {
+     "s": "B",
+     "t": "I know. They're with you.",
+     "hive": "This one knows. They are with you."
+    }
+   ]
+  }
+ ]
+}
