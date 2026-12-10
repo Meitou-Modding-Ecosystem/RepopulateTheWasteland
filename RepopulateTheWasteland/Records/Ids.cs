@@ -21,6 +21,32 @@ public static class Ids
     public const string DoubleBedLook = "900000-" + FileName;
 
     /// <summary>
+    /// The Family Planning Board in its Wasteland and Independent looks (docs/repopulate-the-wasteland.md "Family Planning Board"): the buildings
+    /// the structure import makes from <c>Structures/wasteland-board.glb</c> (block 1) and <c>Structures/independent-board.glb</c> (block 2).
+    /// </summary>
+    public const string WastelandBoard = "900100-" + FileName, IndependentBoard = "900200-" + FileName;
+
+    /// <summary>
+    /// Both boards.
+    /// </summary>
+    public static readonly string[] Boards = [WastelandBoard, IndependentBoard];
+
+    /// <summary>
+    /// The research that unlocks the boards, and its number.
+    /// </summary>
+    public const string BoardResearch = "10-" + FileName;
+
+    /// <summary>
+    /// The number of <see cref="BoardResearch"/>.
+    /// </summary>
+    public const int BoardResearchNumber = 10;
+
+    /// <summary>
+    /// The game's science book, what research costs.
+    /// </summary>
+    public const string ScienceBook = "16855-nodes_otto1.mod";
+
+    /// <summary>
     /// The game's Bed: the functionality (bed function, lying clip, healing rate), build cost and use node the Double Bed takes.
     /// </summary>
     public const string GameBed = "3460-otto.mod";

@@ -1,6 +1,7 @@
 using Meitou.Modding;
 using Meitou.Simulation;
 using Meitou.Simulation.Population;
+using RepopulateTheWasteland.Bonds;
 using RepopulateTheWasteland.Families;
 using RepopulateTheWasteland.Records;
 using RepopulateTheWasteland.Ui;
@@ -34,15 +35,28 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     FamilySystem? _latest;
 
     /// <summary>
+    /// The bond system of the latest world.
+    /// </summary>
+    BondSystem? _bonds;
+
+    /// <summary>
+    /// What pairs say, read once.
+    /// </summary>
+    readonly BondLines _lines = BondLines.Embedded();
+
+    /// <summary>
     /// Adds the Double Bed and registers the base game's playable races.
     /// </summary>
     public void EditData(ModDataContext context)
     {
         var bed = BedRecords.Build(context.Data);
         foreach (var record in bed) context.Apply(record);
+        var board = BoardRecords.Build(context.Data);
+        foreach (var record in board) context.Apply(record);
         foreach (var record in RaceRecords.RegisterVanilla(context.Data)) context.Apply(record);
 
         context.Log(bed.Count > 0 ? "double bed added" : "double bed skipped: its model or the game Bed is missing");
+        context.Log(board.Count > 0 ? "family planning board research added" : "family planning board skipped: its models are missing");
     }
 
     /// <summary>
@@ -67,8 +81,24 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         var purpose = context.RngPurpose;
         context.AddSystem("families", build => _latest = new FamilySystem(build.Data, build.Find<PopulationSystem>(), _races, _animations, purpose,
             context.Log), SystemAnchor.End);
+        context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
         context.AddUi(new FamilyUi(() => _latest, context));
+        context.AddUi(new BoardUi(() => _latest, () => _bonds, context));
+        var (arcs, chats, race) = _lines.Counts;
+        context.Log($"bond talk: {arcs} arcs, {chats} small talks, {race} race exchanges");
+        foreach (string error in _lines.Errors) context.LogError($"bond talk file skipped: {error}");
         context.AddDebugCommand("Families: couples and pregnancies", _ => _latest?.Describe() ?? "no world yet");
+    }
+
+    /// <summary>
+    /// The bond system of a world being built, over the family system just built for it, gating its pairing.
+    /// </summary>
+    BondSystem Bonds(SystemBuildContext build, RngPurpose purpose, ModContext context)
+    {
+        var families = _latest!;
+        var bonds = new BondSystem(build.Data, families, build.Find<Meitou.Simulation.Dialogue.DialogueSystem>(), _lines, purpose, context.Log);
+        families.PairGate = bonds.CanPair;
+        return bonds;
     }
 
     public void RegisterRace(RaceOffspring race) => _races.Register(race);

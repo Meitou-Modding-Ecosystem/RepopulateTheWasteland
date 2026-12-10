@@ -1,0 +1,362 @@
+{
+ "pair": [
+  "Honorable",
+  "Brave"
+ ],
+ "arc": "back-to-back",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've seen you fight. You don't back down and you don't fight dirty.",
+     "hive": "This one has seen you fight. You do not back down and you do not fight dirty."
+    },
+    {
+     "s": "A",
+     "t": "I've seen you too. First into every scrap.",
+     "hive": "This one has seen you too. First into every scrap."
+    },
+    {
+     "s": "B",
+     "t": "Someone has to be."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll be the one beside you.",
+     "hive": "Then this one will be the one beside you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Best fight you were ever in. Go."
+    },
+    {
+     "s": "A",
+     "t": "Six Dust bandits at a well near the Hub. Three of us, and we held it till morning."
+    },
+    {
+     "s": "B",
+     "t": "Mine was a beak thing in the Swamps. Just me, a broken sabre and a lot of shouting."
+    },
+    {
+     "s": "A",
+     "t": "You won?"
+    },
+    {
+     "s": "B",
+     "t": "I'm here, aren't I?",
+     "hive": "This one is here, is it not?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Again. You keep dropping your guard on the left."
+    },
+    {
+     "s": "A",
+     "t": "You keep stepping in before you've looked."
+    },
+    {
+     "s": "B",
+     "t": "That's called courage."
+    },
+    {
+     "s": "A",
+     "t": "It's called getting stabbed. Again."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you see that? You covered my back the whole way through."
+    },
+    {
+     "s": "A",
+     "t": "You charged and I followed. It felt like we'd done it a hundred times."
+    },
+    {
+     "s": "B",
+     "t": "I didn't look behind me once. I didn't need to.",
+     "hive": "This one did not look behind once. It did not need to."
+    },
+    {
+     "s": "A",
+     "t": "You never will, while I'm there.",
+     "hive": "You never will, while this one is there."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next fight, I'll go in first and you watch my back. Deal?",
+      "hive": "Next fight, this one goes in first and you watch its back. Deal?"
+     },
+     {
+      "s": "A",
+      "t": "Deal. And when you're surrounded, you'll hear me coming.",
+      "hive": "Deal. And when you are surrounded, you will hear this one coming."
+     },
+     {
+      "s": "B",
+      "t": "I'll be counting on it.",
+      "hive": "This one will be counting on it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That drunk called you a few things and you were already halfway out of your seat."
+    },
+    {
+     "s": "B",
+     "t": "And you got there first. I had it, you know.",
+     "hive": "And you got there first. This one had it, you know."
+    },
+    {
+     "s": "A",
+     "t": "I know you had it. I wanted it more.",
+     "hive": "This one knows. It wanted it more."
+    },
+    {
+     "s": "B",
+     "t": "Next time we flip a coin."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Anyone insults you in a bar, they answer to me.",
+      "hive": "Anyone insults you in a bar, they answer to this one."
+     },
+     {
+      "s": "A",
+      "t": "I can answer for myself.",
+      "hive": "This one can answer for itself."
+     },
+     {
+      "s": "B",
+      "t": "I know. I'll just be quicker about it.",
+      "hive": "This one knows. It will just be quicker about it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You want to know what scares me? Dying somewhere nobody sees. Just gone, and nobody remembers how.",
+     "hive": "You want to know what scares this one? Dying somewhere nobody sees. Just gone, and nobody remembers how."
+    },
+    {
+     "s": "A",
+     "t": "I'd remember.",
+     "hive": "This one would remember."
+    },
+    {
+     "s": "B",
+     "t": "And you? What scares you?"
+    },
+    {
+     "s": "A",
+     "t": "Breaking my word. Promising something and not being strong enough to keep it.",
+     "hive": "Breaking its word. Promising something and not being strong enough to keep it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You went down and I wasn't letting one of them near you. Not one.",
+     "hive": "You went down and this one was not letting any of them near you. Not one."
+    },
+    {
+     "s": "A",
+     "t": "How many?"
+    },
+    {
+     "s": "B",
+     "t": "I stopped counting. They stopped coming."
+    },
+    {
+     "s": "A",
+     "t": "I'll owe you for this.",
+     "hive": "This one will owe you for this."
+    },
+    {
+     "s": "B",
+     "t": "You'd have done the same. You'd have done it better."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If you fall in a fight, I'm standing over you until it's done. Whatever comes.",
+      "hive": "If you fall in a fight, this one stands over you until it is done. Whatever comes."
+     },
+     {
+      "s": "A",
+      "t": "And if it's you, I'll carry you out myself.",
+      "hive": "And if it is you, this one will carry you out itself."
+     },
+     {
+      "s": "B",
+      "t": "Then we'd better both stay on our feet. It saves on carrying."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've never told anyone this. I was a deserter once. I ran from a fight I'd sworn to stay in.",
+     "hive": "This one has never told anyone this. It deserted once. It ran from a fight it had sworn to stay in."
+    },
+    {
+     "s": "B",
+     "t": "You?"
+    },
+    {
+     "s": "A",
+     "t": "Once. Never again. That's where all the rules come from."
+    },
+    {
+     "s": "B",
+     "t": "Then here's mine. I charge first because I'm scared that if I wait, I won't go at all.",
+     "hive": "Then here is this one's. It charges first because it is scared that if it waits, it will not go at all."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We didn't say a word that whole fight."
+    },
+    {
+     "s": "A",
+     "t": "We didn't need to. I knew where you'd be.",
+     "hive": "We did not need to. This one knew where you would be."
+    },
+    {
+     "s": "B",
+     "t": "Like two hands on one body."
+    },
+    {
+     "s": "A",
+     "t": "Two hands that don't drop their guard on the left."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Say we had to hold a gate. Just us two. Twenty coming."
+     },
+     {
+      "s": "A",
+      "t": "I'd take the left. You'd take the right and charge anyway."
+     },
+     {
+      "s": "B",
+      "t": "And you'd follow."
+     },
+     {
+      "s": "A",
+      "t": "I'd follow. And we'd still be standing in the morning.",
+      "hive": "This one would follow. And we would still be standing in the morning."
+     }
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I want to swear something. Not to the squad. To you.",
+     "hive": "This one wants to swear something. Not to the squad. To you."
+    },
+    {
+     "s": "A",
+     "t": "Go on."
+    },
+    {
+     "s": "B",
+     "t": "Wherever you stand, I stand. Always.",
+     "hive": "Wherever you stand, this one stands. Always."
+    },
+    {
+     "s": "A",
+     "t": "Then I swear it back. Wherever you stand, I stand.",
+     "hive": "Then this one swears it back. Wherever you stand, it stands."
+    },
+    {
+     "s": "B",
+     "t": "Back to back."
+    },
+    {
+     "s": "A",
+     "t": "Back to back."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

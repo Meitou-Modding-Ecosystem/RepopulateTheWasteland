@@ -72,4 +72,37 @@ public sealed class FamilySettings
     /// </summary>
     [Setting("Rest after giving birth (hours)", Min = 0, Max = 24, Step = 1)]
     public int BirthRestHours { get; set; }
+
+    /// <summary>
+    /// Bond days (game days with something shared) a pair needs to reach Courting, when the board lets them pair (decided: at least 10). Friendly
+    /// comes at a third of it and Close at two thirds (<see cref="Bonds.BondRules"/>).
+    /// </summary>
+    [Setting("Bond days to court", Hint = "Days with a shared fight, first aid, training or a bath before a pair can be paired on the board.",
+        Min = 1, Max = 60, Step = 1)]
+    public int CourtingDays { get; set; } = 10;
+
+    /// <summary>
+    /// Metres within which two characters share a fight or a bath (decided: 300).
+    /// </summary>
+    [Setting("Together distance (m)", Hint = "How near two characters must be for a fight or a bath to count for their bond.", Min = 10, Max = 1000,
+        Step = 10)]
+    public int TogetherMetres { get; set; } = 300;
+
+    /// <summary>
+    /// Whether bonded pairs talk (arc beats, small talk and race exchanges).
+    /// </summary>
+    [Setting("Bond talk", Hint = "Off: pairs still bond, but say nothing about it.")]
+    public bool BondTalk { get; set; } = true;
+
+    /// <summary>
+    /// Metres within which two characters can talk (a first value, to be checked in game).
+    /// </summary>
+    [Setting("Talking distance (m)", Hint = "How near two characters must stand to talk.", Min = 2, Max = 30, Step = 1)]
+    public int TalkMetres { get; set; } = 8;
+
+    /// <summary>
+    /// Game hours between two small talks of one pair (a first value, to be checked in game).
+    /// </summary>
+    [Setting("Hours between small talk", Hint = "Least game hours between two chats of the same pair.", Min = 0, Max = 12, Step = 1)]
+    public int SmallTalkGapHours { get; set; } = 3;
 }

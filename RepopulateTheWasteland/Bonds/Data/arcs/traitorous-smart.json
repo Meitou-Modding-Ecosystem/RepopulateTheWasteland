@@ -1,0 +1,349 @@
+{
+ "pair": [
+  "Traitorous",
+  "Smart"
+ ],
+ "arc": "double-act",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You told the cook you'd been a soldier in the United Cities. You hold a sword like a trader.",
+     "hive": "You told the cook you were a soldier in the United Cities. You hold a sword like a trader."
+    },
+    {
+     "s": "A",
+     "t": "Most people don't notice that."
+    },
+    {
+     "s": "B",
+     "t": "Most people don't look."
+    },
+    {
+     "s": "A",
+     "t": "Well. I think I'm going to enjoy working with you.",
+     "hive": "Well. This one thinks it will enjoy working with you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here's a thought. We tell the next town we're surveyors for a noble. They feed us, house us, and we leave before anyone checks.",
+     "hive": "Here is a thought. We tell the next town we are surveyors for a noble. They feed us, house us, and we leave before anyone checks."
+    },
+    {
+     "s": "B",
+     "t": "Which noble?"
+    },
+    {
+     "s": "A",
+     "t": "Any noble."
+    },
+    {
+     "s": "B",
+     "t": "Then the first guard who knows a real noble hangs us both. Your plan has four holes and one of them is a rope."
+    },
+    {
+     "s": "A",
+     "t": "Three holes. I'd talk us out of the rope.",
+     "hive": "Three holes. This one would talk us out of the rope."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I once crossed the whole Great Desert with nothing but a hat.",
+     "hive": "This one once crossed the whole Great Desert with nothing but a hat."
+    },
+    {
+     "s": "B",
+     "t": "Lie. Nobody survives the Great Desert with a hat. You'd need water."
+    },
+    {
+     "s": "A",
+     "t": "The hat was full of water."
+    },
+    {
+     "s": "B",
+     "t": "Better. Still a lie."
+    },
+    {
+     "s": "A",
+     "t": "You're very annoying. Again. Catch this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That went well. He thought the price was his idea."
+    },
+    {
+     "s": "A",
+     "t": "You did the sums. I did the sighing.",
+     "hive": "You did the sums. This one did the sighing."
+    },
+    {
+     "s": "B",
+     "t": "You sighed beautifully. I nearly felt sorry for us.",
+     "hive": "You sighed beautifully. This one nearly felt sorry for us."
+    },
+    {
+     "s": "A",
+     "t": "We should do this for a living."
+    },
+    {
+     "s": "B",
+     "t": "We do, mostly."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next market, let's haggle together. I'll do the numbers in my head and tap your boot when he's lying.",
+      "hive": "Next market, we haggle together. This one does the numbers and taps your boot when he lies."
+     },
+     {
+      "s": "A",
+      "t": "And I'll do the talking.",
+      "hive": "And this one does the talking."
+     },
+     {
+      "s": "B",
+      "t": "You'll do the sighing. Sigh like someone with no money and a long walk home."
+     },
+     {
+      "s": "A",
+      "t": "I've had practice. The no money part is usually true.",
+      "hive": "This one has had practice. The no money part is usually true."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You hung back. You waited to see which side was winning."
+    },
+    {
+     "s": "A",
+     "t": "I prefer to join winning sides. It's healthier.",
+     "hive": "This one prefers to join winning sides. It is healthier."
+    },
+    {
+     "s": "B",
+     "t": "At least you didn't lie about it."
+    },
+    {
+     "s": "A",
+     "t": "You'd have caught me. It's exhausting.",
+     "hive": "You would have caught this one. It is exhausting."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "In a fight, I think you'd wait to see who was winning before you joined in.",
+      "hive": "In a fight, this one thinks you would wait to see who was winning before you joined in."
+     },
+     {
+      "s": "A",
+      "t": "That's a terrible thing to say about someone."
+     },
+     {
+      "s": "B",
+      "t": "Is it wrong?"
+     },
+     {
+      "s": "A",
+      "t": "No. It's just terrible."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you lie so much? Even when the truth would do."
+    },
+    {
+     "s": "A",
+     "t": "Why do you think so much? Even when nothing needs thinking about."
+    },
+    {
+     "s": "B",
+     "t": "That's not an answer."
+    },
+    {
+     "s": "A",
+     "t": "Neither is yours. We'll trade, someday."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hold on. Yesterday you said you didn't care where we camped. And we camped exactly where you wanted.",
+     "hive": "Hold on. Yesterday you said you did not care where we camped. And we camped exactly where you wanted."
+    },
+    {
+     "s": "B",
+     "t": "Did we?"
+    },
+    {
+     "s": "A",
+     "t": "You've been steering me. For days. That's a con.",
+     "hive": "You have been steering this one. For days. That is a con."
+    },
+    {
+     "s": "B",
+     "t": "That's planning."
+    },
+    {
+     "s": "A",
+     "t": "That's a con with better manners. I'm almost proud.",
+     "hive": "That is a con with better manners. This one is almost proud."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The bandits left. Why did the bandits leave?"
+    },
+    {
+     "s": "A",
+     "t": "I told them you had the sand plague. Coughing, spots, the whole show. They couldn't run fast enough.",
+     "hive": "This one told them you had the sand plague. Coughing, spots, the whole show. They could not run fast enough."
+    },
+    {
+     "s": "B",
+     "t": "There's no such thing as the sand plague."
+    },
+    {
+     "s": "A",
+     "t": "There is now. You're welcome."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I'll tell you a true one, since you'll catch me anyway. I lied to a friend once about a job. It went bad. They didn't come back.",
+      "hive": "This one will tell you a true one. It lied to a friend once about a job. It went bad. They did not come back."
+     },
+     {
+      "s": "B",
+      "t": "That's why you watch which side is winning."
+     },
+     {
+      "s": "A",
+      "t": "That's why I'm always ready to run. I never want to be the one who didn't come back. Or the one who sent them.",
+      "hive": "That is why this one is always ready to run. It never wants to be the one who did not come back. Or the one who sent them."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "One true thing each. No tricks. I'll go first. I think too much because when I stop, I get scared.",
+     "hive": "One true thing each. No tricks. This one goes first. It thinks too much because when it stops, it gets scared."
+    },
+    {
+     "s": "A",
+     "t": "I lie because the truth about me is boring and I'm afraid you'd leave.",
+     "hive": "This one lies because the truth about it is boring and it is afraid you would leave."
+    },
+    {
+     "s": "B",
+     "t": "That's not boring."
+    },
+    {
+     "s": "A",
+     "t": "Don't tell anyone. It ruins my reputation.",
+     "hive": "Do not tell anyone. It ruins this one's reputation."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you know what we are?"
+    },
+    {
+     "s": "B",
+     "t": "Two people who should not be trusted with a market."
+    },
+    {
+     "s": "A",
+     "t": "The cleverest pair in the wastes."
+    },
+    {
+     "s": "B",
+     "t": "The cleverest pair in the wastes. I can't find a hole in that one.",
+     "hive": "The cleverest pair in the wastes. This one cannot find a hole in that."
+    },
+    {
+     "s": "A",
+     "t": "Because it's true. First time for everything."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+{
+ "pair": [
+  "Smart",
+  "Dumb"
+ ],
+ "arc": "the-question",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We're working together! Do you know lots of things? You look like you know lots of things.",
+     "hive": "We work together! Do you know lots of things? You look like you know lots of things."
+    },
+    {
+     "s": "A",
+     "t": "More than most. Please don't make me prove it all day.",
+     "hive": "More than most. Please do not make this one prove it all day."
+    },
+    {
+     "s": "B",
+     "t": "I won't. Just some of the day.",
+     "hive": "This one will not. Just some of the day."
+    },
+    {
+     "s": "A",
+     "t": "Wonderful."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why is the sky dark at night?"
+    },
+    {
+     "s": "A",
+     "t": "Because the sun has gone."
+    },
+    {
+     "s": "B",
+     "t": "Where does it go?"
+    },
+    {
+     "s": "A",
+     "t": "Behind the world."
+    },
+    {
+     "s": "B",
+     "t": "What's behind the world?"
+    },
+    {
+     "s": "A",
+     "t": "Silence. Blessed silence. Go to sleep."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "So you add the iron and the copper together and you've got what the trader owes us. Got it?"
+    },
+    {
+     "s": "B",
+     "t": "So he owes us copper."
+    },
+    {
+     "s": "A",
+     "t": "No. He owes us the total. Have you listened to a word?"
+    },
+    {
+     "s": "B",
+     "t": "I listened to all of them. They just didn't stay."
+    },
+    {
+     "s": "A",
+     "t": "That's the trouble with talking to you. Nothing stays."
+    },
+    {
+     "s": "B",
+     "t": "That wasn't very nice."
+    },
+    {
+     "s": "A",
+     "t": "No. It wasn't."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The plan was to wait for them to come round the rocks. You charged."
+    },
+    {
+     "s": "B",
+     "t": "They looked ready."
+    },
+    {
+     "s": "A",
+     "t": "They were ready. That was the problem. You nearly got us all killed."
+    },
+    {
+     "s": "B",
+     "t": "But we won."
+    },
+    {
+     "s": "A",
+     "t": "Despite you. Not because of you."
+    },
+    {
+     "s": "B",
+     "t": "I think it was a bit because of me.",
+     "hive": "This one thinks it was a bit because of it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When there's a plan, follow the plan. Can you do that?",
+      "hive": "When there is a plan, follow the plan. Can you do that?"
+     },
+     {
+      "s": "B",
+      "t": "What if the plan is wrong?"
+     },
+     {
+      "s": "A",
+      "t": "My plans aren't wrong.",
+      "hive": "This one's plans are not wrong."
+     },
+     {
+      "s": "B",
+      "t": "What if they get a bit wrong in the middle?"
+     },
+     {
+      "s": "A",
+      "t": "Then you still follow the plan, and I fix it.",
+      "hive": "Then you still follow the plan, and this one fixes it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That merchant's weighing the meat with his thumb on the scale."
+    },
+    {
+     "s": "A",
+     "t": "What?"
+    },
+    {
+     "s": "B",
+     "t": "His thumb. On the scale. Every time. You were looking at his prices."
+    },
+    {
+     "s": "A",
+     "t": "I was doing the sums. I missed it.",
+     "hive": "This one was doing the sums. It missed it."
+    },
+    {
+     "s": "B",
+     "t": "I didn't. I look at hands.",
+     "hive": "This one did not. It looks at hands."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Do you know how to tell if a trader's cheating?"
+     },
+     {
+      "s": "A",
+      "t": "You compare his prices to the last three markets and adjust for distance."
+     },
+     {
+      "s": "B",
+      "t": "You watch his thumbs. Cheats always do something with their thumbs."
+     },
+     {
+      "s": "A",
+      "t": "That's absurd."
+     },
+     {
+      "s": "B",
+      "t": "Watch next time. You'll see."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why don't you like me?",
+     "hive": "Why do you not like this one?"
+    },
+    {
+     "s": "A",
+     "t": "I didn't say I don't like you.",
+     "hive": "This one did not say it does not like you."
+    },
+    {
+     "s": "B",
+     "t": "You say it with your face. All the time."
+    },
+    {
+     "s": "A",
+     "t": "I don't have a good answer for that.",
+     "hive": "This one does not have a good answer for that."
+    },
+    {
+     "s": "B",
+     "t": "That's alright. I don't have good answers for most things.",
+     "hive": "That is alright. This one does not have good answers for most things."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Four days. I've been stuck on this map for four days. The river should be here and it isn't.",
+     "hive": "Four days. This one has been stuck on this map for four days. The river should be here and it is not."
+    },
+    {
+     "s": "B",
+     "t": "Is the map upside down?"
+    },
+    {
+     "s": "A",
+     "t": "Of course it isn't."
+    },
+    {
+     "s": "B",
+     "t": "The sun's on the wrong side, though."
+    },
+    {
+     "s": "A",
+     "t": "The sun... Oh. Oh no. It's upside down."
+    },
+    {
+     "s": "B",
+     "t": "Can I have a turn holding it?",
+     "hive": "Can this one have a turn holding it?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I didn't know what to do, so I did what I once saw a herder do for goats.",
+     "hive": "You are awake. This one did not know what to do, so it did what it once saw a herder do for goats."
+    },
+    {
+     "s": "A",
+     "t": "My leg is splinted. Properly.",
+     "hive": "This one's leg is splinted. Properly."
+    },
+    {
+     "s": "B",
+     "t": "Goats have legs too."
+    },
+    {
+     "s": "A",
+     "t": "You did exactly the right thing. Without thinking."
+    },
+    {
+     "s": "B",
+     "t": "That's how I do most things.",
+     "hive": "That is how this one does most things."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "You said always keep water on the left of the pack so the weight sits right. I did.",
+      "hive": "You said always keep water on the left of the pack so the weight sits right. This one did."
+     },
+     {
+      "s": "A",
+      "t": "I said that days ago.",
+      "hive": "This one said that days ago."
+     },
+     {
+      "s": "B",
+      "t": "It stayed. Some things stay."
+     },
+     {
+      "s": "A",
+      "t": "Apparently the important ones do."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I owe you an apology. I've been cruel to you. You didn't deserve it.",
+     "hive": "This one owes you an apology. It has been cruel to you. You did not deserve it."
+    },
+    {
+     "s": "B",
+     "t": "You were a bit cruel."
+    },
+    {
+     "s": "A",
+     "t": "I'm not good at being wrong. I've had very little practice.",
+     "hive": "This one is not good at being wrong. It has had very little practice."
+    },
+    {
+     "s": "B",
+     "t": "I've had lots. I can teach you.",
+     "hive": "This one has had lots. It can teach you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Before I decide where we camp tonight, what do you think?",
+     "hive": "Before this one decides where we camp tonight, what do you think?"
+    },
+    {
+     "s": "B",
+     "t": "You're asking me?",
+     "hive": "You are asking this one?"
+    },
+    {
+     "s": "A",
+     "t": "I'm asking you. You see things I don't.",
+     "hive": "This one is asking you. You see things it does not."
+    },
+    {
+     "s": "B",
+     "t": "Then by the big rock. There's shade, and the ground's soft, and it looks friendly."
+    },
+    {
+     "s": "A",
+     "t": "Looks friendly. Fine. By the big rock."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

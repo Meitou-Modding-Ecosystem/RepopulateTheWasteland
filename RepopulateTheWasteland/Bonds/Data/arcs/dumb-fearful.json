@@ -1,0 +1,391 @@
+{
+ "pair": [
+  "Dumb",
+  "Fearful"
+ ],
+ "arc": "nothing-to-fear",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hello! Isn't it a lovely day? Nothing bad ever happens on lovely days.",
+     "hive": "Hello! Is it not a lovely day? Nothing bad ever happens on lovely days."
+    },
+    {
+     "s": "B",
+     "t": "Bad things happen on lovely days all the time. The Hungry bandits like lovely days."
+    },
+    {
+     "s": "A",
+     "t": "Do they? Why?"
+    },
+    {
+     "s": "B",
+     "t": "Because people like you go for walks in them."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll walk with you. You'll see them coming.",
+     "hive": "Then this one will walk with you. You will see them coming."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you hear that? Outside. A scraping."
+    },
+    {
+     "s": "A",
+     "t": "I'll go and look!",
+     "hive": "This one will go and look!"
+    },
+    {
+     "s": "B",
+     "t": "No! Don't go and look! That's how people get eaten!"
+    },
+    {
+     "s": "A",
+     "t": "It was a goat. A very small goat. He's gone now."
+    },
+    {
+     "s": "B",
+     "t": "You went out there. In the dark. For a noise."
+    },
+    {
+     "s": "A",
+     "t": "It was a nice goat."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why are you scared of everything?"
+    },
+    {
+     "s": "B",
+     "t": "Not everything."
+    },
+    {
+     "s": "A",
+     "t": "Birds. Rocks that look like crabs. Crabs that look like rocks. The wind."
+    },
+    {
+     "s": "B",
+     "t": "The wind brings acid rain sometimes."
+    },
+    {
+     "s": "A",
+     "t": "But mostly it just brings wind."
+    },
+    {
+     "s": "B",
+     "t": "Mostly. That's the problem with mostly."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You walked straight towards them. You were waving."
+    },
+    {
+     "s": "A",
+     "t": "I thought they were traders.",
+     "hive": "This one thought they were traders."
+    },
+    {
+     "s": "B",
+     "t": "They had swords out!"
+    },
+    {
+     "s": "A",
+     "t": "Traders have swords too. You pulled me back just in time.",
+     "hive": "Traders have swords too. You pulled this one back just in time."
+    },
+    {
+     "s": "B",
+     "t": "I always will. Somebody has to.",
+     "hive": "This one always will. Somebody has to."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we see strangers on the road, let me look at them first. Before you wave.",
+      "hive": "If we see strangers on the road, let this one look at them first. Before you wave."
+     },
+     {
+      "s": "A",
+      "t": "But waving is friendly."
+     },
+     {
+      "s": "B",
+      "t": "Waving at bandits is how you lose a hand."
+     },
+     {
+      "s": "A",
+      "t": "Then you look and I'll wave after. Both jobs done."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That woman sells honey cakes, and that man has a lizard, and that guard said hello!"
+    },
+    {
+     "s": "B",
+     "t": "Keep walking. Don't stop. Everyone's looking."
+    },
+    {
+     "s": "A",
+     "t": "They're looking because we're new! Hello, lizard man!"
+    },
+    {
+     "s": "B",
+     "t": "Why are you like this?"
+    },
+    {
+     "s": "A",
+     "t": "Stand behind me if you like. Nobody's scary when you're behind someone.",
+     "hive": "Stand behind this one if you like. Nobody is scary when you are behind someone."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Next town we visit, I'll do the talking and you can hide behind me.",
+      "hive": "Next town we visit, this one will do the talking and you can hide behind it."
+     },
+     {
+      "s": "B",
+      "t": "I don't hide.",
+      "hive": "This one does not hide."
+     },
+     {
+      "s": "A",
+      "t": "You stand very close to walls."
+     },
+     {
+      "s": "B",
+      "t": "That's different."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You want to know why I'm like this? There was a fire. Where I used to live. I smelled smoke an hour before anyone else and nobody listened.",
+     "hive": "You want to know why this one is like this? There was a fire. Where it used to live. It smelled smoke an hour before anyone else and nobody listened."
+    },
+    {
+     "s": "A",
+     "t": "What happened?"
+    },
+    {
+     "s": "B",
+     "t": "Everyone listened after. But by then it didn't matter."
+    },
+    {
+     "s": "A",
+     "t": "I'll listen. Every time. Even if it's only a goat.",
+     "hive": "This one will listen. Every time. Even if it is only a goat."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What do you call a beak thing with no legs?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. What?",
+     "hive": "This one does not know. What?"
+    },
+    {
+     "s": "A",
+     "t": "Anything you like. It can't chase you."
+    },
+    {
+     "s": "B",
+     "t": "That's terrible."
+    },
+    {
+     "s": "A",
+     "t": "You're smiling, though. I saw it.",
+     "hive": "You are smiling, though. This one saw it."
+    },
+    {
+     "s": "B",
+     "t": "I'm not smiling.",
+     "hive": "This one is not smiling."
+    },
+    {
+     "s": "A",
+     "t": "You're smiling with your eyes."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I didn't run. Everyone else ran and I didn't.",
+     "hive": "You are awake. This one did not run. Everyone else ran and it did not."
+    },
+    {
+     "s": "A",
+     "t": "You were scared."
+    },
+    {
+     "s": "B",
+     "t": "I was so scared. But you'd have walked right back into them if I'd left. Waving.",
+     "hive": "This one was so scared. But you would have walked right back into them. Waving."
+    },
+    {
+     "s": "A",
+     "t": "I probably would.",
+     "hive": "This one probably would."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "There was a noise last night. I went and looked. On my own.",
+      "hive": "There was a noise last night. This one went and looked. Alone."
+     },
+     {
+      "s": "A",
+      "t": "You went and looked? You never go and look!"
+     },
+     {
+      "s": "B",
+      "t": "It was a goat. Same goat, I think."
+     },
+     {
+      "s": "A",
+      "t": "You're braver than me now.",
+      "hive": "You are braver than this one now."
+     },
+     {
+      "s": "B",
+      "t": "I'm not. I just thought about what you'd do.",
+      "hive": "No. This one just thought about what you would do."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The world's too big when I'm on my own. Everything in it could hurt me.",
+     "hive": "The world is too big when this one is alone. Everything in it could hurt it."
+    },
+    {
+     "s": "A",
+     "t": "And when I'm here?",
+     "hive": "And when this one is here?"
+    },
+    {
+     "s": "B",
+     "t": "It's the right size. Just big enough for the two of us."
+    },
+    {
+     "s": "A",
+     "t": "The world's too small when I'm on my own. Nobody to talk to. You make it the right size too.",
+     "hive": "The world is too small when this one is alone. Nobody to talk to. You make it the right size too."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here's how it goes. I watch for danger.",
+     "hive": "Here is how it goes. This one watches for danger."
+    },
+    {
+     "s": "A",
+     "t": "And I watch you.",
+     "hive": "And this one watches you."
+    },
+    {
+     "s": "B",
+     "t": "And when there's nothing to be scared of, you tell me.",
+     "hive": "And when there is nothing to be scared of, you tell this one."
+    },
+    {
+     "s": "A",
+     "t": "And when there is, you tell me first.",
+     "hive": "And when there is, you tell this one first."
+    },
+    {
+     "s": "B",
+     "t": "Deal."
+    },
+    {
+     "s": "A",
+     "t": "Deal. And then I wave.",
+     "hive": "Deal. And then this one waves."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

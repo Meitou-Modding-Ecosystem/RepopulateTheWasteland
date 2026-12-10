@@ -21,4 +21,9 @@
     <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The bond talk's lines (Bonds/BondLines.cs), named bonds/<folder>/<file>.json. -->
+    <EmbeddedResource Include="Bonds/Data/**/*.json" LogicalName="bonds/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

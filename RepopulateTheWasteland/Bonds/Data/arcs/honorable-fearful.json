@@ -1,0 +1,350 @@
+{
+ "pair": [
+  "Honorable",
+  "Fearful"
+ ],
+ "arc": "promise-of-safety",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we're working together, I need to ask. Will you keep me alive out there?",
+     "hive": "If we work together, this one needs to ask. Will you keep it alive out there?"
+    },
+    {
+     "s": "A",
+     "t": "I will. You have my word.",
+     "hive": "You have this one's word."
+    },
+    {
+     "s": "B",
+     "t": "People say that."
+    },
+    {
+     "s": "A",
+     "t": "I'm not people. I keep it.",
+     "hive": "This one is not people. It keeps it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you hear that? Something outside."
+    },
+    {
+     "s": "A",
+     "t": "Wind in the shutters. I'll sleep nearest the door.",
+     "hive": "Wind in the shutters. This one will sleep nearest the door."
+    },
+    {
+     "s": "B",
+     "t": "You don't have to."
+    },
+    {
+     "s": "A",
+     "t": "I know. Sleep. If anything comes in, it meets me first.",
+     "hive": "This one knows. Sleep. If anything comes in, it meets this one first."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Someone promised me that once. That they'd keep me safe.",
+     "hive": "Someone promised this one that once. That they would keep it safe."
+    },
+    {
+     "s": "A",
+     "t": "What happened?"
+    },
+    {
+     "s": "B",
+     "t": "Hungry bandits came over the ridge and they ran. I watched their back get smaller."
+    },
+    {
+     "s": "A",
+     "t": "I'm not going to run.",
+     "hive": "This one is not going to run."
+    },
+    {
+     "s": "B",
+     "t": "Everyone says that until the ridge."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I ran. You saw me run. Go on, say it.",
+     "hive": "This one ran. You saw it run. Go on, say it."
+    },
+    {
+     "s": "A",
+     "t": "You came back."
+    },
+    {
+     "s": "B",
+     "t": "After it was over."
+    },
+    {
+     "s": "A",
+     "t": "You came back. Next time, come back sooner. That's all I'll say.",
+     "hive": "You came back. Next time, come back sooner. That is all this one will say."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When the next fight comes, I might run. I want you to know before it happens.",
+      "hive": "When the next fight comes, this one might run. It wants you to know before it happens."
+     },
+     {
+      "s": "A",
+      "t": "Then run to me, not away.",
+      "hive": "Then run to this one, not away."
+     },
+     {
+      "s": "B",
+      "t": "What's the difference?"
+     },
+     {
+      "s": "A",
+      "t": "About ten paces, and the rest of your life."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The guards are looking at us. Why are they looking at us?"
+    },
+    {
+     "s": "A",
+     "t": "Because we walked through their gate. Walk beside me. Look at the stalls, not the spears.",
+     "hive": "Because we walked through their gate. Walk beside this one. Look at the stalls, not the spears."
+    },
+    {
+     "s": "B",
+     "t": "They're still looking."
+    },
+    {
+     "s": "A",
+     "t": "Let them. We've done nothing wrong, and I'm right here.",
+     "hive": "Let them. We have done nothing wrong, and this one is right here."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I hate town gates. All those guards, all deciding whether to like you.",
+      "hive": "This one hates town gates. All those guards, all deciding whether to like you."
+     },
+     {
+      "s": "A",
+      "t": "Next gate we come to, walk on my left. Keep your eyes on me.",
+      "hive": "Next gate we come to, walk on this one's left. Keep your eyes on this one."
+     },
+     {
+      "s": "B",
+      "t": "And if they stop us?"
+     },
+     {
+      "s": "A",
+      "t": "Then they stop both of us."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I left someone behind once. Not the one who ran from me. Before that.",
+     "hive": "This one left someone behind once. Not the one who ran. Before that."
+    },
+    {
+     "s": "A",
+     "t": "Tell me.",
+     "hive": "Tell this one."
+    },
+    {
+     "s": "B",
+     "t": "A slaver caught us both. I got loose. I could have cut the ropes on the other one too. I didn't. I just ran.",
+     "hive": "A slaver caught us both. This one got loose. It could have cut the other's ropes too. It did not. It just ran."
+    },
+    {
+     "s": "A",
+     "t": "Do you know what happened to them?"
+    },
+    {
+     "s": "B",
+     "t": "No. That's the worst part."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking about what you told me.",
+     "hive": "This one has been thinking about what you told it."
+    },
+    {
+     "s": "B",
+     "t": "You think less of me.",
+     "hive": "You think less of this one."
+    },
+    {
+     "s": "A",
+     "t": "I think you've been carrying it alone too long. There are people in cages all over the south. We could cut a few ropes."
+    },
+    {
+     "s": "B",
+     "t": "You'd do that?"
+    },
+    {
+     "s": "A",
+     "t": "We would. Not for me. For you.",
+     "hive": "We would. Not for this one. For you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. You're awake. I didn't run.",
+     "hive": "You are awake. You are awake. This one did not run."
+    },
+    {
+     "s": "A",
+     "t": "You stayed. With all of that going on."
+    },
+    {
+     "s": "B",
+     "t": "Every part of me was screaming. I stayed anyway.",
+     "hive": "Every part of this one was screaming. It stayed anyway."
+    },
+    {
+     "s": "A",
+     "t": "I know what that cost you.",
+     "hive": "This one knows what that cost you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Teach me to hold my ground. Properly. Not with words.",
+      "hive": "Teach this one to hold its ground. Properly. Not with words."
+     },
+     {
+      "s": "A",
+      "t": "Feet apart. Breathe out slow. Pick one thing in front of you and look at nothing else."
+     },
+     {
+      "s": "B",
+      "t": "And if I still want to run?",
+      "hive": "And if this one still wants to run?"
+     },
+     {
+      "s": "A",
+      "t": "Then you'll want to run and stay anyway. That's all courage is."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What you did. Staying. It was the bravest thing I've ever seen.",
+     "hive": "What you did. Staying. It was the bravest thing this one has ever seen."
+    },
+    {
+     "s": "B",
+     "t": "I was terrified.",
+     "hive": "This one was terrified."
+    },
+    {
+     "s": "A",
+     "t": "That's why it was brave. I'm never afraid. It costs me nothing.",
+     "hive": "That is why it was brave. This one is never afraid. It costs it nothing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You made me a promise on the first day. I want to make one back.",
+     "hive": "You made this one a promise on the first day. It wants to make one back."
+    },
+    {
+     "s": "A",
+     "t": "Go on."
+    },
+    {
+     "s": "B",
+     "t": "I'll stay. Whatever comes over the ridge. I'll stay.",
+     "hive": "This one will stay. Whatever comes over the ridge. It will stay."
+    },
+    {
+     "s": "A",
+     "t": "I believe you.",
+     "hive": "This one believes you."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

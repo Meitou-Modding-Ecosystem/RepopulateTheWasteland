@@ -1,0 +1,392 @@
+{
+ "pair": [
+  "Dumb",
+  "Brave"
+ ],
+ "arc": "follow-the-leader",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're the one who fought the gorillo with a stick! I've heard all about you!",
+     "hive": "You are the one who fought the gorillo with a stick! This one has heard all about you!"
+    },
+    {
+     "s": "B",
+     "t": "It was a big stick."
+    },
+    {
+     "s": "A",
+     "t": "I want to be just like you. I'm going to watch everything you do.",
+     "hive": "This one wants to be just like you. It is going to watch everything you do."
+    },
+    {
+     "s": "B",
+     "t": "Everything? Even the boring parts?"
+    },
+    {
+     "s": "A",
+     "t": "There aren't any boring parts with you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Tell me about a fight. A really good one."
+    },
+    {
+     "s": "B",
+     "t": "Once I held off twenty Reavers on a bridge with nothing but my fists.",
+     "hive": "Once this one held off twenty Reavers on a bridge with nothing but its fists."
+    },
+    {
+     "s": "A",
+     "t": "Twenty!"
+    },
+    {
+     "s": "B",
+     "t": "Well. Twelve. Maybe eight. There was a bridge, definitely."
+    },
+    {
+     "s": "A",
+     "t": "Eight is still loads!"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Look, I'm doing your stance. Feet wide. Chin up. Like this?",
+     "hive": "Look, this one is doing your stance. Feet wide. Chin up. Like this?"
+    },
+    {
+     "s": "B",
+     "t": "Your feet are pointing at each other."
+    },
+    {
+     "s": "A",
+     "t": "Is that wrong?"
+    },
+    {
+     "s": "B",
+     "t": "You'll fall over if anyone breathes on you."
+    },
+    {
+     "s": "A",
+     "t": "I'll practise. I'll practise until my feet point the right way.",
+     "hive": "This one will practise. Until its feet point the right way."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You charged after me. Straight into the middle."
+    },
+    {
+     "s": "A",
+     "t": "You charged! So I charged!"
+    },
+    {
+     "s": "B",
+     "t": "You nearly got your head taken off. Twice."
+    },
+    {
+     "s": "A",
+     "t": "But I didn't. Did you see? I was just like you.",
+     "hive": "But it did not. Did you see? This one was just like you."
+    },
+    {
+     "s": "B",
+     "t": "I saw. That's what scares me.",
+     "hive": "This one saw. That is what scares it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When you charge in the next fight, I'm coming right behind you.",
+      "hive": "When you charge in the next fight, this one is coming right behind you."
+     },
+     {
+      "s": "B",
+      "t": "Don't."
+     },
+     {
+      "s": "A",
+      "t": "Why not?"
+     },
+     {
+      "s": "B",
+      "t": "Because I know what I'm doing, mostly, and you don't.",
+      "hive": "Because this one knows what it is doing, mostly, and you do not."
+     },
+     {
+      "s": "A",
+      "t": "Then teach me.",
+      "hive": "Then teach this one."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why is that man buying me a drink?",
+     "hive": "Why is that man buying this one a drink?"
+    },
+    {
+     "s": "A",
+     "t": "I told him you killed a beak thing on your own. With one punch."
+    },
+    {
+     "s": "B",
+     "t": "I never did that.",
+     "hive": "This one never did that."
+    },
+    {
+     "s": "A",
+     "t": "You could, though. If one came."
+    },
+    {
+     "s": "B",
+     "t": "You're going to get me into a lot of fights.",
+     "hive": "You are going to get this one into a lot of fights."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When we go to town I'm going to tell everyone about you.",
+      "hive": "When we go to town this one is going to tell everyone about you."
+     },
+     {
+      "s": "B",
+      "t": "Tell them what?"
+     },
+     {
+      "s": "A",
+      "t": "How you fought the gorillo. And the Reavers. And all the beak things."
+     },
+     {
+      "s": "B",
+      "t": "There weren't any beak things."
+     },
+     {
+      "s": "A",
+      "t": "There will be by the time I tell it.",
+      "hive": "There will be by the time this one tells it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You'd follow me off a cliff, wouldn't you?",
+     "hive": "You would follow this one off a cliff, would you not?"
+    },
+    {
+     "s": "A",
+     "t": "If you jumped first."
+    },
+    {
+     "s": "B",
+     "t": "That's what worries me. I've never had anyone follow me before. Not like this.",
+     "hive": "That is what worries this one. It has never had anyone follow it before. Not like this."
+    },
+    {
+     "s": "A",
+     "t": "Is it bad?"
+    },
+    {
+     "s": "B",
+     "t": "It means I have to be worth it.",
+     "hive": "It means this one has to be worth it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Come here. One thing, and we're going to do it properly. How to take a hit without falling over."
+    },
+    {
+     "s": "A",
+     "t": "Just one thing?"
+    },
+    {
+     "s": "B",
+     "t": "One thing, done right, a hundred times. Feet like this. Knees soft. When it lands, breathe out."
+    },
+    {
+     "s": "A",
+     "t": "Like this?"
+    },
+    {
+     "s": "B",
+     "t": "Better. Again."
+    },
+    {
+     "s": "A",
+     "t": "I'm going to remember this forever.",
+     "hive": "This one is going to remember this forever."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You stood over me. I saw you before I went out. Feet wide, chin up.",
+     "hive": "You stood over this one. It saw you before it went out. Feet wide, chin up."
+    },
+    {
+     "s": "A",
+     "t": "Knees soft. Breathe out. I didn't fall over once.",
+     "hive": "Knees soft. Breathe out. This one did not fall over once."
+    },
+    {
+     "s": "B",
+     "t": "You saved my life.",
+     "hive": "You saved this one's life."
+    },
+    {
+     "s": "A",
+     "t": "You taught me how. That makes it half yours.",
+     "hive": "You taught this one how. That makes it half yours."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Watch. That bandit shoved me in the road and I didn't even wobble.",
+      "hive": "Watch. That bandit shoved this one in the road and it did not even wobble."
+     },
+     {
+      "s": "B",
+      "t": "You took it like a wall."
+     },
+     {
+      "s": "A",
+      "t": "Knees soft. Breathe out. Just like you said."
+     },
+     {
+      "s": "B",
+      "t": "That's the best thing I've ever seen anyone learn.",
+      "hive": "That is the best thing this one has ever seen anyone learn."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'll tell you something true. I charge because I can't stand waiting. That's all. It's not bravery.",
+     "hive": "This one will tell you something true. It charges because it cannot stand waiting. That is all. It is not bravery."
+    },
+    {
+     "s": "A",
+     "t": "Then what is bravery?"
+    },
+    {
+     "s": "B",
+     "t": "Being scared and standing anyway. You do that every fight. I've watched you.",
+     "hive": "Being scared and standing anyway. You do that every fight. This one has watched you."
+    },
+    {
+     "s": "A",
+     "t": "I'm scared all the time.",
+     "hive": "This one is scared all the time."
+    },
+    {
+     "s": "B",
+     "t": "I know. That's why yours is the real kind.",
+     "hive": "This one knows. That is why yours is the real kind."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Am I still following you?",
+     "hive": "Is this one still following you?"
+    },
+    {
+     "s": "B",
+     "t": "No. You're beside me. Have been for a while."
+    },
+    {
+     "s": "A",
+     "t": "Beside you. Like a pair."
+    },
+    {
+     "s": "B",
+     "t": "Like a pair. No more hero and follower. Just us."
+    },
+    {
+     "s": "A",
+     "t": "Just us. Feet wide."
+    },
+    {
+     "s": "B",
+     "t": "Chin up."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

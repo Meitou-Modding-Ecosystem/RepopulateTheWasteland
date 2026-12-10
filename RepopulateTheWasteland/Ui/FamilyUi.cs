@@ -7,8 +7,8 @@ using RepopulateTheWasteland.Families;
 namespace RepopulateTheWasteland.Ui;
 
 /// <summary>
-/// The mod's interface (docs/repopulate-the-wasteland.md "Interface"): right-click rows to pair a couple and try for a child, character panel
-/// lines, the pregnancy status, the birth pop-up that opens the character editor on the child, and the family window. Host thread; reads only
+/// The mod's interface (docs/repopulate-the-wasteland.md "Interface"): character panel lines (partner, family window; every family action is on
+/// the Family Planning Board, <see cref="BoardUi"/>), the pregnancy status, the birth pop-up that opens the character editor on the child, and the family window. Host thread; reads only
 /// the system's published <see cref="FamilyView"/>.
 /// </summary>
 public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : IUiExtension
@@ -47,7 +47,6 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
         _close = registration.RegisterAction("families-close", _ => _shown = CharacterId.None);
         _name = registration.RegisterAction("families-name", _ => NameChild());
         _later = registration.RegisterAction("families-later", _ => _born = CharacterId.None);
-        registration.AddCharacterMenuVerbs(Verbs);
         registration.AddCharacterPanelLines(Lines);
         registration.AddCharacterStatus(Status);
         string control = registration.RegisterControl("families", Overlay);
@@ -55,53 +54,16 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
         context.AddKeyAction("families.window", "Family window", key => Toggle(key.Selected.FirstOrDefault()));
     }
 
-    #region Rows, lines and status
+    #region Lines and status
 
     /// <summary>
-    /// Right-click rows on a player character, for the first selected player character: pair, unpair, start or stop trying.
-    /// </summary>
-    IEnumerable<UiMenuVerb> Verbs(UiMenuContext menu)
-    {
-        if (!menu.Target.IsPlayer || menu.Selected is not [var me, ..] || me == menu.Target.Id) yield break;
-
-        var them = menu.Target.Id;
-        var mine = system()?.View.Of(me);
-        bool partners = mine?.Partner is { } p && p.Character == them;
-        if (!partners)
-        {
-            yield return new UiMenuVerb("Pair as a couple", () => menu.Enqueue(new PairCommand(me, them) { Tick = menu.Tick }));
-            yield break;
-        }
-
-        bool trying = mine!.Trying;
-        yield return new UiMenuVerb(trying ? "Stop trying for a child" : "Try for a child",
-            () => menu.Enqueue(new TryingCommand(me, !trying) { Tick = menu.Tick }));
-        yield return new UiMenuVerb("Unpair", () => menu.Enqueue(new UnpairCommand(me) { Tick = menu.Tick }));
-    }
-
-    /// <summary>
-    /// The character panel's lines: partner and trying (a press switches it), and a button for the family window.
+    /// The character panel's lines: the partner (read only) and a button for the family window.
     /// </summary>
     IEnumerable<UiCharacterLine> Lines(UiCharacterContext c)
     {
         if (!c.Character.IsPlayer) yield break;
 
-        var person = system()?.View.Of(c.Id);
-        if (person?.Partner is { } partner)
-        {
-            bool trying = person.Trying;
-            yield return new UiCharacterLine("Partner", partner.Name);
-            yield return new UiCharacterLine("Trying for a child", trying ? "Yes" : "No",
-                Press: () => c.Enqueue(new TryingCommand(c.Id, !trying) { Tick = c.Tick }));
-            if (system()?.Animations is { All.Count: > 0 } animations)
-            {
-                string? chosen = person.Animation;
-                yield return new UiCharacterLine("Together in bed", animations.Find(chosen)?.Name ?? "Sleep",
-                    Tooltip: "Click to choose how the couple lies together in a Double Bed.",
-                    Press: () => c.Enqueue(new AnimationCommand(c.Id, animations.Next(chosen)) { Tick = c.Tick }));
-            }
-        }
-
+        if (system()?.View.Of(c.Id)?.Partner is { } partner) yield return new UiCharacterLine("Partner", partner.Name);
         yield return new UiCharacterLine("Family", "Open", Press: () => Toggle(c.Id));
     }
 

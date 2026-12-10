@@ -1,0 +1,356 @@
+{
+ "pair": [
+  "Smart",
+  "Smart"
+ ],
+ "arc": "two-theories",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Quick question, since we'll be working together. How many days of water does a squad of six need to cross from the Hub to Squin?"
+    },
+    {
+     "s": "B",
+     "t": "Depends on the season, the load and whether anyone's bleeding. Three if nobody's stupid."
+    },
+    {
+     "s": "A",
+     "t": "Good answer."
+    },
+    {
+     "s": "B",
+     "t": "My turn. Why do the Hive villages never build walls?",
+     "hive": "This one's turn. Why do the Hive villages never build walls?"
+    },
+    {
+     "s": "A",
+     "t": "I'll need a day on that one.",
+     "hive": "This one will need a day on that one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The old towers in the Ashlands. Granaries. Stores for a city that fed the whole world."
+    },
+    {
+     "s": "B",
+     "t": "Granaries don't need to be that tall. Signal towers. They talked to each other across the whole continent."
+    },
+    {
+     "s": "A",
+     "t": "With what? Fire?"
+    },
+    {
+     "s": "B",
+     "t": "With something we've forgotten. Like everything else."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "This lock. I'll have it open before you've finished drawing that map.",
+     "hive": "This lock. This one will have it open before you finish drawing that map."
+    },
+    {
+     "s": "B",
+     "t": "The map is nearly done."
+    },
+    {
+     "s": "A",
+     "t": "The lock is nearly open."
+    },
+    {
+     "s": "B",
+     "t": "The map is done. Look, Stack, Admag, the river."
+    },
+    {
+     "s": "A",
+     "t": "The lock was open before you said \"look\". I was being polite.",
+     "hive": "The lock was open before you said \"look\". This one was being polite."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Flanking them by the ridge won that fight."
+    },
+    {
+     "s": "B",
+     "t": "The ridge did nothing. They broke because we killed their leader first. My idea.",
+     "hive": "The ridge did nothing. They broke because we killed their leader first. This one's idea."
+    },
+    {
+     "s": "A",
+     "t": "Their leader died because he was flanked."
+    },
+    {
+     "s": "B",
+     "t": "He was only flanked because his men were already panicking. Which I caused.",
+     "hive": "He was only flanked because his men were already panicking. Which this one caused."
+    },
+    {
+     "s": "A",
+     "t": "This could take all night."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Next fight, I'll plan the left and you plan the right. We'll see whose half wins.",
+      "hive": "Next fight, this one plans the left and you plan the right. We will see whose half wins."
+     },
+     {
+      "s": "B",
+      "t": "And if both halves win?"
+     },
+     {
+      "s": "A",
+      "t": "Then I'll say mine won first.",
+      "hive": "Then this one will say its half won first."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That book. On the shelf behind the trader. Old world script."
+    },
+    {
+     "s": "B",
+     "t": "I saw it first."
+    },
+    {
+     "s": "A",
+     "t": "You saw the shelf first. I saw the book.",
+     "hive": "You saw the shelf first. This one saw the book."
+    },
+    {
+     "s": "B",
+     "t": "Split the cost. We read it together."
+    },
+    {
+     "s": "A",
+     "t": "I read faster.",
+     "hive": "This one reads faster."
+    },
+    {
+     "s": "B",
+     "t": "Then you can wait at the end of each page."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we ever find an old world book in a market, I'm buying it.",
+      "hive": "If we ever find an old world book in a market, this one is buying it."
+     },
+     {
+      "s": "A",
+      "t": "Not if I see it first.",
+      "hive": "Not if this one sees it first."
+     },
+     {
+      "s": "B",
+      "t": "Then we buy it together, read it together, and argue about every page."
+     },
+     {
+      "s": "A",
+      "t": "That sounds like the best evening I'll ever have.",
+      "hive": "That sounds like the best evening this one will ever have."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I was wrong. About the towers. There's a passage in the book about grain levies. They were granaries after all.",
+     "hive": "This one was wrong. About the towers. There is a passage in the book about grain levies. They were granaries after all."
+    },
+    {
+     "s": "A",
+     "t": "You're admitting it?"
+    },
+    {
+     "s": "B",
+     "t": "I'm admitting the evidence. That's different from admitting you were right.",
+     "hive": "This one admits the evidence. That is different from admitting you were right."
+    },
+    {
+     "s": "A",
+     "t": "It feels the same from here."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here, mark the ruins we passed this morning. North of the road."
+    },
+    {
+     "s": "B",
+     "t": "Already done. And the water hole. And the place the bonedogs came from."
+    },
+    {
+     "s": "A",
+     "t": "If we keep this up, we'll have the best map in the world. Every place this squad has ever been."
+    },
+    {
+     "s": "B",
+     "t": "Our map. Both names in the corner."
+    },
+    {
+     "s": "A",
+     "t": "Mine first. Alphabetically.",
+     "hive": "This one's first. Alphabetically."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're back. You're back. I had nothing. For the first time in my life, I couldn't think of a single thing.",
+     "hive": "You are back. You are back. This one had nothing. For the first time, it could not think of a single thing."
+    },
+    {
+     "s": "B",
+     "t": "You stopped the bleeding."
+    },
+    {
+     "s": "A",
+     "t": "My hands did. My head was gone. I just kept saying your name.",
+     "hive": "This one's hands did. Its head was gone. It just kept saying your name."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I've solved every problem anyone has ever given me. Except one.",
+      "hive": "This one has solved every problem anyone has ever given it. Except one."
+     },
+     {
+      "s": "B",
+      "t": "Which?"
+     },
+     {
+      "s": "A",
+      "t": "What I'd do if I lost you. I keep trying to work it out and I can't.",
+      "hive": "What it would do if it lost you. It keeps trying to work it out and it cannot."
+     },
+     {
+      "s": "B",
+      "t": "Good. Don't solve that one."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Our theory needs a name. The towers, the levies, the map. It all fits together."
+    },
+    {
+     "s": "B",
+     "t": "Something modest."
+    },
+    {
+     "s": "A",
+     "t": "The Grand Theory of Everything Before."
+    },
+    {
+     "s": "B",
+     "t": "Modest, I said."
+    },
+    {
+     "s": "A",
+     "t": "The Theory. Just that. Everyone will know which one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I worked something out today. I think better when you're arguing with me.",
+     "hive": "This one worked something out today. It thinks better when you argue with it."
+    },
+    {
+     "s": "A",
+     "t": "I worked that out on the second day.",
+     "hive": "This one worked that out on the second day."
+    },
+    {
+     "s": "B",
+     "t": "Of course you did."
+    },
+    {
+     "s": "A",
+     "t": "Two heads, one map, one theory. We're cleverer together than either of us alone."
+    },
+    {
+     "s": "B",
+     "t": "That might be the only thing we've ever agreed on straight away."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

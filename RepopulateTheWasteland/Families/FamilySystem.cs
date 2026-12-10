@@ -98,6 +98,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     public AnimationBook Animations => animations;
 
+    /// <summary>
+    /// Whether two characters may be paired (the bond system's: Courting or better); null lets any pair.
+    /// </summary>
+    public Func<LastingId, LastingId, bool>? PairGate { get; set; }
+
     #region Serial step
 
     public void Inputs(World world, IReadOnlyList<SimCommand> commands)
@@ -147,6 +152,12 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         var la = world.LastingIds.GetOrGive(a);
         var lb = world.LastingIds.GetOrGive(b);
+        if (PairGate?.Invoke(la, lb) == false)
+        {
+            world.Post("They aren't close enough yet. A pair can be paired once they are courting.");
+            return;
+        }
+
         if (!Book.Pair(la, lb)) world.Post("They can't be a couple: one is a child, or they are close kin.");
     }
 
@@ -481,7 +492,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             [.. Kinship.Siblings(Book, id).Select(c => RelativeOf(world, c))],
             Book.Overrides.GetValueOrDefault(id),
             Conception.RoleOf(Book, races, PartnerOf(world, who, id)),
-            animations.Find(couple?.Animation)?.Id);
+            animations.Find(couple?.Animation)?.Id,
+            NameOf(world, who),
+            RaceName(world, who));
     }
 
     /// <summary>
@@ -617,6 +630,12 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     static string NameOf(World world, CharacterId who) =>
         !who.IsNone && world.Characters.TryResolveNext(who, out int s) && world.Characters.Cold(s) is { Name.Length: > 0 } c ? c.Name : "Someone";
+
+    /// <summary>
+    /// The name of the character's race, or "".
+    /// </summary>
+    static string RaceName(World world, CharacterId who) =>
+        world.Characters.Cold(who.Slot) is { } c ? c.Race?.Name ?? c.Appearance?.Race.Name ?? "" : "";
 
     static CharacterStats? StatsOf(World world, CharacterId who) =>
         !who.IsNone && world.Characters.TryResolveNext(who, out int s) ? world.Characters.Cold(s)?.Stats : null;

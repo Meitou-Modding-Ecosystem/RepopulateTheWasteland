@@ -14,18 +14,67 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - On Meitou without the shared-bed fix (MeitouClientSandbox, upstream pending), each sleeper takes the node nearest itself, so two can end
   up on one half.
 
+## Family Planning Board
+
+- Research **Family Planning Board** (category Families, level 1, 2 hours, one science book) unlocks two buildings with one function:
+  Family Planning Board (Wasteland) and (Independent), 2 building materials each, inside or outside (`Records/BoardRecords.cs`). Looks:
+  `Structures/wasteland-board.glb` (block 1) and `Structures/independent-board.glb` (block 2), textures shrunk to 1024.
+- Its panel button **Family planning** opens the board's window (Esc closes), with four tabs (`Ui/BoardWindow.cs`):
+
+  | Tab | Shows | Actions |
+  | --- | --- | --- |
+  | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
+  | Bonds | pairs with a bond day, strongest first: level, days of Courting's, what last raised it | **Pair**, once courting |
+  | Couples | each couple: trying, bed animation | switch trying, cycle the animation, **Unpair** |
+  | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
+
+- Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
+  cousins can. A couple from a save made before bonds keeps its pairing and starts its arc.
+- The character panel keeps a read-only Partner line and a Family line that opens the family window (also a key action, "Families: window",
+  no default key).
+
+## Bonds
+
+- A pair gains one bond day for each game day they share any of: a fight both are in that lasts 10 game seconds or in which they deal and take
+  200 damage; first aid, either way; training at dummies within 20 m of each other; a soak in the Bathhouse mod's tubs (its goal 4401, read by
+  number). Fights and baths count within the together distance (setting, 300 m). Bonds never fade (`Bonds/BondSystem.cs`, `BondRules`).
+- Levels: Strangers, Friendly at a third of Courting's days, Close at two thirds, Courting at the setting (10 days), Partners while a couple. A
+  notice tells the player of Friendly, Close and Courting.
+- Only player characters bond; not animals or growing children. Skeletons and Hive bond like anyone.
+
+## Bond talk
+
+- Lines live in `Bonds/Data/` as JSON, embedded in the DLL (`Bonds/BondLines.cs`): `arcs/<a>-<b>.json` (one arc of ten beats per personality
+  pair), `smalltalk/<a>-<b>.json`, `race/<a>-<b>.json`, names in matrix order (Honorable, Traitorous, Smart, Dumb, Brave, Fearful; Greenlander,
+  Scorchlander, Shek, Hive, Skeleton). Speaker `A` is the first of the pair; for two alike, a side rolled per pair and kept. A line's `hive`
+  text is said by a Hive speaker. A chat's `minLevel` / `maxLevel` limit it to those levels. A file that does not read is logged and skipped.
+- Personality: Kenshi's hidden personality tag; a tag outside the six defaults takes one of the six by lasting id. Race: robots are Skeletons,
+  restricted races Hive, Greenlander, Scorchlander and Shek by name; other races have no race exchanges (`Bonds/BondCast.cs`).
+- A couple plays its arc: beat N waits for arc day N (day 1 is the pairing) and the beat before, then plays on its trigger:
+
+  | Trigger | When |
+  | --- | --- |
+  | Paired | both near, conscious, awake and out of combat |
+  | Bed | both asleep within talking distance (a shared Double Bed or beds side by side) |
+  | Together, Bond | both awake, out of combat and within talking distance for 20 game seconds, whatever their orders |
+  | Town | Paired's conditions inside a town |
+  | Fight | Paired's conditions within a game hour after a shared fight that counted |
+  | Downed | the beat's `down` speaker came round, or was treated by the other, within a game hour, the other beside them |
+
+  A Fight, Downed or Town beat still waiting 48 game hours after it could start plays its fallback on the next Together.
+- Small talk and race exchanges play on Together, at least the setting's hours apart (3), drawn without repeats per pair until all that suit
+  have played. Small talk: one a day before a pair is a couple, two after. Race exchanges: one a day before; after, daily for a race pair the
+  matrix marks (liked or distrusted either way), every third day otherwise.
+- Lines play as speech chains in the dialogue log, each speaker facing the other; one chain at a time per character.
+
 ## Couples
 
-- Right-click a player character with another selected: **Pair as a couple**, **Try for a child** / **Stop trying for a child**, **Unpair**.
-  Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
-  cousins can.
-- The character panel shows the partner, a Trying line (press to toggle) and a Family line that opens the family window (also a key
-  action, "Families: window", no default key).
+- Pair, trying and unpairing are on the board (above).
 
 ## Couple animations
 
-- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`); the mod ships none. A partnered character's panel shows "Together in
-  bed" once any is added: press to cycle Sleep (the game's own), then each animation.
+- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`); the mod ships none. The board's Couples tab shows "In bed" once any is
+  added: press to cycle Sleep (the game's own), then each animation.
 - While both lie in the same Double Bed, the couple's lower-id partner plays the first clip and the other the second (`ModClip`, renewed
   every check, so it ends soon after they get up).
 
@@ -48,7 +97,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - The base game's playable races are registered by this mod. Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>`
   in the late data pass: that race, half girls.
 - Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).
-- A per-character override sits on top of the race's flags: the character editor shows **Can sire** and **Can birth** right of its name panel
+- A per-character override sits on top of the race's flags, set on the board's People tab or in the character editor: it shows **Can sire** and **Can birth** right of its name panel
   for a living player character, each cycling the race's default, yes and no. The boxes follow the editor's character on Meitou with the
   editor screen-control fix (MeitouClientSandbox, upstream pending) and on the newborn the birth pop-up opened it on; on an older Meitou they
   follow the selected character otherwise.
@@ -88,9 +137,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Settings
 
 Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, rest after giving
-birth (`Families/FamilySettings.cs`).
+birth, bond days to court, together distance, bond talk, talking distance, hours between small talk (`Families/FamilySettings.cs`).
 
 ## Saving
 
-Couples, pregnancies, children, waits and overrides save with the game in the mod's own save data (`FamilyBook`, version 1). The status
-effects save with the character and are put right on load.
+Couples, pregnancies, children, waits and overrides save with the game in the mod's own save data (`FamilyBook`, version 1); bonds, what
+each pair has said and each character's arcs in the bond system's (`BondBook`, version 1). Fights under way and the talk's timers are not
+saved. The status effects save with the character and are put right on load.

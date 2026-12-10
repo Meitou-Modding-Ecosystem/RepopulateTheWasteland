@@ -1,0 +1,375 @@
+{
+ "pair": [
+  "Honorable",
+  "Traitorous"
+ ],
+ "arc": "the-purse",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'll be plain with you. I don't trust you.",
+     "hive": "This one will be plain. It does not trust you."
+    },
+    {
+     "s": "B",
+     "t": "Good. Trust is expensive and I'd hate for you to waste it.",
+     "hive": "Good. Trust is expensive and this one would hate for you to waste it."
+    },
+    {
+     "s": "A",
+     "t": "Keep your hands where I can see them and we'll get along.",
+     "hive": "Keep your hands where this one can see them and we will get along."
+    },
+    {
+     "s": "B",
+     "t": "My hands are the most honest part of me. Ask anyone.",
+     "hive": "These hands are the most honest part of this one. Ask anyone."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're counting the squad's cats again. Before bed, every night."
+    },
+    {
+     "s": "A",
+     "t": "Someone has to."
+    },
+    {
+     "s": "B",
+     "t": "I sleep with one hand on my purse, so we're both careful people.",
+     "hive": "This one sleeps with a hand on its purse, so we are both careful people."
+    },
+    {
+     "s": "A",
+     "t": "The difference is that I count mine and yours.",
+     "hive": "The difference is that this one counts its own and yours."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The purse is forty cats light."
+    },
+    {
+     "s": "B",
+     "t": "Is it? Terrible. There must be a thief about."
+    },
+    {
+     "s": "A",
+     "t": "There must."
+    },
+    {
+     "s": "B",
+     "t": "You're looking at me as if I'd know something about that.",
+     "hive": "You are looking at this one as if it would know something about that."
+    },
+    {
+     "s": "A",
+     "t": "I'm looking at you as if you'd know everything about it.",
+     "hive": "This one is looking at you as if you would know everything about it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here. I bought you something. A good whetstone, proper Heng stone.",
+     "hive": "Here. This one bought you something. A good whetstone, proper Heng stone."
+    },
+    {
+     "s": "A",
+     "t": "That costs more than you earn in a week."
+    },
+    {
+     "s": "B",
+     "t": "I'm a careful saver.",
+     "hive": "This one is a careful saver."
+    },
+    {
+     "s": "A",
+     "t": "Where did the money come from?"
+    },
+    {
+     "s": "B",
+     "t": "Can't a person give a gift without being questioned like a prisoner?"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we next pass a market, I'm buying you a gift.",
+      "hive": "When we next pass a market, this one is buying you a gift."
+     },
+     {
+      "s": "A",
+      "t": "With what money?"
+     },
+     {
+      "s": "B",
+      "t": "Saved money. Careful money."
+     },
+     {
+      "s": "A",
+      "t": "I'll want to know whose money before I take anything from you.",
+      "hive": "This one will want to know whose money before it takes anything from you."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Put it back."
+    },
+    {
+     "s": "B",
+     "t": "The dead don't spend cats."
+    },
+    {
+     "s": "A",
+     "t": "That man had a family somewhere. Put it back."
+    },
+    {
+     "s": "B",
+     "t": "His family is a hundred miles away and the bonedogs will be here by nightfall. You put it back if you want it back."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When we win a fight, you'll want to strip the dead. I've seen how you watch them.",
+      "hive": "When we win a fight, you will want to strip the dead. This one has seen how you watch them."
+     },
+     {
+      "s": "B",
+      "t": "The dead don't spend cats."
+     },
+     {
+      "s": "A",
+      "t": "Neither do thieves for long."
+     },
+     {
+      "s": "B",
+      "t": "That's where you're wrong. Thieves spend cats wonderfully."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You want to know why I steal? I'll tell you, since you won't stop staring.",
+     "hive": "You want to know why this one steals? It will tell you, since you will not stop staring."
+    },
+    {
+     "s": "A",
+     "t": "Go on."
+    },
+    {
+     "s": "B",
+     "t": "Years ago I was in Stack with nothing but the rags on me. The first thing I ever stole was a ration of dried meat. It was the best meal of my life.",
+     "hive": "Years ago this one was in Stack with nothing. The first thing it ever stole was a ration of dried meat. It was the best meal of its life."
+    },
+    {
+     "s": "A",
+     "t": "Hunger explains the first time. It doesn't explain the fortieth."
+    },
+    {
+     "s": "B",
+     "t": "No. By the fortieth I was just good at it.",
+     "hive": "No. By the fortieth this one was just good at it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The whetstone. I bought it with the squad's cats.",
+     "hive": "The whetstone. This one bought it with the squad's cats."
+    },
+    {
+     "s": "A",
+     "t": "I know."
+    },
+    {
+     "s": "B",
+     "t": "Here's what's left. Thirty one. I owe nine."
+    },
+    {
+     "s": "A",
+     "t": "Why tell me now?"
+    },
+    {
+     "s": "B",
+     "t": "Because you never once called me a thief in front of the others, and you could have.",
+     "hive": "Because you never once called this one a thief in front of the others, and you could have."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Lie still. I've got bandages and I'm not wasting them on someone who wriggles.",
+     "hive": "Lie still. This one has bandages and it is not wasting them on someone who wriggles."
+    },
+    {
+     "s": "A",
+     "t": "The purse is right there. You could have run."
+    },
+    {
+     "s": "B",
+     "t": "I thought about it. Long enough to be ashamed.",
+     "hive": "This one thought about it. Long enough to be ashamed."
+    },
+    {
+     "s": "A",
+     "t": "But you stayed."
+    },
+    {
+     "s": "B",
+     "t": "Apparently I did. Don't tell anyone.",
+     "hive": "Apparently this one did. Tell no one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Here. The purse. Count it."
+     },
+     {
+      "s": "A",
+      "t": "You count it."
+     },
+     {
+      "s": "B",
+      "t": "I already did. Three hundred and twelve, to the last cat. I counted it twice.",
+      "hive": "This one already did. Three hundred and twelve, to the last cat. It counted twice."
+     },
+     {
+      "s": "A",
+      "t": "Then I believe you.",
+      "hive": "Then this one believes you."
+     },
+     {
+      "s": "B",
+      "t": "That's the strangest thing anyone has ever said to me.",
+      "hive": "That is the strangest thing anyone has ever said to this one."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here. You carry the purse from now on."
+    },
+    {
+     "s": "B",
+     "t": "You're joking."
+    },
+    {
+     "s": "A",
+     "t": "I'm not. You'd see a cheat coming before I would.",
+     "hive": "This one is not. You would see a cheat coming before it would."
+    },
+    {
+     "s": "B",
+     "t": "That's true. And I'd know where to hide it from one.",
+     "hive": "That is true. And this one would know where to hide it from one."
+    },
+    {
+     "s": "A",
+     "t": "Just don't hide it from me.",
+     "hive": "Just do not hide it from this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want a rule between us. No lies. Not one.",
+     "hive": "This one wants a rule between us. No lies. Not one."
+    },
+    {
+     "s": "B",
+     "t": "None at all? To anyone?"
+    },
+    {
+     "s": "A",
+     "t": "Between us. What you tell a merchant in Heng is between you and the merchant."
+    },
+    {
+     "s": "B",
+     "t": "That I can live with. No lies between us."
+    },
+    {
+     "s": "A",
+     "t": "Then give me your hand on it.",
+     "hive": "Then give this one your hand on it."
+    },
+    {
+     "s": "B",
+     "t": "You'll want to count your fingers after."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

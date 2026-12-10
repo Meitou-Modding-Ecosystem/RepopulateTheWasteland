@@ -1,0 +1,3 @@
+// The Family Planning Board in the Wasteland style: the building itself (no functionality), opened from its panel button
+// (RepopulateTheWasteland/Ui/BoardUi.cs). The mod's research unlocks it (Records/BoardRecords.cs).
+{ "name": "Family Planning Board (Wasteland)", "description": "A board where the squad plans its days, training and travels. Open it to see who has grown close.", "height": 1.9, "materials": 2, "placement": "both", "createsTown": false, "research": "none", "category": "INTERIOR" }
