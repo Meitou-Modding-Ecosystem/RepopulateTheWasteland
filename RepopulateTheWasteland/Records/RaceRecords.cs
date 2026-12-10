@@ -12,19 +12,48 @@ namespace RepopulateTheWasteland.Records;
 public static class RaceRecords
 {
     /// <summary>
-    /// A change to each playable RACE the base game files define, setting <see cref="OffspringKeys.Registered"/>, robots (the Skeleton) left
-    /// out; a race some mod registered already keeps its own keys.
+    /// The game's Hive RACE_GROUP (rebirth.mod): the playable Hive Prince, Soldier Drone and Worker Drone.
     /// </summary>
-    public static IReadOnlyList<FcsRecord> RegisterVanilla(GameDatabase game) =>
+    public const string HiveGroup = "42901-rebirth.mod";
+
+    /// <summary>
+    /// The base game's Hive races outside the editor's group (the South Hive, the queen, the tall head and the deadhive), marked restricted too
+    /// so a recruited one stays behind the setting.
+    /// </summary>
+    public static readonly IReadOnlyList<string> OtherHiveRaces =
     [
-        .. PlayableRaces.Of(game)
-            .SelectMany(g => g.Races)
-            .Where(r => LoadOrder.BaseFiles.Contains(r.DefinedBy) && !r.Bools.ContainsKey(OffspringKeys.Registered)
-                && !r.GetBool(OffspringKeys.Robot))
-            .DistinctBy(r => r.StringId)
-            .OrderBy(r => r.StringId, StringComparer.Ordinal)
-            .Select(Registered),
+        "57335-Newwworld.mod", "57770-Newwworld.mod", "57771-Newwworld.mod", "57772-Newwworld.mod", "18917-small_changes_otto.mod",
+        "18915-small_changes_otto.mod", "42027-rebirth.mod", "42031-rebirth.mod",
     ];
+
+    /// <summary>
+    /// A change to each playable RACE the base game files define, setting <see cref="OffspringKeys.Registered"/>, and to each base-game Hive
+    /// race, setting <see cref="OffspringKeys.Restricted"/>; a race some mod registered already keeps its own keys.
+    /// </summary>
+    public static IReadOnlyList<FcsRecord> RegisterVanilla(GameDatabase game)
+    {
+        var hive = HiveRaces(game);
+        var playable = PlayableRaces.Of(game)
+            .SelectMany(g => g.Races)
+            .Where(r => LoadOrder.BaseFiles.Contains(r.DefinedBy) && !r.Bools.ContainsKey(OffspringKeys.Registered));
+        var restricted = hive.Where(r => !r.Bools.ContainsKey(OffspringKeys.Registered) || !r.Bools.ContainsKey(OffspringKeys.Restricted));
+        return
+        [
+            .. playable.Concat(restricted)
+                .DistinctBy(r => r.StringId)
+                .OrderBy(r => r.StringId, StringComparer.Ordinal)
+                .Select(r => Registered(r, hive.Contains(r))),
+        ];
+    }
+
+    /// <summary>
+    /// The base game's Hive races in the data: <see cref="HiveGroup"/>'s members and <see cref="OtherHiveRaces"/>.
+    /// </summary>
+    static HashSet<GameRecord> HiveRaces(GameDatabase game)
+    {
+        var ids = (game.Find(HiveGroup)?.GetReferences("races") ?? []).Select(r => r.TargetStringId).Concat(OtherHiveRaces);
+        return [.. ids.Select(game.Find).OfType<GameRecord>().Where(r => r.Type == FcsRecordType.Race && LoadOrder.BaseFiles.Contains(r.DefinedBy))];
+    }
 
     /// <summary>
     /// One child CHARACTER per registered race without one of its own (<see cref="RaceBook.ChildRecordOf"/>): that race only, half girls.
@@ -39,10 +68,11 @@ public static class RaceRecords
     /// <summary>
     /// The change that registers <paramref name="race"/>.
     /// </summary>
-    static FcsRecord Registered(GameRecord race)
+    static FcsRecord Registered(GameRecord race, bool hive)
     {
         var record = new FcsRecord { StringId = race.StringId, Flags = 0x11, Name = race.Name, RecordType = FcsRecordType.Race };
-        record.Bools[OffspringKeys.Registered] = true;
+        if (!race.Bools.ContainsKey(OffspringKeys.Registered)) record.Bools[OffspringKeys.Registered] = true;
+        if (hive) record.Bools[OffspringKeys.Restricted] = true;
         return record;
     }
 

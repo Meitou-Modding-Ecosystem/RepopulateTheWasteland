@@ -60,17 +60,27 @@ public static class OffspringKeys
     public const string ChildRecord = "rtw child";
 
     /// <summary>
-    /// The game's RACE bool marking a robot (the Skeleton and every race copied from it). Robots never have children (decided), whatever the
-    /// keys above say.
+    /// Bool: the race has children only while the setting "Skeletons and Hive can have children" is on (default off). The mod sets it on the
+    /// game's Hive races; a robot race (<see cref="Robot"/>) counts as set.
+    /// </summary>
+    public const string Restricted = "rtw restricted";
+
+    /// <summary>
+    /// The game's RACE bool marking a robot (the Skeleton and every race copied from it).
     /// </summary>
     public const string Robot = "is robot";
+
+    /// <summary>
+    /// Whether <paramref name="race"/> has children only with the setting on: a robot, or marked <see cref="Restricted"/>.
+    /// </summary>
+    public static bool IsRestricted(GameRecord race) => race.GetBool(Robot) || race.GetBool(Restricted);
 
     /// <summary>
     /// The race's registration from its record, null when it is not registered.
     /// </summary>
     public static RaceOffspring? Read(GameRecord race)
     {
-        if (!race.GetBool(Registered) || race.GetBool(Robot)) return null;
+        if (!race.GetBool(Registered)) return null;
 
         var male = Role(race.GetBool(MaleSires, true), race.GetBool(MaleBirths));
         var female = Role(race.GetBool(FemaleSires), race.GetBool(FemaleBirths, true));
@@ -101,39 +111,45 @@ public sealed class RaceBook
     readonly Dictionary<string, RaceOffspring> _races = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// The robot races in the data (<see cref="OffspringKeys.Robot"/>), which <see cref="Register"/> refuses.
+    /// The Skeleton and Hive races in the data (<see cref="OffspringKeys.IsRestricted"/>), which <see cref="Find"/> answers only while
+    /// <see cref="FamilySettings.SkeletonsAndHive"/> is on.
     /// </summary>
-    readonly HashSet<string> _robots = new(StringComparer.Ordinal);
+    readonly HashSet<string> _restricted = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// The races registered in the data; robot races are never registered.
+    /// The races registered in the data, with the Skeleton and Hive races marked.
     /// </summary>
     public static RaceBook FromData(GameDatabase db)
     {
         var book = new RaceBook();
         foreach (var race in db.OfType(FcsRecordType.Race))
         {
-            if (race.GetBool(OffspringKeys.Robot)) book._robots.Add(race.StringId);
-            else if (OffspringKeys.Read(race) is { } entry) book.Register(entry);
+            if (OffspringKeys.IsRestricted(race)) book._restricted.Add(race.StringId);
+            if (OffspringKeys.Read(race) is { } entry) book.Register(entry);
         }
 
         return book;
     }
 
     /// <summary>
-    /// Registers or replaces a race; a robot race is refused.
+    /// Registers or replaces a race (a Skeleton or Hive race stays behind the setting).
     /// </summary>
-    public void Register(RaceOffspring race)
-    {
-        if (_robots.Contains(race.Race)) return;
-
-        _races[race.Race] = race;
-    }
+    public void Register(RaceOffspring race) => _races[race.Race] = race;
 
     /// <summary>
-    /// The race's registration, null when it is not registered.
+    /// Whether <paramref name="race"/> is a Skeleton or Hive race, which has children only with the setting on.
     /// </summary>
-    public RaceOffspring? Find(string race) => _races.GetValueOrDefault(race);
+    public bool IsRestricted(string race) => _restricted.Contains(race);
+
+    /// <summary>
+    /// The race's registration, null when it is not registered or is a Skeleton or Hive race while the setting is off.
+    /// </summary>
+    public RaceOffspring? Find(string race)
+    {
+        if (IsRestricted(race) && !FamilySettings.Current.SkeletonsAndHive) return null;
+
+        return _races.GetValueOrDefault(race);
+    }
 
     /// <summary>
     /// Every registered race, by string id.
@@ -143,5 +159,5 @@ public sealed class RaceBook
     /// <summary>
     /// The CHARACTER record a child of <paramref name="race"/> is made from: its own when registered with one, else the mod's.
     /// </summary>
-    public string ChildRecordOf(string race) => Find(race)?.ChildRecord ?? ChildPrefix + race;
+    public string ChildRecordOf(string race) => _races.GetValueOrDefault(race)?.ChildRecord ?? ChildPrefix + race;
 }

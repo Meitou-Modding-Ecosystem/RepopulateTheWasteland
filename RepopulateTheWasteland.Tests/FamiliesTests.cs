@@ -352,7 +352,7 @@ public sealed class FamiliesTests
     {
         var races = RaceBook.FromData(RaceData());
 
-        var wolf = Assert.Single(races.All);
+        var wolf = Assert.Single(races.All, r => !races.IsRestricted(r.Race));
         Assert.Equal("1-race", wolf.Race);
         Assert.Equal(OffspringRole.Sire, wolf.Male);
         Assert.Equal(OffspringRole.Sire | OffspringRole.Birth, wolf.Female);
@@ -360,16 +360,52 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
-    /// A robot race is never registered: not by its keys, not by a code mod, and it gets no child record.
+    /// A robot race has children only with the Skeletons and Hive setting on, whether its keys or a code mod register it; its child record
+    /// is made either way.
     /// </summary>
     [Fact]
-    public void RobotsHaveNoChildren()
+    public void RobotsNeedTheSetting()
     {
         var races = RaceBook.FromData(RaceData());
         races.Register(new RaceOffspring("3-race", OffspringRole.Sire, OffspringRole.Birth));
 
+        Assert.True(races.IsRestricted("3-race"));
         Assert.Null(races.Find("3-race"));
-        Assert.DoesNotContain(RaceRecords.Children(RaceData()), c => c.StringId == RaceBook.ChildPrefix + "3-race");
+        Assert.Contains(RaceRecords.Children(RaceData()), c => c.StringId == RaceBook.ChildPrefix + "3-race");
+
+        FamilySettings.Current.SkeletonsAndHive = true;
+        try
+        {
+            Assert.NotNull(races.Find("3-race"));
+        }
+        finally
+        {
+            FamilySettings.Current.SkeletonsAndHive = false;
+        }
+    }
+
+    /// <summary>
+    /// The base game's Hive races are registered and marked restricted, so they too wait for the setting.
+    /// </summary>
+    [Fact]
+    public void HiveRacesAreRestricted()
+    {
+        var hive = new FcsRecord { StringId = RaceRecords.OtherHiveRaces[0], Flags = 0x10, Name = "Hive Queen", RecordType = FcsRecordType.Race };
+        var file = new FcsFile();
+        file.Records.Add(hive);
+        var db = new GameDatabase();
+        db.Apply(file, "Newwworld.mod");
+
+        var change = Assert.Single(RaceRecords.RegisterVanilla(db));
+        Assert.True(change.Bools[OffspringKeys.Registered]);
+        Assert.True(change.Bools[OffspringKeys.Restricted]);
+
+        var after = new FcsFile();
+        after.Records.Add(change);
+        db.Apply(after, "repopulate.mod");
+        var races = RaceBook.FromData(db);
+        Assert.True(races.IsRestricted(hive.StringId));
+        Assert.Null(races.Find(hive.StringId));
     }
 
     /// <summary>
@@ -378,7 +414,7 @@ public sealed class FamiliesTests
     [Fact]
     public void ChildRecordPerRegisteredRace()
     {
-        var child = Assert.Single(RaceRecords.Children(RaceData()));
+        var child = Assert.Single(RaceRecords.Children(RaceData()), c => c.StringId == RaceBook.ChildPrefix + "1-race");
 
         Assert.Equal(RaceBook.ChildPrefix + "1-race", child.StringId);
         Assert.Equal(FcsRecordType.Character, child.RecordType);

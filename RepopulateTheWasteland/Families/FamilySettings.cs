@@ -20,6 +20,12 @@ public sealed class FamilySettings
     public bool Conception { get; set; } = true;
 
     /// <summary>
+    /// Whether Skeleton and Hive characters can have children (off by default).
+    /// </summary>
+    [Setting("Skeletons and Hive can have children", Hint = "Off: robots and hivers never have children.")]
+    public bool SkeletonsAndHive { get; set; }
+
+    /// <summary>
     /// Game days from conception to birth.
     /// </summary>
     [Setting("Pregnancy length (days)", Min = 1, Max = 90, Step = 1)]

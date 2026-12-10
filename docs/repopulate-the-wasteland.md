@@ -38,10 +38,13 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   | `rtw offspring` | false | the race is registered |
   | `rtw male sires` / `rtw male births` | true / false | men can sire / carry |
   | `rtw female sires` / `rtw female births` | false / true | women can sire / carry |
+  | `rtw restricted` | false | children only with the Skeletons and Hive setting on |
   | `rtw child` | `rtw.child.<race>` | CHARACTER record a child of this race spawns from |
 
-- Robots never have children: a RACE with the game's `is robot` (the Skeleton and every race copied from it, such as Kenshi Races' beepbot,
-  Kat-Lon, chibot and cat lady) is never registered, whatever its keys or a code mod say.
+- Skeletons and Hive have children only with the setting **Skeletons and Hive can have children** (off by default).
+  A robot RACE (the game's `is robot`: the Skeleton and races copied from it, such as Kenshi Races' beepbot, Kat-Lon, chibot and cat lady)
+  or one with `rtw restricted` counts. This mod sets `rtw restricted` on the base game's Hive races (the `42901-rebirth.mod` group and
+  `RaceRecords.OtherHiveRaces`, so a recruited South Hiver counts too).
 - The base game's playable races are registered by this mod. Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>`
   in the late data pass: that race, half girls.
 - Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).
@@ -84,7 +87,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Settings
 
-Conception, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, rest after giving
+Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, rest after giving
 birth (`Families/FamilySettings.cs`).
 
 ## Saving
