@@ -95,6 +95,13 @@ public sealed class FamilySettings
     public bool BondTalk { get; set; } = true;
 
     /// <summary>
+    /// Chats a game day, across the whole squad, between pairs who are Close or Courting but not yet a couple (0: none before pairing).
+    /// </summary>
+    [Setting("Chats a day before pairing", Hint = "Across the squad, between pairs who are close but not a couple yet. 0: nobody talks before pairing.",
+        Min = 0, Max = 20, Step = 1)]
+    public int ChatsBeforePairing { get; set; } = 3;
+
+    /// <summary>
     /// Metres within which two characters can talk (a first value, to be checked in game).
     /// </summary>
     [Setting("Talking distance (m)", Hint = "How near two characters must stand to talk.", Min = 2, Max = 30, Step = 1)]

@@ -82,7 +82,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         context.AddSystem("families", build => _latest = new FamilySystem(build.Data, build.Find<PopulationSystem>(), _races, _animations, purpose,
             context.Log), SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
-        context.AddUi(new FamilyUi(() => _latest, context));
+        var family = new FamilyUi(() => _latest, context);
+        context.AddUi(family);
+
+        // Key actions register only during Initialize; an extension's Register runs later, so this one is added here.
+        context.AddKeyAction("families.window", "Family window", key => family.Toggle(key.Selected.FirstOrDefault()));
         context.AddUi(new BoardUi(() => _latest, () => _bonds, context));
         var (arcs, chats, race) = _lines.Counts;
         context.Log($"bond talk: {arcs} arcs, {chats} small talks, {race} race exchanges");

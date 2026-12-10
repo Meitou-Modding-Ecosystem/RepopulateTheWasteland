@@ -63,8 +63,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
   A Fight, Downed or Town beat still waiting 48 game hours after it could start plays its fallback on the next Together.
 - Small talk and race exchanges play on Together, at least the setting's hours apart (3), drawn without repeats per pair until all that suit
-  have played. Small talk: one a day before a pair is a couple, two after. Race exchanges: one a day before; after, daily for a race pair the
-  matrix marks (liked or distrusted either way), every third day otherwise.
+  have played. Before a pair is a couple only Close or Courting pairs talk, one chat a day each (race exchange on odd days, small talk on
+  even ones), and the squad has at most the setting's chats a day before pairing (3; 0 = none), so most lines wait for couples. A couple has
+  two small talks a day; race exchanges daily for a race pair the matrix marks (liked or distrusted either way), every third day otherwise.
 - Lines play as speech chains in the dialogue log, each speaker facing the other; one chain at a time per character.
 
 ## Couples
@@ -137,7 +138,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Settings
 
 Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, rest after giving
-birth, bond days to court, together distance, bond talk, talking distance, hours between small talk (`Families/FamilySettings.cs`).
+birth, bond days to court, together distance, bond talk, talking distance, hours between small talk, chats a day before pairing (`Families/FamilySettings.cs`).
 
 ## Saving
 

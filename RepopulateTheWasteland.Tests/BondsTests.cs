@@ -34,6 +34,22 @@ public sealed class BondsTests
     /// <summary>
     /// A game day gives a pair at most one bond day, whatever they share.
     /// </summary>
+    [Theory]
+    [InlineData(BondLevel.Strangers, 0, 0, true, false)]
+    [InlineData(BondLevel.Friendly, 0, 0, true, false)]
+    [InlineData(BondLevel.Close, 0, 0, true, true)]
+    [InlineData(BondLevel.Courting, 0, 2, true, true)]
+    [InlineData(BondLevel.Close, 1, 0, true, false)]
+    [InlineData(BondLevel.Close, 0, 3, true, false)]
+    [InlineData(BondLevel.Courting, 0, 0, false, false)]
+    public void TalkBeforePairingIsCloseOnlyAndCapped(BondLevel level, int pairToday, int squadToday, bool defaultCap, bool allowed)
+    {
+        int cap = defaultCap ? new FamilySettings().ChatsBeforePairing : 0;
+
+        Assert.Equal(3, new FamilySettings().ChatsBeforePairing);
+        Assert.Equal(allowed, BondTalk.AllowsBefore(level, pairToday, squadToday, cap));
+    }
+
     [Fact]
     public void OneBondDayPerDay()
     {

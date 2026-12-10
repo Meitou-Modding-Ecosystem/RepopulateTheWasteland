@@ -51,7 +51,6 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
         registration.AddCharacterStatus(Status);
         string control = registration.RegisterControl("families", Overlay);
         registration.Contribute(UiSlots.Overlay, frame => frame.CreateControl(control), order: 21);
-        context.AddKeyAction("families.window", "Family window", key => Toggle(key.Selected.FirstOrDefault()));
     }
 
     #region Lines and status
@@ -150,7 +149,7 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     /// <summary>
     /// Opens the family window on <paramref name="who"/>, or closes it when it shows them already.
     /// </summary>
-    void Toggle(CharacterId who) => _shown = _shown == who || who.IsNone ? CharacterId.None : who;
+    public void Toggle(CharacterId who) => _shown = _shown == who || who.IsNone ? CharacterId.None : who;
 
     static string Who(Relative? r) => r is null || r.Name.Length == 0 ? "unknown" : r.Alive ? r.Name : $"{r.Name} (dead)";
 

@@ -29,9 +29,15 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
     public const double FallbackHours = 48;
 
     /// <summary>
-    /// Small talks a day before a pair is a couple, and after (race exchanges come on top).
+    /// Small talks a day of a couple (race exchanges come on top).
     /// </summary>
-    public const int ChatsBefore = 1, ChatsAfter = 2;
+    public const int ChatsAfter = 2;
+
+    /// <summary>
+    /// The least level a pair not yet a couple needs to talk at all; such a pair has one chat a day at most, small talk or race exchange on
+    /// alternate days.
+    /// </summary>
+    public const BondLevel TalkBefore = BondLevel.Close;
 
     /// <summary>
     /// Every how many days an unmarked race pair's couple gets a race exchange (a marked pair, or a pair not yet a couple, daily).
@@ -73,6 +79,11 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
     readonly Dictionary<CharacterId, (bool Out, double Woke, CharacterId By, double Treated)> _bodies = [];
 
     /// <summary>
+    /// The game day and how many chats pairs not yet couples have had on it, across the squad.
+    /// </summary>
+    (long Day, int Chats) _before = (-1, 0);
+
+    /// <summary>
     /// Forgets everything (a world loaded: chain ids start again).
     /// </summary>
     public void Reset()
@@ -81,6 +92,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         _fightEnded.Clear();
         _chains.Clear();
         _bodies.Clear();
+        _before = (-1, 0);
     }
 
     /// <summary>
@@ -264,31 +276,58 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         var bond = pair.Bond;
         if (bond.TalkDay != today) (bond.TalkDay, bond.ChatsToday, bond.RaceToday) = (today, 0, 0);
 
-        var level = BondRules.LevelOf(bond.Days, settings.CourtingDays, bond.PairedDay >= 0);
+        bool couple = bond.PairedDay >= 0;
+        var level = BondRules.LevelOf(bond.Days, settings.CourtingDays, couple);
+        if (!couple && !MayTalkBefore(bond, level, settings, today)) return null;
+
         if (RaceAllowed(pair, today) && Pick(world, pair, lines.RaceFor(pair.Low.Kin, pair.High.Kin), bond.UsedRace, level) is { } race)
         {
             bond.RaceToday++;
-            bond.LastChat = now;
-            return Play(world, speech, pair, race.Lines, RaceNames(pair), m => m.Kin.ToString());
+            return Said(pair, couple, today, now, Play(world, speech, pair, race.Lines, RaceNames(pair), m => m.Kin.ToString()));
         }
 
-        int cap = bond.PairedDay >= 0 ? ChatsAfter : ChatsBefore;
-        if (bond.ChatsToday >= cap) return null;
+        if (couple && bond.ChatsToday >= ChatsAfter) return null;
         if (Pick(world, pair, lines.ChatsFor(pair.Low.Temper, pair.High.Temper), bond.UsedChats, level) is not { } chat) return null;
 
         bond.ChatsToday++;
-        bond.LastChat = now;
-        return Play(world, speech, pair, chat.Lines, TemperNames(pair), m => m.Temper.ToString());
+        return Said(pair, couple, today, now, Play(world, speech, pair, chat.Lines, TemperNames(pair), m => m.Temper.ToString()));
     }
 
     /// <summary>
-    /// Whether the pair may have a race exchange today: one a day before they are a couple, and after it daily for a marked race pair, every
-    /// <see cref="RaceEvery"/> days otherwise.
+    /// Whether a pair not yet a couple may chat now: Close or better, nothing said today, and the squad under the setting's chats a day.
+    /// </summary>
+    bool MayTalkBefore(Bond bond, BondLevel level, FamilySettings settings, long today)
+    {
+        int had = _before.Day == today ? _before.Chats : 0;
+        return AllowsBefore(level, bond.ChatsToday + bond.RaceToday, had, settings.ChatsBeforePairing);
+    }
+
+    /// <summary>
+    /// The rule for a pair not yet a couple: Close or better, nothing said by the pair today, and fewer than <paramref name="cap"/> such chats
+    /// across the squad today.
+    /// </summary>
+    public static bool AllowsBefore(BondLevel level, int pairToday, int squadToday, int cap) =>
+        level >= TalkBefore && pairToday == 0 && squadToday < cap;
+
+    /// <summary>
+    /// Notes a chat played, counting it against the squad's day when the pair is not yet a couple; returns the chain.
+    /// </summary>
+    int? Said(Pair pair, bool couple, long today, double now, int? chain)
+    {
+        pair.Bond.LastChat = now;
+        if (!couple) _before = (today, (_before.Day == today ? _before.Chats : 0) + 1);
+        return chain;
+    }
+
+    /// <summary>
+    /// Whether the pair may have a race exchange today: before they are a couple on odd days (small talk on even ones), after it daily for a
+    /// marked race pair, every <see cref="RaceEvery"/> days otherwise.
     /// </summary>
     static bool RaceAllowed(Pair pair, long today)
     {
         if (pair.Bond.RaceToday > 0) return false;
-        if (pair.Bond.PairedDay < 0 || BondCast.Marked(pair.Low.Kin, pair.High.Kin)) return true;
+        if (pair.Bond.PairedDay < 0) return today % 2 == 1;
+        if (BondCast.Marked(pair.Low.Kin, pair.High.Kin)) return true;
 
         return (today - pair.Bond.PairedDay) % RaceEvery == 0;
     }
