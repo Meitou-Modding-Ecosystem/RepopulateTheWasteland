@@ -16,9 +16,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Family Planning Board
 
-- Research **Family Planning Board** (category Families, level 1, 2 hours, one science book) unlocks two buildings with one function:
-  Family Planning Board (Wasteland) and (Independent), 2 building materials each, inside or outside (`Records/BoardRecords.cs`). Looks:
-  `Structures/wasteland-board.glb` (block 1) and `Structures/independent-board.glb` (block 2), textures shrunk to 1024.
+- Research **Family Planning Board** (category Families, level 1, 2 hours, one science book) unlocks three buildings with one function:
+  Family Planning Board (Wasteland), (Independent) and (Spring), 2 building materials each, inside or outside (`Records/BoardRecords.cs`).
+  Looks: `Structures/wasteland-board.glb` (block 1), `Structures/independent-board.glb` (block 2) and `Structures/spring-board.glb`
+  (block 3, an easel 2.56 m wide), textures shrunk to 1024, all 1.9 m tall.
 - Its panel button **Family planning** opens the board's window (Esc closes), with four tabs (`Ui/BoardWindow.cs`):
 
   | Tab | Shows | Actions |

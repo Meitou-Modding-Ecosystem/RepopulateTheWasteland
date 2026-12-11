@@ -21,15 +21,16 @@ public static class Ids
     public const string DoubleBedLook = "900000-" + FileName;
 
     /// <summary>
-    /// The Family Planning Board in its Wasteland and Independent looks (docs/repopulate-the-wasteland.md "Family Planning Board"): the buildings
-    /// the structure import makes from <c>Structures/wasteland-board.glb</c> (block 1) and <c>Structures/independent-board.glb</c> (block 2).
+    /// The Family Planning Board in its Wasteland, Independent and Spring looks (docs/repopulate-the-wasteland.md "Family Planning Board"): the
+    /// buildings the structure import makes from <c>Structures/wasteland-board.glb</c> (block 1), <c>Structures/independent-board.glb</c>
+    /// (block 2) and <c>Structures/spring-board.glb</c> (block 3).
     /// </summary>
-    public const string WastelandBoard = "900100-" + FileName, IndependentBoard = "900200-" + FileName;
+    public const string WastelandBoard = "900100-" + FileName, IndependentBoard = "900200-" + FileName, SpringBoard = "900300-" + FileName;
 
     /// <summary>
-    /// Both boards.
+    /// Every board.
     /// </summary>
-    public static readonly string[] Boards = [WastelandBoard, IndependentBoard];
+    public static readonly string[] Boards = [WastelandBoard, IndependentBoard, SpringBoard];
 
     /// <summary>
     /// The research that unlocks the boards, and its number.

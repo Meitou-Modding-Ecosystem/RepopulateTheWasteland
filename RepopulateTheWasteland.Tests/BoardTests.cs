@@ -38,6 +38,53 @@ public sealed class BoardTests
     }
 
     /// <summary>
+    /// The research enables every board the import made, the Spring one included.
+    /// </summary>
+    [Fact]
+    public void ResearchEnablesEveryBoard()
+    {
+        var db = new GameDatabase();
+        var file = new FcsFile();
+        foreach (var board in Ids.Boards)
+            file.Records.Add(new FcsRecord { StringId = board, Flags = 0x10, Name = "Board", RecordType = FcsRecordType.Building });
+        file.Records.Add(new FcsRecord { StringId = Ids.ScienceBook, Flags = 0x10, Name = "Book", RecordType = FcsRecordType.Item });
+        db.Apply(file, "test.mod");
+
+        var research = Assert.Single(BoardRecords.Build(db));
+
+        Assert.Contains(Ids.SpringBoard, Ids.Boards);
+        Assert.Equal(Ids.Boards, research.References["enable buildings"].Select(r => r.TargetStringId));
+    }
+
+    /// <summary>
+    /// Each board's id is the record the structure import makes from its block in <c>Structures/ids.json</c>, and its model and settings ship.
+    /// </summary>
+    [Theory]
+    [InlineData("wasteland-board", Ids.WastelandBoard)]
+    [InlineData("independent-board", Ids.IndependentBoard)]
+    [InlineData("spring-board", Ids.SpringBoard)]
+    public void BoardIdsMatchTheirBlocks(string name, string id)
+    {
+        string dir = Path.Combine(Root(), "RepopulateTheWasteland", "Structures");
+        using var ids = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "ids.json")));
+        int block = ids.RootElement.GetProperty("blocks").GetProperty(name).GetInt32();
+
+        Assert.Equal($"{900000 + 100 * block}-{Ids.FileName}", id);
+        Assert.True(File.Exists(Path.Combine(dir, name + ".glb")));
+        Assert.True(File.Exists(Path.Combine(dir, name + ".json")));
+    }
+
+    /// <summary>
+    /// The repository root, found from the test's output folder.
+    /// </summary>
+    static string Root()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland", "meitou.json"))) dir = dir.Parent;
+        return dir?.FullName ?? throw new DirectoryNotFoundException("repository root");
+    }
+
+    /// <summary>
     /// The Bonds tab offers Pair only to a courting pair, and none to a couple.
     /// </summary>
     [Fact]

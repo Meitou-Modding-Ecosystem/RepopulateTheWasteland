@@ -2,6 +2,7 @@
   "blocks": {
     "double-bed": 0,
     "independent-board": 2,
+    "spring-board": 3,
     "wasteland-board": 1
   }
 }
