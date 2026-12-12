@@ -120,4 +120,15 @@ public sealed class FamilySettings
     /// </summary>
     [Setting("Hours between small talk", Hint = "Least game hours between two chats of the same pair.", Min = 0, Max = 12, Step = 1)]
     public int SmallTalkGapHours { get; set; } = 3;
+
+    /// <summary>
+    /// The mod version whose What's new window the player closed ("" for none; GutenStructure docs/whats-new.md). Never shown in the menu.
+    /// </summary>
+    [Setting("What's new seen at", VisibleWhen = nameof(HideSeenVersion))]
+    public string SeenVersion { get; set; } = "";
+
+    /// <summary>
+    /// Always false: hides <see cref="SeenVersion"/> from the settings page.
+    /// </summary>
+    public bool HideSeenVersion => false;
 }

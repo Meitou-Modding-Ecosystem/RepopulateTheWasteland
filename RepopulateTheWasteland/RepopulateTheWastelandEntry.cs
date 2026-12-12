@@ -1,3 +1,4 @@
+using GutenStructure.WhatsNew;
 using Meitou.Modding;
 using Meitou.Simulation;
 using Meitou.Simulation.Population;
@@ -73,7 +74,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     public void Initialize(ModContext context)
     {
         FamilySettings.Current = new FamilySettings();
-        context.AddSettings(FamilySettings.Current);
+        WhatsNewWindow.Add(context, context.AddSettings(FamilySettings.Current));
         _races = RaceBook.FromData(context.Data);
         foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate])
             context.AddStatusEffect(effect);
