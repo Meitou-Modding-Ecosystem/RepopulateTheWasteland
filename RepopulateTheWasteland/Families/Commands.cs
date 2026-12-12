@@ -26,3 +26,40 @@ public sealed record RolesCommand(CharacterId Who, bool? Sire, bool? Birth) : Si
 /// Chooses the couple animation for the couple a character is in (null: any).
 /// </summary>
 public sealed record AnimationCommand(CharacterId Who, string? Animation) : SimCommand;
+
+/// <summary>
+/// What a debug row (F10) asks the family system to do (docs/repopulate-the-wasteland.md "Debug rows").
+/// </summary>
+public enum DebugAction
+{
+    /// <summary>
+    /// Starts a pregnancy for the character's couple now, skipping the bed, the nightly chance, trying and the wait after a birth.
+    /// </summary>
+    Conceive,
+
+    /// <summary>
+    /// Moves the couple's pregnancy on by <see cref="DebugCommand.Days"/>.
+    /// </summary>
+    Advance,
+
+    /// <summary>
+    /// Makes the couple's pregnancy due: the birth comes at the next check.
+    /// </summary>
+    Birth,
+
+    /// <summary>
+    /// Moves a growing child on by <see cref="DebugCommand.Days"/>.
+    /// </summary>
+    Grow,
+
+    /// <summary>
+    /// Ends the wait after a birth for the character and their partner.
+    /// </summary>
+    EndWait,
+}
+
+/// <summary>
+/// A debug row's request for one character (the carrier, their partner, or a child).
+/// </summary>
+public sealed record DebugCommand(CharacterId Who, DebugAction Action, double Days = 0) : SimCommand;
+

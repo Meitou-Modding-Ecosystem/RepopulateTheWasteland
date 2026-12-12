@@ -73,7 +73,7 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     /// <summary>
     /// Game hours of the birth.
     /// </summary>
-    public double Born { get; } = born;
+    public double Born { get; set; } = born;
 
     /// <summary>
     /// Whether it has grown up (no more growth, learning bonus or pairing ban).

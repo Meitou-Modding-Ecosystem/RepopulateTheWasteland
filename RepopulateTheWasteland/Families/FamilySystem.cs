@@ -140,8 +140,115 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             case AnimationCommand animation when Book.CoupleOf(Id(world, animation.Who)) is { } couple:
                 couple.Animation = animation.Animation;
                 break;
+            case DebugCommand debug when Id(world, debug.Who) is { Value: > 0 } who:
+                world.Post(Debug(world, FamilySettings.Current, who, debug));
+                break;
         }
     }
+
+    #endregion
+
+    #region Debug
+
+    /// <summary>
+    /// Does what a debug row asked for <paramref name="who"/>, returning what happened for the player.
+    /// </summary>
+    string Debug(World world, FamilySettings settings, LastingId who, DebugCommand debug)
+    {
+        string name = NameOf(world, world.LastingIds.Find(who));
+        double now = world.GameHours;
+        return debug.Action switch
+        {
+            DebugAction.Conceive => DebugConceive(world, who, name, now),
+            DebugAction.Grow => DebugGrow(who, name, debug.Days),
+            DebugAction.EndWait => DebugEndWait(who, name),
+            _ => DebugMove(settings, who, name, debug, now),
+        };
+    }
+
+    /// <summary>
+    /// Starts a pregnancy for the couple now, by the usual rules for who carries (roles, race, kin, children) but none of the timing ones.
+    /// </summary>
+    string DebugConceive(World world, LastingId who, string name, double now)
+    {
+        if (Book.CoupleOf(who) is not { } couple) return $"{name} has no partner. Pair them on the Family Planning Board first.";
+        if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b) return $"{name}'s partner is not in the world.";
+
+        Book.RestUntil.Remove(couple.A);
+        Book.RestUntil.Remove(couple.B);
+        bool trying = couple.Trying;
+        couple.Trying = true;
+        var (refusal, carrier, other) = Conception.Check(Book, races, couple, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B), now,
+            Roll(world, couple, CoinSalt), true);
+        couple.Trying = trying;
+        if (refusal != Refusal.None) return $"No pregnancy for {name}'s couple: {refusal}.";
+
+        Book.Pregnancies[carrier.Id] = new Expecting(carrier.Id, other.Id, now);
+        log($"debug conceived: {carrier.Id.Value} with {other.Id.Value}");
+        return $"{NameOf(world, world.LastingIds.Find(carrier.Id))} is pregnant (debug).";
+    }
+
+    /// <summary>
+    /// Moves the pregnancy of <paramref name="who"/> or their partner on by the row's days, or to its due time.
+    /// </summary>
+    string DebugMove(FamilySettings settings, LastingId who, string name, DebugCommand debug, double now)
+    {
+        if (PregnancyOf(who) is not { } p) return $"Neither {name} nor a partner is pregnant.";
+
+        double conceived = Moved(p.Conceived, debug.Action, debug.Days, now, settings.PregnancyDays);
+        Book.Pregnancies[p.Carrier] = p with { Conceived = conceived };
+        if (debug.Action == DebugAction.Birth) return "The birth comes within a moment.";
+
+        int left = Stages.DaysLeft(conceived, now, settings.PregnancyDays);
+        return $"Pregnancy moved on {debug.Days:0.#} days: {left} days left.";
+    }
+
+    /// <summary>
+    /// The conception time (game hours) after a debug move: <paramref name="days"/> earlier, or for a birth so the pregnancy is due at
+    /// <paramref name="now"/>.
+    /// </summary>
+    public static double Moved(double conceived, DebugAction action, double days, double now, int pregnancyDays) =>
+        action == DebugAction.Birth ? now - Math.Max(1, pregnancyDays) * 24.0 : conceived - days * 24.0;
+
+    /// <summary>
+    /// The pregnancy <paramref name="who"/> carries, else their partner's.
+    /// </summary>
+    Expecting? PregnancyOf(LastingId who)
+    {
+        if (Book.Pregnancies.GetValueOrDefault(who) is { } own) return own;
+
+        return Book.CoupleOf(who) is { } couple ? Book.Pregnancies.GetValueOrDefault(couple.A == who ? couple.B : couple.A) : null;
+    }
+
+    /// <summary>
+    /// Moves a growing child on by <paramref name="days"/>.
+    /// </summary>
+    string DebugGrow(LastingId who, string name, double days)
+    {
+        if (Book.Lineages.GetValueOrDefault(who) is not { Grown: false } line) return $"{name} is not a growing child.";
+
+        line.Born -= days * 24.0;
+        return $"{name} grew {days:0.#} days.";
+    }
+
+    /// <summary>
+    /// Ends the wait after a birth for <paramref name="who"/> and their partner.
+    /// </summary>
+    string DebugEndWait(LastingId who, string name)
+    {
+        Book.RestUntil.Remove(who);
+        if (Book.CoupleOf(who) is { } couple)
+        {
+            Book.RestUntil.Remove(couple.A);
+            Book.RestUntil.Remove(couple.B);
+        }
+
+        return $"{name}'s couple can try for a child again.";
+    }
+
+    #endregion
+
+    #region Commands
 
     /// <summary>
     /// Pairs two living player characters, telling the player when the rules refuse.

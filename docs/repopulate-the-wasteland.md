@@ -150,6 +150,19 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, rest after giving
 birth, bond days to court, daily bond chance, together distance, bond talk, talking distance, hours between small talk, chats a day before pairing (`Families/FamilySettings.cs`).
 
+## Debug rows
+
+F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected characters and posts what happened.
+
+| Row | Does |
+| --- | --- |
+| Families: couples and pregnancies | lists couples, pregnancies and growing children |
+| Families: make pregnant | starts a pregnancy for the selected character's couple now: no bed, chance, trying or wait after a birth; who carries follows the usual rules (roles, race, kin, children) |
+| Families: advance pregnancy (days) | moves the pregnancy of the selected character or their partner on by the field's days (empty: 1); due ones give birth at the next check |
+| Families: give birth now | makes that pregnancy due: the birth comes at the next check |
+| Families: grow child (days) | moves a selected growing child on by the field's days (empty: 1) |
+| Families: end wait after birth | the selected character's couple can conceive again |
+
 ## Saving
 
 Couples, pregnancies, children, waits and overrides save with the game in the mod's own save data (`FamilyBook`, version 1); bonds, what
