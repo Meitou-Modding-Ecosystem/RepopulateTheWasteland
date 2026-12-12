@@ -85,27 +85,100 @@ public sealed class BoardTests
     }
 
     /// <summary>
-    /// The Bonds tab offers Pair only to a courting pair, and none to a couple.
+    /// The pair panel names both, their personalities and races and how they take to each other, the bond days and what courting needs.
     /// </summary>
     [Fact]
-    public void PairOnlyWhenCourting()
+    public void PairPanelDescribesThePair()
+    {
+        var ana = new BondPerson(new CharacterId(1, 0), "Ana", Temper.Honorable, Kin.Greenlander, "Greenlander");
+        var bo = new BondPerson(new CharacterId(2, 0), "Bo", Temper.Brave, Kin.Scorchlander, "Scorchlander");
+        var row = new BondRow(ana.Id, bo.Id, "Ana", "Bo", BondLevel.Close, 7, 10, BondSource.Fight, false);
+
+        var lines = BoardWindow.PairLines(ana, bo, row, 10, null, "Cy");
+
+        Assert.Equal("Ana and Bo", lines[0]);
+        Assert.Contains("Ana: Honorable, Greenlander", lines);
+        Assert.Contains("Personalities: They get on well", lines);
+        Assert.Contains("Ana likes Scorchlanders", lines);
+        Assert.Contains("Bonding for 7 days", lines);
+        Assert.Contains("Courting in 3 more bond days", lines);
+        Assert.Contains("Bo is already with Cy", lines);
+    }
+
+    /// <summary>
+    /// A pair with no bond yet reads as strangers; the same person on both sides asks for two people.
+    /// </summary>
+    [Fact]
+    public void PairPanelWithoutABond()
+    {
+        var ana = new BondPerson(new CharacterId(1, 0), "Ana", Temper.Smart, Kin.Shek, "Shek");
+        var bo = new BondPerson(new CharacterId(2, 0), "Bo", Temper.Dumb, Kin.Other, "Hound");
+
+        var lines = BoardWindow.PairLines(ana, bo, null, 10, null, null);
+
+        Assert.Contains("Personalities: They clash", lines);
+        Assert.Contains("Races: nothing special either way", lines);
+        Assert.Contains("Bond: Strangers", lines);
+        Assert.Contains("Bonding for 0 days", lines);
+        Assert.Equal("Pick two different people.", BoardWindow.PairLines(ana, ana, null, 10, null, null)[^1]);
+    }
+
+    /// <summary>
+    /// A side's people show their level with the person picked across, and only their name with nobody picked.
+    /// </summary>
+    [Fact]
+    public void PeopleShowTheirLevelWithThePickAcross()
+    {
+        var ana = new BondPerson(new CharacterId(1, 0), "Ana", Temper.Smart, Kin.Shek, "Shek");
+        var bo = new CharacterId(2, 0);
+        var view = new BondView([new BondRow(ana.Id, bo, "Ana", "Bo", BondLevel.Courting, 10, 10, BondSource.Bath, false)]);
+
+        Assert.Equal("Ana", BoardWindow.PersonText(view, ana, CharacterId.None));
+        Assert.Equal("Ana: Courting", BoardWindow.PersonText(view, ana, bo));
+        Assert.Equal("Ana: Strangers", BoardWindow.PersonText(view, ana, new CharacterId(3, 0)));
+        Assert.True(view.Find(bo, ana.Id)!.CanPair);
+    }
+
+    /// <summary>
+    /// The squads keep their order and only the members who can bond; a squad with nobody is left out, an unnamed one is numbered.
+    /// </summary>
+    [Fact]
+    public void SquadsKeepOnlyBondingMembers()
     {
         var a = new CharacterId(1, 0);
         var b = new CharacterId(2, 0);
-        var view = new BondView(
+        var dog = new CharacterId(3, 0);
+        var members = new List<BondMember>
+        {
+            new(a, new LastingId(1), "Ana", default, true, false, false, false, false, false, CharacterId.None, Temper.Smart, Kin.Shek, "Shek"),
+            new(b, new LastingId(2), "Bo", default, true, false, false, false, false, false, CharacterId.None, Temper.Brave, Kin.Hive, "Hive"),
+        };
+
+        var squads = BondView.SquadsOf(
         [
-            new BondRow(a, b, "Ana", "Bo", BondLevel.Courting, 10, 10, BondSource.Fight, false),
-            new BondRow(a, b, "Ana", "Cy", BondLevel.Close, 7, 10, BondSource.Bath, false),
-            new BondRow(a, b, "Ana", "Di", BondLevel.Partners, 3, 10, BondSource.None, true),
-        ]);
+            (5, "", (IReadOnlyList<CharacterId>)[dog]),
+            (7, "", [b, a]),
+            (9, "Scouts", [a]),
+        ], members);
 
-        var rows = BoardWindow.BondRows(view);
-
-        Assert.True(rows[0].Cells[^1] is { Argument: not null, Enabled: true });
-        Assert.True(rows[1].Cells[^1] is { Argument: not null, Enabled: false });
-        Assert.Null(rows[2].Cells[^1].Argument);
-        Assert.Equal("7 of 10 days", rows[1].Cells[2].Text);
+        Assert.Equal([7, 9], squads.Select(q => q.Id));
+        Assert.Equal("Squad 1", squads[0].Name);
+        Assert.Equal(["Bo", "Ana"], squads[0].People.Select(p => p.Name));
+        Assert.Equal("Scouts", squads[1].Name);
     }
+
+    /// <summary>
+    /// The personality matrix: liked pairs, clashing pairs, the rest, and two of a kind.
+    /// </summary>
+    [Theory]
+    [InlineData(Temper.Brave, Temper.Honorable, "They get on well")]
+    [InlineData(Temper.Fearful, Temper.Smart, "They get on well")]
+    [InlineData(Temper.Dumb, Temper.Traitorous, "They get on well")]
+    [InlineData(Temper.Traitorous, Temper.Honorable, "They clash")]
+    [InlineData(Temper.Fearful, Temper.Brave, "They clash")]
+    [InlineData(Temper.Smart, Temper.Brave, "Nothing special either way")]
+    [InlineData(Temper.Dumb, Temper.Dumb, "Two of a kind")]
+    public void TemperFeelFollowsTheMatrix(Temper a, Temper b, string feel) => Assert.Equal(feel, BondCast.TemperFeel(a, b));
 
     /// <summary>
     /// The role buttons cycle the race's default, yes and no.

@@ -65,4 +65,44 @@ public static class BondCast
         var (likesB, distrustsB) = Matrix[(int)b];
         return likesA == b || distrustsA == b || likesB == a || distrustsB == a;
     }
+
+    /// <summary>
+    /// How two personalities take to each other (the agreed matrix): Honorable and Brave, Smart and Fearful, Traitorous and Dumb get on well;
+    /// Honorable and Traitorous, Smart and Dumb, Brave and Fearful clash.
+    /// </summary>
+    public static string TemperFeel(Temper a, Temper b)
+    {
+        if (a == b) return "Two of a kind";
+
+        var pair = a < b ? (a, b) : (b, a);
+        return pair switch
+        {
+            (Temper.Honorable, Temper.Brave) or (Temper.Smart, Temper.Fearful) or (Temper.Traitorous, Temper.Dumb) => "They get on well",
+            (Temper.Honorable, Temper.Traitorous) or (Temper.Smart, Temper.Dumb) or (Temper.Brave, Temper.Fearful) => "They clash",
+            _ => "Nothing special either way",
+        };
+    }
+
+    /// <summary>
+    /// What <paramref name="name"/>, of race <paramref name="own"/>, thinks of the other's race <paramref name="other"/>: "likes", "distrusts" or null
+    /// for nothing special (and for any race outside the five).
+    /// </summary>
+    public static string? KinFeel(Kin own, Kin other)
+    {
+        if (own == Kin.Other || other == Kin.Other) return null;
+
+        var (likes, distrusts) = Matrix[(int)own];
+        return likes == other ? "likes" : distrusts == other ? "distrusts" : null;
+    }
+
+    /// <summary>
+    /// A race as a plural, for "likes Scorchlanders".
+    /// </summary>
+    public static string Plural(Kin kin) => kin switch
+    {
+        Kin.Greenlander => "Greenlanders",
+        Kin.Scorchlander => "Scorchlanders",
+        Kin.Skeleton => "Skeletons",
+        _ => kin.ToString(),
+    };
 }

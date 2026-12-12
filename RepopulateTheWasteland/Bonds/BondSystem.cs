@@ -1,6 +1,7 @@
 using System.Numerics;
 using Meitou.Modding;
 using Meitou.Simulation;
+using Meitou.Simulation.Factions;
 using Meitou.Simulation.Combat;
 using Meitou.Simulation.Population;
 using RepopulateTheWasteland.Families;
@@ -60,7 +61,12 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         _damage.Clear();
         if (settings.BondTalk && speech is { } talk)
             _talk.Check(world, talk, Book, families.Book, members, settings, now);
-        View = BondView.Of(Book, families.Book, members, settings.CourtingDays);
+        var squads = SquadManagement.PlayerSquads(world).Select(q => (q.Id, q.Name, (IReadOnlyList<CharacterId>)[.. q.Members]));
+        View = BondView.Of(Book, families.Book, members, settings.CourtingDays) with
+        {
+            Squads = BondView.SquadsOf(squads, members),
+            CourtingDays = settings.CourtingDays,
+        };
     }
 
     /// <summary>

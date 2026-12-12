@@ -9,7 +9,7 @@ namespace RepopulateTheWasteland.Ui;
 
 /// <summary>
 /// The Family Planning Board's window (docs/repopulate-the-wasteland.md "Board menu"): tabs People (each character's sire and birth roles),
-/// Bonds (who has grown close; Pair once Courting), Couples (trying, bed animation, unpair) and Family (pregnancies and growing children, naming
+/// Bonds (a squad's people on each side, the picked pair's personalities, races and bond between them; Pair once Courting), Couples (trying, bed animation, unpair) and Family (pregnancies and growing children, naming
 /// a child). It reads only the systems' published views and changes the world only through commands.
 /// </summary>
 public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> bonds, ModContext context)
@@ -134,7 +134,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         panel.Children.Add(Label("Family planning", Margin, 12, 400, 30, _title));
         panel.Children.Add(Button("×", "close", Width - Margin - 32, 12, 32));
         Tabs(panel);
-        Page(panel, rows, pages);
+        if (_tab == Tab.Bonds) BondsTab(panel, bonds()?.View ?? BondView.Empty, family.View);
+        else Page(panel, rows, pages);
 
         var root = new UiNode("rtw-board") { Pickable = false };
         root.Children.Add(panel);
@@ -188,11 +189,201 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
 
     static string Empty(Tab tab) => tab switch
     {
-        Tab.Bonds => "Nobody has grown close yet. Fighting side by side, first aid, training together and bathing together bring people closer.",
+        Tab.Bonds => "Nobody here can bond yet.",
         Tab.Couples => "No couples yet. A pair who are courting can be paired on the Bonds tab.",
         Tab.Family => "No pregnancies or growing children.",
         _ => "Nobody here.",
     };
+
+    #endregion
+
+    #region Bonds tab
+
+    /// <summary>
+    /// The width of a side's squad list and of the pair panel between them, pixels.
+    /// </summary>
+    const float SideWidth = 270, CentreLeft = Margin + SideWidth + 16, CentreWidth = Width - 2 * (Margin + SideWidth + 16);
+
+    /// <summary>
+    /// Each side's chosen squad id (-1: the first squad), the person picked on it, and the side whose squad list is open (-1: none).
+    /// </summary>
+    readonly int[] _squad = [-1, -1];
+
+    /// <summary>
+    /// The person picked on each side (none until clicked).
+    /// </summary>
+    readonly CharacterId[] _pick = [CharacterId.None, CharacterId.None];
+
+    /// <summary>
+    /// The side whose squad list is open, -1 for none.
+    /// </summary>
+    int _open = -1;
+
+    /// <summary>
+    /// The Bonds tab: a squad and its people on the left and on the right, and the picked pair between them.
+    /// </summary>
+    void BondsTab(UiNode panel, BondView view, FamilyView families)
+    {
+        if (view.Squads.Count == 0)
+        {
+            panel.Children.Add(Label(Empty(Tab.Bonds), Margin, ListTop, Width - Margin * 2, RowHeight, _dim));
+            return;
+        }
+
+        for (int side = 0; side < 2; side++) Side(panel, view, side);
+        Centre(panel, view, families);
+    }
+
+    /// <summary>
+    /// One side: its squad's button and either the squad list (open) or the squad's people, each with their level with the other side's pick.
+    /// </summary>
+    void Side(UiNode panel, BondView view, int side)
+    {
+        float x = side == 0 ? Margin : Width - Margin - SideWidth;
+        var squad = SquadOf(view, _squad[side]);
+        panel.Children.Add(Button($"Squad: {squad.Name}", $"open|{side}", x, ListTop, SideWidth, tooltip: "Click to choose a squad.",
+            style: _open == side ? _active : null));
+
+        var list = new UiNode($"rtw-board-side{side}", UiNodeKind.ScrollView)
+        {
+            Placement = new UiPlacement(SideWidth, Height - ListTop - 40 - Margin, Left: x, Top: ListTop + 40),
+            ScrollStep = RowHeight,
+        };
+        if (_open == side) SquadButtons(list, view, side);
+        else PeopleButtons(list, view, squad, side);
+        panel.Children.Add(list);
+    }
+
+    /// <summary>
+    /// The open squad list: a button per squad.
+    /// </summary>
+    void SquadButtons(UiNode list, BondView view, int side)
+    {
+        for (int i = 0; i < view.Squads.Count; i++)
+        {
+            var squad = view.Squads[i];
+            list.Children.Add(Button($"{squad.Name} ({squad.People.Count})", $"squad|{side}|{squad.Id}", 0, i * RowHeight, SideWidth - 18));
+        }
+    }
+
+    /// <summary>
+    /// The squad's people, the picked one highlighted.
+    /// </summary>
+    void PeopleButtons(UiNode list, BondView view, BondSquad squad, int side)
+    {
+        var other = _pick[1 - side];
+        for (int i = 0; i < squad.People.Count; i++)
+        {
+            var person = squad.People[i];
+            string text = PersonText(view, person, other);
+            list.Children.Add(Button(text, $"pick|{side}|{Arg(person.Id)}", 0, i * RowHeight, SideWidth - 18,
+                style: person.Id == _pick[side] ? _active : null));
+        }
+    }
+
+    /// <summary>
+    /// The pair panel: who they are, how they take to each other and their bond, with Pair; or what to pick.
+    /// </summary>
+    void Centre(UiNode panel, BondView view, FamilyView families)
+    {
+        var a = Find(view, _pick[0]);
+        var b = Find(view, _pick[1]);
+        var lines = a is null || b is null
+            ? ["Pick a pair", "Choose someone on the left", "and someone on the right", "to see how they get along."]
+            : PairLines(a, b, view.Find(a.Id, b.Id), view.CourtingDays, families.Of(a.Id)?.Partner?.Name, families.Of(b.Id)?.Partner?.Name);
+
+        float y = ListTop;
+        foreach (string line in lines)
+        {
+            panel.Children.Add(Label(line, CentreLeft, y, CentreWidth, 26, y == ListTop ? _title : _text));
+            y += 28;
+        }
+
+        if (a is null || b is null || a.Id == b.Id || view.Find(a.Id, b.Id) is { Couple: true }) return;
+
+        bool can = view.Find(a.Id, b.Id)?.CanPair == true;
+        panel.Children.Add(Button("Pair as a couple", $"pair|{Arg(a.Id)}|{Arg(b.Id)}", CentreLeft, Height - Margin - 34, CentreWidth, can,
+            can ? "Make them a couple." : "They can be paired once they are courting."));
+    }
+
+    /// <summary>
+    /// A person's button text: their name, and their level with <paramref name="other"/> when someone is picked across.
+    /// </summary>
+    public static string PersonText(BondView view, BondPerson person, CharacterId other)
+    {
+        if (other.IsNone || other == person.Id) return person.Name;
+
+        var row = view.Find(person.Id, other);
+        return $"{person.Name}: {BondRules.Name(row?.Level ?? BondLevel.Strangers)}";
+    }
+
+    /// <summary>
+    /// The pair panel's lines: the pair, each one's personality and race, how their personalities and races take to each other, their bond and
+    /// bond days, what last raised it, and any partner either already has.
+    /// </summary>
+    public static List<string> PairLines(BondPerson a, BondPerson b, BondRow? row, int courting, string? partnerA, string? partnerB)
+    {
+        if (a.Id == b.Id) return [a.Name, "Pick two different people."];
+
+        var lines = new List<string>
+        {
+            $"{a.Name} and {b.Name}",
+            $"{a.Name}: {a.Temper}, {Race(a)}",
+            $"{b.Name}: {b.Temper}, {Race(b)}",
+            $"Personalities: {BondCast.TemperFeel(a.Temper, b.Temper)}",
+        };
+        lines.AddRange(RaceLines(a, b));
+
+        int days = row?.Days ?? 0;
+        var level = row?.Level ?? BondLevel.Strangers;
+        lines.Add(row is { Couple: true } ? "Bond: a couple" : $"Bond: {BondRules.Name(level)}");
+        lines.Add(days == 1 ? "Bonding for 1 day" : $"Bonding for {days} days");
+        if (row is not { Couple: true }) lines.Add(days >= courting ? "Courting: ready to pair" : $"Courting in {courting - days} more bond days");
+        if (row is { } r && Source(r.Source) is { Length: > 0 } source) lines.Add(source);
+        if (row is not { Couple: true })
+        {
+            if (partnerA is not null) lines.Add($"{a.Name} is already with {partnerA}");
+            if (partnerB is not null) lines.Add($"{b.Name} is already with {partnerB}");
+        }
+
+        return lines;
+    }
+
+    /// <summary>
+    /// What each thinks of the other's race, or that their races are nothing special to each other.
+    /// </summary>
+    static List<string> RaceLines(BondPerson a, BondPerson b)
+    {
+        var lines = new List<string>();
+        if (BondCast.KinFeel(a.Kin, b.Kin) is { } feelA) lines.Add($"{a.Name} {feelA} {BondCast.Plural(b.Kin)}");
+        if (BondCast.KinFeel(b.Kin, a.Kin) is { } feelB) lines.Add($"{b.Name} {feelB} {BondCast.Plural(a.Kin)}");
+        if (lines.Count == 0) lines.Add(a.Kin == b.Kin && a.Kin != Kin.Other ? "Races: the same people" : "Races: nothing special either way");
+
+        return lines;
+    }
+
+    static string Race(BondPerson person) => person.Race.Length > 0 ? person.Race : person.Kin.ToString();
+
+    /// <summary>
+    /// The squad with <paramref name="id"/>, or the first.
+    /// </summary>
+    static BondSquad SquadOf(BondView view, int id) => view.Squads.FirstOrDefault(q => q.Id == id) ?? view.Squads[0];
+
+    /// <summary>
+    /// The person with <paramref name="id"/> in any squad, null for none.
+    /// </summary>
+    static BondPerson? Find(BondView view, CharacterId id) =>
+        id.IsNone ? null : view.Squads.SelectMany(q => q.People).FirstOrDefault(p => p.Id == id);
+
+    /// <summary>
+    /// Shows squad <paramref name="id"/> on <paramref name="side"/>, closing its list and clearing that side's pick.
+    /// </summary>
+    void Choose(int side, int id)
+    {
+        _squad[side] = id;
+        _pick[side] = CharacterId.None;
+        _open = -1;
+    }
 
     #endregion
 
@@ -214,7 +405,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     List<Row> Rows(FamilySystem family, BondView view) => _tab switch
     {
         Tab.People => People(family.View),
-        Tab.Bonds => BondRows(view),
+        Tab.Bonds => [],
         Tab.Couples => Couples(family),
         _ => FamilyRows(family.View),
     };
@@ -237,22 +428,6 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                     Tooltip: "Click to cycle the race's default, yes and no."),
                 new Cell(p.Value.Partner is { } partner ? $"Partner: {partner.Name}" : "", 180),
             ])),
-    ];
-
-    /// <summary>
-    /// The pairs with a bond, strongest first, with Pair once they are courting.
-    /// </summary>
-    public static List<Row> BondRows(BondView view) =>
-    [
-        .. view.Rows.Select(r => new Row(
-        [
-            new Cell($"{r.NameA} and {r.NameB}", 300),
-            new Cell(BondRules.Name(r.Level), 120),
-            new Cell(r.Couple ? "" : $"{Math.Min(r.Days, r.CourtingDays)} of {r.CourtingDays} days", 130),
-            new Cell(Source(r.Source), 190),
-            r.Couple ? new Cell("", 120) : new Cell("Pair", 120, $"pair|{Arg(r.A)}|{Arg(r.B)}", r.CanPair,
-                r.CanPair ? "Make them a couple." : "They can be paired once they are courting."),
-        ])),
     ];
 
     /// <summary>
@@ -356,6 +531,15 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 break;
             case "page":
                 _page += int.Parse(parts[1]);
+                break;
+            case "open":
+                _open = _open == int.Parse(parts[1]) ? -1 : int.Parse(parts[1]);
+                break;
+            case "squad":
+                Choose(int.Parse(parts[1]), int.Parse(parts[2]));
+                break;
+            case "pick":
+                _pick[int.Parse(parts[1])] = Character(parts[2]);
                 break;
             default:
                 Act(parts);

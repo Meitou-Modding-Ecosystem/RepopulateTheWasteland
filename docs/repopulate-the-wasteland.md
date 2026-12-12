@@ -26,7 +26,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   | Tab | Shows | Actions |
   | --- | --- | --- |
   | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
-  | Bonds | pairs with a bond day, strongest first: level, days of Courting's, what last raised it | **Pair**, once courting |
+  | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner | **Pair as a couple**, once courting |
   | Couples | each couple: trying, bed animation | switch trying, cycle the animation, **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
 

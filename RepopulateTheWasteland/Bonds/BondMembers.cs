@@ -25,7 +25,8 @@ public readonly record struct BondMember(
     bool Bathing,
     CharacterId Treating,
     Temper Temper,
-    Kin Kin);
+    Kin Kin,
+    string Race = "");
 
 /// <summary>
 /// Gathers the characters who can bond each check (docs/repopulate-the-wasteland.md "Bonds"): the player's living people, not animals and not
@@ -75,6 +76,6 @@ public static class BondMembers
         var race = raceId is null ? null : data.Db.Find(raceId);
 
         return new BondMember(id, lasting, cold.Name, hot.Position, conscious, asleep, cold.InCombat, data.TownAt(hot.Position) >= 0,
-            row == TaskType.UseTrainingDummy, row == BathGoal, treating, BondCast.TemperOf(tag, lasting.Value), BondCast.KinOf(race));
+            row == TaskType.UseTrainingDummy, row == BathGoal, treating, BondCast.TemperOf(tag, lasting.Value), BondCast.KinOf(race), race?.Name ?? "");
     }
 }
