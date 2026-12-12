@@ -57,7 +57,7 @@ public sealed class BoardTests
     }
 
     /// <summary>
-    /// Each board's id is the record the structure import makes from its block in <c>Structures/ids.json</c>, and its model and settings ship.
+    /// Each board's id is the record the structure import makes from its block in <c>Structures/ids.json</c>, and its model ships, and its settings put it in the one build menu group.
     /// </summary>
     [Theory]
     [InlineData("wasteland-board", Ids.WastelandBoard)]
@@ -71,7 +71,7 @@ public sealed class BoardTests
 
         Assert.Equal($"{900000 + 100 * block}-{Ids.FileName}", id);
         Assert.True(File.Exists(Path.Combine(dir, name + ".glb")));
-        Assert.True(File.Exists(Path.Combine(dir, name + ".json")));
+        Assert.Contains("\"group\": \"Family Planning Board\"", File.ReadAllText(Path.Combine(dir, name + ".json")));
     }
 
     /// <summary>

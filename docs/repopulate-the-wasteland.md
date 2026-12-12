@@ -20,6 +20,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   Family Planning Board (Wasteland), (Independent) and (Spring), 2 building materials each, inside or outside (`Records/BoardRecords.cs`).
   Looks: `Structures/wasteland-board.glb` (block 1), `Structures/independent-board.glb` (block 2) and `Structures/spring-board.glb`
   (block 3, an easel 2.56 m wide), textures shrunk to 1024, all 1.9 m tall.
+  The three share the build menu group Family Planning Board: one entry whose left and right arrows cycle the looks.
 - Its panel button **Family planning** opens the board's window (Esc closes), with four tabs (`Ui/BoardWindow.cs`):
 
   | Tab | Shows | Actions |
