@@ -47,6 +47,16 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// </summary>
     readonly Dictionary<CharacterId, float> _damage = [];
 
+    /// <summary>
+    /// Whether each character was in a town at the last check, to see arrivals. Not saved.
+    /// </summary>
+    readonly Dictionary<CharacterId, bool> _inTown = [];
+
+    /// <summary>
+    /// The salt of the roll that picks whom a group trigger's owner bonds with.
+    /// </summary>
+    const ulong PickSalt = 0x5254_5750_4943_4B00;
+
     #region Serial step
 
     public void Inputs(World world, IReadOnlyList<SimCommand> commands)
@@ -168,41 +178,79 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     #region Bond sources
 
     /// <summary>
-    /// Gives each pair within the together distance a bond day for what they share now: a fight (<see cref="BondRules.FightCounts"/>), first aid
-    /// either way, training at dummies within <see cref="BondRules.TrainingReach"/>, or a bath.
+    /// Bonding this check (docs/repopulate-the-wasteland.md "Bonds"): bathing or a meal together gives a pair its bond day outright; every other
+    /// trigger is paced by <see cref="BondPace"/> (ready characters, once a day, first trigger wins).
     /// </summary>
     void Sources(World world, FamilySettings settings, List<BondMember> members, double now)
     {
-        float reach = settings.TogetherMetres * 10f;
-        float seconds = FamilySystem.CheckTicks * world.TickSeconds;
         long today = BondRules.Day(now);
+        var triggers = Triggers(world, settings, members, today, now);
+        var bondedToday = Book.BondedDay.Where(p => p.Value == today).Select(p => p.Key).ToHashSet();
+        var byLasting = members.ToDictionary(m => m.Lasting);
+
+        var bonded = BondPace.Resolve(triggers, who => BondPace.Ready(world.Seed, who, today, purpose, settings.BondChance), bondedToday,
+            (a, b) => Book.Find(a, b) is { } bond ? bond.CreditDay >= today ? -1 : bond.Days : 0,
+            who => Rng.Float(Rng.Hash(world.Seed, who.Value ^ (ulong)world.Tick, purpose, PickSalt)));
+        foreach (var (a, b, source) in bonded)
+        {
+            Book.BondedDay[a] = Book.BondedDay[b] = today;
+            Credit(world, settings, byLasting[a], byLasting[b], today, source);
+        }
+
+        foreach (var m in members) _inTown[m.Id] = m.InTown;
+    }
+
+    /// <summary>
+    /// The paced triggers now, crediting bathing and meals together on the way: per pair within the together distance a counted fight in progress,
+    /// first aid, training at dummies within <see cref="BondRules.TrainingReach"/>, resting or sleeping within talking distance, and arriving in
+    /// a town where the other is.
+    /// </summary>
+    List<BondTrigger> Triggers(World world, FamilySettings settings, List<BondMember> members, long today, double now)
+    {
+        float reach = settings.TogetherMetres * 10f;
+        float near = settings.TalkMetres * 10f;
+        float seconds = FamilySystem.CheckTicks * world.TickSeconds;
+        var paired = new List<BondTrigger>();
+        var groups = new SortedDictionary<(ulong, BondSource), (LastingId Owner, List<LastingId> With)>();
+        void Group(BondMember owner, BondSource source, BondMember other)
+        {
+            var key = (owner.Lasting.Value, source);
+            if (!groups.TryGetValue(key, out var group)) groups[key] = group = (owner.Lasting, []);
+            group.With.Add(other.Lasting);
+        }
+
         for (int i = 0; i < members.Count; i++)
         {
             for (int j = i + 1; j < members.Count; j++)
             {
                 var (a, b) = (members[i], members[j]);
                 float apart = Vector3.Distance(a.At, b.At);
-                var source = apart <= reach ? Shared(a, b, apart, seconds, now) : NoFight(a, b);
-                if (source != BondSource.None) Credit(world, settings, a, b, today, source);
+                if (apart > reach)
+                {
+                    NoFight(a, b);
+                    continue;
+                }
+
+                if (Fight(a, b, seconds, now)) Both(a, b, BondSource.Fight, Group);
+                if (a.Treating == b.Id || b.Treating == a.Id)
+                {
+                    paired.Add(new BondTrigger(a.Lasting, BondSource.FirstAid, [b.Lasting], true));
+                    paired.Add(new BondTrigger(b.Lasting, BondSource.FirstAid, [a.Lasting], true));
+                }
+
+                if (a.Training && b.Training && apart <= BondRules.TrainingReach) Both(a, b, BondSource.Training, Group);
+                if (a.Resting && b.Resting && apart <= near) Both(a, b, BondSource.Rest, Group);
+                if (Entered(a) && b.InTown) Group(a, BondSource.Town, b);
+                if (Entered(b) && a.InTown) Group(b, BondSource.Town, a);
+                if (a.Bathing && b.Bathing) Credit(world, settings, a, b, today, BondSource.Bath);
+                if (a.Dining && b.Dining && apart <= near) Credit(world, settings, a, b, today, BondSource.Meal);
             }
         }
+
+        return [.. paired, .. groups.Select(g => new BondTrigger(g.Value.Owner, g.Key.Item2, g.Value.With, false))];
     }
-
     /// <summary>
-    /// What the pair shares now, within the together distance.
-    /// </summary>
-    BondSource Shared(BondMember a, BondMember b, float apart, float seconds, double now)
-    {
-        if (Fight(a, b, seconds, now)) return BondSource.Fight;
-        if (a.Treating == b.Id || b.Treating == a.Id) return BondSource.FirstAid;
-        if (a.Training && b.Training && apart <= BondRules.TrainingReach) return BondSource.Training;
-        if (a.Bathing && b.Bathing) return BondSource.Bath;
-
-        return BondSource.None;
-    }
-
-    /// <summary>
-    /// Runs the pair's shared fight while both fight: true on the check it first counts. It ends once neither fights, telling the talk when it
+    /// Runs the pair's shared fight while both fight: true on every check from the one it counts until it ends. It ends once neither fights, telling the talk when it
     /// counted.
     /// </summary>
     bool Fight(BondMember a, BondMember b, float seconds, double now)
@@ -213,10 +261,8 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
             var fight = _fights.GetValueOrDefault(key) ?? (_fights[key] = new SharedFight());
             fight.Seconds += seconds;
             fight.Damage += _damage.GetValueOrDefault(a.Id) + _damage.GetValueOrDefault(b.Id);
-            if (fight.Counted || !BondRules.FightCounts(fight.Seconds, fight.Damage)) return false;
-
-            fight.Counted = true;
-            return true;
+            if (!fight.Counted && BondRules.FightCounts(fight.Seconds, fight.Damage)) fight.Counted = true;
+            return fight.Counted;
         }
 
         if (!a.Fighting && !b.Fighting && _fights.Remove(key, out var ended) && ended.Counted) _talk.FightEnded(key, now);
@@ -224,12 +270,25 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     }
 
     /// <summary>
+    /// Adds the group trigger to both of the pair, each owning one with the other.
+    /// </summary>
+    static void Both(BondMember a, BondMember b, BondSource source, Action<BondMember, BondSource, BondMember> group)
+    {
+        group(a, source, b);
+        group(b, source, a);
+    }
+
+    /// <summary>
+    /// Whether <paramref name="m"/> arrived in a town since the last check (not on the first check it is seen).
+    /// </summary>
+    bool Entered(BondMember m) => m.InTown && _inTown.TryGetValue(m.Id, out bool was) && !was;
+
+    /// <summary>
     /// Ends the fight of a pair now too far apart once neither fights.
     /// </summary>
-    BondSource NoFight(BondMember a, BondMember b)
+    void NoFight(BondMember a, BondMember b)
     {
         if (!a.Fighting && !b.Fighting) _fights.Remove(BondBook.Key(a.Lasting, b.Lasting));
-        return BondSource.None;
     }
 
     /// <summary>
@@ -276,6 +335,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     {
         _fights.Clear();
         _damage.Clear();
+        _inTown.Clear();
         _talk.Reset();
     }
 

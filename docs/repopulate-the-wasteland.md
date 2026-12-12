@@ -37,9 +37,17 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Bonds
 
-- A pair gains one bond day for each game day they share any of: a fight both are in that lasts 10 game seconds or in which they deal and take
-  200 damage; first aid, either way; training at dummies within 20 m of each other; a soak in the Bathhouse mod's tubs (its goal 4401, read by
-  number). Fights and baths count within the together distance (setting, 300 m). Bonds never fade (`Bonds/BondSystem.cs`, `BondRules`).
+- A pair gains at most one bond day a game day. Bonds never fade (`Bonds/BondSystem.cs`, `BondPace`, `BondRules`).
+- Paced triggers: each character is ready to bond on a game day with the setting's chance (2 in 3, rolled per character and day), and a ready
+  character bonds once that day, on the first trigger, using up the day for both of the pair. Within the together distance (setting, 300 m):
+  - paired: first aid, either way, bonds those two;
+  - group: a shared fight (both in it 10 game seconds, or 200 damage dealt and taken, then while it lasts), training at dummies within 20 m,
+    resting or sleeping within talking distance, arriving in a town where the other is. The owner picks one of the others at random, only
+    among those it already has 3 or more bond days with when there are any.
+
+  Paired triggers go before group ones in a check. Nobody bonds twice a day.
+- Not paced, once a day per pair: a soak together in the Bathhouse mod's tubs (its goal 4401) and a meal together within talking distance at
+  Tin-Fist's House of Pancakes (its goal 5305), both read by number.
 - Levels: Strangers, Friendly at a third of Courting's days, Close at two thirds, Courting at the setting (10 days), Partners while a couple. A
   notice tells the player of Friendly, Close and Courting.
 - Only player characters bond; not animals or growing children. Skeletons and Hive bond like anyone.
@@ -140,10 +148,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Settings
 
 Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, rest after giving
-birth, bond days to court, together distance, bond talk, talking distance, hours between small talk, chats a day before pairing (`Families/FamilySettings.cs`).
+birth, bond days to court, daily bond chance, together distance, bond talk, talking distance, hours between small talk, chats a day before pairing (`Families/FamilySettings.cs`).
 
 ## Saving
 
 Couples, pregnancies, children, waits and overrides save with the game in the mod's own save data (`FamilyBook`, version 1); bonds, what
-each pair has said and each character's arcs in the bond system's (`BondBook`, version 1). Fights under way and the talk's timers are not
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 2; version 1 reads). Fights under way and the talk's timers are not
 saved. The status effects save with the character and are put right on load.

@@ -82,6 +82,14 @@ public sealed class FamilySettings
     public int CourtingDays { get; set; } = 10;
 
     /// <summary>
+    /// The chance, percent, that a character is ready to bond on a game day (decided: 2 in 3); a ready character bonds once that day, on the first
+    /// thing shared (<see cref="Bonds.BondPace"/>). Bathing or a meal together is not paced.
+    /// </summary>
+    [Setting("Daily bond chance (%)", Hint = "Each day a character bonds with this chance, once, on the first thing they share with someone. Bathing or a meal together always counts.",
+        Min = 0, Max = 100, Step = 1)]
+    public int BondChance { get; set; } = 67;
+
+    /// <summary>
     /// Metres within which two characters share a fight or a bath (decided: 300).
     /// </summary>
     [Setting("Together distance (m)", Hint = "How near two characters must be for a fight or a bath to count for their bond.", Min = 10, Max = 1000,

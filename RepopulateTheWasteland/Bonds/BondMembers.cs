@@ -26,7 +26,9 @@ public readonly record struct BondMember(
     CharacterId Treating,
     Temper Temper,
     Kin Kin,
-    string Race = "");
+    string Race = "",
+    bool Resting = false,
+    bool Dining = false);
 
 /// <summary>
 /// Gathers the characters who can bond each check (docs/repopulate-the-wasteland.md "Bonds"): the player's living people, not animals and not
@@ -39,6 +41,12 @@ public static class BondMembers
     /// depend on Bathhouse.
     /// </summary>
     public const TaskType BathGoal = (TaskType)4401;
+
+    /// <summary>
+    /// The goals of a meal another mod serves (Tin-Fist's House of Pancakes), read by number so this mod depends on none: a character running one
+    /// is eating there. 5305: a player character seated at a restaurant table eating (its guests' goal 5303 is NPCs only and not counted).
+    /// </summary>
+    public static readonly TaskType[] MealGoals = [(TaskType)5305];
 
     /// <summary>
     /// Every character who can bond now, in slot order.
@@ -76,6 +84,7 @@ public static class BondMembers
         var race = raceId is null ? null : data.Db.Find(raceId);
 
         return new BondMember(id, lasting, cold.Name, hot.Position, conscious, asleep, cold.InCombat, data.TownAt(hot.Position) >= 0,
-            row == TaskType.UseTrainingDummy, row == BathGoal, treating, BondCast.TemperOf(tag, lasting.Value), BondCast.KinOf(race), race?.Name ?? "");
+            row == TaskType.UseTrainingDummy, row == BathGoal, treating, BondCast.TemperOf(tag, lasting.Value), BondCast.KinOf(race), race?.Name ?? "",
+            asleep || (CharacterTask)hot.Task == CharacterTask.Rest, row is { } r && MealGoals.Contains(r));
     }
 }

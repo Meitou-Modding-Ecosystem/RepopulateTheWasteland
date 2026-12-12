@@ -173,6 +173,7 @@ public sealed class BondsTests
         bond.LastBeat = 250;
         book.Had(new(3), "two-oaths");
         book.Had(new(3), "second");
+        book.BondedDay[new(4)] = 12;
 
         using var stream = new MemoryStream();
         book.Write(stream);
@@ -188,6 +189,116 @@ public sealed class BondsTests
         Assert.Equal("gs-03", Assert.Single(back.UsedRace));
         Assert.Equal(("two-oaths", 4, 9L, 250.0), (back.Arc, back.NextBeat, back.PairedDay, back.LastBeat));
         Assert.Equal(["two-oaths", "second"], read.ArcsHad[new(3)]);
+        Assert.Equal(12L, read.BondedDay[new(4)]);
+    }
+
+    /// <summary>
+    /// A version 1 book (before bonding was paced) still reads, with nobody bonded today.
+    /// </summary>
+    [Fact]
+    public void VersionOneBookReads()
+    {
+        using var stream = new MemoryStream();
+        using (var w = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true))
+        {
+            w.Write(1);
+            w.Write(0);
+            w.Write(0);
+        }
+
+        stream.Position = 0;
+        var book = new BondBook();
+        book.BondedDay[new(1)] = 3;
+
+        book.Read(stream);
+
+        Assert.Empty(book.BondedDay);
+    }
+
+    #endregion
+
+    #region Pace
+
+    static readonly LastingId Ana = new(1), Bo = new(2), Cy = new(3), Di = new(4);
+
+    static BondTrigger Group(LastingId owner, BondSource source, params LastingId[] with) => new(owner, source, with, false);
+
+    static List<(LastingId, LastingId, BondSource)> Resolve(IEnumerable<BondTrigger> triggers, HashSet<LastingId>? bonded = null,
+        Func<LastingId, LastingId, int>? days = null, Func<LastingId, bool>? ready = null, float roll = 0) =>
+        BondPace.Resolve(triggers, ready ?? (_ => true), bonded ?? [], days ?? ((_, _) => 0), _ => roll);
+
+    /// <summary>
+    /// Nobody bonds on a day they are not ready; a ready one bonds with the trigger's other.
+    /// </summary>
+    [Fact]
+    public void OnlyReadyCharactersBond()
+    {
+        var trigger = new BondTrigger(Ana, BondSource.FirstAid, [Bo], true);
+
+        Assert.Empty(Resolve([trigger], ready: _ => false));
+        Assert.Equal((Ana, Bo, BondSource.FirstAid), Assert.Single(Resolve([trigger])));
+    }
+
+    /// <summary>
+    /// Each character bonds once a day: a second trigger for either of a bonded pair does nothing, and one bonded earlier today is not picked.
+    /// </summary>
+    [Fact]
+    public void OnceADay()
+    {
+        var bonded = Resolve(
+        [
+            Group(Ana, BondSource.Fight, Bo, Cy),
+            Group(Bo, BondSource.Fight, Ana, Cy),
+            Group(Cy, BondSource.Fight, Ana, Bo),
+        ]);
+
+        Assert.Equal((Ana, Bo, BondSource.Fight), Assert.Single(bonded));
+        Assert.Empty(Resolve([Group(Di, BondSource.Town, Ana)], bonded: [Ana]));
+    }
+
+    /// <summary>
+    /// A paired trigger wins over a group one; a group trigger picks by the roll among the free.
+    /// </summary>
+    [Fact]
+    public void PairedFirstThenRolled()
+    {
+        var first = Resolve([Group(Ana, BondSource.Town, Bo, Cy), new BondTrigger(Ana, BondSource.FirstAid, [Di], true)]);
+        Assert.Equal((Ana, Di, BondSource.FirstAid), first[0]);
+
+        Assert.Equal(Bo, Resolve([Group(Ana, BondSource.Town, Cy, Bo)], roll: 0.1f)[0].Item2);
+        Assert.Equal(Cy, Resolve([Group(Ana, BondSource.Town, Cy, Bo)], roll: 0.9f)[0].Item2);
+    }
+
+    /// <summary>
+    /// From <see cref="BondPace.Preferred"/> bond days a group trigger picks among those; a pair that had its bond day today is skipped.
+    /// </summary>
+    [Fact]
+    public void PrefersEstablishedBonds()
+    {
+        int Days(LastingId a, LastingId b) => (a, b) == (Ana, Di) ? 3 : (a, b) == (Ana, Bo) ? -1 : 1;
+
+        Assert.Equal(Di, Resolve([Group(Ana, BondSource.Fight, Bo, Cy, Di)], days: Days, roll: 0)[0].Item2);
+        Assert.Equal(Cy, Resolve([Group(Ana, BondSource.Fight, Bo, Cy)], days: Days, roll: 0)[0].Item2);
+    }
+
+    /// <summary>
+    /// About two in three character-days are ready at the default chance, and the roll is the same each time.
+    /// </summary>
+    [Fact]
+    public void ReadyAboutTwoInThree()
+    {
+        int ready = 0;
+        for (ulong who = 1; who <= 100; who++)
+        {
+            for (long day = 0; day < 30; day++)
+            {
+                if (BondPace.Ready(42, new(who), day, RngPurpose.Test, 67)) ready++;
+            }
+        }
+
+        Assert.InRange(ready, 1850, 2150);
+        Assert.Equal(BondPace.Ready(42, Ana, 5, RngPurpose.Test, 67), BondPace.Ready(42, Ana, 5, RngPurpose.Test, 67));
+        Assert.False(BondPace.Ready(42, Ana, 5, RngPurpose.Test, 0));
     }
 
     /// <summary>

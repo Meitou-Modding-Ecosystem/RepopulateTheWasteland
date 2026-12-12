@@ -492,6 +492,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         BondSource.FirstAid => "Last: first aid",
         BondSource.Training => "Last: trained together",
         BondSource.Bath => "Last: bathed together",
+        BondSource.Rest => "Last: rested side by side",
+        BondSource.Town => "Last: came into town together",
+        BondSource.Meal => "Last: shared a meal",
         _ => "",
     };
 

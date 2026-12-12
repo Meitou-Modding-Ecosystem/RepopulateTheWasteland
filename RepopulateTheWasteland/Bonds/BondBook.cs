@@ -63,6 +63,21 @@ public enum BondSource : byte
     /// Both soaked in a bathhouse (the Bathhouse mod) at once.
     /// </summary>
     Bath,
+
+    /// <summary>
+    /// Resting or sleeping near each other.
+    /// </summary>
+    Rest,
+
+    /// <summary>
+    /// Arriving in a town together.
+    /// </summary>
+    Town,
+
+    /// <summary>
+    /// A meal together.
+    /// </summary>
+    Meal,
 }
 
 /// <summary>
@@ -187,7 +202,7 @@ public sealed class BondBook
     /// <summary>
     /// The save layout's version.
     /// </summary>
-    public const int SaveVersion = 1;
+    public const int SaveVersion = 2;
 
     /// <summary>
     /// The bonds by their ids, lower first.
@@ -198,6 +213,11 @@ public sealed class BondBook
     /// The arcs each character has played, in order.
     /// </summary>
     public Dictionary<LastingId, List<string>> ArcsHad { get; } = [];
+
+    /// <summary>
+    /// The game day each character last bonded on through a paced trigger (<see cref="BondPace"/>): once a day at most.
+    /// </summary>
+    public Dictionary<LastingId, long> BondedDay { get; } = [];
 
     /// <summary>
     /// The key of the pair <paramref name="a"/> and <paramref name="b"/>.
@@ -249,6 +269,13 @@ public sealed class BondBook
             w.Write(id.Value);
             WriteStrings(w, arcs);
         }
+
+        w.Write(BondedDay.Count);
+        foreach (var (id, day) in BondedDay.OrderBy(p => p.Key.Value))
+        {
+            w.Write(id.Value);
+            w.Write(day);
+        }
     }
 
     /// <summary>
@@ -258,7 +285,8 @@ public sealed class BondBook
     {
         Clear();
         using var r = new BinaryReader(stream, Encoding.UTF8, leaveOpen: true);
-        if (r.ReadInt32() is < 1 or > SaveVersion) return;
+        int version = r.ReadInt32();
+        if (version is < 1 or > SaveVersion) return;
 
         for (int n = r.ReadInt32(); n > 0; n--)
         {
@@ -267,6 +295,9 @@ public sealed class BondBook
         }
 
         for (int n = r.ReadInt32(); n > 0; n--) ArcsHad[new(r.ReadUInt64())] = ReadStrings(r);
+        if (version < 2) return;
+
+        for (int n = r.ReadInt32(); n > 0; n--) BondedDay[new(r.ReadUInt64())] = r.ReadInt64();
     }
 
     /// <summary>
@@ -276,6 +307,7 @@ public sealed class BondBook
     {
         Bonds.Clear();
         ArcsHad.Clear();
+        BondedDay.Clear();
     }
 
     static void WriteBond(BinaryWriter w, Bond b)
