@@ -155,3 +155,9 @@ birth, bond days to court, daily bond chance, together distance, bond talk, talk
 Couples, pregnancies, children, waits and overrides save with the game in the mod's own save data (`FamilyBook`, version 1); bonds, what
 each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 2; version 1 reads). Fights under way and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
+
+## What's new
+
+Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
+docs/whats-new.md) lists each release since from `RepopulateTheWasteland/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top.
