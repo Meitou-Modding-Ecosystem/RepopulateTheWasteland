@@ -162,6 +162,7 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 | Families: give birth now | makes that pregnancy due: the birth comes at the next check |
 | Families: grow child (days) | moves a selected growing child on by the field's days (empty: 1) |
 | Families: end wait after birth | the selected character's couple can conceive again |
+| Bonds: add points (points name) | adds the points as bond days between the selected character and the first squadmate by squad order with that name ("3 Ana" or "Ana 3"; negative takes away), posting a new level as usual |
 
 ## Saving
 

@@ -61,6 +61,11 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
 
     public void Inputs(World world, IReadOnlyList<SimCommand> commands)
     {
+        foreach (var command in commands)
+        {
+            if (command is BondDebugCommand debug) world.Post(AddPoints(world, debug));
+        }
+
         if (world.Tick % FamilySystem.CheckTicks != 0) return;
 
         var settings = FamilySettings.Current;
@@ -88,6 +93,37 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
 
         int days = Book.Find(a, b)?.Days ?? 0;
         return BondRules.LevelOf(days, FamilySettings.Current.CourtingDays, false) >= BondLevel.Courting;
+    }
+
+    #endregion
+
+    #region Debug
+
+    /// <summary>
+    /// Adds the debug row's bond days between the character and the squadmate it names (the first by squad order), telling the player of a
+    /// new level as a bond day would.
+    /// </summary>
+    string AddPoints(World world, BondDebugCommand debug)
+    {
+        if (!world.Characters.TryResolveNext(debug.Who, out int slot) || world.Characters.Cold(slot) is not { } cold) return "Select a character.";
+        if (SquadManagement.PlayerSquads(world).Find(q => q.Members.Contains(debug.Who)) is not { } squad) return $"{cold.Name} is in none of your squads.";
+
+        var names = squad.Members.Select(m => (m, world.Characters.TryResolveNext(m, out int s) ? world.Characters.Cold(s)?.Name ?? "" : ""));
+        if (BondDebug.FirstNamed(names, debug.Who, debug.Name) is not { } other)
+            return $"Nobody called {debug.Name} is in {cold.Name}'s squad.";
+
+        var settings = FamilySettings.Current;
+        var a = world.LastingIds.GetOrGive(debug.Who);
+        var b = world.LastingIds.GetOrGive(other);
+        var bond = Bond(world, a, b);
+        bond.Days = Math.Max(0, bond.Days + debug.Points);
+        string otherName = world.Characters.Cold(other.Slot)?.Name ?? debug.Name;
+        var level = BondRules.LevelOf(bond.Days, settings.CourtingDays, bond.PairedDay >= 0);
+        if (level > bond.Told && Told(level, cold.Name, otherName) is { } message) world.Post(message);
+        bond.Told = level;
+
+        log($"debug bond {bond.A.Value}-{bond.B.Value}: {debug.Points:+#;-#;0} to {bond.Days} days");
+        return $"{cold.Name} and {otherName}: {bond.Days} bond days ({BondRules.Name(level)}).";
     }
 
     #endregion

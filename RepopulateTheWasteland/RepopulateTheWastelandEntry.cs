@@ -94,6 +94,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         foreach (string error in _lines.Errors) context.LogError($"bond talk file skipped: {error}");
         context.AddDebugCommand("Families: couples and pregnancies", _ => _latest?.Describe() ?? "no world yet");
         DebugRows.Add(context);
+        BondDebug.Add(context);
     }
 
     /// <summary>
