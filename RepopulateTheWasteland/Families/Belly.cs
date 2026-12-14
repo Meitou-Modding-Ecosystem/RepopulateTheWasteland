@@ -26,12 +26,15 @@ public static class Belly
     /// <summary>
     /// The belly's bulges, applied in turn: a deeper, higher one rounds the top from under the breasts and a shallower, lower one fills the
     /// front down to the groin, so the side view is one smooth curve rather than a point at the navel. Fitted against the base game's
-    /// <c>human_female.mesh</c> and skeleton: about 1.5 units forward at full term, the chest and groin about 0.1.
+    /// <c>human_female.mesh</c> and skeleton: about 1.5 units forward at full term, the chest and groin about 0.1. The last two sit inside each
+    /// breast (its front vertices' centre, 0.7 back) and enlarge it slightly: up to about 0.23 units at full term.
     /// </summary>
     public static readonly Shape[] Shapes =
     [
         new(new Vector3(0, 1.15f, -0.43f), 4.1f, 1.84f),
         new(new Vector3(0, 0.83f, 0.54f), 4.5f, 2.02f),
+        new(new Vector3(0.9f, 3.86f, 0.84f), 1.8f, 0.8f),
+        new(new Vector3(-0.92f, 3.84f, 0.84f), 1.8f, 0.8f),
     ];
 
     /// <summary>

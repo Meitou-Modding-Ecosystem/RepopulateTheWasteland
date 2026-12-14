@@ -78,7 +78,7 @@ public sealed class BellyTests
     [Fact]
     public void FullPushFitsTheEngineCap()
     {
-        Assert.Equal(2, Belly.Shapes.Length);
+        Assert.Equal(4, Belly.Shapes.Length);
         foreach (var shape in Belly.Shapes)
         {
             Assert.True(shape.FullPush <= 0.45f * shape.Radius + 1e-4f);
