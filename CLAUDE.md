@@ -20,8 +20,8 @@ MeitouModTemplate but outside the Meitou-Modding-Ecosystem org, so the org's gat
 - What `engine` is pinned to:
   - with frameworks in `meitou.lock.json`: the locked frameworks' engine commit (framework-update moves both together);
   - without: an upstream Meitou tag (VlcekM/MeitouClient, nightly or full release), never a fork commit. No workflow moves it here:
-    move it by hand (with the rsp stamp and the floors) when the mod needs a newer engine or a release must support the newest Meitou.
-- The pin, `Directory.Build.rsp` and each `gameVersion` floor move together (Versioning below).
+    move it by hand when the mod needs a newer engine or a release must support the newest Meitou.
+- The floors and the `Directory.Build.rsp` stamp do **not** follow the pin (Versioning below).
 - `git pull` does not move submodules. After every pull, and whenever a build can't find engine types, run
   `powershell -ExecutionPolicy Bypass -File tools\Update-Local.ps1 -Clean -Build` (docs/local-development.md, "Keep clones current").
 - `Meitou.user.props` (git-ignored, never committed) may set `MeitouEngineDir` and `MeitouFrameworkSources` to build against sibling
@@ -36,8 +36,10 @@ bite:
   for players at the top of `<Mod>/changes.json` (the What's new window, GutenStructure docs/whats-new.md).
 - Meitou refuses a DLL that references a newer engine assembly than the running game. Releases stamp the engine `X.Y.Z.0`; the submodule
   builds `1.0.0.0`. So `Directory.Build.rsp` (`-p:AssemblyVersion=<floor>.0`) stamps the references as the oldest supported release.
-- `gameVersion` = `">=<floor> <cap>"`. Floor = the rsp version = the release of the pinned engine tag (a nightly counts as the release
-  it leads to). Cap only below a release with a **known** break (RefCheck or a test found it); never cap ahead of time.
+- `gameVersion` = `">=<floor> <cap>"`. Floor = the oldest Meitou release with every engine member the mod calls (RefCheck; a nightly counts
+  as the release it leads to), never raised for an engine move alone: raise it only in a PR that starts calling a newer member (to the oldest
+  release that has it). The rsp stamps the floor and keeps `-p:ApiCompatValidateAssemblies=false`. Cap only below a release with a **known**
+  break (RefCheck or a test found it); never cap ahead of time.
 - Framework dependency ranges: `">=<first version with what you use> <<next minor>"`, e.g. `">=0.6.2 <0.7.0"`.
 - `apiVersion` in `meitou.json`: the oldest code-mod API with everything the mod uses (an older game refuses a higher one). 2 adds
   `version`, `dependencies` and `gameVersion`; 3 (Meitou 0.22.2) adds chooser goals and `World.GiveOrder`. MeitouClient `docs/modding.md`.
