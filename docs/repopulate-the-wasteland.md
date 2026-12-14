@@ -126,9 +126,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (setting "Pregnancy penalties" turns the drops off). The character's status line shows the days left.
 
 - **Belly** (setting "Show the belly", on): hidden for the first sixth, then grows in 8 steps to full size at the end, taken off at the birth.
-  One look bulge from `Bip01 Spine` (`Families/Belly.cs`: centre 1.3 up and 0.8 forward, about half a unit inside the belly's surface on
-  `human_female.mesh`; reach 5.0, full push 2.25 model units: the belly comes about 1.6 units forward at full term, the chest and groin under
-  0.05, measured on the base game's female body), pushing the body and worn clothes and armour together, so nothing clips. Needs the engine's look bulges
+  Two look bulges from `Bip01 Spine` (`Families/Belly.cs`), fitted so the side view is one smooth curve from under the breasts to the groin:
+  centre 1.15 up and 0.43 back, reach 4.1, full push 1.84; centre 0.83 up and 0.54 forward, reach 4.5, full push 2.02 (model units). At full
+  term the belly comes about 1.5 units forward, the chest and groin about 0.1, measured on the base game's female body. They push the body and worn clothes and armour together, so nothing clips. Needs the engine's look bulges
   (`CharacterCold.LookBulges`, MeitouClientSandbox, not yet upstream), found by reflection; without them no belly shows.
 
 ## Birth

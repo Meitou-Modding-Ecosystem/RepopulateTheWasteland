@@ -27,9 +27,12 @@ public sealed class BellyTests
     [Fact]
     public void PushFollowsTheStep()
     {
-        Assert.Equal(0, Belly.Push(0));
-        Assert.Equal(Belly.FullPush, Belly.Push(Belly.Steps));
-        Assert.Equal(Belly.FullPush / 2, Belly.Push(Belly.Steps / 2), 5);
+        foreach (var shape in Belly.Shapes)
+        {
+            Assert.Equal(0, Belly.Push(shape, 0));
+            Assert.Equal(shape.FullPush, Belly.Push(shape, Belly.Steps));
+            Assert.Equal(shape.FullPush / 2, Belly.Push(shape, Belly.Steps / 2), 5);
+        }
     }
 
     /// <summary>
@@ -44,7 +47,7 @@ public sealed class BellyTests
     }
 
     /// <summary>
-    /// On an engine with look bulges, showing a step puts one bulge with its push on the character, the same step leaves the list alone, and 0 takes
+    /// On an engine with look bulges, showing a step puts every bulge with its push on the character, the same step leaves the list alone, and 0 takes
     /// it off.
     /// </summary>
     [Fact]
@@ -57,8 +60,9 @@ public sealed class BellyTests
 
         Belly.Show(cold, 4);
         var shown = (System.Collections.IList)property.GetValue(cold)!;
-        Assert.Single(shown);
-        Assert.Equal(Belly.Push(4), (float)shown[0]!.GetType().GetProperty("Push")!.GetValue(shown[0])!);
+        Assert.Equal(Belly.Shapes.Length, shown.Count);
+        for (int i = 0; i < shown.Count; i++)
+            Assert.Equal(Belly.Push(Belly.Shapes[i], 4), (float)shown[i]!.GetType().GetProperty("Push")!.GetValue(shown[i])!);
 
         Belly.Show(cold, 4);
         Assert.Same(shown, property.GetValue(cold));
@@ -68,13 +72,17 @@ public sealed class BellyTests
     }
 
     /// <summary>
-    /// The full push is within the engine's cap (0.45 of the reach), so the whole push is used, and the centre sits back from the reach's edge
-    /// so the belly's surface is inside it.
+    /// Each bulge's full push is within the engine's cap (0.45 of the reach), so the whole push is used, and its centre sits back from the reach's
+    /// edge so the belly's surface is inside it.
     /// </summary>
     [Fact]
     public void FullPushFitsTheEngineCap()
     {
-        Assert.True(Belly.FullPush <= 0.45f * Belly.Radius + 1e-4f);
-        Assert.True(Belly.Offset.Z < Belly.Radius / 2);
+        Assert.Equal(2, Belly.Shapes.Length);
+        foreach (var shape in Belly.Shapes)
+        {
+            Assert.True(shape.FullPush <= 0.45f * shape.Radius + 1e-4f);
+            Assert.True(shape.Offset.Z < shape.Radius / 2);
+        }
     }
 }

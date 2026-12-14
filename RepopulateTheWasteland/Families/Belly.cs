@@ -6,7 +6,7 @@ using Meitou.Simulation;
 namespace RepopulateTheWasteland.Families;
 
 /// <summary>
-/// The visible belly (docs/repopulate-the-wasteland.md "Belly"): a look bulge in front of the lower spine that grows in steps through the
+/// The visible belly (docs/repopulate-the-wasteland.md "Belly"): look bulges in front of the lower spine that grows in steps through the
 /// pregnancy. It uses the engine's look bulges (<c>CharacterCold.LookBulges</c>, MeitouClientSandbox, not yet upstream), found by reflection: on a
 /// game without them the belly is not shown and nothing else changes.
 /// </summary>
@@ -18,21 +18,21 @@ public static class Belly
     public const string Bone = "Bip01 Spine";
 
     /// <summary>
-    /// The belly's centre from the bone (model units, +Z forward): about half a unit inside the belly's surface on <c>human_female.mesh</c>, so the
-    /// whole front of the belly moves rather than a few vertices next to the centre (measured against the base game's female body and
-    /// skeleton: about 1.6 units forward at full term, the chest and groin under 0.05).
+    /// One look bulge of the belly: its centre from <see cref="Bone"/> (model units, +Z forward), its reach and its push at full term (the engine
+    /// holds a push below 0.45 of the reach).
     /// </summary>
-    public static readonly Vector3 Offset = new(0, 1.3f, 0.8f);
+    public readonly record struct Shape(Vector3 Offset, float Radius, float FullPush);
 
     /// <summary>
-    /// The belly's reach in model units.
+    /// The belly's bulges, applied in turn: a deeper, higher one rounds the top from under the breasts and a shallower, lower one fills the
+    /// front down to the groin, so the side view is one smooth curve rather than a point at the navel. Fitted against the base game's
+    /// <c>human_female.mesh</c> and skeleton: about 1.5 units forward at full term, the chest and groin about 0.1.
     /// </summary>
-    public const float Radius = 5.0f;
-
-    /// <summary>
-    /// The push at full term in model units (the engine holds it below 0.45 of the radius).
-    /// </summary>
-    public const float FullPush = 2.25f;
+    public static readonly Shape[] Shapes =
+    [
+        new(new Vector3(0, 1.15f, -0.43f), 4.1f, 1.84f),
+        new(new Vector3(0, 0.83f, 0.54f), 4.5f, 2.02f),
+    ];
 
     /// <summary>
     /// How many sizes the belly grows through (each a new look the renderer builds on a worker).
@@ -72,9 +72,9 @@ public static class Belly
     }
 
     /// <summary>
-    /// The push at <paramref name="step"/>.
+    /// The push of <paramref name="shape"/> at <paramref name="step"/>.
     /// </summary>
-    public static float Push(int step) => FullPush * Math.Clamp(step, 0, Steps) / Steps;
+    public static float Push(Shape shape, int step) => shape.FullPush * Math.Clamp(step, 0, Steps) / Steps;
 
     /// <summary>
     /// Shows step <paramref name="step"/> on <paramref name="cold"/> (0 takes the belly off), touching the look only when the step changed.
@@ -86,18 +86,18 @@ public static class Belly
         int now = Current(cold);
         if (now == step) return;
 
-        Property!.SetValue(cold, step == 0 ? Empty() : List(Push(step)));
+        Property!.SetValue(cold, step == 0 ? Empty() : List(step));
     }
 
     /// <summary>
-    /// The step <paramref name="cold"/> shows now: read back from its push, 0 for none.
+    /// The step <paramref name="cold"/> shows now: read back from its first bulge's push, 0 for none.
     /// </summary>
     static int Current(CharacterCold cold)
     {
         if (Property!.GetValue(cold) is not IList { Count: > 0 } list) return 0;
         if (list[0] is not { } bulge || BulgeType!.GetProperty("Push")?.GetValue(bulge) is not float push) return -1;
 
-        return (int)Math.Round(push / FullPush * Steps);
+        return list.Count == Shapes.Length ? (int)Math.Round(push / Shapes[0].FullPush * Steps) : -1;
     }
 
     /// <summary>
@@ -106,12 +106,12 @@ public static class Belly
     static IList Empty() => (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(BulgeType!))!;
 
     /// <summary>
-    /// A list of the one belly bulge with <paramref name="push"/>.
+    /// A list of the belly's bulges at <paramref name="step"/>.
     /// </summary>
-    static IList List(float push)
+    static IList List(int step)
     {
         var list = Empty();
-        list.Add(Activator.CreateInstance(BulgeType!, Bone, Offset, Radius, push));
+        foreach (var shape in Shapes) list.Add(Activator.CreateInstance(BulgeType!, Bone, shape.Offset, shape.Radius, Push(shape, step)));
         return list;
     }
 }
