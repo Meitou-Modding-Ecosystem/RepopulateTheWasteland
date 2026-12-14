@@ -18,19 +18,21 @@ public static class Belly
     public const string Bone = "Bip01 Spine";
 
     /// <summary>
-    /// The belly's centre from the bone (model units, +Z forward), its reach and its push at full term: first values, to be tuned in game.
+    /// The belly's centre from the bone (model units, +Z forward): about half a unit inside the belly's surface on <c>human_female.mesh</c>, so the
+    /// whole front of the belly moves rather than a few vertices next to the centre (measured against the base game's female body and
+    /// skeleton: about 1.6 units forward at full term, the chest and groin under 0.05).
     /// </summary>
-    public static readonly Vector3 Offset = new(0, 0.3f, 1.0f);
+    public static readonly Vector3 Offset = new(0, 1.3f, 0.8f);
 
     /// <summary>
     /// The belly's reach in model units.
     /// </summary>
-    public const float Radius = 3.0f;
+    public const float Radius = 5.0f;
 
     /// <summary>
     /// The push at full term in model units (the engine holds it below 0.45 of the radius).
     /// </summary>
-    public const float FullPush = 1.3f;
+    public const float FullPush = 2.25f;
 
     /// <summary>
     /// How many sizes the belly grows through (each a new look the renderer builds on a worker).

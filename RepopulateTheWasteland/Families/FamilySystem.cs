@@ -162,6 +162,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             DebugAction.Conceive => DebugConceive(world, who, name, now),
             DebugAction.Grow => DebugGrow(who, name, debug.Days),
             DebugAction.EndWait => DebugEndWait(who, name),
+            DebugAction.Belly => DebugBelly(world, who, name),
             _ => DebugMove(settings, who, name, debug, now),
         };
     }
@@ -229,6 +230,20 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         line.Born -= days * 24.0;
         return $"{name} grew {days:0.#} days.";
+    }
+
+    /// <summary>
+    /// Shows a full-term belly on <paramref name="who"/>.
+    /// </summary>
+    string DebugBelly(World world, LastingId who, string name)
+    {
+        if (!Belly.Available) return "This Meitou has no look bulges, so no belly can show.";
+        if (Resolve(world, who) is not { } id || world.Characters.Cold(id.Slot) is not { } cold) return $"{name} is not in the world.";
+
+        Belly.Show(cold, Belly.Steps);
+        return Book.Pregnancies.ContainsKey(who)
+            ? $"Full belly shown on {name}; the pregnancy sets its own size again in a moment."
+            : $"Full belly shown on {name} until the game is loaded.";
     }
 
     /// <summary>

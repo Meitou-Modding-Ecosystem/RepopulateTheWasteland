@@ -126,8 +126,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (setting "Pregnancy penalties" turns the drops off). The character's status line shows the days left.
 
 - **Belly** (setting "Show the belly", on): hidden for the first sixth, then grows in 8 steps to full size at the end, taken off at the birth.
-  One look bulge in front of `Bip01 Spine` (`Families/Belly.cs`: centre 0.3 up and 1.0 forward, reach 3.0, full push 1.3 model units; first
-  values, to be tuned in game), pushing the body and worn clothes and armour together, so nothing clips. Needs the engine's look bulges
+  One look bulge from `Bip01 Spine` (`Families/Belly.cs`: centre 1.3 up and 0.8 forward, about half a unit inside the belly's surface on
+  `human_female.mesh`; reach 5.0, full push 2.25 model units: the belly comes about 1.6 units forward at full term, the chest and groin under
+  0.05, measured on the base game's female body), pushing the body and worn clothes and armour together, so nothing clips. Needs the engine's look bulges
   (`CharacterCold.LookBulges`, MeitouClientSandbox, not yet upstream), found by reflection; without them no belly shows.
 
 ## Birth
@@ -162,6 +163,7 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 | Families: give birth now | makes that pregnancy due: the birth comes at the next check |
 | Families: grow child (days) | moves a selected growing child on by the field's days (empty: 1) |
 | Families: end wait after birth | the selected character's couple can conceive again |
+| Families: show full belly (test) | shows a full-term belly on the selected character to check the engine draws it; a pregnancy sets its own size again at the next check |
 | Bonds: add points (points name) | adds the points as bond days between the selected character and the first squadmate by squad order with that name ("3 Ana" or "Ana 3"; negative takes away), posting a new level as usual |
 
 ## Saving

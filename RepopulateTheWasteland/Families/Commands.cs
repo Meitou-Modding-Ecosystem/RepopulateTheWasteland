@@ -56,6 +56,12 @@ public enum DebugAction
     /// Ends the wait after a birth for the character and their partner.
     /// </summary>
     EndWait,
+
+    /// <summary>
+    /// Shows a full-term belly on the character, pregnant or not, to check the engine draws it (a pregnancy sets its own size again at the next
+    /// check; on anyone else it stays until the game is loaded).
+    /// </summary>
+    Belly,
 }
 
 /// <summary>

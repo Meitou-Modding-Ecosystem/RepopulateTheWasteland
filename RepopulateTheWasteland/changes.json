@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.9.3",
+    "lines": [
+      "The pregnant belly is much bigger and rounder: the old one moved only a few points of the body and barely showed.",
+      "Debug menu (F10): \"Families: show full belly (test)\" shows a full-term belly on the selected character."
+    ]
+  },
+  {
     "version": "0.9.2",
     "lines": [
       "Debug menu (F10): \"Bonds: add points\" raises the bond between the selected character and a squadmate you name, e.g. 3 Ana."

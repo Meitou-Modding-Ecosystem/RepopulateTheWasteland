@@ -66,4 +66,15 @@ public sealed class BellyTests
         Belly.Show(cold, 0);
         Assert.Empty((System.Collections.IList)property.GetValue(cold)!);
     }
+
+    /// <summary>
+    /// The full push is within the engine's cap (0.45 of the reach), so the whole push is used, and the centre sits back from the reach's edge
+    /// so the belly's surface is inside it.
+    /// </summary>
+    [Fact]
+    public void FullPushFitsTheEngineCap()
+    {
+        Assert.True(Belly.FullPush <= 0.45f * Belly.Radius + 1e-4f);
+        Assert.True(Belly.Offset.Z < Belly.Radius / 2);
+    }
 }
