@@ -16,14 +16,14 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     /// <summary>
     /// Window sizes and spacing, pixels.
     /// </summary>
-    const float Width = 420, Margin = 16, Row = 24, PopupHeight = 130;
+    const float Width = 420, Margin = 16, Row = 24, PopupHeight = 130, NoticeWidth = 1000;
 
     public string Id => "families";
 
     /// <summary>
     /// The registered styles and actions.
     /// </summary>
-    string _dim = "", _panel = "", _title = "", _text = "", _button = "", _close = "", _name = "", _later = "";
+    string _gold = "", _dim = "", _panel = "", _title = "", _text = "", _button = "", _close = "", _name = "", _later = "";
 
     /// <summary>
     /// The character the family window shows; none while closed.
@@ -85,16 +85,36 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     #region Overlay
 
     /// <summary>
-    /// The birth pop-up, else the family window, else nothing.
+    /// The labor notice, and the birth pop-up or else the family window.
     /// </summary>
     UiNode Overlay(UiFrameContext frame)
     {
         if (!_roles.Opened.IsNone && !context.Interface.IsOpen(ModScreen.CharacterEditor)) _roles.Opened = CharacterId.None;
         if (_born.IsNone && system()?.Births.TryDequeue(out var child) == true) _born = child;
-        if (!_born.IsNone) return BirthPopup();
-        if (!_shown.IsNone && system()?.View.Of(_shown) is { } person) return Window(person);
 
-        return new UiNode("families") { Visible = false };
+        var shown = new List<UiNode>();
+        if (LaborNotice() is { } notice) shown.Add(notice);
+        if (!_born.IsNone) shown.Add(BirthPopup());
+        else if (!_shown.IsNone && system()?.View.Of(_shown) is { } person) shown.Add(Window(person));
+
+        var root = new UiNode("families") { Pickable = false, Visible = shown.Count > 0 };
+        root.Children.AddRange(shown);
+        return root;
+    }
+
+    /// <summary>
+    /// The flashing gold notice across the top of the screen while anyone is in labor; null between flashes and when nobody is.
+    /// </summary>
+    UiNode? LaborNotice()
+    {
+        if (system()?.InLabor is not { Count: > 0 } names || !Labor.Lit(Environment.TickCount64)) return null;
+
+        return new UiNode("families-labor", UiNodeKind.Label)
+        {
+            Placement = new UiPlacement(NoticeWidth, 48, Left: new UiLength(-NoticeWidth / 2, 0.5f), Top: new UiLength(0, 0.15f)),
+            Text = Labor.Notice(names),
+            Style = _gold,
+        };
     }
 
     /// <summary>
@@ -108,7 +128,7 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
             Row, _text));
         panel.Children.Add(Button("families-name-button", "Name the child", Margin, 82, 180, _name));
         panel.Children.Add(Button("families-later-button", "Later", Width - Margin - 100, 82, 100, _later));
-        return Root(panel);
+        return panel;
     }
 
     /// <summary>
@@ -143,7 +163,7 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
         for (int i = 0; i < rows.Count; i++)
             panel.Children.Add(Label($"families-row{i}", rows[i], Margin, 52 + i * Row, Width - Margin * 2, Row, _text));
 
-        return Root(panel);
+        return panel;
     }
 
     /// <summary>
@@ -163,6 +183,10 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
 
     void Styles(UiRegistration registration)
     {
+        _gold = registration.RegisterStyle("families-labor", new UiStyle
+        {
+            Text = new Vector4(1f, 0.78f, 0.2f, 1), TextScale = 1.8f, TextAlign = "Center",
+        });
         _dim = registration.RegisterStyle("families-dim", new UiStyle { Background = new Vector4(0, 0, 0, 0.35f) });
         _panel = registration.RegisterStyle("families-panel", new UiStyle { Background = new Vector4(0.07f, 0.07f, 0.06f, 0.97f) });
         _title = registration.RegisterStyle("families-title", new UiStyle
@@ -180,13 +204,6 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
             Text = new Vector4(0.95f, 0.92f, 0.85f, 1),
             TextAlign = "Center",
         });
-    }
-
-    UiNode Root(UiNode panel)
-    {
-        var root = new UiNode("families") { Pickable = false };
-        root.Children.Add(panel);
-        return root;
     }
 
     UiNode Panel(float height) => new("families-panel")

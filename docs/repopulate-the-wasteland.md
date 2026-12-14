@@ -134,6 +134,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Birth
 
+- Labor comes first (setting "Labor (seconds)", 60 game seconds; 0 skips it), once the squad and faction have room: the carrier lies on the
+  ground (placeholder: a knock-out lasting the labor and 3 seconds, so the engine's knocked-out pose `sleeponfloor` shows) while
+  "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). Not saved: a labor
+  cut by a load starts again.
 - The child spawns beside the carrier in the carrier's squad, of the carrier's race, from the race's child record. It waits, with one
   notice, while the squad or faction is full.
 - Skills: 20% of each parent's stored level (a parent gone counts 0). Looks: each slider and colour at a random point between the
@@ -149,7 +153,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Settings
 
-Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, rest after giving
+Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, rest after giving
 birth, bond days to court, daily bond chance, together distance, bond talk, talking distance, hours between small talk, chats a day before pairing (`Families/FamilySettings.cs`).
 
 ## Debug rows
@@ -161,7 +165,7 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 | Families: couples and pregnancies | lists couples, pregnancies and growing children |
 | Families: make pregnant | starts a pregnancy for the selected character's couple now: no bed, chance, trying or wait after a birth; who carries follows the usual rules (roles, race, kin, children) |
 | Families: advance pregnancy (days) | moves the pregnancy of the selected character or their partner on by the field's days (empty: 1); due ones give birth at the next check |
-| Families: give birth now | makes that pregnancy due: the birth comes at the next check |
+| Families: give birth now | makes that pregnancy due: labor starts at the next check, then the birth |
 | Families: grow child (days) | moves a selected growing child on by the field's days (empty: 1) |
 | Families: end wait after birth | the selected character's couple can conceive again |
 | Families: show full belly (test) | shows a full-term belly on the selected character to check the engine draws it; a pregnancy sets its own size again at the next check |

@@ -87,6 +87,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     readonly HashSet<LastingId> _noRoom = [];
 
     /// <summary>
+    /// The carriers in labor and the tick their labor ends (not saved: a labor cut by a load starts again).
+    /// </summary>
+    readonly Dictionary<LastingId, long> _labor = [];
+
+    /// <summary>
+    /// The names of the characters in labor now, published each check for the interface's notice (any thread).
+    /// </summary>
+    public IReadOnlyList<string> InLabor { get; private set; } = [];
+
+    /// <summary>
     /// The pregnancy effects by stage, with and without penalties.
     /// </summary>
     public static readonly StatusEffect Pregnant = Effect("rtw.pregnant", "Pregnant", 1),
@@ -198,7 +208,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         double conceived = Moved(p.Conceived, debug.Action, debug.Days, now, settings.PregnancyDays);
         Book.Pregnancies[p.Carrier] = p with { Conceived = conceived };
-        if (debug.Action == DebugAction.Birth) return "The birth comes within a moment.";
+        if (debug.Action == DebugAction.Birth) return "Labor starts within a moment.";
 
         int left = Stages.DaysLeft(conceived, now, settings.PregnancyDays);
         return $"Pregnancy moved on {debug.Days:0.#} days: {left} days left.";
@@ -401,7 +411,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             double progress = Stages.Progress(p.Conceived, now, settings.PregnancyDays);
             ShowStage(world, carrier, Stages.StageAt(progress), settings.Penalties);
             Belly.Show(world.Characters.Cold(carrier.Slot)!, settings.ShowBelly ? Belly.Step(progress) : 0);
-            if (Stages.Due(p.Conceived, now, settings.PregnancyDays)) Birth(world, settings, p, carrier, now);
+            if (Stages.Due(p.Conceived, now, settings.PregnancyDays)) Deliver(world, settings, p, carrier, now);
         }
     }
 
@@ -429,10 +439,46 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
+    /// A due pregnancy: labor first (once there is room for the child), then the birth when it ends.
+    /// </summary>
+    void Deliver(World world, FamilySettings settings, Expecting p, CharacterId carrier, double now)
+    {
+        if (!_labor.TryGetValue(p.Carrier, out long end))
+        {
+            if (!HasRoom(world, carrier))
+            {
+                if (_noRoom.Add(p.Carrier)) world.Post($"{NameOf(world, carrier)} is ready to give birth, but there is no room in the squad.");
+                return;
+            }
+
+            end = StartLabor(world, settings, p.Carrier, carrier);
+        }
+
+        if (world.Tick < end) return;
+        if (Birth(world, settings, p, carrier, now)) _labor.Remove(p.Carrier);
+    }
+
+    /// <summary>
+    /// Starts the carrier's labor: down on the ground until it ends (<see cref="Labor"/>), with a notice. Returns the tick it ends.
+    /// </summary>
+    long StartLabor(World world, FamilySettings settings, LastingId id, CharacterId carrier)
+    {
+        long end = world.Tick + Labor.Ticks(settings.LaborSeconds, world.TickSeconds);
+        _labor[id] = end;
+        if (settings.LaborSeconds <= 0) return end;
+
+        var cold = world.Characters.Cold(carrier.Slot)!;
+        cold.Medical?.KnockOut(settings.LaborSeconds + Labor.KoMargin);
+        world.Post($"{cold.Name} is going into labor!");
+        log($"labor: {id.Value} until tick {end}");
+        return end;
+    }
+
+    /// <summary>
     /// The birth: the child appears beside the carrier in its squad, takes its looks and skills from both parents, and both parents wait before
     /// conceiving again. Without room or a place to stand it waits, telling the player once.
     /// </summary>
-    void Birth(World world, FamilySettings settings, Expecting p, CharacterId carrier, double now)
+    bool Birth(World world, FamilySettings settings, Expecting p, CharacterId carrier, double now)
     {
         var cold = world.Characters.Cold(carrier.Slot)!;
         var at = world.Characters.Next[carrier.Slot].Position;
@@ -441,7 +487,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (child.IsNone)
         {
             if (_noRoom.Add(p.Carrier)) world.Post($"{cold.Name} is ready to give birth, but there is no room in the squad.");
-            return;
+            return false;
         }
 
         _noRoom.Remove(p.Carrier);
@@ -459,6 +505,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         world.Post($"{cold.Name} has given birth.");
         Births.Enqueue(child);
         log($"born: {childId.Value} to {p.Carrier.Value} and {p.Other.Value}");
+        return true;
     }
 
     /// <summary>
@@ -554,6 +601,25 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         _learning = learning.ToFrozenSet();
         _frail = frail.ToFrozenDictionary();
         View = Views(world, settings, now);
+        InLabor = Laboring(world);
+    }
+
+    /// <summary>
+    /// The names of the living carriers whose labor runs now; a labor whose pregnancy is gone is dropped.
+    /// </summary>
+    List<string> Laboring(World world)
+    {
+        foreach (var gone in _labor.Keys.Where(id => !Book.Pregnancies.ContainsKey(id)).ToArray()) _labor.Remove(gone);
+
+        var names = new List<string>();
+        foreach (var (id, end) in _labor.OrderBy(l => l.Key.Value))
+        {
+            if (world.Tick >= end || Resolve(world, id) is not { } who) continue;
+
+            names.Add(NameOf(world, who));
+        }
+
+        return names;
     }
 
     /// <summary>

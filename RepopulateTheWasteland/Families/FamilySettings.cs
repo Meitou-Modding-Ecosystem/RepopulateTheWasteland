@@ -68,6 +68,12 @@ public sealed class FamilySettings
     public int NewbornHealthPercent { get; set; } = 100;
 
     /// <summary>
+    /// Game seconds of labor before a birth, the carrier lying down meanwhile (0: the child comes at once).
+    /// </summary>
+    [Setting("Labor (seconds)", Hint = "The carrier lies down this long before the birth, with a notice on screen.", Min = 0, Max = 600, Step = 10)]
+    public int LaborSeconds { get; set; } = 60;
+
+    /// <summary>
     /// Game hours the birth parent rests (knocked out) after giving birth (0: none).
     /// </summary>
     [Setting("Rest after giving birth (hours)", Min = 0, Max = 24, Step = 1)]
