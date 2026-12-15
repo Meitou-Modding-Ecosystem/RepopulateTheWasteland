@@ -95,7 +95,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (`kr_big_spoon` for the one who sires, `kr_little_spoon` for the one who births), and a couple paired after that starts on it.
 - While both lie in the same double bed, the one who births (the pregnant one, else by roles) plays the pair's birth clip and the other its
   sire clip; with roles both ways the couple's first partner sires (`Conception.BirthClipFirst`; `ModClip`, renewed every check, so it ends
-  soon after they get up).
+  soon after they get up). A pair with a placement chooses its clips per bed and pair from both partners' spots in the bed's mattress frame;
+  a missing clip or a declined placement leaves both sleeping, and the board's "In bed" shows "(unavailable)" with why
+  (`Families/CoupleStaging.cs`).
 
 ## Races
 

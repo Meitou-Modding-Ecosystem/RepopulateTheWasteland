@@ -100,6 +100,19 @@ public sealed class BedRecordsTests
     }
 
     [Fact]
+    public void The_double_bed_has_a_mattress_frame_between_its_nodes_pillows_at_minus_x()
+    {
+        var game = Game();
+        Built(game);
+
+        var frame = BedRecords.Frame(game)!;
+
+        Assert.Equal(Ids.DoubleBed, frame.Building);
+        Assert.Equal(BedNode + new Vector3(0, BedRecords.LieRaise, 0), frame.Centre);
+        Assert.Equal((-Vector3.UnitX, Vector3.UnitY), (frame.Pillows, frame.Up));
+    }
+
+    [Fact]
     public void The_double_bed_keeps_its_look_and_takes_the_beds_work_and_cost()
     {
         var game = Game();

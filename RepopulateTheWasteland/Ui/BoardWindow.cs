@@ -447,8 +447,10 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                     Tooltip: "Click to switch. A trying couple may conceive on a night in a Double Bed."),
             };
             if (family.Animations is { All.Count: > 0 } animations)
-                cells.Add(new Cell($"In bed: {animations.Find(person.Animation)?.Name ?? "Sleep"}", 200, $"anim|{Arg(who)}",
-                    Tooltip: "Click to choose how the couple lies together in a Double Bed."));
+                cells.Add(new Cell(InBed(animations, person), 200, $"anim|{Arg(who)}",
+                    Tooltip: person.AnimationNote is { } why
+                        ? $"They sleep as usual: {why}. Click to choose another."
+                        : "Click to choose how the couple lies together in a Double Bed."));
             else cells.Add(new Cell("", 200));
             cells.Add(new Cell("Unpair", 120, $"unpair|{Arg(who)}"));
             rows.Add(new Row(cells));
@@ -508,6 +510,14 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// A character's id as an action's argument.
     /// </summary>
     static string Arg(CharacterId id) => $"{id.Slot}.{id.Generation}";
+
+    /// <summary>
+    /// The couple's "In bed" choice, marked when it could not play the last time they lay together (the tooltip says why).
+    /// </summary>
+    static string InBed(AnimationBook animations, PersonView person) =>
+        animations.Find(person.Animation)?.Name is { } name
+            ? person.AnimationNote is null ? $"In bed: {name}" : $"In bed: {name} (unavailable)"
+            : "In bed: Sleep";
 
     /// <summary>
     /// The character an argument names.

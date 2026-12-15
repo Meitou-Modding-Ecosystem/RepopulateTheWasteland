@@ -36,6 +36,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     BedBook _beds = new();
 
     /// <summary>
+    /// The registered mattress frames: the Double Bed's, then code mods'.
+    /// </summary>
+    readonly BedFrameBook _frames = new();
+
+    /// <summary>
     /// The system of the latest world.
     /// </summary>
     FamilySystem? _latest;
@@ -82,13 +87,20 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         WhatsNewWindow.Add(context, context.AddSettings(FamilySettings.Current));
         _races = RaceBook.FromData(context.Data);
         _beds = BedBook.FromData(context.Data);
+        if (BedRecords.Frame(context.Data) is { } frame) _frames.Add(frame);
+        var data = context.Data;
+        var clips = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
         string? laborClip = KenshiAnimations(context);
         foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate])
             context.AddStatusEffect(effect);
 
         var purpose = context.RngPurpose;
         context.AddSystem("families", build => _latest = new FamilySystem(build.Data, build.Find<PopulationSystem>(), _races, _animations, purpose,
-            context.Log) { LaborClip = laborClip, Beds = _beds }, SystemAnchor.End);
+            context.Log) {
+            LaborClip = laborClip, Beds = _beds, Frames = _frames,
+            BuildingScale = id => data.Find(id)?.GetFloat("scale", 1) is > 0 and var s ? s : 1,
+            ClipExists = name => clips.GetOrAdd(name, n => KenshiClips.Has(data, n)),
+        }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
         var family = new FamilyUi(() => _latest, context);
         context.AddUi(family);
@@ -137,4 +149,6 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     public void AddCoupleAnimation(CoupleAnimation animation) => _animations.Register(animation);
 
     public void AddDoubleBed(string building) => _beds.Add(building);
+
+    public void AddBedFrame(BedFrame frame) => _frames.Add(frame);
 }

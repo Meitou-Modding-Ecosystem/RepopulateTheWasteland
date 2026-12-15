@@ -5,7 +5,14 @@ namespace RepopulateTheWasteland.Families;
 /// animations"): the partner who sires plays <see cref="SireClip"/> (in a spooning pair, the big spoon), the one who births
 /// <see cref="BirthClip"/> (<see cref="Conception.BirthClipFirst"/> picks who). Clip names are animation names the game knows (its own or a mod's).
 /// </summary>
-public sealed record CoupleAnimation(string Id, string Name, string SireClip, string BirthClip);
+public sealed record CoupleAnimation(string Id, string Name, string SireClip, string BirthClip)
+{
+    /// <summary>
+    /// Optional placement, asked each time the couple lies together: the two clips for this bed and pair (pre-baked variants per side, bed or
+    /// race), or null to have both sleep as usual. Without it the pair plays <see cref="SireClip"/> and <see cref="BirthClip"/>.
+    /// </summary>
+    public Func<CouplePlacement, CouplePlay?>? Place { get; init; }
+}
 
 /// <summary>
 /// The couple animations other mods registered (<see cref="IRepopulateApi.AddCoupleAnimation"/>), in registration order; a couple picks one or

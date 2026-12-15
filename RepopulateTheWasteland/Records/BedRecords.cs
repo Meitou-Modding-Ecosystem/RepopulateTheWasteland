@@ -40,6 +40,22 @@ public static class BedRecords
     }
 
     /// <summary>
+    /// The Double Bed's mattress frame (docs/depending-on-repopulate-the-wasteland.md "Bed frames"): centred between its two use nodes, at their
+    /// height (the mattress top itself is not measured), the pillows toward -X (its sleepers lie with their heads at -X); null without the bed
+    /// or its nodes.
+    /// </summary>
+    public static Families.BedFrame? Frame(GameDatabase game)
+    {
+        if (game.Find(Ids.DoubleBed) is not { } bed) return null;
+
+        var nodes = bed.Instances.Values.Where(i => i.Target == Ids.UseNode).Select(i => i.Position).ToArray();
+        if (nodes.Length == 0) return null;
+
+        var centre = nodes.Aggregate(System.Numerics.Vector3.Zero, (sum, n) => sum + n) / nodes.Length;
+        return new Families.BedFrame(Ids.DoubleBed, centre, -System.Numerics.Vector3.UnitX, System.Numerics.Vector3.UnitY);
+    }
+
+    /// <summary>
     /// The game Bed by id, else the first BUILDING named Bed with a use node; null without.
     /// </summary>
     static GameRecord? GameBed(GameDatabase game) =>

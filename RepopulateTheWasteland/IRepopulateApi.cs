@@ -27,4 +27,10 @@ public interface IRepopulateApi
     /// use node per sleeper).
     /// </summary>
     void AddDoubleBed(string building);
+
+    /// <summary>
+    /// Registers a bed's mattress frame (replacing its earlier one): a couple animation's placement gets both partners' spots in it
+    /// (<see cref="CouplePlacement"/>). The Double Bed has one already.
+    /// </summary>
+    void AddBedFrame(BedFrame frame);
 }

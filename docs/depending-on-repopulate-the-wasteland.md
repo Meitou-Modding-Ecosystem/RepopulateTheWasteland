@@ -42,8 +42,40 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireC
 - Clip names are animation names the game knows: the game's own, Kenshi Animations' (`kr_...`), or yours. A clip of your own plays only on
   races whose `animation files` list your ANIMATION_FILE: link it to every race on the human skeletons in your data phase. Clips play in
   place at each partner's spot in the bed, so author them for that spot.
+- Both or neither: when a clip is missing (in the loaded game's data) or a placement declines (below), both partners sleep as usual and the
+  board marks the choice "(unavailable)" with the reason in its tooltip.
+- Timing (engine): a clip set while the character lies in a bed plays at the bed's flat rate, 0.1 seconds of clip per game second, from
+  where the character's own layer starts it; RTW sets both partners' clips on the same tick, the first check (once a second) with both in
+  the bed, and renews them each check. Clips play at each partner's use node; the engine has no shared clock or pose offset for mod clips.
 - Players pick per couple on the board's Couples tab ("In bed": Sleep, then each animation in registration order). New couples start on
   Spooning when Kenshi Animations has its clips, else on Sleep.
+
+### Placement per bed and pair
+
+Give a pair a `Place` callback to choose its clips each time the couple lies together, for instance a pre-baked variant per side, per bed
+or per race:
+
+```csharp
+families.AddCoupleAnimation(new CoupleAnimation("my.mod.spoon", "Spoon", "my_big", "my_little")
+{
+    Place = p => p.Frame is null ? null
+        : p.Sire.InFrame!.Value.X > 0 ? new CouplePlay("my_big_right", "my_little_left") : new CouplePlay("my_big_left", "my_little_right"),
+});
+```
+
+`CouplePlacement` holds the bed's BUILDING id, its mattress frame (null when none is registered), the two partners by role (`Sire`,
+`Birth`: character, lasting id, race, world position and yaw, and their spot and facing in the frame) and `HasClip`. Return the two clips,
+or null to have both sleep as usual. A placement that throws counts as declining. It runs on the simulation thread once a second per
+couple in bed: keep it cheap and deterministic.
+
+### Bed frames
+
+A bed's mattress frame tells placements where each partner lies on it: `families.AddBedFrame(new BedFrame(building, centre, pillows, up))`,
+a later one replacing an earlier. Coordinates are the BUILDING's own, in ground units (0.1 m), before its `scale` (RTW applies the scale as
+the engine scales the building's parts and use nodes); `centre` is the middle of the mattress's top, `pillows` points toward the pillows,
+`up` is the mattress's up. The frame's axes are right-handed: X across (`up × pillows`), Y up, Z toward the pillows. A partner's spot is
+where they actually lie (the engine's position at their use node) in that frame, and their facing is the direction their yaw turns +Z to.
+The Double Bed's frame is centred between its two use nodes at their height (its mattress top is not measured), pillows toward -X.
 
 ## Beds
 

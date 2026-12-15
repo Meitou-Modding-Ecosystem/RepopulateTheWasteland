@@ -124,6 +124,26 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
+    /// The registered mattress frames (<see cref="BedFrameBook"/>).
+    /// </summary>
+    public BedFrameBook Frames { get; init; } = new();
+
+    /// <summary>
+    /// A BUILDING's <c>scale</c> (1 without one).
+    /// </summary>
+    public Func<string, float> BuildingScale { get; init; } = _ => 1;
+
+    /// <summary>
+    /// Whether the loaded game has a clip of that name.
+    /// </summary>
+    public Func<string, bool> ClipExists { get; init; } = _ => true;
+
+    /// <summary>
+    /// Why each couple's chosen animation did not play the last time they lay together (by the couple's lasting ids); none while it plays.
+    /// </summary>
+    readonly Dictionary<(ulong, ulong), string?> _staging = [];
+
+    /// <summary>
     /// The clip a carrier plays through labor (<see cref="KenshiClips.Labor"/> when the data has it); null: the knocked-out placeholder.
     /// </summary>
     public string? LaborClip { get; init; }
@@ -352,17 +372,59 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
     /// <summary>
     /// Plays the couple's chosen animation on both until the next check and a little past it (each clip set again every check while they lie
-    /// together, so it stops on its own once they get up): the sire clip on the one who sires, the birth clip on the one who births
-    /// (<see cref="Conception.BirthClipFirst"/>).
+    /// together, so it stops on its own once they get up): the clips its placement picks for this bed and pair (<see cref="CoupleStaging"/>),
+    /// the sire clip on the one who sires and the birth clip on the one who births (<see cref="Conception.BirthClipFirst"/>). Both or neither:
+    /// when it can't play, both sleep as usual and the board shows why.
     /// </summary>
     void Cuddle(World world, Couple couple, CharacterId a, CharacterId b)
     {
+        var key = (couple.A.Value, couple.B.Value);
+        _staging.Remove(key);
         if (animations.Find(couple.Animation) is not { } animation) return;
 
-        bool aBirths = Conception.BirthClipFirst(Book, races, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B));
+        var pa = PartnerOf(world, a, couple.A);
+        var pb = PartnerOf(world, b, couple.B);
+        bool aBirths = Conception.BirthClipFirst(Book, races, pa, pb);
+        var placement = PlacementOf(world, a, b, pa, pb, aBirths);
+        var (play, why) = placement is null ? (null, "no bed found") : CoupleStaging.Resolve(animation, placement);
+        if (play is null)
+        {
+            _staging[key] = why;
+            return;
+        }
+
         long until = world.Tick + CheckTicks + 1;
-        world.Characters.Cold(a.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? animation.BirthClip : animation.SireClip, until);
-        world.Characters.Cold(b.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? animation.SireClip : animation.BirthClip, until);
+        world.Characters.Cold(a.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? play.BirthClip : play.SireClip, until);
+        world.Characters.Cold(b.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? play.SireClip : play.BirthClip, until);
+    }
+
+    /// <summary>
+    /// The placement a couple animation is asked for: the bed they share, its frame, and both partners by role where they lie.
+    /// </summary>
+    CouplePlacement? PlacementOf(World world, CharacterId a, CharacterId b, Partner pa, Partner pb, bool aBirths)
+    {
+        if (world.Characters.Cold(a.Slot)?.InWhat is not { } bedId || world.Fixtures.Find(bedId) is not { } bed) return null;
+
+        var frame = Frames.Find(bed.RecordId);
+        var turn = bed.Rotation ?? Quaternion.CreateFromAxisAngle(Vector3.UnitY, bed.Yaw);
+        float scale = BuildingScale(bed.RecordId);
+        var placedA = Placed(world, a, pa, frame, scale, bed.Position, turn);
+        var placedB = Placed(world, b, pb, frame, scale, bed.Position, turn);
+        return aBirths
+            ? new CouplePlacement(bed.RecordId, frame, placedB, placedA, ClipExists)
+            : new CouplePlacement(bed.RecordId, frame, placedA, placedB, ClipExists);
+    }
+
+    /// <summary>
+    /// One partner where they lie, in the bed's frame when it has one.
+    /// </summary>
+    static PlacedPartner Placed(World world, CharacterId who, Partner partner, BedFrame? frame, float scale, Vector3 at, Quaternion turn)
+    {
+        var next = world.Characters.Next[who.Slot];
+        if (frame is null) return new PlacedPartner(who, partner.Id, partner.Race, next.Position, next.Yaw, null, null);
+
+        var (point, facing) = CoupleStaging.InFrame(frame, scale, at, turn, next.Position, next.Yaw);
+        return new PlacedPartner(who, partner.Id, partner.Race, next.Position, next.Yaw, point, facing);
     }
 
     /// <summary>
@@ -726,7 +788,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             Conception.RoleOf(Book, races, PartnerOf(world, who, id)),
             animations.Find(couple?.Animation)?.Id,
             NameOf(world, who),
-            RaceName(world, who));
+            RaceName(world, who),
+            couple is null ? null : _staging.GetValueOrDefault((couple.A.Value, couple.B.Value)));
     }
 
     /// <summary>

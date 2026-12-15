@@ -1,0 +1,80 @@
+using System.Numerics;
+using Meitou.Simulation;
+using RepopulateTheWasteland.Families;
+
+namespace RepopulateTheWasteland.Tests;
+
+/// <summary>
+/// Couple animations staged for a bed and pair: placements, both-or-neither, and spots in a mattress frame.
+/// </summary>
+public sealed class CoupleStagingTests
+{
+    /// <summary>
+    /// A frame centred 2 up and 1 toward -Z of its building, pillows toward -X.
+    /// </summary>
+    static readonly BedFrame Frame = new("1-bed.mod", new Vector3(0, 2, -1), -Vector3.UnitX, Vector3.UnitY);
+
+    /// <summary>
+    /// A placement on <see cref="Frame"/> where the siring partner lies on the frame's +X side.
+    /// </summary>
+    static CouplePlacement Placement(Func<string, bool>? has = null) => new(Frame.Building, Frame,
+        new PlacedPartner(CharacterId.None, new LastingId(1), "human", default, 0, new Vector3(4, 0, 0), Vector3.UnitY),
+        new PlacedPartner(CharacterId.None, new LastingId(2), "human", default, 0, new Vector3(-4, 0, 0), Vector3.UnitY),
+        has ?? (_ => true));
+
+    /// <summary>
+    /// Without a placement the pair's own clips play; with one, its choice; a decline, a throw or a missing clip leaves both sleeping, with why.
+    /// </summary>
+    [Fact]
+    public void PlaysBothOrNeither()
+    {
+        var plain = new CoupleAnimation("m.spoon", "Spoon", "big", "little");
+        Assert.Equal(new CouplePlay("big", "little"), CoupleStaging.Resolve(plain, Placement()).Play);
+
+        var sided = plain with { Place = p => p.Sire.InFrame!.Value.X > 0 ? new CouplePlay("big_right", "little_left") : new("big_left", "little_right") };
+        Assert.Equal(new CouplePlay("big_right", "little_left"), CoupleStaging.Resolve(sided, Placement()).Play);
+
+        var declining = plain with { Place = _ => null };
+        Assert.Equal((null, "not for this bed or pair"), CoupleStaging.Resolve(declining, Placement()));
+
+        var failing = plain with { Place = _ => throw new InvalidOperationException() };
+        Assert.Null(CoupleStaging.Resolve(failing, Placement()).Play);
+
+        var (play, why) = CoupleStaging.Resolve(plain, Placement(clip => clip != "little"));
+        Assert.Null(play);
+        Assert.Equal("clip little is missing", why);
+    }
+
+    /// <summary>
+    /// The frame's axes: X across (up × pillows), Y up, Z toward the pillows, orthonormal even for a tilted pillows direction.
+    /// </summary>
+    [Fact]
+    public void FrameAxesAreRightHanded()
+    {
+        var (across, up, pillows) = (Frame with { Pillows = new Vector3(-2, 0.5f, 0) }).Axes();
+
+        Assert.Equal(Vector3.UnitY, up);
+        Assert.Equal(-Vector3.UnitX, pillows);
+        Assert.Equal(Vector3.UnitZ, across);
+    }
+
+    /// <summary>
+    /// A sleeper lying at the same spot of the mattress has the same spot and facing in its frame however the bed is placed, turned or scaled.
+    /// </summary>
+    [Fact]
+    public void SpotsInTheFrameFollowTheBed()
+    {
+        var spot = new Vector3(0.5f, 0, 3);
+        foreach (var (at, yaw, scale) in new[] { (Vector3.Zero, 0f, 1f), (new Vector3(100, 5, -40), 1.2f, 1f), (new Vector3(-7, 0, 9), -2.5f, 1.5f) })
+        {
+            var turn = Quaternion.CreateFromAxisAngle(Vector3.UnitY, yaw);
+            var local = Frame.Centre * scale + spot.Z * -Vector3.UnitX + spot.X * Vector3.UnitZ;
+            var world = at + Vector3.Transform(local, turn);
+
+            var (point, facing) = CoupleStaging.InFrame(Frame, scale, at, turn, world, yaw);
+
+            Assert.True(Vector3.Distance(new Vector3(spot.X, 0, spot.Z), point) < 1e-3f, $"{point} at yaw {yaw}");
+            Assert.True(Vector3.Distance(new Vector3(1, 0, 0), facing) < 1e-3f, $"{facing} at yaw {yaw}");
+        }
+    }
+}

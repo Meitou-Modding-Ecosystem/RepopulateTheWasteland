@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.14.0",
+    "lines": [
+      "A couple animation plays for both partners or neither: when it can't play in a bed, both sleep as usual and the board says why."
+    ]
+  },
+  {
     "version": "0.13.0",
     "lines": [
       "Couple animations put the partner who can sire in the leading pose (the big spoon) and the one who can give birth in the other."
