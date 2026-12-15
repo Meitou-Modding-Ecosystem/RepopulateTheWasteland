@@ -25,16 +25,20 @@ race replaces an earlier one, the data's included.
 
 ## Couple animations
 
-A couple lying together in a double bed (below) plays a pair of clips, one each. Register a pair from a code mod's `Initialize`:
+A couple lying together in a double bed (below) plays a pair of clips that fit together: one for the partner who sires, one for the partner
+who births. Make the siring side the leading pose, the same way in every pair: in a spooning pair the one who sires is the big spoon and the
+one who births the little spoon. Register a pair from a code mod's `Initialize`:
 
 ```csharp
 var families = context.Dependency<IRepopulateApi>("repopulate.the.wasteland");
-families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", ClipA: "my_cuddle_front", ClipB: "my_cuddle_back"));
+families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireClip: "my_cuddle_behind", BirthClip: "my_cuddle_held"));
 ```
 
 - `Id`: unique across mods, so prefix it with your mod id. Registering the same id again replaces it in place. `Name` is what the board shows.
-- The couple's lower-id partner plays `ClipA`, the other `ClipB`, looped while both lie in the same bed (`CharacterCold.ModClip`, renewed
-  every second, so it stops soon after they get up).
+- Who plays which, looped while both lie in the same bed (`CharacterCold.ModClip`, renewed every second, so it stops soon after they get
+  up): a pregnant partner plays `BirthClip`; otherwise the one who can birth plays `BirthClip` and the one who can sire `SireClip`, by race
+  and the editor's override (docs/repopulate-the-wasteland.md "Races"). When both could do either, or a race is not registered, the couple's
+  first partner plays `SireClip`, so the couple keeps its places.
 - Clip names are animation names the game knows: the game's own, Kenshi Animations' (`kr_...`), or yours. A clip of your own plays only on
   races whose `animation files` list your ANIMATION_FILE: link it to every race on the human skeletons in your data phase. Clips play in
   place at each partner's spot in the bed, so author them for that spot.

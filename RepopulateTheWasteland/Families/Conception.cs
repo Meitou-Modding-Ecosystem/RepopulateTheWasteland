@@ -97,6 +97,22 @@ public static class Conception
     }
 
     /// <summary>
+    /// Whether <paramref name="a"/> plays a couple animation's birth clip and <paramref name="b"/> its sire clip (false: the other way round): the
+    /// pregnant one births; else the one who can birth while the other can sire; when roles allow both ways or neither, <paramref name="a"/>
+    /// sires, so a couple keeps its places.
+    /// </summary>
+    public static bool BirthClipFirst(FamilyBook book, RaceBook races, Partner a, Partner b)
+    {
+        if (book.Pregnancies.ContainsKey(a.Id)) return true;
+        if (book.Pregnancies.ContainsKey(b.Id)) return false;
+        if (RoleOf(book, races, a) is not { } ra || RoleOf(book, races, b) is not { } rb) return false;
+
+        bool aCarries = ra.HasFlag(OffspringRole.Birth) && rb.HasFlag(OffspringRole.Sire);
+        bool bCarries = rb.HasFlag(OffspringRole.Birth) && ra.HasFlag(OffspringRole.Sire);
+        return aCarries && !bCarries;
+    }
+
+    /// <summary>
     /// Whether a couple's night may be rolled, and who would carry: every rule but the room for the child (the caller's) and the chance.
     /// </summary>
     public static (Refusal Refusal, Partner Carrier, Partner Other) Check(

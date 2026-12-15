@@ -352,15 +352,17 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
     /// <summary>
     /// Plays the couple's chosen animation on both until the next check and a little past it (each clip set again every check while they lie
-    /// together, so it stops on its own once they get up).
+    /// together, so it stops on its own once they get up): the sire clip on the one who sires, the birth clip on the one who births
+    /// (<see cref="Conception.BirthClipFirst"/>).
     /// </summary>
     void Cuddle(World world, Couple couple, CharacterId a, CharacterId b)
     {
         if (animations.Find(couple.Animation) is not { } animation) return;
 
+        bool aBirths = Conception.BirthClipFirst(Book, races, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B));
         long until = world.Tick + CheckTicks + 1;
-        world.Characters.Cold(a.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(animation.ClipA, until);
-        world.Characters.Cold(b.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(animation.ClipB, until);
+        world.Characters.Cold(a.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? animation.BirthClip : animation.SireClip, until);
+        world.Characters.Cold(b.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? animation.SireClip : animation.BirthClip, until);
     }
 
     /// <summary>

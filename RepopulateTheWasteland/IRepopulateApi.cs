@@ -16,8 +16,8 @@ public interface IRepopulateApi
     void RegisterRace(RaceOffspring race);
 
     /// <summary>
-    /// Adds a couple animation players can choose for a couple (or replaces one with the same id): two clips, one per partner, played while they
-    /// lie together in a bed that counts as a double bed.
+    /// Adds a couple animation players can choose for a couple (or replaces one with the same id): two clips that fit together, the sire clip
+    /// for the partner who sires and the birth clip for the one who births, played while they lie together in a bed that counts as a double bed.
     /// </summary>
     void AddCoupleAnimation(CoupleAnimation animation);
 

@@ -21,7 +21,7 @@ public static class KenshiClips
     public const string Labor = "kr_labor";
 
     /// <summary>
-    /// The spooning couple animation: the couple's lower-id partner holds the other.
+    /// The spooning couple animation: the one who sires is the big spoon, the one who births the little spoon.
     /// </summary>
     public static readonly CoupleAnimation Spooning = new("rtw.spooning", "Spooning", BigSpoon, LittleSpoon);
 

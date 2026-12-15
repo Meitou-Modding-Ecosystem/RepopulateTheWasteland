@@ -1,10 +1,11 @@
 namespace RepopulateTheWasteland.Families;
 
 /// <summary>
-/// A pair of clips a couple plays while they lie together in a Double Bed (docs/repopulate-the-wasteland.md "Couple animations"): the couple's
-/// lower-id partner plays <see cref="ClipA"/>, the other <see cref="ClipB"/>. Clip names are animation names the game knows (its own or a mod's).
+/// A pair of clips that fit together, played while a couple lies together in a double bed (docs/repopulate-the-wasteland.md "Couple
+/// animations"): the partner who sires plays <see cref="SireClip"/> (in a spooning pair, the big spoon), the one who births
+/// <see cref="BirthClip"/> (<see cref="Conception.BirthClipFirst"/> picks who). Clip names are animation names the game knows (its own or a mod's).
 /// </summary>
-public sealed record CoupleAnimation(string Id, string Name, string ClipA, string ClipB);
+public sealed record CoupleAnimation(string Id, string Name, string SireClip, string BirthClip);
 
 /// <summary>
 /// The couple animations other mods registered (<see cref="IRepopulateApi.AddCoupleAnimation"/>), in registration order; a couple picks one or

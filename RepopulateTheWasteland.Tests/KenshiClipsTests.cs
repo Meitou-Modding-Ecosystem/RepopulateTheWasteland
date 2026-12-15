@@ -43,12 +43,12 @@ public sealed class KenshiClipsTests
     }
 
     /// <summary>
-    /// Spooning puts the big spoon on the couple's first partner and the little spoon on the other, and the book cycles through it.
+    /// Spooning puts the big spoon on the one who sires and the little spoon on the one who births, and the book cycles through it.
     /// </summary>
     [Fact]
     public void SpooningIsACoupleAnimation()
     {
-        Assert.Equal((KenshiClips.BigSpoon, KenshiClips.LittleSpoon), (KenshiClips.Spooning.ClipA, KenshiClips.Spooning.ClipB));
+        Assert.Equal((KenshiClips.BigSpoon, KenshiClips.LittleSpoon), (KenshiClips.Spooning.SireClip, KenshiClips.Spooning.BirthClip));
 
         var book = new AnimationBook();
         Assert.Null(book.Default);

@@ -92,9 +92,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`). The board's Couples tab shows "In bed" once any is added: press to
   cycle Sleep (the game's own), then each animation.
 - With Kenshi Animations 0.22.6 or later loaded (optional, found by clip name: `Families/KenshiClips.cs`) the mod adds **Spooning**
-  (`kr_big_spoon` for the lower-id partner, `kr_little_spoon` for the other), and a couple paired after that starts on it.
-- While both lie in the same double bed, the couple's lower-id partner plays the first clip and the other the second (`ModClip`, renewed
-  every check, so it ends soon after they get up).
+  (`kr_big_spoon` for the one who sires, `kr_little_spoon` for the one who births), and a couple paired after that starts on it.
+- While both lie in the same double bed, the one who births (the pregnant one, else by roles) plays the pair's birth clip and the other its
+  sire clip; with roles both ways the couple's first partner sires (`Conception.BirthClipFirst`; `ModClip`, renewed every check, so it ends
+  soon after they get up).
 
 ## Races
 

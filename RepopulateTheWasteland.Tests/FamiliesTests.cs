@@ -41,6 +41,29 @@ public sealed class FamiliesTests
     #region Conception
 
     /// <summary>
+    /// The couple animation's birth clip goes to the one who can birth, either way round; the pregnant one always takes it; with roles both ways
+    /// or none registered, the first partner sires.
+    /// </summary>
+    [Fact]
+    public void BirthClipGoesToTheOneWhoBirths()
+    {
+        var book = new FamilyBook();
+        var races = Races();
+        Partner mum = new(Mum, "human", true), dad = new(Dad, "human", false);
+
+        Assert.True(Conception.BirthClipFirst(book, races, mum, dad));
+        Assert.False(Conception.BirthClipFirst(book, races, dad, mum));
+
+        Partner a = new(Mum, "both", true), b = new(Dad, "both", false);
+        Assert.False(Conception.BirthClipFirst(book, races, a, b));
+        Assert.False(Conception.BirthClipFirst(book, races, a with { Race = "unknown" }, b));
+
+        book.Pregnancies[Dad] = new Expecting(Dad, Mum, 0);
+        Assert.False(Conception.BirthClipFirst(book, races, a, b));
+        Assert.True(Conception.BirthClipFirst(book, races, b, a));
+    }
+
+    /// <summary>
     /// A man and a woman: the woman carries whatever the coin says.
     /// </summary>
     [Theory]
