@@ -1,10 +1,13 @@
+using System.Numerics;
+using Meitou.Simulation;
 using RepopulateTheWasteland.Families;
 
 namespace RepopulateTheWasteland.Tests;
 
 /// <summary>
-/// The visible belly's growth steps, and that it does nothing on an engine without look bulges.
+/// The visible belly's growth steps, its own bulge layer where the engine has one, and that it does nothing on an engine without look bulges.
 /// </summary>
+[Collection(nameof(BellyTests))]
 public sealed class BellyTests
 {
     /// <summary>
@@ -85,4 +88,156 @@ public sealed class BellyTests
             Assert.True(shape.Offset.Z < shape.Radius / 2);
         }
     }
+
+    /// <summary>
+    /// With a bulge layer the belly sets its full-term bulges once and grows by the layer's strength, in the belly's steps; the same step
+    /// changes nothing and 0 takes the layer off.
+    /// </summary>
+    [Fact]
+    public void GrowsThroughItsOwnLayer()
+    {
+        var context = new FakeContext();
+        try
+        {
+            Belly.Register(context);
+            Assert.True(Belly.Layered);
+            Assert.True(Belly.Available);
+            Assert.Equal(Belly.Steps, context.Layer.Steps);
+
+            var cold = new CharacterCold();
+            Belly.Show(cold, 4);
+            var shown = context.Layer.Of(cold);
+            Assert.Equal(Belly.Shapes.Length, shown.Count);
+            for (int i = 0; i < shown.Count; i++)
+            {
+                Assert.Equal(Belly.Bone, shown[i].Bone);
+                Assert.Equal(Belly.Shapes[i].FullPush, shown[i].Push);
+            }
+            Assert.Equal(0.5f, context.Layer.StrengthOf(cold));
+            Assert.Equal(4, Belly.Current(cold));
+
+            Belly.Show(cold, 4);
+            Belly.Show(cold, 6);
+            Assert.Same(shown, context.Layer.Of(cold));
+            Assert.Equal(1, context.Layer.Sets);
+            Assert.Equal(0.75f, context.Layer.StrengthOf(cold));
+
+            Belly.Show(cold, 0);
+            Assert.Empty(context.Layer.Of(cold));
+            Assert.Equal(1, context.Layer.StrengthOf(cold));
+            Assert.Equal(0, Belly.Current(cold));
+        }
+        finally
+        {
+            Belly.Use(null);
+        }
+    }
+
+    /// <summary>
+    /// A context without bulge layers, or a layer without the calls the belly needs, leaves the belly on the shared list (or off).
+    /// </summary>
+    [Fact]
+    public void KeepsTheSharedListWithoutLayers()
+    {
+        try
+        {
+            Belly.Register(new object());
+            Assert.False(Belly.Layered);
+
+            Belly.Use(new object());
+            Assert.False(Belly.Layered);
+            Assert.Equal(typeof(CharacterCold).GetProperty("LookBulges") is not null, Belly.Available);
+        }
+        finally
+        {
+            Belly.Use(null);
+        }
+    }
+
+    /// <summary>
+    /// The engine's <c>LookBulge</c> as the belly builds it.
+    /// </summary>
+    public readonly record struct FakeBulge(string Bone, Vector3 Offset, float Radius, float Push);
+
+    /// <summary>
+    /// A stand-in for the engine's <c>ModContext</c>, handing out one layer.
+    /// </summary>
+    public sealed class FakeContext
+    {
+        /// <summary>
+        /// The layer handed out.
+        /// </summary>
+        public FakeLayer Layer { get; } = new();
+
+        /// <summary>
+        /// The engine's call.
+        /// </summary>
+        public FakeLayer AddLookBulges() => Layer;
+    }
+
+    /// <summary>
+    /// A stand-in for the engine's <c>ModLookBulges</c>, keeping each character's bulges and strength.
+    /// </summary>
+    public sealed class FakeLayer
+    {
+        /// <summary>
+        /// Each character's bulges and strength.
+        /// </summary>
+        readonly Dictionary<CharacterCold, (IReadOnlyList<FakeBulge> Bulges, float Strength)> _entries = new(ReferenceEqualityComparer.Instance);
+
+        /// <summary>
+        /// The strength rounding.
+        /// </summary>
+        public int Steps { get; set; }
+
+        /// <summary>
+        /// How many times bulges were set.
+        /// </summary>
+        public int Sets { get; private set; }
+
+        /// <summary>
+        /// Sets the bulges; null or empty takes the entry off.
+        /// </summary>
+        public void Set(CharacterCold cold, IReadOnlyList<FakeBulge>? bulges)
+        {
+            if (bulges is not { Count: > 0 })
+            {
+                _entries.Remove(cold);
+                return;
+            }
+
+            Sets++;
+            _entries[cold] = (bulges.ToArray(), StrengthOf(cold));
+        }
+
+        /// <summary>
+        /// Sets the strength, rounded to <see cref="Steps"/>.
+        /// </summary>
+        public void SetStrength(CharacterCold cold, float strength)
+        {
+            float stepped = Steps > 0 ? MathF.Round(strength * Steps) / Steps : strength;
+            _entries[cold] = (Of(cold), stepped);
+        }
+
+        /// <summary>
+        /// The strength, 1 when unset.
+        /// </summary>
+        public float StrengthOf(CharacterCold cold) => _entries.TryGetValue(cold, out var entry) ? entry.Strength : 1;
+
+        /// <summary>
+        /// The bulges.
+        /// </summary>
+        public IReadOnlyList<FakeBulge> Of(CharacterCold cold) => _entries.TryGetValue(cold, out var entry) ? entry.Bulges : [];
+
+        /// <summary>
+        /// Takes the bulges and strength off.
+        /// </summary>
+        public void Clear(CharacterCold cold) => Set(cold, null);
+    }
 }
+
+/// <summary>
+/// Runs the belly's tests alone: the belly's layer is shared state, and other tests show and clear bellies too.
+/// </summary>
+[CollectionDefinition(nameof(BellyTests), DisableParallelization = true)]
+public sealed class BellyCollection;

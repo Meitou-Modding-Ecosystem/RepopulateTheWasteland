@@ -148,8 +148,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   Two look bulges from `Bip01 Spine` (`Families/Belly.cs`), fitted so the side view is one smooth curve from under the breasts to the groin:
   centre 1.15 up and 0.43 back, reach 4.1, full push 1.84; centre 0.83 up and 0.54 forward, reach 4.5, full push 2.02 (model units). At full
   term the belly comes about 1.5 units forward, the chest and groin about 0.1, measured on the base game's female body. Two more, centred 0.7 inside each breast (0.9 / -0.92 right, 3.85 up, 0.84 forward;
-  reach 1.8, full push 0.8), enlarge the breasts slightly with the belly: up to about 0.23 units. They push the body and worn clothes and armour together, so nothing clips. Needs the engine's look bulges
-  (`CharacterCold.LookBulges`, MeitouClientSandbox, not yet upstream), found by reflection; without them no belly shows.
+  reach 1.8, full push 0.8), enlarge the breasts slightly with the belly: up to about 0.23 units. They push the body and worn clothes and armour together, keeping each layer in front of the one under it (a coarse piece of armour can still clip). Needs the engine's look bulges
+  (MeitouClientSandbox, not yet upstream), found by reflection: the mod's own layer (`ModContext.AddLookBulges`) where the game has one, set
+  once at full term and grown by the layer's strength in eighths (`Steps` 8), so other mods' bulges add to it; else the older shared list
+  `CharacterCold.LookBulges`; without either no belly shows.
 
 ## Birth
 

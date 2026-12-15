@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.18.0",
+    "lines": [
+      "The belly keeps its own layer of body shapes, so other mods that reshape bodies (muscle, weight) can work alongside it. Older Meitou versions keep showing it as before."
+    ]
+  },
+  {
     "version": "0.17.1",
     "lines": [
       "The animation lists on the Family Planning Board fit their cells, name the mod each animation comes from, and show its clips when you hover a row."
