@@ -1,0 +1,140 @@
+using GutenStructure.WhatsNew;
+using Meitou.Modding;
+using Meitou.Simulation;
+using Meitou.Simulation.Population;
+using RepopulateTheWasteland.Bonds;
+using RepopulateTheWasteland.Families;
+using RepopulateTheWasteland.Records;
+using RepopulateTheWasteland.Ui;
+
+namespace RepopulateTheWasteland;
+
+/// <summary>
+/// The mod's entry, named by "entry" in meitou.json: adds its records in the data phase and registers what the mod runs (engine docs/modding.md
+/// "Registration surface").
+/// </summary>
+public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopulateApi
+{
+    /// <summary>
+    /// The mod's manifest id.
+    /// </summary>
+    public const string Id = "repopulate.the.wasteland";
+
+    /// <summary>
+    /// The registered races: the data's, then code mods'.
+    /// </summary>
+    RaceBook _races = new();
+
+    /// <summary>
+    /// The couple animations other mods added.
+    /// </summary>
+    readonly AnimationBook _animations = new();
+
+    /// <summary>
+    /// The buildings that count as double beds: the data's, then code mods'.
+    /// </summary>
+    BedBook _beds = new();
+
+    /// <summary>
+    /// The system of the latest world.
+    /// </summary>
+    FamilySystem? _latest;
+
+    /// <summary>
+    /// The bond system of the latest world.
+    /// </summary>
+    BondSystem? _bonds;
+
+    /// <summary>
+    /// What pairs say, read once.
+    /// </summary>
+    readonly BondLines _lines = BondLines.Embedded();
+
+    /// <summary>
+    /// Adds the Double Bed and registers the base game's playable races.
+    /// </summary>
+    public void EditData(ModDataContext context)
+    {
+        var bed = BedRecords.Build(context.Data);
+        foreach (var record in bed) context.Apply(record);
+        var board = BoardRecords.Build(context.Data);
+        foreach (var record in board) context.Apply(record);
+        foreach (var record in RaceRecords.RegisterVanilla(context.Data)) context.Apply(record);
+
+        context.Log(bed.Count > 0 ? "double bed added" : "double bed skipped: its model or the game Bed is missing");
+        context.Log(board.Count > 0 ? "family planning board research added" : "family planning board skipped: its models are missing");
+    }
+
+    /// <summary>
+    /// Once every mod has registered its races in the data: a child record for each.
+    /// </summary>
+    public void EditLateData(ModDataContext context)
+    {
+        var children = RaceRecords.Children(context.Data);
+        foreach (var record in children) context.Apply(record);
+
+        context.Log($"{children.Count} races can have children");
+    }
+
+    public void Initialize(ModContext context)
+    {
+        FamilySettings.Current = new FamilySettings();
+        WhatsNewWindow.Add(context, context.AddSettings(FamilySettings.Current));
+        _races = RaceBook.FromData(context.Data);
+        _beds = BedBook.FromData(context.Data);
+        string? laborClip = KenshiAnimations(context);
+        foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate])
+            context.AddStatusEffect(effect);
+
+        var purpose = context.RngPurpose;
+        context.AddSystem("families", build => _latest = new FamilySystem(build.Data, build.Find<PopulationSystem>(), _races, _animations, purpose,
+            context.Log) { LaborClip = laborClip, Beds = _beds }, SystemAnchor.End);
+        context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
+        var family = new FamilyUi(() => _latest, context);
+        context.AddUi(family);
+
+        // Key actions register only during Initialize; an extension's Register runs later, so this one is added here.
+        context.AddKeyAction("families.window", "Family window", key => family.Toggle(key.Selected.FirstOrDefault()));
+        context.AddUi(new BoardUi(() => _latest, () => _bonds, context));
+        var (arcs, chats, race) = _lines.Counts;
+        context.Log($"bond talk: {arcs} arcs, {chats} small talks, {race} race exchanges");
+        foreach (string error in _lines.Errors) context.LogError($"bond talk file skipped: {error}");
+        context.AddDebugCommand("Families: couples and pregnancies", _ => _latest?.Describe() ?? "no world yet");
+        DebugRows.Add(context);
+        BondDebug.Add(context);
+    }
+
+    /// <summary>
+    /// Kenshi Animations' clips, when its data is loaded: spooning as the couple animation new couples start with, and the labor clip it returns
+    /// (null without it).
+    /// </summary>
+    string? KenshiAnimations(ModContext context)
+    {
+        if (KenshiClips.Has(context.Data, KenshiClips.BigSpoon) && KenshiClips.Has(context.Data, KenshiClips.LittleSpoon))
+        {
+            _animations.Register(KenshiClips.Spooning);
+            _animations.Default = KenshiClips.Spooning.Id;
+        }
+
+        bool labor = KenshiClips.Has(context.Data, KenshiClips.Labor);
+        context.Log($"kenshi animations: spooning {(_animations.Default is null ? "missing" : "in")}, labor clip {(labor ? "in" : "missing")}");
+        return labor ? KenshiClips.Labor : null;
+    }
+
+    /// <summary>
+    /// The bond system of a world being built, over the family system just built for it, gating its pairing.
+    /// </summary>
+    BondSystem Bonds(SystemBuildContext build, RngPurpose purpose, ModContext context)
+    {
+        var families = _latest!;
+        var bonds = new BondSystem(build.Data, families, build.Find<Meitou.Simulation.Dialogue.DialogueSystem>(), _lines, purpose, context.Log);
+        families.PairGate = bonds.CanPair;
+        return bonds;
+    }
+
+    public void RegisterRace(RaceOffspring race) => _races.Register(race);
+
+    public void AddCoupleAnimation(CoupleAnimation animation) => _animations.Register(animation);
+
+    public void AddDoubleBed(string building) => _beds.Add(building);
+}

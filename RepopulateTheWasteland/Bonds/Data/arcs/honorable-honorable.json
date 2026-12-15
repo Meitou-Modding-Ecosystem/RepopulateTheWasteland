@@ -1,0 +1,373 @@
+{
+ "pair": [
+  "Honorable",
+  "Honorable"
+ ],
+ "arc": "two-oaths",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Looks like we'll be working the same shifts from now on. I should probably learn your name.",
+     "hive": "Looks like we will work the same shifts now. This one should learn your name."
+    },
+    {
+     "s": "B",
+     "t": "Ask me anything you like. Whatever I tell you will be true.",
+     "hive": "Ask anything. Whatever this one tells you will be true."
+    },
+    {
+     "s": "A",
+     "t": "That's a rare thing to promise out here."
+    },
+    {
+     "s": "B",
+     "t": "It's the only kind of promise I make.",
+     "hive": "It is the only kind of promise this one makes."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Before we sleep, you should know something. I swore an oath a long time ago.",
+     "hive": "Before we sleep, you should know something. This one swore an oath a long time ago."
+    },
+    {
+     "s": "B",
+     "t": "Go on."
+    },
+    {
+     "s": "A",
+     "t": "I never leave anyone behind. Not on the road, not in a fight, not in a cage. If you fall, I come back for you.",
+     "hive": "This one never leaves anyone behind. Not on the road, not in a fight, not in a cage. If you fall, this one comes back for you."
+    },
+    {
+     "s": "B",
+     "t": "Then here is mine. When I give my word, I keep it, whoever I gave it to and whatever it costs.",
+     "hive": "Then here is this one's. When this one gives its word, it keeps it, whoever it was given to and whatever it costs."
+    },
+    {
+     "s": "A",
+     "t": "Two oaths under one roof. We'll see how crowded that gets."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You said you'd fetch the water at dawn. You did it in the rain."
+    },
+    {
+     "s": "A",
+     "t": "You said you'd take the second watch. You took the third as well."
+    },
+    {
+     "s": "B",
+     "t": "I said I'd watch until you woke. You slept late.",
+     "hive": "This one said it would watch until you woke. You slept late."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll promise less and you can sleep more.",
+     "hive": "Then this one will promise less and you can sleep more."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You left the line. I told the others we would hold it.",
+     "hive": "You left the line. This one told the others we would hold it."
+    },
+    {
+     "s": "A",
+     "t": "Someone was down out there. I went to get them.",
+     "hive": "Someone was down out there. This one went to get them."
+    },
+    {
+     "s": "B",
+     "t": "And the line nearly broke. My word nearly broke with it.",
+     "hive": "And the line nearly broke. This one's word nearly broke with it."
+    },
+    {
+     "s": "A",
+     "t": "You kept your oath and I kept mine. That's what nearly killed us.",
+     "hive": "You kept your oath and this one kept its own. That is what nearly killed us."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we're ever told to hold a line and someone falls in front of it, what will you do?"
+     },
+     {
+      "s": "A",
+      "t": "Go and get them. You know I will.",
+      "hive": "Go and get them. You know this one will."
+     },
+     {
+      "s": "B",
+      "t": "And I'll have promised the line would hold.",
+      "hive": "And this one will have promised the line would hold."
+     },
+     {
+      "s": "A",
+      "t": "Then one of us will be angry at the other. Better than one of us dead."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What did you just tell that guard?"
+    },
+    {
+     "s": "B",
+     "t": "That we'd be gone from his town before dark. He wanted trouble, so I gave him a promise instead.",
+     "hive": "That we would be gone from his town before dark. He wanted trouble, so this one gave him a promise instead."
+    },
+    {
+     "s": "A",
+     "t": "You gave it for me too. Don't do that again without asking.",
+     "hive": "You gave it for this one too. Do not do that again without asking."
+    },
+    {
+     "s": "B",
+     "t": "You're right. I'm sorry. I'll ask first, every time.",
+     "hive": "You are right. This one is sorry. It will ask first, every time."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "There will be times I make a promise for both of us. A guard, a trader, a boss with too many men.",
+      "hive": "There will be times this one makes a promise for both of us. A guard, a trader, a boss with too many men."
+     },
+     {
+      "s": "A",
+      "t": "Then ask me first. I won't be bound by a word I never gave.",
+      "hive": "Then ask this one first. It will not be bound by a word it never gave."
+     },
+     {
+      "s": "B",
+      "t": "Fair. I'll ask, every time.",
+      "hive": "Fair. This one will ask, every time."
+     },
+     {
+      "s": "A",
+      "t": "And I'll keep it once you have. You know that.",
+      "hive": "And this one will keep it once you have. You know that."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Who taught you to keep your word like that?"
+    },
+    {
+     "s": "B",
+     "t": "An old trader on the road to Stack. He promised a tithe to men who could have taken everything, and he paid it in the worst year anyone remembered.",
+     "hive": "An old trader on the road to Stack. He promised a tithe to men who could have taken everything, and he paid it in the worst year anyone remembered. This one carried his packs."
+    },
+    {
+     "s": "A",
+     "t": "What did it cost him?"
+    },
+    {
+     "s": "B",
+     "t": "Nearly everything. But nobody ever called him a liar. And you?"
+    },
+    {
+     "s": "A",
+     "t": "A caravan left me behind in the Great Desert once. I walked out alone. I swore nobody would feel that on my watch.",
+     "hive": "A caravan left this one behind in the Great Desert once. It walked out alone. It swore nobody would feel that while this one stood watch."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Stay with me. I'm not going anywhere, do you hear? I'm right here.",
+     "hive": "Stay. This one is not going anywhere, do you hear? It is right here."
+    },
+    {
+     "s": "B",
+     "t": "The others are falling back. You should go with them."
+    },
+    {
+     "s": "A",
+     "t": "I swore an oath. So did you. Swear you'll get up.",
+     "hive": "This one swore an oath. So did you. Swear you will get up."
+    },
+    {
+     "s": "B",
+     "t": "I swear it.",
+     "hive": "This one swears it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you went down and the squad pulled back, I'd stay. You know that.",
+      "hive": "If you went down and the squad pulled back, this one would stay. You know that."
+     },
+     {
+      "s": "B",
+      "t": "Even if I'd promised them you'd come?",
+      "hive": "Even if this one had promised them you would come?"
+     },
+     {
+      "s": "A",
+      "t": "Even then. I'd rather you were angry with me and alive.",
+      "hive": "Even then. Better you angry and alive."
+     },
+     {
+      "s": "B",
+      "t": "Then I'd better stop promising things on your behalf.",
+      "hive": "Then this one had better stop promising things for you."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been thinking. My oath keeps me honest. It doesn't keep me company.",
+     "hive": "This one has been thinking. Its oath keeps it honest. It does not keep it company."
+    },
+    {
+     "s": "A",
+     "t": "Mine's the same. I go back for everyone, and nobody has ever come back for me.",
+     "hive": "This one's is the same. It goes back for everyone, and nobody has ever come back for it."
+    },
+    {
+     "s": "B",
+     "t": "Someone could, if you let them."
+    },
+    {
+     "s": "A",
+     "t": "Are you offering?"
+    },
+    {
+     "s": "B",
+     "t": "I don't offer things lightly. You know that by now.",
+     "hive": "This one does not offer things lightly. You know that by now."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If we swore one oath between us, what would it say?"
+    },
+    {
+     "s": "B",
+     "t": "It would have to be short. Long oaths have too many places to break."
+    },
+    {
+     "s": "A",
+     "t": "Nobody left behind."
+    },
+    {
+     "s": "B",
+     "t": "And no word broken, including the ones we give each other."
+    },
+    {
+     "s": "A",
+     "t": "That's two lines. You said short."
+    },
+    {
+     "s": "B",
+     "t": "Then we'll argue about it tomorrow. Go to sleep."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I have it. We stand together, we come back for each other, and we never lie about either.",
+     "hive": "This one has it. We stand together, we come back for each other, and we never lie about either."
+    },
+    {
+     "s": "B",
+     "t": "I can keep that.",
+     "hive": "This one can keep that."
+    },
+    {
+     "s": "A",
+     "t": "Then say it with me."
+    },
+    {
+     "s": "B",
+     "t": "We stand together. We come back for each other. We never lie about it."
+    },
+    {
+     "s": "A",
+     "t": "Sworn."
+    },
+    {
+     "s": "B",
+     "t": "Sworn."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

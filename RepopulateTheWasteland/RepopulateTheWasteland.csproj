@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The template's mod: rename the folder, this file, the assembly and the namespace to your mod's name (README "Use this template").
+    Built against the game's assemblies, never copied: the game loads them.
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>RepopulateTheWasteland</AssemblyName>
+    <RootNamespace>RepopulateTheWasteland</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Core/Meitou.Core.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Data/Meitou.Data.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Simulation/Meitou.Simulation.csproj" Private="false" />
+    <ProjectReference Include="$(MeitouEngineDir)src/Meitou.Game/Meitou.Game.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The bond talk's lines (Bonds/BondLines.cs), named bonds/<folder>/<file>.json. -->
+    <EmbeddedResource Include="Bonds/Data/**/*.json" LogicalName="bonds/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

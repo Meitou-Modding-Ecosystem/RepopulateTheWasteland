@@ -1,0 +1,332 @@
+using System.Text;
+using Meitou.Simulation;
+
+namespace RepopulateTheWasteland.Families;
+
+/// <summary>
+/// A couple the player paired: two characters by lasting id, whether they are trying for a child, the last game day a night together was
+/// rolled, and the couple animation chosen for them (null: any).
+/// </summary>
+public sealed class Couple(LastingId a, LastingId b)
+{
+    /// <summary>
+    /// The partner with the lower id.
+    /// </summary>
+    public LastingId A { get; } = a.Value <= b.Value ? a : b;
+
+    /// <summary>
+    /// The partner with the higher id.
+    /// </summary>
+    public LastingId B { get; } = a.Value <= b.Value ? b : a;
+
+    /// <summary>
+    /// Whether they are trying for a child (off when paired).
+    /// </summary>
+    public bool Trying { get; set; }
+
+    /// <summary>
+    /// The last game day (whole days of game hours) whose night was rolled; -1 for none.
+    /// </summary>
+    public long RolledDay { get; set; } = -1;
+
+    /// <summary>
+    /// The couple animation chosen for them (an id of <see cref="CoupleAnimations"/>); null: any.
+    /// </summary>
+    public string? Animation { get; set; }
+
+    /// <summary>
+    /// Whether <paramref name="id"/> is one of them.
+    /// </summary>
+    public bool Has(LastingId id) => A == id || B == id;
+
+    /// <summary>
+    /// The other partner of <paramref name="id"/>.
+    /// </summary>
+    public LastingId Other(LastingId id) => A == id ? B : A;
+}
+
+/// <summary>
+/// A pregnancy: who carries, the other parent, and the game hours of conception.
+/// </summary>
+public sealed record Expecting(LastingId Carrier, LastingId Other, double Conceived);
+
+/// <summary>
+/// A child's line: its birth parent and other parent, the game hours of its birth, and whether it has grown.
+/// </summary>
+public sealed class Lineage(LastingId child, LastingId birthParent, LastingId otherParent, double born)
+{
+    /// <summary>
+    /// The child.
+    /// </summary>
+    public LastingId Child { get; } = child;
+
+    /// <summary>
+    /// The parent who birthed it.
+    /// </summary>
+    public LastingId BirthParent { get; } = birthParent;
+
+    /// <summary>
+    /// The other parent.
+    /// </summary>
+    public LastingId OtherParent { get; } = otherParent;
+
+    /// <summary>
+    /// Game hours of the birth.
+    /// </summary>
+    public double Born { get; set; } = born;
+
+    /// <summary>
+    /// Whether it has grown up (no more growth, learning bonus or pairing ban).
+    /// </summary>
+    public bool Grown { get; set; }
+
+    /// <summary>
+    /// The <c>Height</c> slider it starts at (its race's least); NaN until set at the birth.
+    /// </summary>
+    public float StartHeight { get; set; } = float.NaN;
+
+    /// <summary>
+    /// The <c>Height</c> slider it grows to (its blended adult look); NaN until set at the birth.
+    /// </summary>
+    public float AdultHeight { get; set; } = float.NaN;
+
+    /// <summary>
+    /// The last growth step's progress (0 to 1), so a look is edited only when it moved.
+    /// </summary>
+    public float Shown { get; set; }
+
+    /// <summary>
+    /// Whether <paramref name="id"/> is one of its parents.
+    /// </summary>
+    public bool IsParent(LastingId id) => !id.IsNone && (BirthParent == id || OtherParent == id);
+}
+
+/// <summary>
+/// The player's override of a character's race roles, set in the character editor (null: the race's).
+/// </summary>
+public readonly record struct RoleOverride(bool? Sire, bool? Birth);
+
+/// <summary>
+/// Everything the mod keeps per game, keyed by lasting ids (docs/repopulate-the-wasteland.md "Saving"): couples, pregnancies, lineages, the wait
+/// after a birth and the editor's overrides. Read and changed in the system's serial step only.
+/// </summary>
+public sealed class FamilyBook
+{
+    /// <summary>
+    /// The sidecar layout's version.
+    /// </summary>
+    public const int SaveVersion = 1;
+
+    /// <summary>
+    /// The couples.
+    /// </summary>
+    public List<Couple> Couples { get; } = [];
+
+    /// <summary>
+    /// The pregnancies by carrier.
+    /// </summary>
+    public Dictionary<LastingId, Expecting> Pregnancies { get; } = [];
+
+    /// <summary>
+    /// Every child born, by child.
+    /// </summary>
+    public Dictionary<LastingId, Lineage> Lineages { get; } = [];
+
+    /// <summary>
+    /// Game hours until which a parent can't conceive (the wait after a birth).
+    /// </summary>
+    public Dictionary<LastingId, double> RestUntil { get; } = [];
+
+    /// <summary>
+    /// The editor's role overrides.
+    /// </summary>
+    public Dictionary<LastingId, RoleOverride> Overrides { get; } = [];
+
+    #region Couples
+
+    /// <summary>
+    /// The couple <paramref name="id"/> is in, null for none.
+    /// </summary>
+    public Couple? CoupleOf(LastingId id) => id.IsNone ? null : Couples.FirstOrDefault(c => c.Has(id));
+
+    /// <summary>
+    /// The partner of <paramref name="id"/>, none for none.
+    /// </summary>
+    public LastingId PartnerOf(LastingId id) => CoupleOf(id)?.Other(id) ?? default;
+
+    /// <summary>
+    /// Pairs two characters, ending each one's earlier couple. False (nothing changed) for one character twice, a child, or close kin.
+    /// </summary>
+    public bool Pair(LastingId a, LastingId b)
+    {
+        if (a.IsNone || b.IsNone || a == b || IsChild(a) || IsChild(b) || Kinship.Close(this, a, b)) return false;
+
+        Unpair(a);
+        Unpair(b);
+        Couples.Add(new Couple(a, b));
+        return true;
+    }
+
+    /// <summary>
+    /// Ends the couple <paramref name="id"/> is in.
+    /// </summary>
+    public void Unpair(LastingId id) => Couples.RemoveAll(c => c.Has(id));
+
+    /// <summary>
+    /// Whether <paramref name="id"/> is a child not yet grown.
+    /// </summary>
+    public bool IsChild(LastingId id) => Lineages.TryGetValue(id, out var line) && !line.Grown;
+
+    #endregion
+
+    #region Saving
+
+    /// <summary>
+    /// Writes the book.
+    /// </summary>
+    public void Write(Stream stream)
+    {
+        using var w = new BinaryWriter(stream, Encoding.UTF8, leaveOpen: true);
+        w.Write(SaveVersion);
+        w.Write(Couples.Count);
+        foreach (var c in Couples)
+        {
+            w.Write(c.A.Value);
+            w.Write(c.B.Value);
+            w.Write(c.Trying);
+            w.Write(c.RolledDay);
+            w.Write(c.Animation ?? "");
+        }
+
+        w.Write(Pregnancies.Count);
+        foreach (var p in Pregnancies.Values)
+        {
+            w.Write(p.Carrier.Value);
+            w.Write(p.Other.Value);
+            w.Write(p.Conceived);
+        }
+
+        w.Write(Lineages.Count);
+        foreach (var l in Lineages.Values)
+        {
+            w.Write(l.Child.Value);
+            w.Write(l.BirthParent.Value);
+            w.Write(l.OtherParent.Value);
+            w.Write(l.Born);
+            w.Write(l.Grown);
+            w.Write(l.StartHeight);
+            w.Write(l.AdultHeight);
+            w.Write(l.Shown);
+        }
+
+        w.Write(RestUntil.Count);
+        foreach (var (id, until) in RestUntil)
+        {
+            w.Write(id.Value);
+            w.Write(until);
+        }
+
+        w.Write(Overrides.Count);
+        foreach (var (id, o) in Overrides)
+        {
+            w.Write(id.Value);
+            w.Write(Tri(o.Sire));
+            w.Write(Tri(o.Birth));
+        }
+    }
+
+    /// <summary>
+    /// Replaces the book with what <paramref name="stream"/> holds; a layout from a newer version leaves it empty.
+    /// </summary>
+    public void Read(Stream stream)
+    {
+        Clear();
+        using var r = new BinaryReader(stream, Encoding.UTF8, leaveOpen: true);
+        if (r.ReadInt32() is < 1 or > SaveVersion) return;
+
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var couple = new Couple(new(r.ReadUInt64()), new(r.ReadUInt64())) { Trying = r.ReadBoolean(), RolledDay = r.ReadInt64() };
+            couple.Animation = r.ReadString() is { Length: > 0 } animation ? animation : null;
+            Couples.Add(couple);
+        }
+
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var p = new Expecting(new(r.ReadUInt64()), new(r.ReadUInt64()), r.ReadDouble());
+            Pregnancies[p.Carrier] = p;
+        }
+
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var line = new Lineage(new(r.ReadUInt64()), new(r.ReadUInt64()), new(r.ReadUInt64()), r.ReadDouble()) { Grown = r.ReadBoolean() };
+            (line.StartHeight, line.AdultHeight, line.Shown) = (r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
+            Lineages[line.Child] = line;
+        }
+
+        for (int n = r.ReadInt32(); n > 0; n--) RestUntil[new(r.ReadUInt64())] = r.ReadDouble();
+        for (int n = r.ReadInt32(); n > 0; n--) Overrides[new(r.ReadUInt64())] = new RoleOverride(Tri(r.ReadByte()), Tri(r.ReadByte()));
+    }
+
+    /// <summary>
+    /// Empties the book.
+    /// </summary>
+    public void Clear()
+    {
+        Couples.Clear();
+        Pregnancies.Clear();
+        Lineages.Clear();
+        RestUntil.Clear();
+        Overrides.Clear();
+    }
+
+    static byte Tri(bool? value) => value switch { null => 0, true => 1, false => 2 };
+
+    static bool? Tri(byte value) => value switch { 1 => true, 2 => false, _ => null };
+
+    #endregion
+}
+
+/// <summary>
+/// Who counts as close kin (decided: siblings, and a parent and child; cousins do not).
+/// </summary>
+public static class Kinship
+{
+    /// <summary>
+    /// Whether <paramref name="a"/> and <paramref name="b"/> are a parent and child or share a parent.
+    /// </summary>
+    public static bool Close(FamilyBook book, LastingId a, LastingId b)
+    {
+        var la = book.Lineages.GetValueOrDefault(a);
+        var lb = book.Lineages.GetValueOrDefault(b);
+        if (la?.IsParent(b) == true || lb?.IsParent(a) == true) return true;
+        if (la is null || lb is null) return false;
+
+        return lb.IsParent(la.BirthParent) || lb.IsParent(la.OtherParent);
+    }
+
+    /// <summary>
+    /// The parents of <paramref name="id"/> (none where unknown).
+    /// </summary>
+    public static (LastingId Birth, LastingId Other) Parents(FamilyBook book, LastingId id) =>
+        book.Lineages.TryGetValue(id, out var line) ? (line.BirthParent, line.OtherParent) : default;
+
+    /// <summary>
+    /// The children of <paramref name="id"/>, oldest first.
+    /// </summary>
+    public static IEnumerable<LastingId> Children(FamilyBook book, LastingId id) =>
+        book.Lineages.Values.Where(l => l.IsParent(id)).OrderBy(l => l.Born).Select(l => l.Child);
+
+    /// <summary>
+    /// The siblings of <paramref name="id"/> (sharing a parent), oldest first.
+    /// </summary>
+    public static IEnumerable<LastingId> Siblings(FamilyBook book, LastingId id)
+    {
+        if (!book.Lineages.TryGetValue(id, out var own)) return [];
+
+        return book.Lineages.Values
+            .Where(l => l.Child != id && (l.IsParent(own.BirthParent) || l.IsParent(own.OtherParent)))
+            .OrderBy(l => l.Born)
+            .Select(l => l.Child);
+    }
+}

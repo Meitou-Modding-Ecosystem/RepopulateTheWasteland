@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Greenlander",
+  "Greenlander"
+ ],
+ "exchanges": [
+  {
+   "id": "grgr-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've got farmer's hands."
+    },
+    {
+     "s": "B",
+     "t": "Rice paddies, before all this. You?"
+    },
+    {
+     "s": "A",
+     "t": "Same. You never get the mud out from under the nails."
+    }
+   ]
+  },
+  {
+   "id": "grgr-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Miss green fields?"
+    },
+    {
+     "s": "A",
+     "t": "Every day out here in the dust."
+    },
+    {
+     "s": "B",
+     "t": "Me too. The wasteland's the wrong colour for people like us."
+    }
+   ]
+  },
+  {
+   "id": "grgr-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Holy Nation or United Cities?"
+    },
+    {
+     "s": "B",
+     "t": "Does it matter now?"
+    },
+    {
+     "s": "A",
+     "t": "Not to me. I just like knowing which jokes you'll laugh at."
+    }
+   ]
+  },
+  {
+   "id": "grgr-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You can tell a Greenlander by how fast they burn in the sun."
+    },
+    {
+     "s": "A",
+     "t": "You're already pink."
+    },
+    {
+     "s": "B",
+     "t": "So are you. We'll peel together."
+    }
+   ]
+  },
+  {
+   "id": "grgr-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My village grew cabbages. Nothing else."
+    },
+    {
+     "s": "B",
+     "t": "Mine grew wheat and gossip."
+    },
+    {
+     "s": "A",
+     "t": "Then yours had better harvests."
+    }
+   ]
+  },
+  {
+   "id": "grgr-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever think of going home?"
+    },
+    {
+     "s": "A",
+     "t": "There's nothing left. Raiders took it."
+    },
+    {
+     "s": "B",
+     "t": "Mine too. Maybe home is just whoever you walk with now."
+    }
+   ]
+  },
+  {
+   "id": "grgr-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Everyone says Greenlanders are soft."
+    },
+    {
+     "s": "B",
+     "t": "Everyone is wrong."
+    },
+    {
+     "s": "A",
+     "t": "Let's keep surprising them, then."
+    }
+   ]
+  },
+  {
+   "id": "grgr-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we ever settle, I want a field."
+    },
+    {
+     "s": "A",
+     "t": "Rice or wheat?"
+    },
+    {
+     "s": "B",
+     "t": "Whatever grows. As long as I can watch you working it."
+    }
+   ]
+  },
+  {
+   "id": "grgr-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Out here you're the only thing that feels like home."
+    },
+    {
+     "s": "B",
+     "t": "You smell like the rain did, back there."
+    },
+    {
+     "s": "A",
+     "t": "That might be the nicest thing anyone's said to me."
+    }
+   ]
+  },
+  {
+   "id": "grgr-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Our children would be green as grass."
+    },
+    {
+     "s": "A",
+     "t": "And burn just as fast."
+    },
+    {
+     "s": "B",
+     "t": "Then we'll find them a shady spot."
+    }
+   ]
+  }
+ ]
+}

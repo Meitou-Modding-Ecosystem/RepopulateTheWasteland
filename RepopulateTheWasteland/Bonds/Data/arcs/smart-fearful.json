@@ -1,0 +1,356 @@
+{
+ "pair": [
+  "Smart",
+  "Fearful"
+ ],
+ "arc": "careful-ones",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm sorry, I know I worry too much. People tell me all the time.",
+     "hive": "This one is sorry. It worries too much. People say so all the time."
+    },
+    {
+     "s": "A",
+     "t": "Worry is just thinking ahead with your stomach. I'd rather work with you than someone who never worries.",
+     "hive": "Worry is just thinking ahead with your stomach. This one would rather work with you than someone who never worries."
+    },
+    {
+     "s": "B",
+     "t": "Really?"
+    },
+    {
+     "s": "A",
+     "t": "Really. The ones who never worry are the ones I end up burying.",
+     "hive": "Really. The ones who never worry are the ones this one ends up burying."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Bonedogs could come down from the hills tonight. And the shutters don't latch."
+    },
+    {
+     "s": "A",
+     "t": "And the well might be poisoned. And there's a crack in the north wall."
+    },
+    {
+     "s": "B",
+     "t": "And the roof leaks if it rains."
+    },
+    {
+     "s": "A",
+     "t": "And if the rain is the acid kind, the leak is the least of our troubles."
+    },
+    {
+     "s": "B",
+     "t": "Are you making fun of me?",
+     "hive": "Are you making fun of this one?"
+    },
+    {
+     "s": "A",
+     "t": "No. I'm making a list. Tomorrow we fix the latch and the crack.",
+     "hive": "No. This one is making a list. Tomorrow we fix the latch and the crack."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Everyone else thinks I'm a coward.",
+     "hive": "Everyone else thinks this one is a coward."
+    },
+    {
+     "s": "A",
+     "t": "Fear's a kind of seeing. You see the bad thing before it's here. That's why you flinch first."
+    },
+    {
+     "s": "B",
+     "t": "That sounds better than being a coward."
+    },
+    {
+     "s": "A",
+     "t": "It is better. Most people only see the bad thing when it's already biting them."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You shouted before anyone saw the archer. You saw him first."
+    },
+    {
+     "s": "B",
+     "t": "He was on the ridge. Nobody else was looking at the ridge."
+    },
+    {
+     "s": "A",
+     "t": "I was looking at the plan. You were looking at the world. You saved me.",
+     "hive": "This one was looking at the plan. You were looking at the world. You saved it."
+    },
+    {
+     "s": "B",
+     "t": "I just shouted.",
+     "hive": "This one just shouted."
+    },
+    {
+     "s": "A",
+     "t": "The right word at the right time. That's all saving ever is."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "In the next fight, I want you watching the ridges. Nobody else ever does.",
+      "hive": "In the next fight, this one wants you watching the ridges. Nobody else ever does."
+     },
+     {
+      "s": "B",
+      "t": "I always watch the ridges. I can't help it.",
+      "hive": "This one always watches the ridges. It cannot help it."
+     },
+     {
+      "s": "A",
+      "t": "Good. That's a job now. Ridge watcher."
+     },
+     {
+      "s": "B",
+      "t": "I've never had a job I was good at before.",
+      "hive": "This one has never had a job it was good at before."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Six bandages. Two splints. A spare waterskin. And another spare for the spare."
+    },
+    {
+     "s": "B",
+     "t": "And the healing salve. And more bandages."
+    },
+    {
+     "s": "A",
+     "t": "We're buying for an army."
+    },
+    {
+     "s": "B",
+     "t": "We're buying for us. We'd use them all in a bad week."
+    },
+    {
+     "s": "A",
+     "t": "You're right. Add the salve."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next market, we should stock up. Bandages, splints, water."
+     },
+     {
+      "s": "A",
+      "t": "I've already got a list.",
+      "hive": "This one already has a list."
+     },
+     {
+      "s": "B",
+      "t": "Is it long?"
+     },
+     {
+      "s": "A",
+      "t": "Very. You'll love it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I had the dream again. The one where the ground opens and everyone falls and I'm the only one who doesn't.",
+     "hive": "This one had the dream again. The ground opens and everyone falls and this one is the only one who does not."
+    },
+    {
+     "s": "A",
+     "t": "You're the one left standing."
+    },
+    {
+     "s": "B",
+     "t": "Alone. That's the bad part."
+    },
+    {
+     "s": "A",
+     "t": "Then it's not a dream about falling. It's a dream about being left. And you won't be. I'll be the one holding the other end of the rope.",
+     "hive": "Then it is not a dream about falling. It is a dream about being left. And you will not be. This one will hold the other end of the rope."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Can I tell you what frightens me?",
+     "hive": "Can this one tell you what frightens it?"
+    },
+    {
+     "s": "B",
+     "t": "You get frightened?"
+    },
+    {
+     "s": "A",
+     "t": "Being useless when it matters. Standing there with all my thinking while someone bleeds.",
+     "hive": "Being useless when it matters. Standing there with all its thinking while someone bleeds."
+    },
+    {
+     "s": "B",
+     "t": "You're never useless. You're the first one I look at when it goes bad.",
+     "hive": "You are never useless. You are the first one this one looks at when it goes bad."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Don't move. I've got the bandages. All six. I knew we'd need them.",
+     "hive": "Do not move. This one has the bandages. All six. It knew we would need them."
+    },
+    {
+     "s": "A",
+     "t": "You stayed. In the middle of all that."
+    },
+    {
+     "s": "B",
+     "t": "I was so scared. I stayed anyway.",
+     "hive": "This one was so scared. It stayed anyway."
+    },
+    {
+     "s": "A",
+     "t": "I told you fear was a kind of seeing. You saw what mattered.",
+     "hive": "This one told you fear was a kind of seeing. You saw what mattered."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Sorry. I can't breathe properly. Too many things could go wrong and I keep counting them.",
+      "hive": "Sorry. This one cannot breathe properly. Too many things could go wrong and it keeps counting them."
+     },
+     {
+      "s": "B",
+      "t": "Look at me. Breathe out slow. Name one thing that's fine right now.",
+      "hive": "Look at this one. Breathe out slow. Name one thing that is fine right now."
+     },
+     {
+      "s": "A",
+      "t": "The water's cold. You're here."
+     },
+     {
+      "s": "B",
+      "t": "Two things. Keep going."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we ever stop, I want a house somewhere. Thick walls. One door.",
+     "hive": "If we ever stop, this one wants a house somewhere. Thick walls. One door."
+    },
+    {
+     "s": "A",
+     "t": "A well inside the walls, so nobody can poison it."
+    },
+    {
+     "s": "B",
+     "t": "A cellar to hide in."
+    },
+    {
+     "s": "A",
+     "t": "A second cellar, for when someone finds the first one."
+    },
+    {
+     "s": "B",
+     "t": "You understand me better than anyone.",
+     "hive": "You understand this one better than anyone."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Promise me something. Keep me careful. When I get clever and reckless, pull me back.",
+     "hive": "Promise this one something. Keep it careful. When it gets clever and reckless, pull it back."
+    },
+    {
+     "s": "B",
+     "t": "And you keep me brave. When I see the bad thing coming, tell me what to do about it.",
+     "hive": "And you keep this one brave. When it sees the bad thing coming, tell it what to do about it."
+    },
+    {
+     "s": "A",
+     "t": "Careful and brave."
+    },
+    {
+     "s": "B",
+     "t": "Together."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

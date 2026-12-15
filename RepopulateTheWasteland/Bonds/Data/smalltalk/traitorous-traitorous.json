@@ -1,0 +1,536 @@
+{
+ "pair": [
+  "Traitorous",
+  "Traitorous"
+ ],
+ "chats": [
+  {
+   "id": "trtr-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Nice ring. Whose was it?"
+    },
+    {
+     "s": "B",
+     "t": "The man who asked me that question last.",
+     "hive": "The man who asked this one that question last."
+    }
+   ]
+  },
+  {
+   "id": "trtr-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're counting your cats with your back to me."
+    },
+    {
+     "s": "A",
+     "t": "Old habit."
+    },
+    {
+     "s": "B",
+     "t": "Mine too. I'm counting yours with my front to you.",
+     "hive": "This one too. It is counting yours from the front."
+    }
+   ]
+  },
+  {
+   "id": "trtr-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That trader believed every word you said."
+    },
+    {
+     "s": "B",
+     "t": "Traders want to believe. It's the most generous thing about them."
+    }
+   ]
+  },
+  {
+   "id": "trtr-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If I asked you to watch my pack, would you?",
+     "hive": "If this one asked you to watch its pack, would you?"
+    },
+    {
+     "s": "A",
+     "t": "I'd watch it very closely. All the way to the next market.",
+     "hive": "This one would watch it very closely. All the way to the next market."
+    }
+   ]
+  },
+  {
+   "id": "trtr-05",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Where were you last night?"
+    },
+    {
+     "s": "B",
+     "t": "Asleep."
+    },
+    {
+     "s": "A",
+     "t": "Your boots were wet."
+    },
+    {
+     "s": "B",
+     "t": "I sleepwalk. Into rivers. It's a condition."
+    }
+   ]
+  },
+  {
+   "id": "trtr-06",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Tell me a lie I'll believe.",
+     "hive": "Tell this one a lie it will believe."
+    },
+    {
+     "s": "A",
+     "t": "I've never stolen anything.",
+     "hive": "This one has never stolen anything."
+    },
+    {
+     "s": "B",
+     "t": "Ha. Not that one."
+    }
+   ]
+  },
+  {
+   "id": "trtr-07",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The squad leader thinks we're the most loyal pair here."
+    },
+    {
+     "s": "B",
+     "t": "The squad leader also thinks the stew is good. Bless them."
+    }
+   ]
+  },
+  {
+   "id": "trtr-08",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's the biggest score you ever pulled?"
+    },
+    {
+     "s": "A",
+     "t": "Depends whether you count the ones that went wrong."
+    },
+    {
+     "s": "B",
+     "t": "Only count the ones you got away with."
+    },
+    {
+     "s": "A",
+     "t": "Then a horse. A whole horse. Don't ask where I kept it.",
+     "hive": "Then a horse. A whole horse. Do not ask where this one kept it."
+    }
+   ]
+  },
+  {
+   "id": "trtr-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You covered for me with the captain.",
+     "hive": "You covered for this one with the captain."
+    },
+    {
+     "s": "B",
+     "t": "You'd have covered for me.",
+     "hive": "You would have covered for this one."
+    },
+    {
+     "s": "A",
+     "t": "I would. That's what worries me.",
+     "hive": "This one would. That is what worries it."
+    }
+   ]
+  },
+  {
+   "id": "trtr-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I almost told you something true yesterday.",
+     "hive": "This one almost told you something true yesterday."
+    },
+    {
+     "s": "A",
+     "t": "What stopped you?"
+    },
+    {
+     "s": "B",
+     "t": "Habit. I'll try again next week.",
+     "hive": "Habit. This one will try again next week."
+    }
+   ]
+  },
+  {
+   "id": "trtr-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've noticed you never lie to me about the important things.",
+     "hive": "This one has noticed you never lie to it about the important things."
+    },
+    {
+     "s": "B",
+     "t": "How would you know?"
+    },
+    {
+     "s": "A",
+     "t": "Because I'd do the same, and I don't.",
+     "hive": "Because this one would do the same, and it does not."
+    }
+   ]
+  },
+  {
+   "id": "trtr-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Ever wonder what we'd be if the world had given us enough to eat?"
+    },
+    {
+     "s": "A",
+     "t": "Bored. Very rich and very bored."
+    }
+   ]
+  },
+  {
+   "id": "trtr-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You gave back the ring."
+    },
+    {
+     "s": "B",
+     "t": "It was his mother's. He cried. I'm not made of stone.",
+     "hive": "It was his mother's. He cried. This one is not made of stone."
+    }
+   ]
+  },
+  {
+   "id": "trtr-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I trust you. A little. Don't spend it all at once.",
+     "hive": "This one trusts you. A little. Do not spend it all at once."
+    },
+    {
+     "s": "A",
+     "t": "I'll save it. Interest builds.",
+     "hive": "This one will save it. Interest builds."
+    }
+   ]
+  },
+  {
+   "id": "trtr-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If you ever do sell me out, make it a good price.",
+     "hive": "If you ever do sell this one out, make it a good price."
+    },
+    {
+     "s": "B",
+     "t": "I'd hold out for a fortune. You're worth at least that.",
+     "hive": "This one would hold out for a fortune. You are worth at least that."
+    }
+   ]
+  },
+  {
+   "id": "trtr-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I taught you the coin trick and you're already better at it than me.",
+     "hive": "This one taught you the coin trick and you are already better at it."
+    },
+    {
+     "s": "A",
+     "t": "I had a good teacher. Slightly crooked.",
+     "hive": "This one had a good teacher. Slightly crooked."
+    }
+   ]
+  },
+  {
+   "id": "trtr-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Where's my purse?"
+    },
+    {
+     "s": "B",
+     "t": "In my pocket. Where's mine?"
+    },
+    {
+     "s": "A",
+     "t": "In my boot."
+    },
+    {
+     "s": "B",
+     "t": "Good. We're even. Kiss me.",
+     "hive": "Good. We are even. Kiss this one."
+    }
+   ]
+  },
+  {
+   "id": "trtr-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you know what the best con in the world is?"
+    },
+    {
+     "s": "A",
+     "t": "What?"
+    },
+    {
+     "s": "B",
+     "t": "Getting someone to love you without any tricks at all. I'm still working out how I did it.",
+     "hive": "Getting someone to love you without any tricks at all. This one is still working out how it did it."
+    }
+   ]
+  },
+  {
+   "id": "trtr-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You left your knife under your pillow."
+    },
+    {
+     "s": "B",
+     "t": "You left yours under mine."
+    },
+    {
+     "s": "A",
+     "t": "It seemed safer there."
+    }
+   ]
+  },
+  {
+   "id": "trtr-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we ever stop running, let's open a shop. Sell fakes to nobles."
+    },
+    {
+     "s": "A",
+     "t": "And real things to everyone else."
+    },
+    {
+     "s": "B",
+     "t": "You're getting soft."
+    }
+   ]
+  },
+  {
+   "id": "trtr-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I haven't lied to you in a week.",
+     "hive": "This one has not lied to you in a week."
+    },
+    {
+     "s": "B",
+     "t": "I know. It's terrifying. I keep waiting for the catch.",
+     "hive": "This one knows. It is terrifying. It keeps waiting for the catch."
+    },
+    {
+     "s": "A",
+     "t": "There isn't one. That's the catch."
+    }
+   ]
+  },
+  {
+   "id": "trtr-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Someone asked me if you're trustworthy.",
+     "hive": "Someone asked this one if you are trustworthy."
+    },
+    {
+     "s": "A",
+     "t": "What did you say?"
+    },
+    {
+     "s": "B",
+     "t": "I said absolutely not, and that I'd trust you with my life.",
+     "hive": "This one said absolutely not, and that it would trust you with its life."
+    }
+   ]
+  },
+  {
+   "id": "trtr-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're smiling. What did you steal?"
+    },
+    {
+     "s": "B",
+     "t": "Nothing. I'm just happy. It's a new trick.",
+     "hive": "Nothing. This one is just happy. It is a new trick."
+    }
+   ]
+  },
+  {
+   "id": "trtr-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Look at us. Nobody's counted their cats all day."
+    },
+    {
+     "s": "A",
+     "t": "Count them tomorrow. They'll keep."
+    }
+   ]
+  },
+  {
+   "id": "trtr-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'd lie to the whole world for you.",
+     "hive": "This one would lie to the whole world for you."
+    },
+    {
+     "s": "B",
+     "t": "I know. I'd help.",
+     "hive": "This one knows. It would help."
+    }
+   ]
+  },
+  {
+   "id": "trtr-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When I'm with you, I forget to look for the exits.",
+     "hive": "When this one is with you, it forgets to look for the exits."
+    },
+    {
+     "s": "A",
+     "t": "Same. It's very bad for business."
+    }
+   ]
+  },
+  {
+   "id": "trtr-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What would you do if I disappeared one night?",
+     "hive": "What would you do if this one disappeared one night?"
+    },
+    {
+     "s": "B",
+     "t": "Find you. Then rob whoever took you. Then complain about it for a week."
+    },
+    {
+     "s": "A",
+     "t": "That's the most romantic thing anyone's ever said to me.",
+     "hive": "That is the most romantic thing anyone has ever said to this one."
+    }
+   ]
+  },
+  {
+   "id": "trtr-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm making a list of people who've wronged you.",
+     "hive": "This one is making a list of people who wronged you."
+    },
+    {
+     "s": "A",
+     "t": "For revenge?"
+    },
+    {
+     "s": "B",
+     "t": "For their purses. Revenge is just the excuse."
+    }
+   ]
+  },
+  {
+   "id": "trtr-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Partners."
+    },
+    {
+     "s": "B",
+     "t": "Partners. The real kind. No knives."
+    },
+    {
+     "s": "A",
+     "t": "Some knives."
+    },
+    {
+     "s": "B",
+     "t": "Some knives. But pointed outwards."
+    }
+   ]
+  },
+  {
+   "id": "trtr-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight. Don't rob me in my sleep.",
+     "hive": "Goodnight. Do not rob this one in its sleep."
+    },
+    {
+     "s": "B",
+     "t": "I'll rob you awake. It's more fun.",
+     "hive": "This one will rob you awake. It is more fun."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,530 @@
+{
+ "pair": [
+  "Traitorous",
+  "Smart"
+ ],
+ "chats": [
+  {
+   "id": "trsm-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I told the cook I was a famous chef from Heng."
+    },
+    {
+     "s": "B",
+     "t": "You burned water yesterday."
+    },
+    {
+     "s": "A",
+     "t": "Famous chefs have bad days."
+    }
+   ]
+  },
+  {
+   "id": "trsm-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That's the third story about your past this week. They don't fit together."
+    },
+    {
+     "s": "A",
+     "t": "They don't have to fit. They have to entertain."
+    }
+   ]
+  },
+  {
+   "id": "trsm-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What are you working out now?"
+    },
+    {
+     "s": "B",
+     "t": "Whether the trader in the next town is the one who cheated us last month."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "Same beard, different hat. It's him."
+    }
+   ]
+  },
+  {
+   "id": "trsm-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You lied to the guard, the merchant and the bartender. Before noon."
+    },
+    {
+     "s": "A",
+     "t": "I like to get it done early. Leaves the afternoon free."
+    }
+   ]
+  },
+  {
+   "id": "trsm-05",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Bet you can't guess what's in my left hand.",
+     "hive": "Bet you cannot guess what is in this one's left hand."
+    },
+    {
+     "s": "B",
+     "t": "Nothing. The coin is in your sleeve."
+    },
+    {
+     "s": "A",
+     "t": "You're no fun at all."
+    }
+   ]
+  },
+  {
+   "id": "trsm-06",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If you put half as much effort into honest work, you'd be rich."
+    },
+    {
+     "s": "A",
+     "t": "Where's the fun in that?"
+    }
+   ]
+  },
+  {
+   "id": "trsm-07",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Tell me something I don't know."
+    },
+    {
+     "s": "B",
+     "t": "The plural of mongrel is mongrels. You've been saying mongrelses.",
+     "hive": "The plural of mongrel is mongrels. You have been saying mongrelses."
+    }
+   ]
+  },
+  {
+   "id": "trsm-08",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your lies are getting worse."
+    },
+    {
+     "s": "A",
+     "t": "My lies are getting lazier. You've spoiled me. Nobody else ever catches them.",
+     "hive": "This one's lies are getting lazier. You have spoiled it. Nobody else ever catches them."
+    }
+   ]
+  },
+  {
+   "id": "trsm-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You let me win that argument with the captain. On purpose.",
+     "hive": "You let this one win that argument with the captain. On purpose."
+    },
+    {
+     "s": "B",
+     "t": "You were right. It just happened to be dishonest."
+    }
+   ]
+  },
+  {
+   "id": "trsm-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I worked out a con today. A good one. I'm not going to use it.",
+     "hive": "This one worked out a con today. A good one. It is not going to use it."
+    },
+    {
+     "s": "A",
+     "t": "Then tell it to me so I can.",
+     "hive": "Then tell it to this one so it can."
+    }
+   ]
+  },
+  {
+   "id": "trsm-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you keep me around? You see through everything I do.",
+     "hive": "Why do you keep this one around? You see through everything it does."
+    },
+    {
+     "s": "B",
+     "t": "Because you're the only puzzle I haven't finished.",
+     "hive": "Because you are the only puzzle this one has not finished."
+    }
+   ]
+  },
+  {
+   "id": "trsm-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your story about the horse. Was any of it true?"
+    },
+    {
+     "s": "A",
+     "t": "The horse was true."
+    },
+    {
+     "s": "B",
+     "t": "Just the horse?"
+    },
+    {
+     "s": "A",
+     "t": "The horse was very true."
+    }
+   ]
+  },
+  {
+   "id": "trsm-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You look worried."
+    },
+    {
+     "s": "B",
+     "t": "I've got a plan for tomorrow and four ways it fails.",
+     "hive": "This one has a plan for tomorrow and four ways it fails."
+    },
+    {
+     "s": "A",
+     "t": "Give me the four. I'll lie our way past each one.",
+     "hive": "Give this one the four. It will lie our way past each one."
+    }
+   ]
+  },
+  {
+   "id": "trsm-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You told me the truth about the slavers. Without me catching you.",
+     "hive": "You told this one the truth about the slavers. Without it catching you."
+    },
+    {
+     "s": "A",
+     "t": "I'm practising. Don't make it weird.",
+     "hive": "This one is practising. Do not make it weird."
+    }
+   ]
+  },
+  {
+   "id": "trsm-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you ever just say what you feel?"
+    },
+    {
+     "s": "B",
+     "t": "I say what I think. Feelings take longer to calculate."
+    }
+   ]
+  },
+  {
+   "id": "trsm-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've started saving your lies in a book.",
+     "hive": "This one has started saving your lies in a book."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "Some of them are very beautiful. It seems a shame to lose them."
+    }
+   ]
+  },
+  {
+   "id": "trsm-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here's a true thing. I like you more than I've liked anyone.",
+     "hive": "Here is a true thing. This one likes you more than it has liked anyone."
+    },
+    {
+     "s": "B",
+     "t": "I checked that for lies.",
+     "hive": "This one checked that for lies."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "None. It's very unsettling."
+    }
+   ]
+  },
+  {
+   "id": "trsm-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've done the sums. You're the best decision I've ever made.",
+     "hive": "This one has done the sums. You are the best decision it has ever made."
+    },
+    {
+     "s": "A",
+     "t": "Was that maths or romance?"
+    },
+    {
+     "s": "B",
+     "t": "Both. They're the same if you do them right."
+    }
+   ]
+  },
+  {
+   "id": "trsm-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're steering me again. Towards the fire, with a blanket.",
+     "hive": "You are steering this one again. Towards the fire, with a blanket."
+    },
+    {
+     "s": "B",
+     "t": "Is it working?"
+    },
+    {
+     "s": "A",
+     "t": "Annoyingly well."
+    }
+   ]
+  },
+  {
+   "id": "trsm-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Lie to me. Something nice.",
+     "hive": "Lie to this one. Something nice."
+    },
+    {
+     "s": "A",
+     "t": "I don't want to be anywhere else but here.",
+     "hive": "This one does not want to be anywhere else but here."
+    },
+    {
+     "s": "B",
+     "t": "That's not a lie."
+    },
+    {
+     "s": "A",
+     "t": "I know. I cheated.",
+     "hive": "This one knows. It cheated."
+    }
+   ]
+  },
+  {
+   "id": "trsm-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What are you thinking?"
+    },
+    {
+     "s": "B",
+     "t": "Seven things. Six are about tomorrow. One is about you, and it keeps winning."
+    }
+   ]
+  },
+  {
+   "id": "trsm-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we ever pull one big score, just one, what would you buy?"
+    },
+    {
+     "s": "A",
+     "t": "A house with no exits. So I'd never need one.",
+     "hive": "A house with no exits. So this one would never need one."
+    }
+   ]
+  },
+  {
+   "id": "trsm-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The cleverest pair in the wastes."
+    },
+    {
+     "s": "B",
+     "t": "The cleverest pair in the wastes. And the only one that's honest with each other."
+    },
+    {
+     "s": "A",
+     "t": "Mostly honest."
+    },
+    {
+     "s": "B",
+     "t": "Mostly is plenty."
+    }
+   ]
+  },
+  {
+   "id": "trsm-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You gave the beggar a real coin."
+    },
+    {
+     "s": "A",
+     "t": "I was hoping you wouldn't notice.",
+     "hive": "This one was hoping you would not notice."
+    },
+    {
+     "s": "B",
+     "t": "I notice everything about you. That's the trouble.",
+     "hive": "This one notices everything about you. That is the trouble."
+    }
+   ]
+  },
+  {
+   "id": "trsm-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Read me something from your book of my lies.",
+     "hive": "Read this one something from your book of its lies."
+    },
+    {
+     "s": "B",
+     "t": "\"I have never once been in love.\" Dated the second day."
+    },
+    {
+     "s": "A",
+     "t": "That one aged badly."
+    }
+   ]
+  },
+  {
+   "id": "trsm-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've stopped planning for you to leave.",
+     "hive": "This one has stopped planning for you to leave."
+    },
+    {
+     "s": "A",
+     "t": "You were planning for that?"
+    },
+    {
+     "s": "B",
+     "t": "I plan for everything. I've crossed that one out.",
+     "hive": "This one plans for everything. It has crossed that one out."
+    }
+   ]
+  },
+  {
+   "id": "trsm-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You laugh at my stories even when you know they're lies."
+    },
+    {
+     "s": "B",
+     "t": "Especially then. That's when they're best."
+    }
+   ]
+  },
+  {
+   "id": "trsm-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Hold still. I'm memorising your face. For when you're off conning someone.",
+     "hive": "Hold still. This one is memorising your face. For when you are off conning someone."
+    },
+    {
+     "s": "A",
+     "t": "You'll know it anywhere."
+    }
+   ]
+  },
+  {
+   "id": "trsm-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "One true thing. Go."
+    },
+    {
+     "s": "B",
+     "t": "I was lonely before you. Even in a crowd.",
+     "hive": "This one was lonely before you. Even in a crowd."
+    },
+    {
+     "s": "A",
+     "t": "Me too. I just lied about it better.",
+     "hive": "This one too. It just lied about it better."
+    }
+   ]
+  },
+  {
+   "id": "trsm-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight, genius."
+    },
+    {
+     "s": "B",
+     "t": "Goodnight, liar. Sleep well. I mean that.",
+     "hive": "Goodnight, liar. Sleep well. This one means that."
+    }
+   ]
+  }
+ ]
+}

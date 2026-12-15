@@ -1,0 +1,362 @@
+{
+ "pair": [
+  "Fearful",
+  "Fearful"
+ ],
+ "arc": "two-candles",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hello. Sorry. I'm not very good at meeting people.",
+     "hive": "Hello. Sorry. This one is not very good at meeting people."
+    },
+    {
+     "s": "B",
+     "t": "Me neither. I've been standing here working out what to say for an hour.",
+     "hive": "This one neither. It has been standing here working out what to say for an hour."
+    },
+    {
+     "s": "A",
+     "t": "What did you come up with?"
+    },
+    {
+     "s": "B",
+     "t": "Hello. Sorry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Are you awake?"
+    },
+    {
+     "s": "B",
+     "t": "Yes. I can't sleep. Every noise sounds like something with teeth.",
+     "hive": "Yes. This one cannot sleep. Every noise sounds like something with teeth."
+    },
+    {
+     "s": "A",
+     "t": "Me too. Can we talk until it's light?",
+     "hive": "This one too. Can we talk until it is light?"
+    },
+    {
+     "s": "B",
+     "t": "Yes. Please. Talking is better than listening to the dark."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Spiders. Deep water. Being in a crowd. Being alone. You?"
+    },
+    {
+     "s": "B",
+     "t": "Cannibals. The Holy Nation. Heights. Eating something that's gone bad without knowing."
+    },
+    {
+     "s": "A",
+     "t": "That last one's very specific."
+    },
+    {
+     "s": "B",
+     "t": "It happened once. I don't want to talk about it.",
+     "hive": "It happened once. This one does not want to talk about it."
+    },
+    {
+     "s": "A",
+     "t": "We've got a lot of fears between us."
+    },
+    {
+     "s": "B",
+     "t": "We could open a shop."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You were behind the same rock."
+    },
+    {
+     "s": "B",
+     "t": "So were you."
+    },
+    {
+     "s": "A",
+     "t": "We left everyone else to fight."
+    },
+    {
+     "s": "B",
+     "t": "I know. I feel terrible.",
+     "hive": "This one knows. It feels terrible."
+    },
+    {
+     "s": "A",
+     "t": "Me too. But I'm glad you were there. I'd have been even more scared on my own.",
+     "hive": "This one too. But it is glad you were there. It would have been even more scared alone."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When the next fight comes, where will you go?"
+     },
+     {
+      "s": "B",
+      "t": "Behind something. Probably a rock."
+     },
+     {
+      "s": "A",
+      "t": "Can I come behind the rock with you?",
+      "hive": "Can this one come behind the rock with you?"
+     },
+     {
+      "s": "B",
+      "t": "Yes. And maybe next time we come out a bit sooner. Together."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Too many guards. Too many people. I want to turn round.",
+     "hive": "Too many guards. Too many people. This one wants to turn round."
+    },
+    {
+     "s": "A",
+     "t": "I'll go first. Hold my sleeve.",
+     "hive": "This one will go first. Hold its sleeve."
+    },
+    {
+     "s": "B",
+     "t": "You're scared too. Your hands are shaking."
+    },
+    {
+     "s": "A",
+     "t": "I know. But you're more scared, so I get to be the brave one today.",
+     "hive": "This one knows. But you are more scared, so it gets to be the brave one today."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we next go through a town gate, I think I'll freeze.",
+      "hive": "When we next go through a town gate, this one thinks it will freeze."
+     },
+     {
+      "s": "A",
+      "t": "Then I'll go first and you hold my sleeve.",
+      "hive": "Then this one goes first and you hold its sleeve."
+     },
+     {
+      "s": "B",
+      "t": "You're as scared as I am."
+     },
+     {
+      "s": "A",
+      "t": "Probably. But only one of us has to be brave at a time."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why are you scared? Not of things. Just generally."
+    },
+    {
+     "s": "B",
+     "t": "Everyone I've ever trusted has left. I keep waiting for the next one.",
+     "hive": "Everyone this one has ever trusted has left. It keeps waiting for the next one."
+    },
+    {
+     "s": "A",
+     "t": "I was in a cage once. Slavers. For a long time. Now every closed door feels like that.",
+     "hive": "This one was in a cage once. Slavers. For a long time. Now every closed door feels like that."
+    },
+    {
+     "s": "B",
+     "t": "I'll leave the door open tonight. If you like.",
+     "hive": "This one will leave the door open tonight. If you like."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking. What if we each picked one fear and tried to beat it?",
+     "hive": "This one has been thinking. What if we each picked one fear and tried to beat it?"
+    },
+    {
+     "s": "B",
+     "t": "Just one?"
+    },
+    {
+     "s": "A",
+     "t": "Just one. I'll do deep water. I'll put my feet in the river.",
+     "hive": "Just one. This one will do deep water. It will put its feet in the river."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll do heights. I'll climb the lookout. Not all the way. Halfway.",
+     "hive": "Then this one will do heights. It will climb the lookout. Not all the way. Halfway."
+    },
+    {
+     "s": "A",
+     "t": "Halfway is still up."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I stayed. I was shaking so hard I could barely tie the bandage.",
+     "hive": "You are awake. This one stayed. It was shaking so hard it could barely tie the bandage."
+    },
+    {
+     "s": "B",
+     "t": "You stayed. With all that noise."
+    },
+    {
+     "s": "A",
+     "t": "I couldn't leave you. Leaving you scared me more than anything out there.",
+     "hive": "This one could not leave you. Leaving you scared it more than anything out there."
+    },
+    {
+     "s": "B",
+     "t": "I'd have done the same. I think.",
+     "hive": "This one would have done the same. It thinks."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Come with me. I want you to watch. I'm putting my feet in the river.",
+      "hive": "Come. This one wants you to watch. It is putting its feet in the river."
+     },
+     {
+      "s": "B",
+      "t": "Right now?"
+     },
+     {
+      "s": "A",
+      "t": "Right now, before I lose my nerve. Oh. Oh, it's cold.",
+      "hive": "Right now, before this one loses its nerve. Oh. Oh, it is cold."
+     },
+     {
+      "s": "B",
+      "t": "You did it. You're actually doing it."
+     },
+     {
+      "s": "A",
+      "t": "Your turn next. The lookout. Halfway."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you notice? We haven't stayed up all night in days.",
+     "hive": "Did you notice? We have not stayed up all night in days."
+    },
+    {
+     "s": "A",
+     "t": "I noticed. I slept right through the storm.",
+     "hive": "This one noticed. It slept right through the storm."
+    },
+    {
+     "s": "B",
+     "t": "I'm still scared of everything. Just less.",
+     "hive": "This one is still scared of everything. Just less."
+    },
+    {
+     "s": "A",
+     "t": "Less is good. Less is a lot."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "An old woman in a caravan once told me two candles last longer in the dark than one.",
+     "hive": "An old woman in a caravan once told this one that two candles last longer in the dark than one."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because each one only has to burn half as bright."
+    },
+    {
+     "s": "B",
+     "t": "Then we're two candles."
+    },
+    {
+     "s": "A",
+     "t": "Two candles. And the dark's not so big anymore."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

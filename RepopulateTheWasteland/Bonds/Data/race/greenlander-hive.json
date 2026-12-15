@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Greenlander",
+  "Hive"
+ ],
+ "exchanges": [
+  {
+   "id": "grhi-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your kind is very loud when you eat."
+    },
+    {
+     "s": "A",
+     "t": "Sorry. Do hivers not talk at meals?"
+    },
+    {
+     "s": "B",
+     "t": "This one does not talk. This one eats."
+    }
+   ]
+  },
+  {
+   "id": "grhi-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you miss your hive?"
+    },
+    {
+     "s": "B",
+     "t": "This one feels the Queen far off. Like a sound under the ground."
+    },
+    {
+     "s": "A",
+     "t": "That sounds lonely."
+    }
+   ]
+  },
+  {
+   "id": "grhi-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your kind grows food in the dirt and waits. Why?"
+    },
+    {
+     "s": "A",
+     "t": "It tastes better when you've waited for it."
+    },
+    {
+     "s": "B",
+     "t": "This one will try waiting. This one does not promise patience."
+    }
+   ]
+  },
+  {
+   "id": "grhi-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're good at carrying things."
+    },
+    {
+     "s": "B",
+     "t": "This one was a worker drone once. Carrying is what we do."
+    },
+    {
+     "s": "A",
+     "t": "You're not just a worker to me."
+    }
+   ]
+  },
+  {
+   "id": "grhi-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your kind laughs often. This one is learning it."
+    },
+    {
+     "s": "A",
+     "t": "Go on, then."
+    },
+    {
+     "s": "B",
+     "t": "Ha. Ha. Was that correct?"
+    }
+   ]
+  },
+  {
+   "id": "grhi-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What happens to a hiver who leaves the hive?"
+    },
+    {
+     "s": "B",
+     "t": "Some become deadhive. Lost. This one is afraid of that."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll make sure you never feel lost."
+    }
+   ]
+  },
+  {
+   "id": "grhi-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your fields smell of growing things. This one likes it."
+    },
+    {
+     "s": "A",
+     "t": "You'd like Greenland, then."
+    },
+    {
+     "s": "B",
+     "t": "Only if you were there."
+    }
+   ]
+  },
+  {
+   "id": "grhi-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I think you've stopped calling me your kind."
+    },
+    {
+     "s": "B",
+     "t": "This one calls you its own now."
+    },
+    {
+     "s": "A",
+     "t": "I like that much better."
+    }
+   ]
+  },
+  {
+   "id": "grhi-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "This one listens for the Queen less and less."
+    },
+    {
+     "s": "A",
+     "t": "Is that bad?"
+    },
+    {
+     "s": "B",
+     "t": "No. This one listens for your voice instead."
+    }
+   ]
+  },
+  {
+   "id": "grhi-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you think we'll last, you and me?"
+    },
+    {
+     "s": "B",
+     "t": "This one does not count days anymore. Only days with you."
+    },
+    {
+     "s": "A",
+     "t": "Then let's make a lot of them."
+    }
+   ]
+  }
+ ]
+}

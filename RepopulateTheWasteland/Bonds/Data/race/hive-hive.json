@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Hive",
+  "Hive"
+ ],
+ "exchanges": [
+  {
+   "id": "hihi-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "This one heard you click at the trader. You do not like him."
+    },
+    {
+     "s": "B",
+     "t": "He smells of lies. This one can always tell."
+    },
+    {
+     "s": "A",
+     "t": "This one smells it too. We will watch him."
+    }
+   ]
+  },
+  {
+   "id": "hihi-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you still feel the Queen?"
+    },
+    {
+     "s": "A",
+     "t": "Faintly. Like warmth far away."
+    },
+    {
+     "s": "B",
+     "t": "This one feels it too. We are less alone, together."
+    }
+   ]
+  },
+  {
+   "id": "hihi-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The humans talk so much and say so little."
+    },
+    {
+     "s": "B",
+     "t": "Their mouths are always open."
+    },
+    {
+     "s": "A",
+     "t": "This one has stopped trying to follow it."
+    }
+   ]
+  },
+  {
+   "id": "hihi-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Which hive were you born in?"
+    },
+    {
+     "s": "A",
+     "t": "The western one. Under the red cliffs."
+    },
+    {
+     "s": "B",
+     "t": "This one too. We may have carried the same eggs."
+    }
+   ]
+  },
+  {
+   "id": "hihi-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "This one does not fear becoming deadhive when you are near."
+    },
+    {
+     "s": "B",
+     "t": "Two lost drones make a small hive."
+    },
+    {
+     "s": "A",
+     "t": "A very small hive. It is enough."
+    }
+   ]
+  },
+  {
+   "id": "hihi-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You give this one the better half of the meat. Always."
+    },
+    {
+     "s": "A",
+     "t": "The hive feeds its own first."
+    },
+    {
+     "s": "B",
+     "t": "This one is your own, then?"
+    }
+   ]
+  },
+  {
+   "id": "hihi-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The others cannot hear how we speak to each other."
+    },
+    {
+     "s": "B",
+     "t": "Clicks and silence. They think we are rude."
+    },
+    {
+     "s": "A",
+     "t": "Let them think it. This one likes our quiet."
+    }
+   ]
+  },
+  {
+   "id": "hihi-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "This one does not listen for the Queen anymore."
+    },
+    {
+     "s": "A",
+     "t": "Who do you listen for?"
+    },
+    {
+     "s": "B",
+     "t": "You. Only you."
+    }
+   ]
+  },
+  {
+   "id": "hihi-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The hive taught us we were parts of something bigger."
+    },
+    {
+     "s": "B",
+     "t": "And now?"
+    },
+    {
+     "s": "A",
+     "t": "Now this one is a part of something smaller. It is better."
+    }
+   ]
+  },
+  {
+   "id": "hihi-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If this one is lost, will you look for it?"
+    },
+    {
+     "s": "A",
+     "t": "This one would tear the wasteland apart."
+    },
+    {
+     "s": "B",
+     "t": "Good. This one would do the same for you."
+    }
+   ]
+  }
+ ]
+}

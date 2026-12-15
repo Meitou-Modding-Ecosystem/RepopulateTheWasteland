@@ -1,0 +1,655 @@
+{
+ "pair": [
+  "Smart",
+  "Brave"
+ ],
+ "chats": [
+  {
+   "id": "smbr-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You keep looking at the ridge."
+    },
+    {
+     "s": "A",
+     "t": "Three ways down it and one is loose rock."
+    },
+    {
+     "s": "B",
+     "t": "Which one?"
+    },
+    {
+     "s": "A",
+     "t": "The one you were about to take."
+    }
+   ]
+  },
+  {
+   "id": "smbr-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You never check your blade before a fight."
+    },
+    {
+     "s": "B",
+     "t": "I check it after. That tells me more.",
+     "hive": "This one checks it after. That tells it more."
+    },
+    {
+     "s": "A",
+     "t": "That is the worst possible order."
+    }
+   ]
+  },
+  {
+   "id": "smbr-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why count their steps?"
+    },
+    {
+     "s": "A",
+     "t": "A tired man drags his left foot. That one drags both."
+    },
+    {
+     "s": "B",
+     "t": "So we can take him?"
+    },
+    {
+     "s": "A",
+     "t": "So we can take all of them, if we wait."
+    }
+   ]
+  },
+  {
+   "id": "smbr-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I drew a map of the canyon while you slept.",
+     "hive": "This one drew a map of the canyon while you slept."
+    },
+    {
+     "s": "B",
+     "t": "Where's the fight on it?"
+    },
+    {
+     "s": "A",
+     "t": "Nowhere. That's the point of the map."
+    }
+   ]
+  },
+  {
+   "id": "smbr-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Bonedogs ahead. Four of them."
+    },
+    {
+     "s": "A",
+     "t": "Five. One is lying in the shade."
+    },
+    {
+     "s": "B",
+     "t": "Five is better. Gets the blood going."
+    },
+    {
+     "s": "A",
+     "t": "It gets the blood going out of you."
+    }
+   ]
+  },
+  {
+   "id": "smbr-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you ever plan anything?"
+    },
+    {
+     "s": "B",
+     "t": "I plan to win."
+    },
+    {
+     "s": "A",
+     "t": "That is a wish. A plan has steps."
+    },
+    {
+     "s": "B",
+     "t": "Step one, win."
+    }
+   ]
+  },
+  {
+   "id": "smbr-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You wrapped my hand tighter than it needed."
+    },
+    {
+     "s": "A",
+     "t": "It needed exactly that much. I measured.",
+     "hive": "It needed exactly that much. This one measured."
+    },
+    {
+     "s": "B",
+     "t": "Of course you did."
+    }
+   ]
+  },
+  {
+   "id": "smbr-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The wind is coming off the acid lake."
+    },
+    {
+     "s": "B",
+     "t": "So?"
+    },
+    {
+     "s": "A",
+     "t": "So we walk the long way round or we breathe it."
+    },
+    {
+     "s": "B",
+     "t": "Long way it is. I'll lead.",
+     "hive": "Long way it is. This one will lead."
+    }
+   ]
+  },
+  {
+   "id": "smbr-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I waited for your signal today."
+    },
+    {
+     "s": "A",
+     "t": "I saw. You hate waiting."
+    },
+    {
+     "s": "B",
+     "t": "I do. But you were right about the flank.",
+     "hive": "This one does. But you were right about the flank."
+    }
+   ]
+  },
+  {
+   "id": "smbr-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "When you charge, I know where everyone will look."
+    },
+    {
+     "s": "B",
+     "t": "At me."
+    },
+    {
+     "s": "A",
+     "t": "At you. Which means not at me."
+    },
+    {
+     "s": "B",
+     "t": "So I'm your distraction."
+    },
+    {
+     "s": "A",
+     "t": "You're my best idea."
+    }
+   ]
+  },
+  {
+   "id": "smbr-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Teach me one of your tricks."
+    },
+    {
+     "s": "A",
+     "t": "Count before you swing. Breathe on the third count."
+    },
+    {
+     "s": "B",
+     "t": "That's it?"
+    },
+    {
+     "s": "A",
+     "t": "That's the one that keeps you alive. The rest are for show."
+    }
+   ]
+  },
+  {
+   "id": "smbr-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You took the hit meant for me back there."
+    },
+    {
+     "s": "B",
+     "t": "You were thinking. I didn't want it interrupted.",
+     "hive": "You were thinking. This one didn't want it interrupted."
+    },
+    {
+     "s": "A",
+     "t": "That is the strangest thing anyone has said to me."
+    }
+   ]
+  },
+  {
+   "id": "smbr-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What are you writing?"
+    },
+    {
+     "s": "A",
+     "t": "How you fight. Your habits. Your openings."
+    },
+    {
+     "s": "B",
+     "t": "Should I be worried?"
+    },
+    {
+     "s": "A",
+     "t": "Only if I ever stop being on your side."
+    }
+   ]
+  },
+  {
+   "id": "smbr-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've worked out why you never run."
+    },
+    {
+     "s": "B",
+     "t": "Go on."
+    },
+    {
+     "s": "A",
+     "t": "You think if you stop moving forward you'll start thinking about it."
+    },
+    {
+     "s": "B",
+     "t": "Maybe. Don't tell anyone."
+    }
+   ]
+  },
+  {
+   "id": "smbr-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I like listening to you explain things."
+    },
+    {
+     "s": "A",
+     "t": "Most people's eyes glaze over."
+    },
+    {
+     "s": "B",
+     "t": "Mine do too. But your voice is good.",
+     "hive": "This one's do too. But your voice is good."
+    }
+   ]
+  },
+  {
+   "id": "smbr-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Slow down."
+    },
+    {
+     "s": "B",
+     "t": "We'll lose them."
+    },
+    {
+     "s": "A",
+     "t": "We'll find them. They're leaving tracks a beak thing could follow."
+    },
+    {
+     "s": "B",
+     "t": "Fine. But I'm walking in front.",
+     "hive": "Fine. But this one walks in front."
+    }
+   ]
+  },
+  {
+   "id": "smbr-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever get scared?"
+    },
+    {
+     "s": "A",
+     "t": "Every time. I just turn it into numbers.",
+     "hive": "Every time. This one just turns it into numbers."
+    },
+    {
+     "s": "B",
+     "t": "I turn mine into shouting."
+    },
+    {
+     "s": "A",
+     "t": "I've noticed."
+    }
+   ]
+  },
+  {
+   "id": "smbr-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If I'm ever wrong and it gets you hurt..."
+    },
+    {
+     "s": "B",
+     "t": "Then I picked the wrong partner and I'd pick you again.",
+     "hive": "Then this one picked the wrong partner and would pick you again."
+    },
+    {
+     "s": "A",
+     "t": "Don't say that like it's simple."
+    },
+    {
+     "s": "B",
+     "t": "It is simple."
+    }
+   ]
+  },
+  {
+   "id": "smbr-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your plan today was beautiful."
+    },
+    {
+     "s": "A",
+     "t": "You barely followed it."
+    },
+    {
+     "s": "B",
+     "t": "I followed the important parts.",
+     "hive": "This one followed the important parts."
+    },
+    {
+     "s": "A",
+     "t": "You followed the parts with fighting in them."
+    }
+   ]
+  },
+  {
+   "id": "smbr-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I worked out how many fights we've won together."
+    },
+    {
+     "s": "B",
+     "t": "How many?"
+    },
+    {
+     "s": "A",
+     "t": "Enough that I stopped thinking of you as a risk.",
+     "hive": "Enough that this one stopped thinking of you as a risk."
+    },
+    {
+     "s": "B",
+     "t": "What am I now?"
+    },
+    {
+     "s": "A",
+     "t": "A certainty."
+    }
+   ]
+  },
+  {
+   "id": "smbr-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Sit with me a while. No maps."
+    },
+    {
+     "s": "A",
+     "t": "I always have a map."
+    },
+    {
+     "s": "B",
+     "t": "Then put it away for once."
+    },
+    {
+     "s": "A",
+     "t": "All right. For you."
+    }
+   ]
+  },
+  {
+   "id": "smbr-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You have a scar I don't remember.",
+     "hive": "You have a scar this one doesn't remember."
+    },
+    {
+     "s": "B",
+     "t": "Shek bandit. Before your time."
+    },
+    {
+     "s": "A",
+     "t": "I don't like that there was a before my time.",
+     "hive": "This one doesn't like that there was a before its time."
+    }
+   ]
+  },
+  {
+   "id": "smbr-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'd charge a whole camp of Dust bandits for you.",
+     "hive": "This one would charge a whole camp of Dust bandits for you."
+    },
+    {
+     "s": "A",
+     "t": "I know. Please don't."
+    },
+    {
+     "s": "B",
+     "t": "Then give me a better plan."
+    },
+    {
+     "s": "A",
+     "t": "I'm always working on one."
+    }
+   ]
+  },
+  {
+   "id": "smbr-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You make me braver than I have any reason to be.",
+     "hive": "You make this one braver than it has any reason to be."
+    },
+    {
+     "s": "B",
+     "t": "You make me less stupid.",
+     "hive": "You make this one less stupid."
+    },
+    {
+     "s": "A",
+     "t": "We should keep each other, then."
+    }
+   ]
+  },
+  {
+   "id": "smbr-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What happens when we're too old to fight?"
+    },
+    {
+     "s": "A",
+     "t": "I'll plan. You'll complain about the plan."
+    },
+    {
+     "s": "B",
+     "t": "Sounds like now."
+    },
+    {
+     "s": "A",
+     "t": "Then it sounds good."
+    }
+   ]
+  },
+  {
+   "id": "smbr-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I flinched today when you went in."
+    },
+    {
+     "s": "B",
+     "t": "I saw you. Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because I knew the odds. And for once I didn't like them.",
+     "hive": "Because this one knew the odds. And for once it didn't like them."
+    }
+   ]
+  },
+  {
+   "id": "smbr-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fixed my armour straps again."
+    },
+    {
+     "s": "A",
+     "t": "They were rubbing your shoulder raw."
+    },
+    {
+     "s": "B",
+     "t": "I didn't even notice.",
+     "hive": "This one didn't even notice."
+    },
+    {
+     "s": "A",
+     "t": "I notice everything about you.",
+     "hive": "This one notices everything about you."
+    }
+   ]
+  },
+  {
+   "id": "smbr-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Tell me what you think about before a fight."
+    },
+    {
+     "s": "B",
+     "t": "Nothing. It goes quiet."
+    },
+    {
+     "s": "A",
+     "t": "Mine gets loud.",
+     "hive": "This one's gets loud."
+    },
+    {
+     "s": "B",
+     "t": "Then stand next to me. Share the quiet."
+    }
+   ]
+  },
+  {
+   "id": "smbr-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to think clever people were cowards."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now I think they just see more of the ways it can go wrong."
+    },
+    {
+     "s": "A",
+     "t": "And still come along. That's the trick of it."
+    }
+   ]
+  },
+  {
+   "id": "smbr-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I don't need a plan for this part."
+    },
+    {
+     "s": "B",
+     "t": "What part?"
+    },
+    {
+     "s": "A",
+     "t": "The part where I stay with you.",
+     "hive": "The part where this one stays with you."
+    },
+    {
+     "s": "B",
+     "t": "Good. I was going to stay anyway.",
+     "hive": "Good. This one was going to stay anyway."
+    }
+   ]
+  }
+ ]
+}

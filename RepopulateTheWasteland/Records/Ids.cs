@@ -1,0 +1,69 @@
+namespace RepopulateTheWasteland.Records;
+
+/// <summary>
+/// String ids of the records the mod adds in its data phase and of the game records it copies.
+/// </summary>
+public static class Ids
+{
+    /// <summary>
+    /// The mod's data file name: the suffix of every string id it adds.
+    /// </summary>
+    public const string FileName = "RepopulateTheWasteland.mod";
+
+    /// <summary>
+    /// The buildable Double Bed (docs/repopulate-the-wasteland.md "Double bed").
+    /// </summary>
+    public const string DoubleBed = "1-" + FileName;
+
+    /// <summary>
+    /// The building the structure import makes from <c>Structures/double-bed.glb</c> (block 0 in <c>Structures/ids.json</c>): the look only.
+    /// </summary>
+    public const string DoubleBedLook = "900000-" + FileName;
+
+    /// <summary>
+    /// The Family Planning Board in its Wasteland, Independent and Spring looks (docs/repopulate-the-wasteland.md "Family Planning Board"): the
+    /// buildings the structure import makes from <c>Structures/wasteland-board.glb</c> (block 1), <c>Structures/independent-board.glb</c>
+    /// (block 2) and <c>Structures/spring-board.glb</c> (block 3).
+    /// </summary>
+    public const string WastelandBoard = "900100-" + FileName, IndependentBoard = "900200-" + FileName, SpringBoard = "900300-" + FileName;
+
+    /// <summary>
+    /// Every board.
+    /// </summary>
+    public static readonly string[] Boards = [WastelandBoard, IndependentBoard, SpringBoard];
+
+    /// <summary>
+    /// The research that unlocks the boards, and its number.
+    /// </summary>
+    public const string BoardResearch = "10-" + FileName;
+
+    /// <summary>
+    /// The number of <see cref="BoardResearch"/>.
+    /// </summary>
+    public const int BoardResearchNumber = 10;
+
+    /// <summary>
+    /// The game's science book, what research costs.
+    /// </summary>
+    public const string ScienceBook = "16855-nodes_otto1.mod";
+
+    /// <summary>
+    /// The game's Bed: the functionality (bed function, lying clip, healing rate), build cost and use node the Double Bed takes.
+    /// </summary>
+    public const string GameBed = "3460-otto.mod";
+
+    /// <summary>
+    /// The game Bed's name, to find it when a mod changed its id.
+    /// </summary>
+    public const string GameBedName = "Bed";
+
+    /// <summary>
+    /// The game's use node (NODE_USE, node type 4): where a sleeper lies in a bed.
+    /// </summary>
+    public const string UseNode = "1183-gamedata.base";
+
+    /// <summary>
+    /// The research every new game starts with finished (<c>_Default Start</c>).
+    /// </summary>
+    public const string DefaultStart = "5359-gamedata.base";
+}

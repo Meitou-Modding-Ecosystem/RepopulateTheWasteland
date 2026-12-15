@@ -1,0 +1,194 @@
+# Repopulate The Wasteland
+
+Pregnancy, children and families. Design and decisions: the design doc linked in the repo's project notes; this file holds what is built.
+
+## Double bed
+
+- Build menu `INTERIOR`, known from the start, inside or outside. Costs and heals as the game's Bed (it copies the Bed's functionality,
+  `construction`, `build materials` and `output rate`).
+- Holds two (`max operators` 2), each on their own half: two use nodes copied from the game Bed's -Z node at the same height (`LieRaise` 0), moved
+  `SideOffset` either way across the bed (`Records/BedRecords.cs`).
+- Look: `Structures/double-bed.glb` (block 0, `900000-RepopulateTheWasteland.mod`), converted from the Meshy OBJ with flat normals and a JPEG
+  texture. The model's head end is its -Z; `double-bed.json` turns it 90° so the head lies at -X, as the game's Bed lies.
+- With no deployed look (a build without the structure import) or no game Bed, the data phase adds nothing and logs why.
+- On Meitou without the shared-bed fix (MeitouClientSandbox, upstream pending), each sleeper takes the node nearest itself, so two can end
+  up on one half.
+
+## Family Planning Board
+
+- Research **Family Planning Board** (category Families, level 1, 2 hours, one science book) unlocks three buildings with one function:
+  Family Planning Board (Wasteland), (Independent) and (Spring), 2 building materials each, inside or outside (`Records/BoardRecords.cs`).
+  Looks: `Structures/wasteland-board.glb` (block 1), `Structures/independent-board.glb` (block 2) and `Structures/spring-board.glb`
+  (block 3, an easel 2.56 m wide), textures shrunk to 1024, all 1.9 m tall.
+  The three share the build menu group Family Planning Board: one entry whose left and right arrows cycle the looks.
+- Its panel button **Family planning** opens the board's window (Esc closes), with four tabs (`Ui/BoardWindow.cs`):
+
+  | Tab | Shows | Actions |
+  | --- | --- | --- |
+  | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
+  | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner | **Pair as a couple**, once courting |
+  | Couples | each couple: trying, bed animation | switch trying, cycle the animation, **Unpair** |
+  | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
+
+- Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
+  cousins can. A couple from a save made before bonds keeps its pairing and starts its arc.
+- The character panel keeps a read-only Partner line and a Family line that opens the family window (also a key action, "Families: window",
+  no default key).
+
+## Bonds
+
+- A pair gains at most one bond day a game day. Bonds never fade (`Bonds/BondSystem.cs`, `BondPace`, `BondRules`).
+- Paced triggers: each character is ready to bond on a game day with the setting's chance (2 in 3, rolled per character and day), and a ready
+  character bonds once that day, on the first trigger, using up the day for both of the pair. Within the together distance (setting, 300 m):
+  - paired: first aid, either way, bonds those two;
+  - group: a shared fight (both in it 10 game seconds, or 200 damage dealt and taken, then while it lasts), training at dummies within 20 m,
+    resting or sleeping within talking distance, arriving in a town where the other is. The owner picks one of the others at random, only
+    among those it already has 3 or more bond days with when there are any.
+
+  Paired triggers go before group ones in a check. Nobody bonds twice a day.
+- Not paced, once a day per pair: a soak together in the Bathhouse mod's tubs (its goal 4401) and a meal together within talking distance at
+  Tin-Fist's House of Pancakes (its goal 5305), both read by number.
+- Levels: Strangers, Friendly at a third of Courting's days, Close at two thirds, Courting at the setting (10 days), Partners while a couple. A
+  notice tells the player of Friendly, Close and Courting.
+- Only player characters bond; not animals or growing children. Skeletons and Hive bond like anyone.
+
+## Bond talk
+
+- Lines live in `Bonds/Data/` as JSON, embedded in the DLL (`Bonds/BondLines.cs`): `arcs/<a>-<b>.json` (one arc of ten beats per personality
+  pair), `smalltalk/<a>-<b>.json`, `race/<a>-<b>.json`, names in matrix order (Honorable, Traitorous, Smart, Dumb, Brave, Fearful; Greenlander,
+  Scorchlander, Shek, Hive, Skeleton). Speaker `A` is the first of the pair; for two alike, a side rolled per pair and kept. A line's `hive`
+  text is said by a Hive speaker. A chat's `minLevel` / `maxLevel` limit it to those levels. A file that does not read is logged and skipped.
+- Personality: Kenshi's hidden personality tag; a tag outside the six defaults takes one of the six by lasting id. Race: robots are Skeletons,
+  restricted races Hive, Greenlander, Scorchlander and Shek by name; other races have no race exchanges (`Bonds/BondCast.cs`).
+- A couple plays its arc: beat N waits for arc day N (day 1 is the pairing) and the beat before, then plays on its trigger:
+
+  | Trigger | When |
+  | --- | --- |
+  | Paired | both near, conscious, awake and out of combat |
+  | Bed | both asleep within talking distance (a shared Double Bed or beds side by side) |
+  | Together, Bond | both awake, out of combat and within talking distance for 20 game seconds, whatever their orders |
+  | Town | Paired's conditions inside a town |
+  | Fight | Paired's conditions within a game hour after a shared fight that counted |
+  | Downed | the beat's `down` speaker came round, or was treated by the other, within a game hour, the other beside them |
+
+  A Fight, Downed or Town beat still waiting 48 game hours after it could start plays its fallback on the next Together.
+- Small talk and race exchanges play on Together, at least the setting's hours apart (3), drawn without repeats per pair until all that suit
+  have played. Before a pair is a couple only Close or Courting pairs talk, one chat a day each (race exchange on odd days, small talk on
+  even ones), and the squad has at most the setting's chats a day before pairing (3; 0 = none), so most lines wait for couples. A couple has
+  two small talks a day; race exchanges daily for a race pair the matrix marks (liked or distrusted either way), every third day otherwise.
+- Lines play as speech chains in the dialogue log, each speaker facing the other; one chain at a time per character.
+
+## Couples
+
+- Pair, trying and unpairing are on the board (above).
+
+## Double beds
+
+- A bed counts as a double bed when its BUILDING sets `rtw double bed` (the mod's own Double Bed does) or a code mod adds it
+  (`IRepopulateApi.AddDoubleBed`); how: docs/depending-on-repopulate-the-wasteland.md "Beds" (`Families/CoupleAnimations.cs` `BedBook`).
+
+## Couple animations
+
+- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`). The board's Couples tab shows "In bed" once any is added: press to
+  cycle Sleep (the game's own), then each animation.
+- With Kenshi Animations 0.22.6 or later loaded (optional, found by clip name: `Families/KenshiClips.cs`) the mod adds **Spooning**
+  (`kr_big_spoon` for the one who sires, `kr_little_spoon` for the one who births), and a couple paired after that starts on it.
+- While both lie in the same double bed, the one who births (the pregnant one, else by roles) plays the pair's birth clip and the other its
+  sire clip; with roles both ways the couple's first partner sires (`Conception.BirthClipFirst`; `ModClip`, renewed every check, so it ends
+  soon after they get up).
+
+## Races
+
+- A race can have children once registered. The data way, for any mod's RACE record in its data phase (`Families/Offspring.cs`):
+
+  | Bool / string key | Default | Meaning |
+  | --- | --- | --- |
+  | `rtw offspring` | false | the race is registered |
+  | `rtw male sires` / `rtw male births` | true / false | men can sire / carry |
+  | `rtw female sires` / `rtw female births` | false / true | women can sire / carry |
+  | `rtw restricted` | false | children only with the Skeletons and Hive setting on |
+  | `rtw child` | `rtw.child.<race>` | CHARACTER record a child of this race spawns from |
+
+- Skeletons and Hive have children only with the setting **Skeletons and Hive can have children** (off by default).
+  A robot RACE (the game's `is robot`: the Skeleton and races copied from it, such as Kenshi Races' beepbot, Kat-Lon, chibot and cat lady)
+  or one with `rtw restricted` counts. This mod sets `rtw restricted` on the base game's Hive races (the `42901-rebirth.mod` group and
+  `RaceRecords.OtherHiveRaces`, so a recruited South Hiver counts too).
+- The base game's playable races are registered by this mod. Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>`
+  in the late data pass: that race, half girls.
+- Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).
+- A per-character override sits on top of the race's flags, set on the board's People tab or in the character editor: it shows **Can sire** and **Can birth** right of its name panel
+  for a living player character, each cycling the race's default, yes and no. The boxes follow the editor's character on Meitou with the
+  editor screen-control fix (MeitouClientSandbox, upstream pending) and on the newborn the birth pop-up opened it on; on an older Meitou they
+  follow the selected character otherwise.
+
+## Conception
+
+- Once a game day per couple, while both lie in the same double bed and are trying: the rules, room for a child, then the chance
+  (setting, 10%). The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
+- Refused (logged once per couple and reason): not trying or conception off, a race not registered, nobody can birth for a siring partner,
+  a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the squad.
+
+## Pregnancy
+
+- 18 days (setting). Status effect "Pregnant" for the first third; from a third, athletics and strength ×0.8; from two thirds ×0.6
+  (setting "Pregnancy penalties" turns the drops off). The character's status line shows the days left.
+
+- **Belly** (setting "Show the belly", on): hidden for the first sixth, then grows in 8 steps to full size at the end, taken off at the birth.
+  Two look bulges from `Bip01 Spine` (`Families/Belly.cs`), fitted so the side view is one smooth curve from under the breasts to the groin:
+  centre 1.15 up and 0.43 back, reach 4.1, full push 1.84; centre 0.83 up and 0.54 forward, reach 4.5, full push 2.02 (model units). At full
+  term the belly comes about 1.5 units forward, the chest and groin about 0.1, measured on the base game's female body. Two more, centred 0.7 inside each breast (0.9 / -0.92 right, 3.85 up, 0.84 forward;
+  reach 1.8, full push 0.8), enlarge the breasts slightly with the belly: up to about 0.23 units. They push the body and worn clothes and armour together, so nothing clips. Needs the engine's look bulges
+  (`CharacterCold.LookBulges`, MeitouClientSandbox, not yet upstream), found by reflection; without them no belly shows.
+
+## Birth
+
+- Labor comes first (setting "Labor (seconds)", 60 game seconds; 0 skips it), once the squad and faction have room: the carrier lies on the
+  ground while
+  "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With Kenshi
+  Animations' `kr_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
+  it until the labor ends; without it, a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not
+  saved: a labor cut by a load starts again.
+- The child spawns beside the carrier in the carrier's squad, of the carrier's race, from the race's child record. It waits, with one
+  notice, while the squad or faction is full.
+- Skills: 20% of each parent's stored level (a parent gone counts 0). Looks: each slider and colour at a random point between the
+  parents' (the one parent's where only one has it), applied as the editor would, so the race's limits hold.
+- A pop-up names the child: **Name the child** opens the character editor on it.
+- Both parents wait 6 days (setting) before another conception. Optional knock-out after the birth (setting "Rest after giving birth",
+  0 h by default) and newborn body-part health (setting, 100% by default, rising to full while growing).
+
+## Growing up
+
+- 30 days (setting). The child starts at its race's least height and grows to its blended adult height in twentieths.
+- Until grown: +50% experience in every skill while a living parent stands within 400 m; it can't pair.
+
+## Settings
+
+Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, rest after giving
+birth, bond days to court, daily bond chance, together distance, bond talk, talking distance, hours between small talk, chats a day before pairing (`Families/FamilySettings.cs`).
+
+## Debug rows
+
+F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected characters and posts what happened.
+
+| Row | Does |
+| --- | --- |
+| Families: couples and pregnancies | lists couples, pregnancies and growing children |
+| Families: make pregnant | starts a pregnancy for the selected character's couple now: no bed, chance, trying or wait after a birth; who carries follows the usual rules (roles, race, kin, children) |
+| Families: advance pregnancy (days) | moves the pregnancy of the selected character or their partner on by the field's days (empty: 1); due ones give birth at the next check |
+| Families: give birth now | makes that pregnancy due: labor starts at the next check, then the birth |
+| Families: grow child (days) | moves a selected growing child on by the field's days (empty: 1) |
+| Families: end wait after birth | the selected character's couple can conceive again |
+| Families: show full belly (test) | shows a full-term belly on the selected character to check the engine draws it; a pregnancy sets its own size again at the next check |
+| Bonds: add points (points name) | adds the points as bond days between the selected character and the first squadmate by squad order with that name ("3 Ana" or "Ana 3"; negative takes away), posting a new level as usual |
+
+## Saving
+
+Couples, pregnancies, children, waits and overrides save with the game in the mod's own save data (`FamilyBook`, version 1); bonds, what
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 2; version 1 reads). Fights under way and the talk's timers are not
+saved. The status effects save with the character and are put right on load.
+
+## What's new
+
+Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
+docs/whats-new.md) lists each release since from `RepopulateTheWasteland/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top.

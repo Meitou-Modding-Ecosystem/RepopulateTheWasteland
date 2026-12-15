@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Scorchlander",
+  "Hive"
+ ],
+ "exchanges": [
+  {
+   "id": "schi-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hivers stole from my village when I was young."
+    },
+    {
+     "s": "B",
+     "t": "This one did not steal from your village."
+    },
+    {
+     "s": "A",
+     "t": "You'll forgive me if I keep an eye on my pack anyway."
+    }
+   ]
+  },
+  {
+   "id": "schi-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your kind looks at this one like it is a beetle."
+    },
+    {
+     "s": "A",
+     "t": "You do click like one."
+    },
+    {
+     "s": "B",
+     "t": "This one clicks when it is thinking. Your kind hums. It is the same."
+    }
+   ]
+  },
+  {
+   "id": "schi-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do all hivers just follow orders?"
+    },
+    {
+     "s": "B",
+     "t": "This one followed the Queen. Now this one follows the squad."
+    },
+    {
+     "s": "A",
+     "t": "Not much difference, then."
+    }
+   ]
+  },
+  {
+   "id": "schi-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your kind is good with machines. This one has watched."
+    },
+    {
+     "s": "A",
+     "t": "You've been watching me?"
+    },
+    {
+     "s": "B",
+     "t": "This one watches everything. It is how we learn."
+    }
+   ]
+  },
+  {
+   "id": "schi-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You carried my share of the iron without asking."
+    },
+    {
+     "s": "B",
+     "t": "You were tired. This one is not tired."
+    },
+    {
+     "s": "A",
+     "t": "I didn't think a hiver would do that for me."
+    }
+   ]
+  },
+  {
+   "id": "schi-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your kind says this one does not feel things."
+    },
+    {
+     "s": "A",
+     "t": "Do you?"
+    },
+    {
+     "s": "B",
+     "t": "This one feels the squad. It feels you most of all."
+    }
+   ]
+  },
+  {
+   "id": "schi-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm sorry I called you a bug last week."
+    },
+    {
+     "s": "B",
+     "t": "This one is a bug. It was a fair word."
+    },
+    {
+     "s": "A",
+     "t": "It wasn't fair how I said it."
+    }
+   ]
+  },
+  {
+   "id": "schi-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you still watch your pack around this one?"
+    },
+    {
+     "s": "A",
+     "t": "No. I keep my pack next to you now. It's the safest place."
+    },
+    {
+     "s": "B",
+     "t": "That makes this one very glad."
+    }
+   ]
+  },
+  {
+   "id": "schi-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I never thought I'd trust a hiver."
+    },
+    {
+     "s": "B",
+     "t": "This one never thought it would care for your kind."
+    },
+    {
+     "s": "A",
+     "t": "Then we've both learned something."
+    }
+   ]
+  },
+  {
+   "id": "schi-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Teach this one to build something."
+    },
+    {
+     "s": "A",
+     "t": "What do you want to build?"
+    },
+    {
+     "s": "B",
+     "t": "Something that lasts. Like us."
+    }
+   ]
+  }
+ ]
+}

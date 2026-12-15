@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Hive",
+  "Skeleton"
+ ],
+ "exchanges": [
+  {
+   "id": "hisk-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your kind does not eat or bleed. This one finds that restful."
+    },
+    {
+     "s": "B",
+     "t": "You do not chatter or pray. I find that restful too."
+    },
+    {
+     "s": "A",
+     "t": "We will be very quiet together."
+    }
+   ]
+  },
+  {
+   "id": "hisk-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The humans fear us both."
+    },
+    {
+     "s": "A",
+     "t": "They fear what is not like them."
+    },
+    {
+     "s": "B",
+     "t": "Then we are in good company."
+    }
+   ]
+  },
+  {
+   "id": "hisk-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You are very old. This one can tell."
+    },
+    {
+     "s": "B",
+     "t": "How?"
+    },
+    {
+     "s": "A",
+     "t": "You move like you have nowhere to hurry to. Like the Queen."
+    }
+   ]
+  },
+  {
+   "id": "hisk-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My oldest records have no hives in them."
+    },
+    {
+     "s": "A",
+     "t": "Then this one's kind is younger than yours."
+    },
+    {
+     "s": "B",
+     "t": "Younger. And much busier."
+    }
+   ]
+  },
+  {
+   "id": "hisk-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "This one fixed your shoulder plate while you were still."
+    },
+    {
+     "s": "B",
+     "t": "You hummed while you did it."
+    },
+    {
+     "s": "A",
+     "t": "The hive hums when it builds. This one forgot itself."
+    }
+   ]
+  },
+  {
+   "id": "hisk-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You lost your hive. I lost my empire."
+    },
+    {
+     "s": "A",
+     "t": "Two things with no home."
+    },
+    {
+     "s": "B",
+     "t": "Then we will make one."
+    }
+   ]
+  },
+  {
+   "id": "hisk-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Does your memory ever fail you?"
+    },
+    {
+     "s": "B",
+     "t": "Often. Whole centuries are missing."
+    },
+    {
+     "s": "A",
+     "t": "Then this one will remember for you. Hivers remember well."
+    }
+   ]
+  },
+  {
+   "id": "hisk-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I have stored a file just for you."
+    },
+    {
+     "s": "A",
+     "t": "What is in it?"
+    },
+    {
+     "s": "B",
+     "t": "Every time you have clicked when you were happy. It is a large file."
+    }
+   ]
+  },
+  {
+   "id": "hisk-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "This one will not live as long as you."
+    },
+    {
+     "s": "B",
+     "t": "I know."
+    },
+    {
+     "s": "A",
+     "t": "Then remember this one kindly. That is all it asks."
+    }
+   ]
+  },
+  {
+   "id": "hisk-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Of all the creatures in the wasteland, I chose a hiver."
+    },
+    {
+     "s": "A",
+     "t": "This one chose a skeleton."
+    },
+    {
+     "s": "B",
+     "t": "We have very strange taste. I am glad of it."
+    }
+   ]
+  }
+ ]
+}

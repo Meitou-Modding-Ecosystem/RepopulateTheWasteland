@@ -1,32 +1,140 @@
-# Releases the mod: every push to release reads the version from its meitou.json and, unless the tag <slug>-v<version> exists,
-# creates that tag at the release head and publishes <MOD_FOLDER>-<version>.zip (with its SHA-256) holding the folder to drop into
-# Kenshi/mods/, all in one run. A hand-pushed tag (tools/Tag-Release.ps1) does the same as a fallback. Packaging: GutenStructure
-# package-meitou-mod.yml (pinned). Rename ExampleMod / example-mod below with the mod (README "Use this template").
+# Releases the mod, and is the repo's only workflow (no CI on beta, nothing gates a release). Every push to release reads the version
+# from RepopulateTheWasteland/meitou.json and, unless the tag repopulate-the-wasteland-v<version> exists, builds the mod, creates that tag
+# at the pushed commit and publishes RepopulateTheWasteland-<version>.zip (with its SHA-256), the folder to drop into Kenshi/mods/.
+# Self-contained: GutenStructure's package-meitou-mod.yml publishes only for Meitou-Modding-Ecosystem repos with protected release
+# branches, which this private personal repo is not. The zip's layout and names match it, so the Workshop watcher reads it the same way.
 name: Release
 
 on:
   push:
     branches: [release]
-    tags: ["example-mod-v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-jobs:
-  release-gate:
-    permissions:
-      contents: read
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/release-gate.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
+concurrency:
+  group: release
+  cancel-in-progress: false
 
+env:
+  MOD_FOLDER: RepopulateTheWasteland
+  SLUG: repopulate-the-wasteland
+
+jobs:
   release:
-    needs: release-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
-    uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-meitou-mod.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
-    with:
-      mod-folder: ExampleMod
-      slug: example-mod
-      channel: release
-      test-project: .
-      # true for a code mod without data: the zip gets an empty ExampleMod.mod. false when <Mod>.Data generates one.
-      empty-data-mod: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Version and tag
+        id: name
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$GITHUB_REF" = refs/heads/release ] || { echo "releases run only on release (got $GITHUB_REF)" >&2; exit 1; }
+          version=$(jq -er .version "$MOD_FOLDER/meitou.json")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "meitou.json version '$version' is not SemVer" >&2; exit 1; }
+          tag="$SLUG-v$version"
+          skipped=false
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --silent 2>/dev/null; then
+            echo "::notice::$tag already exists, so $version is already released. Bump $MOD_FOLDER/meitou.json to release."
+            skipped=true
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "skipped=$skipped" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        if: steps.name.outputs.skipped != 'true'
+        with:
+          global-json-file: global.json
+
+      - name: Pack
+        if: steps.name.outputs.skipped != 'true'
+        env:
+          VERSION: ${{ steps.name.outputs.version }}
+        run: |
+          out="$RUNNER_TEMP/package/$MOD_FOLDER"
+          dotnet publish "$MOD_FOLDER" -c Release -o "$out"
+
+          # Only the mod's own files: the game supplies its assemblies.
+          find "$out" -mindepth 1 -maxdepth 1 ! -type f -exec rm -rf {} +
+          find "$out" -maxdepth 1 -type f ! -name "$MOD_FOLDER.dll" ! -name "$MOD_FOLDER.pdb" ! -name "$MOD_FOLDER.mod" ! -name meitou.json -delete
+
+          # Game assets as a local Play deploy lays them out: items/ as it is, models imported by tools/StructureImport.
+          if [ -d "$MOD_FOLDER/items" ]; then cp -R "$MOD_FOLDER/items" "$out/items"; fi
+          if [ -d "$MOD_FOLDER/Structures" ] || [ -d "$MOD_FOLDER/ItemModels" ]; then
+            dotnet run --project tools/StructureImport -c Release -- "$MOD_FOLDER/Structures" "$out"
+          fi
+
+          # The game loads a code mod through its data mod. An empty one is an FCS V17 header with no records: type 17, header
+          # length 20, version 1, four empty strings (author, description, dependencies, references), next id 0, record count 0.
+          if [ ! -f "$out/$MOD_FOLDER.mod" ]; then
+            { printf '\x11\0\0\0\x14\0\0\0\x01\0\0\0'; head -c 24 /dev/zero; } > "$out/$MOD_FOLDER.mod"
+          fi
+          for f in "$MOD_FOLDER.dll" meitou.json "$MOD_FOLDER.mod"; do
+            [ -f "$out/$f" ] || { echo "$f missing from the package" >&2; exit 1; }
+          done
+
+          mkdir -p dist
+          zip="$PWD/dist/$MOD_FOLDER-$VERSION.zip"
+          (cd "$RUNNER_TEMP/package" && zip -r -q -X "$zip" "$MOD_FOLDER")
+          unzip -l "$zip"
+          (cd dist && sha256sum "$MOD_FOLDER-$VERSION.zip" > "$MOD_FOLDER-$VERSION.zip.sha256")
+
+      - name: Publish
+        if: steps.name.outputs.skipped != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.name.outputs.version }}
+          TAG: ${{ steps.name.outputs.tag }}
+        run: |
+          engine=$(git submodule status engine | awk '{sha=$1; sub(/^[-+U]/, "", sha); print sha}')
+          # Which Meitou builds load the mod, in words, from meitou.json's gameVersion. The game compares the range with the running
+          # build's release, so a nightly counts as the release it leads to. GutenStructure's package-meitou-mod.yml has the same block, tested there.
+          # supported-meitou:start
+          supported=$(python3 - "$MOD_FOLDER/meitou.json" <<'PY'
+          import json, re, sys
+
+          def describe(text):
+              text = (text or "").strip()
+              if not text:
+                  return "Supported Meitou versions: any (the mod sets no `gameVersion`)."
+              parts = [re.fullmatch(r"(>=|<=|>|<|=)?\s*v?(\d+\.\d+\.\d+)", p) for p in text.split()]
+              ops = {(m.group(1) or "="): m.group(2) for m in parts if m}
+              if None in parts or len(ops) != len(parts):
+                  return f"Supported Meitou versions: `{text}`."
+              if set(ops) == {"="}:
+                  return f"Supported Meitou version: {ops['=']} only, its nightly builds included."
+              if set(ops) == {">="}:
+                  return f"Supported Meitou versions: {ops['>=']} and newer, {ops['>=']} nightly builds included."
+              if set(ops) == {">=", "<"}:
+                  return (f"Supported Meitou versions: {ops['>=']} and newer, up to but not including {ops['<']}"
+                          f" ({ops['>=']} nightly builds included).")
+              return f"Supported Meitou versions: `{text}`."
+
+          with open(sys.argv[1], encoding="utf-8") as f:
+              print(describe(json.load(f).get("gameVersion")))
+          PY
+          )
+          # supported-meitou:end
+          {
+            echo "$MOD_FOLDER $VERSION."
+            echo
+            echo "$supported"
+            echo
+            echo "- Source: $GITHUB_REPOSITORY@$GITHUB_SHA"
+            echo "- Engine: $engine"
+            echo "- Zip SHA-256: \`$(cut -d' ' -f1 "dist/$MOD_FOLDER-$VERSION.zip.sha256")\`"
+            echo
+            echo "Extract into \`Kenshi/mods/\` so the files sit in \`Kenshi/mods/$MOD_FOLDER/\`, and enable it in the launcher."
+          } > dist/notes.md
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$MOD_FOLDER $VERSION" \
+            --notes-file dist/notes.md "dist/$MOD_FOLDER-$VERSION.zip" "dist/$MOD_FOLDER-$VERSION.zip.sha256"

@@ -1,0 +1,645 @@
+{
+ "pair": [
+  "Smart",
+  "Fearful"
+ ],
+ "chats": [
+  {
+   "id": "smfe-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you hear that?"
+    },
+    {
+     "s": "A",
+     "t": "Wind through the rocks. It whistles at that pitch every evening."
+    },
+    {
+     "s": "B",
+     "t": "Every evening?"
+    },
+    {
+     "s": "A",
+     "t": "I've counted. You can stop holding your breath.",
+     "hive": "This one has counted. You can stop holding your breath."
+    }
+   ]
+  },
+  {
+   "id": "smfe-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You checked the water skins three times."
+    },
+    {
+     "s": "B",
+     "t": "I like knowing there's enough.",
+     "hive": "This one likes knowing there's enough."
+    },
+    {
+     "s": "A",
+     "t": "There's enough for five days. I checked four times.",
+     "hive": "There's enough for five days. This one checked four times."
+    }
+   ]
+  },
+  {
+   "id": "smfe-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What if the bandits come back?"
+    },
+    {
+     "s": "A",
+     "t": "They lost six men here. They won't come back this week."
+    },
+    {
+     "s": "B",
+     "t": "And next week?"
+    },
+    {
+     "s": "A",
+     "t": "Next week we'll be two towns away."
+    }
+   ]
+  },
+  {
+   "id": "smfe-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You noticed the tracks before I did.",
+     "hive": "You noticed the tracks before this one did."
+    },
+    {
+     "s": "B",
+     "t": "I always look for the things that can hurt us.",
+     "hive": "This one always looks for the things that can hurt us."
+    },
+    {
+     "s": "A",
+     "t": "That's a useful habit. Don't let anyone tell you otherwise."
+    }
+   ]
+  },
+  {
+   "id": "smfe-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How far to the next town?"
+    },
+    {
+     "s": "A",
+     "t": "Half a day if we keep this pace."
+    },
+    {
+     "s": "B",
+     "t": "Can we keep this pace?"
+    },
+    {
+     "s": "A",
+     "t": "You can. I've watched you walk."
+    }
+   ]
+  },
+  {
+   "id": "smfe-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you sit with your back to the wall?"
+    },
+    {
+     "s": "B",
+     "t": "Nobody can come up behind me.",
+     "hive": "Nobody can come up behind this one."
+    },
+    {
+     "s": "A",
+     "t": "Sensible. I do the same.",
+     "hive": "Sensible. This one does the same."
+    }
+   ]
+  },
+  {
+   "id": "smfe-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you know what that plant is?"
+    },
+    {
+     "s": "A",
+     "t": "Blood root. Don't touch it."
+    },
+    {
+     "s": "B",
+     "t": "I wasn't going to touch it.",
+     "hive": "This one wasn't going to touch it."
+    },
+    {
+     "s": "A",
+     "t": "I know. You never touch anything first. It's why you're still alive."
+    }
+   ]
+  },
+  {
+   "id": "smfe-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The sky's going yellow over the hills."
+    },
+    {
+     "s": "B",
+     "t": "Is that bad?"
+    },
+    {
+     "s": "A",
+     "t": "Dust storm by morning. We'll want shelter."
+    },
+    {
+     "s": "B",
+     "t": "I already found some. The cave behind the boulders.",
+     "hive": "This one already found some. The cave behind the boulders."
+    }
+   ]
+  },
+  {
+   "id": "smfe-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You explain things so I'm less afraid.",
+     "hive": "You explain things so this one is less afraid."
+    },
+    {
+     "s": "A",
+     "t": "Fear is mostly not knowing."
+    },
+    {
+     "s": "B",
+     "t": "Then you must never be afraid."
+    },
+    {
+     "s": "A",
+     "t": "I know too much. That's its own kind of fear."
+    }
+   ]
+  },
+  {
+   "id": "smfe-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Tell me what scares you most out here."
+    },
+    {
+     "s": "B",
+     "t": "Being left behind."
+    },
+    {
+     "s": "A",
+     "t": "Then here is a fact. I won't leave you behind.",
+     "hive": "Then here is a fact. This one won't leave you behind."
+    }
+   ]
+  },
+  {
+   "id": "smfe-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I thought of a way past the guards.",
+     "hive": "This one thought of a way past the guards."
+    },
+    {
+     "s": "A",
+     "t": "Go on."
+    },
+    {
+     "s": "B",
+     "t": "We wait until they change shifts. They argue for a while."
+    },
+    {
+     "s": "A",
+     "t": "That's clever. I missed that.",
+     "hive": "That's clever. This one missed that."
+    }
+   ]
+  },
+  {
+   "id": "smfe-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're shaking."
+    },
+    {
+     "s": "B",
+     "t": "The fight was close."
+    },
+    {
+     "s": "A",
+     "t": "It was. Sit. I'll talk you through what happened.",
+     "hive": "It was. Sit. This one will talk you through what happened."
+    },
+    {
+     "s": "B",
+     "t": "That helps. It really does."
+    }
+   ]
+  },
+  {
+   "id": "smfe-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever wish you were brave?"
+    },
+    {
+     "s": "A",
+     "t": "I'd rather be careful. Brave people die young and loudly."
+    },
+    {
+     "s": "B",
+     "t": "Careful people die old?"
+    },
+    {
+     "s": "A",
+     "t": "Old and quietly. That's the plan."
+    }
+   ]
+  },
+  {
+   "id": "smfe-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I like that you ask questions."
+    },
+    {
+     "s": "B",
+     "t": "People usually find it annoying."
+    },
+    {
+     "s": "A",
+     "t": "People are usually annoying. Your questions are good."
+    }
+   ]
+  },
+  {
+   "id": "smfe-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I keep a list of things to run from.",
+     "hive": "This one keeps a list of things to run from."
+    },
+    {
+     "s": "A",
+     "t": "May I see it?"
+    },
+    {
+     "s": "B",
+     "t": "Beak things. Cannibals. Fogmen. Large crowds."
+    },
+    {
+     "s": "A",
+     "t": "That is an excellent list."
+    }
+   ]
+  },
+  {
+   "id": "smfe-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You found the cat purse the thief dropped."
+    },
+    {
+     "s": "B",
+     "t": "I was watching the ground. I always am.",
+     "hive": "This one was watching the ground. It always is."
+    },
+    {
+     "s": "A",
+     "t": "Keep watching. You see things I don't.",
+     "hive": "Keep watching. You see things this one doesn't."
+    }
+   ]
+  },
+  {
+   "id": "smfe-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When you're near, the dark doesn't feel so big."
+    },
+    {
+     "s": "A",
+     "t": "The dark is the same size. You just have company in it."
+    },
+    {
+     "s": "B",
+     "t": "That's what I meant.",
+     "hive": "That's what this one meant."
+    }
+   ]
+  },
+  {
+   "id": "smfe-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I worry about you more than I let on.",
+     "hive": "This one worries about you more than it lets on."
+    },
+    {
+     "s": "B",
+     "t": "You? Worry?"
+    },
+    {
+     "s": "A",
+     "t": "I've made lists. Long ones.",
+     "hive": "This one has made lists. Long ones."
+    }
+   ]
+  },
+  {
+   "id": "smfe-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm not as scared as I used to be.",
+     "hive": "This one is not as scared as it used to be."
+    },
+    {
+     "s": "A",
+     "t": "I noticed. You walked in front for an hour yesterday."
+    },
+    {
+     "s": "B",
+     "t": "Did I? I didn't even think about it.",
+     "hive": "Did it? This one didn't even think about it."
+    }
+   ]
+  },
+  {
+   "id": "smfe-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If something happens to me, take the map and go north."
+    },
+    {
+     "s": "B",
+     "t": "Don't say that."
+    },
+    {
+     "s": "A",
+     "t": "I say it so you'll have a plan. I don't say it because I expect it.",
+     "hive": "This one says it so you'll have a plan. Not because it expects it."
+    }
+   ]
+  },
+  {
+   "id": "smfe-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can we just sit here a while?"
+    },
+    {
+     "s": "A",
+     "t": "As long as you like."
+    },
+    {
+     "s": "B",
+     "t": "Nothing to watch for?"
+    },
+    {
+     "s": "A",
+     "t": "I'm watching. You can rest.",
+     "hive": "This one is watching. You can rest."
+    }
+   ]
+  },
+  {
+   "id": "smfe-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're the only one who knows when I'm afraid.",
+     "hive": "You're the only one who knows when this one is afraid."
+    },
+    {
+     "s": "B",
+     "t": "You go very quiet and very exact."
+    },
+    {
+     "s": "A",
+     "t": "Is it that obvious?"
+    },
+    {
+     "s": "B",
+     "t": "Only to me.",
+     "hive": "Only to this one."
+    }
+   ]
+  },
+  {
+   "id": "smfe-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to think I was useless.",
+     "hive": "This one used to think it was useless."
+    },
+    {
+     "s": "A",
+     "t": "You've saved us four times. I counted.",
+     "hive": "You've saved us four times. This one counted."
+    },
+    {
+     "s": "B",
+     "t": "Four?"
+    },
+    {
+     "s": "A",
+     "t": "Five, if we count the poisoned stew."
+    }
+   ]
+  },
+  {
+   "id": "smfe-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Teach me your trick for hearing things in the dark."
+    },
+    {
+     "s": "B",
+     "t": "Close your eyes. Breathe slow. Wait."
+    },
+    {
+     "s": "A",
+     "t": "That's all?"
+    },
+    {
+     "s": "B",
+     "t": "And be afraid. It sharpens the ears."
+    }
+   ]
+  },
+  {
+   "id": "smfe-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you think we'll be all right?"
+    },
+    {
+     "s": "A",
+     "t": "The odds are better than they were."
+    },
+    {
+     "s": "B",
+     "t": "Because of you?"
+    },
+    {
+     "s": "A",
+     "t": "Because of us. I'm much worse on my own.",
+     "hive": "Because of us. This one is much worse on its own."
+    }
+   ]
+  },
+  {
+   "id": "smfe-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You held my hand when the swamp fog rolled in."
+    },
+    {
+     "s": "B",
+     "t": "I was scared.",
+     "hive": "This one was scared."
+    },
+    {
+     "s": "A",
+     "t": "So was I. Thank you.",
+     "hive": "So was this one. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "smfe-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I worked something out on my own today.",
+     "hive": "This one worked something out on its own today."
+    },
+    {
+     "s": "A",
+     "t": "What?"
+    },
+    {
+     "s": "B",
+     "t": "That I'd rather be scared with you than safe without you.",
+     "hive": "That this one would rather be scared with you than safe without you."
+    }
+   ]
+  },
+  {
+   "id": "smfe-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Every plan I make now has you in it.",
+     "hive": "Every plan this one makes now has you in it."
+    },
+    {
+     "s": "B",
+     "t": "Is that a problem?"
+    },
+    {
+     "s": "A",
+     "t": "It's the best change I've ever made to them."
+    }
+   ]
+  },
+  {
+   "id": "smfe-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Tell me something you know that nobody else does."
+    },
+    {
+     "s": "A",
+     "t": "The stars over the Swamp point to an old ruin. I've never told a soul.",
+     "hive": "The stars over the Swamp point to an old ruin. This one has never told a soul."
+    },
+    {
+     "s": "B",
+     "t": "Will we go?"
+    },
+    {
+     "s": "A",
+     "t": "One day. Carefully."
+    }
+   ]
+  },
+  {
+   "id": "smfe-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're not a coward. You're careful. There's a difference."
+    },
+    {
+     "s": "B",
+     "t": "You always say that."
+    },
+    {
+     "s": "A",
+     "t": "I'll keep saying it until you believe me.",
+     "hive": "This one will keep saying it until you believe this one."
+    },
+    {
+     "s": "B",
+     "t": "I'm starting to.",
+     "hive": "This one is starting to."
+    }
+   ]
+  }
+ ]
+}

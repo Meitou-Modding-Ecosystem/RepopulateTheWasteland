@@ -1,0 +1,71 @@
+using Meitou.Simulation;
+
+namespace RepopulateTheWasteland.Families;
+
+/// <summary>
+/// Pairs two characters as a couple (the interface's Pair row).
+/// </summary>
+public sealed record PairCommand(CharacterId A, CharacterId B) : SimCommand;
+
+/// <summary>
+/// Ends the couple a character is in.
+/// </summary>
+public sealed record UnpairCommand(CharacterId Who) : SimCommand;
+
+/// <summary>
+/// Switches "Trying for a child" for the couple a character is in.
+/// </summary>
+public sealed record TryingCommand(CharacterId Who, bool On) : SimCommand;
+
+/// <summary>
+/// Sets the editor's override of a character's roles (null: the race's).
+/// </summary>
+public sealed record RolesCommand(CharacterId Who, bool? Sire, bool? Birth) : SimCommand;
+
+/// <summary>
+/// Chooses the couple animation for the couple a character is in (null: any).
+/// </summary>
+public sealed record AnimationCommand(CharacterId Who, string? Animation) : SimCommand;
+
+/// <summary>
+/// What a debug row (F10) asks the family system to do (docs/repopulate-the-wasteland.md "Debug rows").
+/// </summary>
+public enum DebugAction
+{
+    /// <summary>
+    /// Starts a pregnancy for the character's couple now, skipping the bed, the nightly chance, trying and the wait after a birth.
+    /// </summary>
+    Conceive,
+
+    /// <summary>
+    /// Moves the couple's pregnancy on by <see cref="DebugCommand.Days"/>.
+    /// </summary>
+    Advance,
+
+    /// <summary>
+    /// Makes the couple's pregnancy due: the birth comes at the next check.
+    /// </summary>
+    Birth,
+
+    /// <summary>
+    /// Moves a growing child on by <see cref="DebugCommand.Days"/>.
+    /// </summary>
+    Grow,
+
+    /// <summary>
+    /// Ends the wait after a birth for the character and their partner.
+    /// </summary>
+    EndWait,
+
+    /// <summary>
+    /// Shows a full-term belly on the character, pregnant or not, to check the engine draws it (a pregnancy sets its own size again at the next
+    /// check; on anyone else it stays until the game is loaded).
+    /// </summary>
+    Belly,
+}
+
+/// <summary>
+/// A debug row's request for one character (the carrier, their partner, or a child).
+/// </summary>
+public sealed record DebugCommand(CharacterId Who, DebugAction Action, double Days = 0) : SimCommand;
+

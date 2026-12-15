@@ -1,0 +1,3 @@
+// The double bed's look only: the mod's data phase gives the buildable Double Bed its bed functionality and two use nodes
+// (RepopulateTheWasteland/Records/BedRecords.cs). The head end is the model's -Z; yaw 90 lays it along X with the head at -X, as the game's Bed lies.
+{ "name": "Double Bed model", "height": 0.8, "yaw": 90, "placement": "both", "createsTown": false, "research": "none", "category": "INTERIOR" }

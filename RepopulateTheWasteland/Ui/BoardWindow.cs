@@ -1,0 +1,644 @@
+using System.Numerics;
+using Meitou.Game.Ui;
+using Meitou.Modding;
+using Meitou.Simulation;
+using RepopulateTheWasteland.Bonds;
+using RepopulateTheWasteland.Families;
+
+namespace RepopulateTheWasteland.Ui;
+
+/// <summary>
+/// The Family Planning Board's window (docs/repopulate-the-wasteland.md "Board menu"): tabs People (each character's sire and birth roles),
+/// Bonds (a squad's people on each side, the picked pair's personalities, races and bond between them; Pair once Courting), Couples (trying, bed animation, unpair) and Family (pregnancies and growing children, naming
+/// a child). It reads only the systems' published views and changes the world only through commands.
+/// </summary>
+public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> bonds, ModContext context)
+{
+    #region Layout
+
+    /// <summary>
+    /// The window's size, pixels.
+    /// </summary>
+    public const float Width = 900, Height = 600;
+
+    /// <summary>
+    /// The margin, the tabs' top, the list's top and a row's height.
+    /// </summary>
+    const float Margin = 16, TabsTop = 52, ListTop = 100, RowHeight = 32;
+
+    /// <summary>
+    /// Rows a page holds.
+    /// </summary>
+    public const int PageRows = 13;
+
+    /// <summary>
+    /// The tabs.
+    /// </summary>
+    public enum Tab
+    {
+        /// <summary>
+        /// Every living player character's roles and partner.
+        /// </summary>
+        People,
+
+        /// <summary>
+        /// The pairs with a bond.
+        /// </summary>
+        Bonds,
+
+        /// <summary>
+        /// The couples.
+        /// </summary>
+        Couples,
+
+        /// <summary>
+        /// Pregnancies and growing children.
+        /// </summary>
+        Family,
+    }
+
+    #endregion
+
+    #region State
+
+    /// <summary>
+    /// Whether the window is open. Host thread, as is everything here.
+    /// </summary>
+    public bool IsOpen { get; private set; }
+
+    /// <summary>
+    /// The tab shown.
+    /// </summary>
+    Tab _tab = Tab.Bonds;
+
+    /// <summary>
+    /// The page shown.
+    /// </summary>
+    int _page;
+
+    /// <summary>
+    /// The registered styles and action.
+    /// </summary>
+    string _window = "", _title = "", _text = "", _dim = "", _button = "", _active = "", _action = "";
+
+    /// <summary>
+    /// Nodes made this frame, for unique ids.
+    /// </summary>
+    int _made;
+
+    /// <summary>
+    /// Opens the window, or closes it.
+    /// </summary>
+    public void Toggle()
+    {
+        IsOpen = !IsOpen;
+        _page = 0;
+    }
+
+    /// <summary>
+    /// Closes the window.
+    /// </summary>
+    public void Close() => IsOpen = false;
+
+    /// <summary>
+    /// Registers the styles, the action and the control, and puts the window in the HUD's overlay.
+    /// </summary>
+    public void Register(UiRegistration registration)
+    {
+        Styles(registration);
+        string control = registration.RegisterControl("board", Window);
+        registration.Contribute(UiSlots.Overlay, frame => frame.CreateControl(control), order: 22);
+    }
+
+    #endregion
+
+    #region Frame
+
+    /// <summary>
+    /// The window this frame: hidden while closed or before the first world.
+    /// </summary>
+    UiNode Window(UiFrameContext frame)
+    {
+        if (!IsOpen || families() is not { } family) return new UiNode("rtw-board") { Visible = false };
+
+        _made = 0;
+        var rows = Rows(family, bonds()?.View ?? BondView.Empty);
+        int pages = Math.Max(1, (rows.Count + PageRows - 1) / PageRows);
+        _page = Math.Clamp(_page, 0, pages - 1);
+
+        var panel = new UiNode("rtw-board-window")
+        {
+            Placement = new UiPlacement(Width, Height, Left: new UiLength(-Width / 2, 0.5f), Top: new UiLength(-Height / 2, 0.5f)),
+            Style = _window,
+        };
+        panel.Children.Add(Label("Family planning", Margin, 12, 400, 30, _title));
+        panel.Children.Add(Button("×", "close", Width - Margin - 32, 12, 32));
+        Tabs(panel);
+        if (_tab == Tab.Bonds) BondsTab(panel, bonds()?.View ?? BondView.Empty, family.View);
+        else Page(panel, rows, pages);
+
+        var root = new UiNode("rtw-board") { Pickable = false };
+        root.Children.Add(panel);
+        return root;
+    }
+
+    /// <summary>
+    /// The tab buttons.
+    /// </summary>
+    void Tabs(UiNode panel)
+    {
+        float x = Margin;
+        foreach (var tab in Enum.GetValues<Tab>())
+        {
+            panel.Children.Add(Button(tab.ToString(), $"tab|{tab}", x, TabsTop, 130, style: tab == _tab ? _active : null));
+            x += 138;
+        }
+    }
+
+    /// <summary>
+    /// The page's rows, an empty note, and the paging buttons.
+    /// </summary>
+    void Page(UiNode panel, List<Row> rows, int pages)
+    {
+        if (rows.Count == 0) panel.Children.Add(Label(Empty(_tab), Margin, ListTop, Width - Margin * 2, RowHeight, _dim));
+
+        var shown = rows.Skip(_page * PageRows).Take(PageRows).ToList();
+        for (int i = 0; i < shown.Count; i++) AddRow(panel, shown[i], ListTop + i * RowHeight);
+        if (pages <= 1) return;
+
+        float y = Height - Margin - 30;
+        panel.Children.Add(Button("Previous", "page|-1", Margin, y, 110, _page > 0));
+        panel.Children.Add(Label($"Page {_page + 1} of {pages}", Margin + 124, y, 140, 30, _dim));
+        panel.Children.Add(Button("Next", "page|1", Margin + 270, y, 110, _page < pages - 1));
+    }
+
+    /// <summary>
+    /// One row's cells.
+    /// </summary>
+    void AddRow(UiNode panel, Row row, float y)
+    {
+        float x = Margin;
+        foreach (var cell in row.Cells)
+        {
+            panel.Children.Add(cell.Argument is { } argument
+                ? Button(cell.Text, argument, x, y + 2, cell.Width - 8, cell.Enabled, cell.Tooltip)
+                : Label(cell.Text, x, y, cell.Width - 8, RowHeight, _text, cell.Tooltip));
+            x += cell.Width;
+        }
+    }
+
+    static string Empty(Tab tab) => tab switch
+    {
+        Tab.Bonds => "Nobody here can bond yet.",
+        Tab.Couples => "No couples yet. A pair who are courting can be paired on the Bonds tab.",
+        Tab.Family => "No pregnancies or growing children.",
+        _ => "Nobody here.",
+    };
+
+    #endregion
+
+    #region Bonds tab
+
+    /// <summary>
+    /// The width of a side's squad list and of the pair panel between them, pixels.
+    /// </summary>
+    const float SideWidth = 270, CentreLeft = Margin + SideWidth + 16, CentreWidth = Width - 2 * (Margin + SideWidth + 16);
+
+    /// <summary>
+    /// Each side's chosen squad id (-1: the first squad), the person picked on it, and the side whose squad list is open (-1: none).
+    /// </summary>
+    readonly int[] _squad = [-1, -1];
+
+    /// <summary>
+    /// The person picked on each side (none until clicked).
+    /// </summary>
+    readonly CharacterId[] _pick = [CharacterId.None, CharacterId.None];
+
+    /// <summary>
+    /// The side whose squad list is open, -1 for none.
+    /// </summary>
+    int _open = -1;
+
+    /// <summary>
+    /// The Bonds tab: a squad and its people on the left and on the right, and the picked pair between them.
+    /// </summary>
+    void BondsTab(UiNode panel, BondView view, FamilyView families)
+    {
+        if (view.Squads.Count == 0)
+        {
+            panel.Children.Add(Label(Empty(Tab.Bonds), Margin, ListTop, Width - Margin * 2, RowHeight, _dim));
+            return;
+        }
+
+        for (int side = 0; side < 2; side++) Side(panel, view, side);
+        Centre(panel, view, families);
+    }
+
+    /// <summary>
+    /// One side: its squad's button and either the squad list (open) or the squad's people, each with their level with the other side's pick.
+    /// </summary>
+    void Side(UiNode panel, BondView view, int side)
+    {
+        float x = side == 0 ? Margin : Width - Margin - SideWidth;
+        var squad = SquadOf(view, _squad[side]);
+        panel.Children.Add(Button($"Squad: {squad.Name}", $"open|{side}", x, ListTop, SideWidth, tooltip: "Click to choose a squad.",
+            style: _open == side ? _active : null));
+
+        var list = new UiNode($"rtw-board-side{side}", UiNodeKind.ScrollView)
+        {
+            Placement = new UiPlacement(SideWidth, Height - ListTop - 40 - Margin, Left: x, Top: ListTop + 40),
+            ScrollStep = RowHeight,
+        };
+        if (_open == side) SquadButtons(list, view, side);
+        else PeopleButtons(list, view, squad, side);
+        panel.Children.Add(list);
+    }
+
+    /// <summary>
+    /// The open squad list: a button per squad.
+    /// </summary>
+    void SquadButtons(UiNode list, BondView view, int side)
+    {
+        for (int i = 0; i < view.Squads.Count; i++)
+        {
+            var squad = view.Squads[i];
+            list.Children.Add(Button($"{squad.Name} ({squad.People.Count})", $"squad|{side}|{squad.Id}", 0, i * RowHeight, SideWidth - 18));
+        }
+    }
+
+    /// <summary>
+    /// The squad's people, the picked one highlighted.
+    /// </summary>
+    void PeopleButtons(UiNode list, BondView view, BondSquad squad, int side)
+    {
+        var other = _pick[1 - side];
+        for (int i = 0; i < squad.People.Count; i++)
+        {
+            var person = squad.People[i];
+            string text = PersonText(view, person, other);
+            list.Children.Add(Button(text, $"pick|{side}|{Arg(person.Id)}", 0, i * RowHeight, SideWidth - 18,
+                style: person.Id == _pick[side] ? _active : null));
+        }
+    }
+
+    /// <summary>
+    /// The pair panel: who they are, how they take to each other and their bond, with Pair; or what to pick.
+    /// </summary>
+    void Centre(UiNode panel, BondView view, FamilyView families)
+    {
+        var a = Find(view, _pick[0]);
+        var b = Find(view, _pick[1]);
+        var lines = a is null || b is null
+            ? ["Pick a pair", "Choose someone on the left", "and someone on the right", "to see how they get along."]
+            : PairLines(a, b, view.Find(a.Id, b.Id), view.CourtingDays, families.Of(a.Id)?.Partner?.Name, families.Of(b.Id)?.Partner?.Name);
+
+        float y = ListTop;
+        foreach (string line in lines)
+        {
+            panel.Children.Add(Label(line, CentreLeft, y, CentreWidth, 26, y == ListTop ? _title : _text));
+            y += 28;
+        }
+
+        if (a is null || b is null || a.Id == b.Id || view.Find(a.Id, b.Id) is { Couple: true }) return;
+
+        bool can = view.Find(a.Id, b.Id)?.CanPair == true;
+        panel.Children.Add(Button("Pair as a couple", $"pair|{Arg(a.Id)}|{Arg(b.Id)}", CentreLeft, Height - Margin - 34, CentreWidth, can,
+            can ? "Make them a couple." : "They can be paired once they are courting."));
+    }
+
+    /// <summary>
+    /// A person's button text: their name, and their level with <paramref name="other"/> when someone is picked across.
+    /// </summary>
+    public static string PersonText(BondView view, BondPerson person, CharacterId other)
+    {
+        if (other.IsNone || other == person.Id) return person.Name;
+
+        var row = view.Find(person.Id, other);
+        return $"{person.Name}: {BondRules.Name(row?.Level ?? BondLevel.Strangers)}";
+    }
+
+    /// <summary>
+    /// The pair panel's lines: the pair, each one's personality and race, how their personalities and races take to each other, their bond and
+    /// bond days, what last raised it, and any partner either already has.
+    /// </summary>
+    public static List<string> PairLines(BondPerson a, BondPerson b, BondRow? row, int courting, string? partnerA, string? partnerB)
+    {
+        if (a.Id == b.Id) return [a.Name, "Pick two different people."];
+
+        var lines = new List<string>
+        {
+            $"{a.Name} and {b.Name}",
+            $"{a.Name}: {a.Temper}, {Race(a)}",
+            $"{b.Name}: {b.Temper}, {Race(b)}",
+            $"Personalities: {BondCast.TemperFeel(a.Temper, b.Temper)}",
+        };
+        lines.AddRange(RaceLines(a, b));
+
+        int days = row?.Days ?? 0;
+        var level = row?.Level ?? BondLevel.Strangers;
+        lines.Add(row is { Couple: true } ? "Bond: a couple" : $"Bond: {BondRules.Name(level)}");
+        lines.Add(days == 1 ? "Bonding for 1 day" : $"Bonding for {days} days");
+        if (row is not { Couple: true }) lines.Add(days >= courting ? "Courting: ready to pair" : $"Courting in {courting - days} more bond days");
+        if (row is { } r && Source(r.Source) is { Length: > 0 } source) lines.Add(source);
+        if (row is not { Couple: true })
+        {
+            if (partnerA is not null) lines.Add($"{a.Name} is already with {partnerA}");
+            if (partnerB is not null) lines.Add($"{b.Name} is already with {partnerB}");
+        }
+
+        return lines;
+    }
+
+    /// <summary>
+    /// What each thinks of the other's race, or that their races are nothing special to each other.
+    /// </summary>
+    static List<string> RaceLines(BondPerson a, BondPerson b)
+    {
+        var lines = new List<string>();
+        if (BondCast.KinFeel(a.Kin, b.Kin) is { } feelA) lines.Add($"{a.Name} {feelA} {BondCast.Plural(b.Kin)}");
+        if (BondCast.KinFeel(b.Kin, a.Kin) is { } feelB) lines.Add($"{b.Name} {feelB} {BondCast.Plural(a.Kin)}");
+        if (lines.Count == 0) lines.Add(a.Kin == b.Kin && a.Kin != Kin.Other ? "Races: the same people" : "Races: nothing special either way");
+
+        return lines;
+    }
+
+    static string Race(BondPerson person) => person.Race.Length > 0 ? person.Race : person.Kin.ToString();
+
+    /// <summary>
+    /// The squad with <paramref name="id"/>, or the first.
+    /// </summary>
+    static BondSquad SquadOf(BondView view, int id) => view.Squads.FirstOrDefault(q => q.Id == id) ?? view.Squads[0];
+
+    /// <summary>
+    /// The person with <paramref name="id"/> in any squad, null for none.
+    /// </summary>
+    static BondPerson? Find(BondView view, CharacterId id) =>
+        id.IsNone ? null : view.Squads.SelectMany(q => q.People).FirstOrDefault(p => p.Id == id);
+
+    /// <summary>
+    /// Shows squad <paramref name="id"/> on <paramref name="side"/>, closing its list and clearing that side's pick.
+    /// </summary>
+    void Choose(int side, int id)
+    {
+        _squad[side] = id;
+        _pick[side] = CharacterId.None;
+        _open = -1;
+    }
+
+    #endregion
+
+    #region Rows
+
+    /// <summary>
+    /// A cell: its text and width, and for a button its action's argument, whether it is enabled and its tooltip.
+    /// </summary>
+    public sealed record Cell(string Text, float Width, string? Argument = null, bool Enabled = true, string Tooltip = "");
+
+    /// <summary>
+    /// A row of cells.
+    /// </summary>
+    public sealed record Row(IReadOnlyList<Cell> Cells);
+
+    /// <summary>
+    /// The shown tab's rows.
+    /// </summary>
+    List<Row> Rows(FamilySystem family, BondView view) => _tab switch
+    {
+        Tab.People => People(family.View),
+        Tab.Bonds => [],
+        Tab.Couples => Couples(family),
+        _ => FamilyRows(family.View),
+    };
+
+    /// <summary>
+    /// Every living player character with their race, roles and partner, by name.
+    /// </summary>
+    public static List<Row> People(FamilyView view) =>
+    [
+        .. view.People
+            .Where(p => p.Value.Name.Length > 0 && p.Value.GrowingDaysLeft is null)
+            .OrderBy(p => p.Value.Name, StringComparer.Ordinal)
+            .Select(p => new Row(
+            [
+                new Cell(p.Value.Name, 220),
+                new Cell(p.Value.Race, 170),
+                new Cell($"Sire: {Role(p.Value.Override.Sire, p.Value.Role, OffspringRole.Sire)}", 150, $"sire|{Arg(p.Key)}",
+                    Tooltip: "Click to cycle the race's default, yes and no."),
+                new Cell($"Birth: {Role(p.Value.Override.Birth, p.Value.Role, OffspringRole.Birth)}", 150, $"birth|{Arg(p.Key)}",
+                    Tooltip: "Click to cycle the race's default, yes and no."),
+                new Cell(p.Value.Partner is { } partner ? $"Partner: {partner.Name}" : "", 180),
+            ])),
+    ];
+
+    /// <summary>
+    /// The couples, each once: trying, bed animation and unpair.
+    /// </summary>
+    List<Row> Couples(FamilySystem family)
+    {
+        var rows = new List<Row>();
+        foreach (var (who, person) in family.View.People.OrderBy(p => p.Value.Name, StringComparer.Ordinal))
+        {
+            if (person.Partner is not { } partner || partner.Character.IsNone || string.CompareOrdinal(person.Name, partner.Name) > 0) continue;
+
+            var cells = new List<Cell>
+            {
+                new($"{person.Name} and {partner.Name}", 300),
+                new(person.Trying ? "Trying for a child" : "Not trying", 190, $"try|{Arg(who)}|{(person.Trying ? 0 : 1)}",
+                    Tooltip: "Click to switch. A trying couple may conceive on a night in a Double Bed."),
+            };
+            if (family.Animations is { All.Count: > 0 } animations)
+                cells.Add(new Cell($"In bed: {animations.Find(person.Animation)?.Name ?? "Sleep"}", 200, $"anim|{Arg(who)}",
+                    Tooltip: "Click to choose how the couple lies together in a Double Bed."));
+            else cells.Add(new Cell("", 200));
+            cells.Add(new Cell("Unpair", 120, $"unpair|{Arg(who)}"));
+            rows.Add(new Row(cells));
+        }
+
+        return rows;
+    }
+
+    /// <summary>
+    /// The pregnancies and the growing children, a child with a button to name it.
+    /// </summary>
+    public static List<Row> FamilyRows(FamilyView view)
+    {
+        var rows = new List<Row>();
+        foreach (var (who, p) in view.People.OrderBy(p => p.Value.Name, StringComparer.Ordinal))
+        {
+            if (p.DaysLeft is { } days) rows.Add(new Row([new Cell($"{p.Name}: pregnant, {Days(days)} ({p.Stage} stage)", 740)]));
+            if (p.GrowingDaysLeft is not { } grow) continue;
+
+            string parents = $"{p.BirthParent?.Name ?? "unknown"} and {p.OtherParent?.Name ?? "unknown"}";
+            rows.Add(new Row(
+            [
+                new Cell($"{p.Name}: growing up, {Days(grow)}. Parents: {parents}", 620),
+                new Cell("Name", 120, $"name|{Arg(who)}", Tooltip: "Open the character editor on this child."),
+            ]));
+        }
+
+        return rows;
+    }
+
+    static string Role(bool? own, OffspringRole? race, OffspringRole flag) => own switch
+    {
+        true => "yes",
+        false => "no",
+        _ => race is { } r ? r.HasFlag(flag) ? "race (yes)" : "race (no)" : "race (none)",
+    };
+
+    static string Source(BondSource source) => source switch
+    {
+        BondSource.Fight => "Last: fought side by side",
+        BondSource.FirstAid => "Last: first aid",
+        BondSource.Training => "Last: trained together",
+        BondSource.Bath => "Last: bathed together",
+        BondSource.Rest => "Last: rested side by side",
+        BondSource.Town => "Last: came into town together",
+        BondSource.Meal => "Last: shared a meal",
+        _ => "",
+    };
+
+    static string Days(int days) => days == 1 ? "1 day left" : $"{days} days left";
+
+    #endregion
+
+    #region Actions
+
+    /// <summary>
+    /// A character's id as an action's argument.
+    /// </summary>
+    static string Arg(CharacterId id) => $"{id.Slot}.{id.Generation}";
+
+    /// <summary>
+    /// The character an argument names.
+    /// </summary>
+    static CharacterId Character(string arg)
+    {
+        string[] parts = arg.Split('.');
+        return new CharacterId(int.Parse(parts[0]), int.Parse(parts[1]));
+    }
+
+    /// <summary>
+    /// Does what a button's argument says.
+    /// </summary>
+    void Dispatch(UiActionContext action)
+    {
+        string[] parts = action.Argument.Split('|');
+        switch (parts[0])
+        {
+            case "close":
+                Close();
+                break;
+            case "tab":
+                (_tab, _page) = (Enum.Parse<Tab>(parts[1]), 0);
+                break;
+            case "page":
+                _page += int.Parse(parts[1]);
+                break;
+            case "open":
+                _open = _open == int.Parse(parts[1]) ? -1 : int.Parse(parts[1]);
+                break;
+            case "squad":
+                Choose(int.Parse(parts[1]), int.Parse(parts[2]));
+                break;
+            case "pick":
+                _pick[int.Parse(parts[1])] = Character(parts[2]);
+                break;
+            default:
+                Act(parts);
+                break;
+        }
+    }
+
+    /// <summary>
+    /// A button that changes the world.
+    /// </summary>
+    void Act(string[] parts)
+    {
+        var who = Character(parts[1]);
+        var person = families()?.View.Of(who);
+        switch (parts[0])
+        {
+            case "pair":
+                Send(new PairCommand(who, Character(parts[2])) { Tick = context.Tick });
+                break;
+            case "unpair":
+                Send(new UnpairCommand(who) { Tick = context.Tick });
+                break;
+            case "try":
+                Send(new TryingCommand(who, parts[2] == "1") { Tick = context.Tick });
+                break;
+            case "anim" when families()?.Animations is { } animations:
+                Send(new AnimationCommand(who, animations.Next(person?.Animation)) { Tick = context.Tick });
+                break;
+            case "sire" when person is not null:
+                Send(new RolesCommand(who, Next(person.Override.Sire), person.Override.Birth) { Tick = context.Tick });
+                break;
+            case "birth" when person is not null:
+                Send(new RolesCommand(who, person.Override.Sire, Next(person.Override.Birth)) { Tick = context.Tick });
+                break;
+            case "name":
+                context.Interface.OpenScreen(ModScreen.CharacterEditor, ScreenTarget.Of(who));
+                break;
+        }
+    }
+
+    /// <summary>
+    /// The next of the race's default, yes and no.
+    /// </summary>
+    public static bool? Next(bool? value) => value switch { null => true, true => false, false => null };
+
+    /// <summary>
+    /// Queues a command at the tick now.
+    /// </summary>
+    void Send(SimCommand command) => context.Enqueue(command);
+
+    #endregion
+
+    #region Nodes
+
+    void Styles(UiRegistration r)
+    {
+        _window = r.RegisterStyle("rtw-board-window", new UiStyle { Background = new Vector4(0.07f, 0.07f, 0.06f, 0.96f) });
+        _title = r.RegisterStyle("rtw-board-title", Text(new Vector4(0.95f, 0.85f, 0.55f, 1), 1.15f));
+        _text = r.RegisterStyle("rtw-board-text", Text(new Vector4(0.92f, 0.92f, 0.88f, 1), 0.95f));
+        _dim = r.RegisterStyle("rtw-board-dim", Text(new Vector4(0.68f, 0.68f, 0.64f, 1), 0.9f));
+        _button = r.RegisterStyle("rtw-board-button", ButtonStyle(new Vector4(0.24f, 0.21f, 0.16f, 1)));
+        _active = r.RegisterStyle("rtw-board-active", ButtonStyle(new Vector4(0.42f, 0.35f, 0.22f, 1)));
+        _action = r.RegisterAction("rtw-board-act", Dispatch);
+    }
+
+    static UiStyle Text(Vector4 colour, float scale) => new() { Text = colour, TextScale = scale, TextAlign = "Left VCenter" };
+
+    static UiStyle ButtonStyle(Vector4 background) => new()
+    {
+        Background = background,
+        Hover = new Vector4(0.36f, 0.31f, 0.22f, 1),
+        Disabled = new Vector4(0.14f, 0.13f, 0.12f, 1),
+        Text = new Vector4(0.95f, 0.92f, 0.85f, 1),
+        TextAlign = "Center",
+        TextScale = 0.9f,
+    };
+
+    UiNode Label(string text, float x, float y, float w, float h, string style, string tooltip = "") => new($"rtw-board-l{_made++}", UiNodeKind.Label)
+    {
+        Placement = new UiPlacement(w, h, Left: x, Top: y),
+        Text = text,
+        Style = style,
+        Tooltip = tooltip,
+    };
+
+    UiNode Button(string text, string argument, float x, float y, float w, bool enabled = true, string tooltip = "", string? style = null) =>
+        new($"rtw-board-b{_made++}", UiNodeKind.Button)
+        {
+            Placement = new UiPlacement(w, 28, Left: x, Top: y),
+            Text = text,
+            Style = style ?? _button,
+            Action = _action,
+            Argument = argument,
+            Enabled = enabled,
+            Tooltip = tooltip,
+        };
+
+    #endregion
+}

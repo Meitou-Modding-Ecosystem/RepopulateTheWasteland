@@ -1,0 +1,368 @@
+{
+ "pair": [
+  "Traitorous",
+  "Traitorous"
+ ],
+ "arc": "same-mark",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I know that smile. I've worn it in a mirror.",
+     "hive": "This one knows that smile. It has worn it in a mirror."
+    },
+    {
+     "s": "B",
+     "t": "Then you know it means nothing."
+    },
+    {
+     "s": "A",
+     "t": "It means you're already working out what I'm worth.",
+     "hive": "It means you are already working out what this one is worth."
+    },
+    {
+     "s": "B",
+     "t": "Less than I hoped. More than you'd admit.",
+     "hive": "Less than this one hoped. More than you would admit."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've got a knife under your pillow."
+    },
+    {
+     "s": "B",
+     "t": "So have you."
+    },
+    {
+     "s": "A",
+     "t": "Mine's for bandits."
+    },
+    {
+     "s": "B",
+     "t": "So is mine. We'll see who turns out to be the bandit."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "So I tell the Shek captain I'm a cousin of the Queen.",
+     "hive": "So this one tells the Shek captain it is a cousin of the Queen."
+    },
+    {
+     "s": "B",
+     "t": "The Shek captain wasn't fooled. Shek can't be fooled about the Queen. That part's a lie."
+    },
+    {
+     "s": "A",
+     "t": "Fine. And your story about the Traders Guild ledger?"
+    },
+    {
+     "s": "B",
+     "t": "Every word true."
+    },
+    {
+     "s": "A",
+     "t": "The ledger had no lock. You said you picked the lock. Liar."
+    },
+    {
+     "s": "B",
+     "t": "We're going to be very tiresome to each other, aren't we?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What are you doing at this stall?"
+    },
+    {
+     "s": "B",
+     "t": "Admiring the jewellery. What are you doing at this stall?"
+    },
+    {
+     "s": "A",
+     "t": "Admiring the merchant's very loose belt pouch."
+    },
+    {
+     "s": "B",
+     "t": "That's my pouch. I saw it first.",
+     "hive": "That is this one's pouch. It saw it first."
+    },
+    {
+     "s": "A",
+     "t": "Halves, then, or we both walk away with nothing."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Next town, we each pick a mark and see who comes back richer."
+     },
+     {
+      "s": "B",
+      "t": "And if we pick the same one?"
+     },
+     {
+      "s": "A",
+      "t": "Then we've both got good taste, and we split it."
+     },
+     {
+      "s": "B",
+      "t": "Or one of us cheats the other."
+     },
+     {
+      "s": "A",
+      "t": "Naturally."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hands off. I was here first.",
+     "hive": "Hands off. This one was here first."
+    },
+    {
+     "s": "B",
+     "t": "You were on the other side of the field when he dropped."
+    },
+    {
+     "s": "A",
+     "t": "I was here first in spirit."
+    },
+    {
+     "s": "B",
+     "t": "Split it. Your spirit can have the coins and I'll have the boots."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "After the next fight, the first purse we find, we split it fairly."
+     },
+     {
+      "s": "B",
+      "t": "Fairly. Have you ever split anything fairly in your life?"
+     },
+     {
+      "s": "A",
+      "t": "Never. I'd like to see what it feels like.",
+      "hive": "Never. This one would like to see what it feels like."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a Traders Guild caravan that runs past Black Scratch every month. Heavy, slow, half its guards drunk.",
+     "hive": "There is a Traders Guild caravan that runs past Black Scratch every month. Heavy, slow, half its guards drunk."
+    },
+    {
+     "s": "A",
+     "t": "You want to rob it with me.",
+     "hive": "You want to rob it with this one."
+    },
+    {
+     "s": "B",
+     "t": "I want to rob it with somebody, and you're the least stupid person here.",
+     "hive": "This one wants to rob it with somebody, and you are the least stupid person here."
+    },
+    {
+     "s": "A",
+     "t": "And afterwards you'll stab me and keep the lot.",
+     "hive": "And afterwards you will stab this one and keep the lot."
+    },
+    {
+     "s": "B",
+     "t": "Probably. You'd do the same."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Have you told anyone about the caravan?"
+    },
+    {
+     "s": "B",
+     "t": "No. Have you told anyone I've got four hundred cats sewn into my boot?",
+     "hive": "No. Have you told anyone this one has four hundred cats sewn into its boot?"
+    },
+    {
+     "s": "A",
+     "t": "No."
+    },
+    {
+     "s": "B",
+     "t": "There aren't any cats in my boot. I wanted to see if it got back to me.",
+     "hive": "There are no cats in this one's boot. It wanted to see if the story came back."
+    },
+    {
+     "s": "A",
+     "t": "There's no caravan either, is there?"
+    },
+    {
+     "s": "B",
+     "t": "Of course there's a caravan. I'm not a liar about money.",
+     "hive": "Of course there is a caravan. This one does not lie about money."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. Good. Your purse is still on your belt, before you ask.",
+     "hive": "You are awake. Good. Your purse is still on your belt, before you ask."
+    },
+    {
+     "s": "B",
+     "t": "You didn't take it."
+    },
+    {
+     "s": "A",
+     "t": "I thought about it for a very long time.",
+     "hive": "This one thought about it for a very long time."
+    },
+    {
+     "s": "B",
+     "t": "Then why?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know. It annoys me.",
+     "hive": "This one does not know. It annoys it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I left my purse on the table last night. On purpose. Full.",
+      "hive": "This one left its purse on the table last night. On purpose. Full."
+     },
+     {
+      "s": "A",
+      "t": "I saw.",
+      "hive": "This one saw."
+     },
+     {
+      "s": "B",
+      "t": "You didn't touch it."
+     },
+     {
+      "s": "A",
+      "t": "It was bait. I'm insulted you thought I'd fall for bait.",
+      "hive": "It was bait. This one is insulted you thought it would fall for bait."
+     },
+     {
+      "s": "B",
+      "t": "You'd fall for bait. You just didn't. That's what's interesting."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'll say it if you will. I had the double cross planned. Down to the knife.",
+     "hive": "This one will say it if you will. It had the double cross planned. Down to the knife."
+    },
+    {
+     "s": "B",
+     "t": "Mine was poison. Cleaner."
+    },
+    {
+     "s": "A",
+     "t": "Then why didn't you?"
+    },
+    {
+     "s": "B",
+     "t": "Same reason you didn't. I'd miss you.",
+     "hive": "Same reason you did not. This one would miss you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Partnership. The real kind. We cheat the whole world and never each other."
+    },
+    {
+     "s": "B",
+     "t": "That's the only honest deal either of us has ever made."
+    },
+    {
+     "s": "A",
+     "t": "Shake on it?"
+    },
+    {
+     "s": "B",
+     "t": "With the hand that's holding a knife, or the other one?"
+    },
+    {
+     "s": "A",
+     "t": "Both. We'll put them both down."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

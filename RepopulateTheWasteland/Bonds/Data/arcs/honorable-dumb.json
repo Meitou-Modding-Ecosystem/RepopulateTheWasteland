@@ -1,0 +1,359 @@
+{
+ "pair": [
+  "Honorable",
+  "Dumb"
+ ],
+ "arc": "the-code",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You stand very straight. Are you a knight?"
+    },
+    {
+     "s": "A",
+     "t": "No. Just someone who tries to do right."
+    },
+    {
+     "s": "B",
+     "t": "That sounds like a knight to me. I've always wanted to work with a knight.",
+     "hive": "That sounds like a knight to this one. It always wanted to work with a knight."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll try not to disappoint you.",
+     "hive": "Then this one will try not to disappoint you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If you want to keep company with me, there are three rules. Don't lie. Protect the weak. Pay what you owe.",
+     "hive": "If you keep company with this one, there are three rules. Do not lie. Protect the weak. Pay what you owe."
+    },
+    {
+     "s": "B",
+     "t": "Don't fly. Protect the weeds. Pay the crow."
+    },
+    {
+     "s": "A",
+     "t": "Not quite."
+    },
+    {
+     "s": "B",
+     "t": "I'll get it. Say it again, slower.",
+     "hive": "This one will get it. Say it again, slower."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why is the cook throwing a pan at you?"
+    },
+    {
+     "s": "B",
+     "t": "I told the truth. Rule one. I said the stew tastes like boiled boots.",
+     "hive": "This one told the truth. Rule one. It said the stew tastes like boiled boots."
+    },
+    {
+     "s": "A",
+     "t": "Rule one is don't lie. It isn't say everything you think."
+    },
+    {
+     "s": "B",
+     "t": "Oh. That's a different rule. Is there a rule about ducking?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That trader gave me a lovely sword for all my cats. It bends.",
+     "hive": "That trader gave this one a lovely sword for all its cats. It bends."
+    },
+    {
+     "s": "A",
+     "t": "Swords aren't supposed to bend."
+    },
+    {
+     "s": "B",
+     "t": "He said it was a special kind."
+    },
+    {
+     "s": "A",
+     "t": "Wait here. I'm going to have a word with him about special kinds.",
+     "hive": "Wait here. This one is going to have a word with him about special kinds."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we go to a town, will you help me buy a sword? I want a good one.",
+      "hive": "When we go to a town, will you help this one buy a sword? It wants a good one."
+     },
+     {
+      "s": "A",
+      "t": "I will. Never buy anything that bends."
+     },
+     {
+      "s": "B",
+      "t": "Why would a sword bend?"
+     },
+     {
+      "s": "A",
+      "t": "Because traders know who's buying."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You threw yourself over the pack bull in the middle of a fight."
+    },
+    {
+     "s": "B",
+     "t": "Rule two. Protect the weak. It was the weakest thing there.",
+     "hive": "Rule two. Protect the weak. It was the weakest thing there, so this one protected it."
+    },
+    {
+     "s": "A",
+     "t": "You nearly got cut in half for an animal."
+    },
+    {
+     "s": "B",
+     "t": "But the bull is fine. Look at him. He's happy."
+    },
+    {
+     "s": "A",
+     "t": "I'm proud of you and I'd like to shake you at the same time.",
+     "hive": "This one is proud of you and would like to shake you at the same time."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "In a fight, who's the weakest? So I know who to protect.",
+      "hive": "In a fight, who is the weakest? So this one knows who to protect."
+     },
+     {
+      "s": "A",
+      "t": "Whoever's down. Whoever can't run."
+     },
+     {
+      "s": "B",
+      "t": "What about the pack bull? He can't run very fast."
+     },
+     {
+      "s": "A",
+      "t": "Let's start with people and work up to the bull."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I did something bad. In the bar, I told a man where we keep the spare food.",
+     "hive": "This one did something bad. In the bar, it told a man where we keep the spare food."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "He asked nicely."
+    },
+    {
+     "s": "A",
+     "t": "Some things are ours to keep quiet. Where we sleep, what we carry, who's hurt. Those aren't for strangers."
+    },
+    {
+     "s": "B",
+     "t": "Sleep, carry, hurt. I'll remember. I'm sorry.",
+     "hive": "Sleep, carry, hurt. This one will remember. It is sorry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I owe a man in Stack. He's a cheat, and I still gave my word.",
+     "hive": "This one owes a man in Stack. He is a cheat, and it still gave its word."
+    },
+    {
+     "s": "B",
+     "t": "Did he give you his word too?"
+    },
+    {
+     "s": "A",
+     "t": "He did."
+    },
+    {
+     "s": "B",
+     "t": "Did he keep it?"
+    },
+    {
+     "s": "A",
+     "t": "No. He never did."
+    },
+    {
+     "s": "B",
+     "t": "Then you're even, aren't you? That's what even means."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I stayed. Rule two. You were the weakest one there.",
+     "hive": "This one stayed. Rule two. You were the weakest one there."
+    },
+    {
+     "s": "A",
+     "t": "You put a splint on my leg. It's straight.",
+     "hive": "You put a splint on this one's leg. It is straight."
+    },
+    {
+     "s": "B",
+     "t": "I watched the doctor in Squin do it once. I paid attention for once.",
+     "hive": "This one watched the doctor in Squin do it once. It paid attention, for once."
+    },
+    {
+     "s": "A",
+     "t": "You did everything right. Everything."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "That bandit offered you a bribe to point him at our camp."
+     },
+     {
+      "s": "B",
+      "t": "Rule one, don't lie. So I told him no, very loudly, and then I hit him.",
+      "hive": "Rule one, do not lie. So this one told him no, very loudly, and then it hit him."
+     },
+     {
+      "s": "A",
+      "t": "That's rule two as well, in a way."
+     },
+     {
+      "s": "B",
+      "t": "I'm getting good at rules.",
+      "hive": "This one is getting good at rules."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Listen. Don't lie. Protect the weak. Pay what you owe."
+    },
+    {
+     "s": "A",
+     "t": "All three. Perfect."
+    },
+    {
+     "s": "B",
+     "t": "And I made a fourth. Look after the knight.",
+     "hive": "And this one made a fourth. Look after the knight."
+    },
+    {
+     "s": "A",
+     "t": "I'm not a knight.",
+     "hive": "This one is not a knight."
+    },
+    {
+     "s": "B",
+     "t": "You are to me.",
+     "hive": "You are to this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking about your fourth rule.",
+     "hive": "This one has been thinking about your fourth rule."
+    },
+    {
+     "s": "B",
+     "t": "Is it a bad rule?"
+    },
+    {
+     "s": "A",
+     "t": "It's a good one. I'm adding it to mine. Look after the one who looks after me.",
+     "hive": "It is a good one. This one is adding it to its own. Look after the one who looks after you."
+    },
+    {
+     "s": "B",
+     "t": "That's not how I said it.",
+     "hive": "That is not how this one said it."
+    },
+    {
+     "s": "A",
+     "t": "No. It's better. We'll argue about it later."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

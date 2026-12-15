@@ -7,9 +7,9 @@ signed in to the Steam account that will own the item.
 The commands use these values. Set them once per PowerShell window:
 
 ```powershell
-$Repo = "Meitou-Modding-Ecosystem/ExampleMod"
-$Slug = "example-mod"
-$Mod = "ExampleMod"
+$Repo = "TheIvoryDisaster/RepopulateTheWasteland"
+$Slug = "repopulate-the-wasteland"
+$Mod = "RepopulateTheWasteland"
 $Version = "0.1.0"
 $Work = "$HOME\Downloads\$Mod-Workshop"
 $Watcher = "$env:LOCALAPPDATA\WorkshopWatcher\WorkshopWatcher.ps1"
@@ -19,27 +19,29 @@ $SteamUser = "your Steam account name"
 | Value | What it is | Where to find it |
 | --- | --- | --- |
 | `$Repo` | The GitHub repository, `<owner>/<name>`. | The repository's URL. |
-| `$Slug` | The tag prefix. Never changes. | `slug` in `.github/workflows/release.yml`. |
-| `$Mod` | The mod's folder name, which starts the ZIP's name. Never changes. | `mod-folder` in `.github/workflows/release.yml`. |
+| `$Slug` | The tag prefix. Never changes. | `SLUG` in `.github/workflows/release.yml`. |
+| `$Mod` | The mod's folder name, which starts the ZIP's name. Never changes. | `MOD_FOLDER` in `.github/workflows/release.yml`. |
 | `$Version` | The release's version, without a `v`. Changes with each release. | `version` in the mod's `meitou.json`, or the release's title. |
 | `$SteamUser` | The name you sign in to Steam with, as given to the Workshop Watcher installer. | Your Steam login. |
 
-A release's tag is `$Slug-v$Version` (`example-mod-v0.1.0`) and its ZIP is `$Mod-$Version.zip` (`ExampleMod-0.1.0.zip`), so the ZIP
-downloads from `https://github.com/$Repo/releases/download/$Slug-v$Version/$Mod-$Version.zip`. Copy `$Version` from a release that is not
-marked **Pre-release**: the `example-mod-beta` and `example-mod-<version>-beta.<commit>` prereleases have other tags and ZIP names.
+A release's tag is `$Slug-v$Version` (`repopulate-the-wasteland-v0.1.0`) and its ZIP is `$Mod-$Version.zip` (`RepopulateTheWasteland-0.1.0.zip`), so the ZIP
+downloads from that tag's release. The repository is private, so downloads need your GitHub sign-in (`gh`) and the watcher needs a token.
 
 ## 1. Release the mod
 
-1. Merge `beta` into `main`, then open and merge a PR from `main` into `release` ([Branches](../README.md#branches)).
+1. Open and merge a PR from `beta` into `release` ([Branches](../README.md#branches)).
 2. Wait for the Release workflow on `release`. It tags the merge `<slug>-v<version>` with the version in `meitou.json` (for example
-   `example-mod-v0.1.0`) and creates a release with `<Mod>-<version>.zip` and `<Mod>-<version>.zip.sha256`. If that run fails before
+   `repopulate-the-wasteland-v0.1.0`) and creates a release with `<Mod>-<version>.zip` and `<Mod>-<version>.zip.sha256`. If that run fails before
    tagging, `powershell -ExecutionPolicy Bypass -File tools\Tag-Release.ps1` pushes the tag by hand (`-DryRun` only prints the commands).
 
 ## 2. Install Workshop Watcher and sign in to Steam
 
 Follow [Install](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/docs/workshop-watcher.md#install) in the Workshop Watcher
 guide. The installer downloads steamcmd to `%LOCALAPPDATA%\WorkshopWatcher\steamcmd` and signs it in to your Steam account. When it asks
-`Add a mod to watch now?`, answer `n`: the item doesn't exist yet. Skip this step if Workshop Watcher is already installed.
+`Add a mod to watch now?`, answer `n`: the item doesn't exist yet. Skip this if Workshop Watcher is already installed.
+
+The repository is private: save a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) with read-only
+**Contents** access to it, once per PC (`powershell -ExecutionPolicy Bypass -File $Watcher set-token`).
 
 ## 3. Prepare the item's files
 
@@ -47,8 +49,7 @@ guide. The installer downloads steamcmd to `%LOCALAPPDATA%\WorkshopWatcher\steam
 
    ```powershell
    New-Item -ItemType Directory -Force $Work
-   $ProgressPreference = "SilentlyContinue"
-   Invoke-WebRequest "https://github.com/$Repo/releases/download/$Slug-v$Version/$Mod-$Version.zip" -OutFile "$Work\$Mod.zip"
+   gh release download "$Slug-v$Version" --repo $Repo --pattern "$Mod-$Version.zip" --output "$Work\$Mod.zip"
    Expand-Archive "$Work\$Mod.zip" -DestinationPath $Work
    ```
 

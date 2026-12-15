@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Greenlander",
+  "Scorchlander"
+ ],
+ "exchanges": [
+  {
+   "id": "grsc-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "How do you stand this heat?"
+    },
+    {
+     "s": "B",
+     "t": "This? This is a cool morning where I'm from."
+    },
+    {
+     "s": "A",
+     "t": "I'm going to need you to teach me that."
+    }
+   ]
+  },
+  {
+   "id": "grsc-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You've got sunburn on your sunburn."
+    },
+    {
+     "s": "A",
+     "t": "Greenlander skin. It's hopeless."
+    },
+    {
+     "s": "B",
+     "t": "Come here. There's a salve we use back home."
+    }
+   ]
+  },
+  {
+   "id": "grsc-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Is it true Scorchlanders built half the old machines?"
+    },
+    {
+     "s": "B",
+     "t": "Some say it. Our people were always good with our hands."
+    },
+    {
+     "s": "A",
+     "t": "I believe it. You fixed the waterskin with a bootlace."
+    }
+   ]
+  },
+  {
+   "id": "grsc-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You stare at the dunes like they'll bite."
+    },
+    {
+     "s": "A",
+     "t": "Don't they?"
+    },
+    {
+     "s": "B",
+     "t": "Only if you walk them at noon. I'll show you how."
+    }
+   ]
+  },
+  {
+   "id": "grsc-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I like how you talk about the south."
+    },
+    {
+     "s": "B",
+     "t": "Most people only hear about the heat."
+    },
+    {
+     "s": "A",
+     "t": "I hear how much you miss it."
+    }
+   ]
+  },
+  {
+   "id": "grsc-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your people looked down on mine for a long time."
+    },
+    {
+     "s": "A",
+     "t": "Some of them did. I hope I'm not one of them."
+    },
+    {
+     "s": "B",
+     "t": "You're not. You'd have been run out of town for liking me this much."
+    }
+   ]
+  },
+  {
+   "id": "grsc-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Sing me something from the south."
+    },
+    {
+     "s": "B",
+     "t": "Our songs are all about water. We never had enough of it."
+    },
+    {
+     "s": "A",
+     "t": "Then sing. I'll carry the water."
+    }
+   ]
+  },
+  {
+   "id": "grsc-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I never thought I'd want a Greenlander beside me."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now I keep your hat in my pack so you don't burn."
+    }
+   ]
+  },
+  {
+   "id": "grsc-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'd follow you all the way south."
+    },
+    {
+     "s": "B",
+     "t": "You'd melt in a day."
+    },
+    {
+     "s": "A",
+     "t": "Then I'd melt happy."
+    }
+   ]
+  },
+  {
+   "id": "grsc-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Our children will have your eyes and my skin."
+    },
+    {
+     "s": "A",
+     "t": "Good. They'll be able to stand the sun."
+    },
+    {
+     "s": "B",
+     "t": "And look at it the way you look at everything. Like it's new."
+    }
+   ]
+  }
+ ]
+}

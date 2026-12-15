@@ -1,0 +1,641 @@
+{
+ "pair": [
+  "Dumb",
+  "Dumb"
+ ],
+ "chats": [
+  {
+   "id": "dudu-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If you ate a whole hungry beak thing, would you still be hungry?"
+    },
+    {
+     "s": "B",
+     "t": "Depends how hungry the beak thing was."
+    },
+    {
+     "s": "A",
+     "t": "Very."
+    },
+    {
+     "s": "B",
+     "t": "Then yes. Twice."
+    }
+   ]
+  },
+  {
+   "id": "dudu-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found a rock that looks like a face.",
+     "hive": "This one found a rock that looks like a face."
+    },
+    {
+     "s": "A",
+     "t": "Whose face?"
+    },
+    {
+     "s": "B",
+     "t": "Yours."
+    },
+    {
+     "s": "A",
+     "t": "I've never looked better.",
+     "hive": "This one has never looked better."
+    }
+   ]
+  },
+  {
+   "id": "dudu-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "How many cats do we have?"
+    },
+    {
+     "s": "B",
+     "t": "Some."
+    },
+    {
+     "s": "A",
+     "t": "More than yesterday?"
+    },
+    {
+     "s": "B",
+     "t": "About the same some."
+    }
+   ]
+  },
+  {
+   "id": "dudu-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why is the sun hot?"
+    },
+    {
+     "s": "A",
+     "t": "Because it's up so high near the sun."
+    },
+    {
+     "s": "B",
+     "t": "That makes sense."
+    },
+    {
+     "s": "A",
+     "t": "I'm good at science.",
+     "hive": "This one is good at science."
+    }
+   ]
+  },
+  {
+   "id": "dudu-05",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Stop walking so fast."
+    },
+    {
+     "s": "B",
+     "t": "I'm walking normal.",
+     "hive": "This one is walking normal."
+    },
+    {
+     "s": "A",
+     "t": "Then stop walking so normal."
+    }
+   ]
+  },
+  {
+   "id": "dudu-06",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can you whistle?"
+    },
+    {
+     "s": "A",
+     "t": "Watch. Fff. Fff."
+    },
+    {
+     "s": "B",
+     "t": "That was spitting."
+    },
+    {
+     "s": "A",
+     "t": "It's a kind of whistling."
+    }
+   ]
+  },
+  {
+   "id": "dudu-07",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you know where we're going?"
+    },
+    {
+     "s": "B",
+     "t": "Following the others."
+    },
+    {
+     "s": "A",
+     "t": "Do they know?"
+    },
+    {
+     "s": "B",
+     "t": "Someone always knows. Probably."
+    }
+   ]
+  },
+  {
+   "id": "dudu-08",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I named my sword.",
+     "hive": "This one named its sword."
+    },
+    {
+     "s": "A",
+     "t": "What's it called?"
+    },
+    {
+     "s": "B",
+     "t": "Sword."
+    },
+    {
+     "s": "A",
+     "t": "That's a good name. Easy to remember."
+    }
+   ]
+  },
+  {
+   "id": "dudu-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're the only one who laughs at my jokes.",
+     "hive": "You're the only one who laughs at this one's jokes."
+    },
+    {
+     "s": "B",
+     "t": "They're funny."
+    },
+    {
+     "s": "A",
+     "t": "Nobody else thinks so."
+    },
+    {
+     "s": "B",
+     "t": "Nobody else is very clever."
+    }
+   ]
+  },
+  {
+   "id": "dudu-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I saved you some meat.",
+     "hive": "This one saved you some meat."
+    },
+    {
+     "s": "A",
+     "t": "It's got sand on it."
+    },
+    {
+     "s": "B",
+     "t": "That's extra. For crunch."
+    }
+   ]
+  },
+  {
+   "id": "dudu-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The smart ones talk too fast."
+    },
+    {
+     "s": "B",
+     "t": "I just nod.",
+     "hive": "This one just nods."
+    },
+    {
+     "s": "A",
+     "t": "Me too. Then we do whatever.",
+     "hive": "This one too. Then we do whatever."
+    }
+   ]
+  },
+  {
+   "id": "dudu-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Let's count the stars."
+    },
+    {
+     "s": "A",
+     "t": "One. Two. Lots."
+    },
+    {
+     "s": "B",
+     "t": "Lots. That's what I got.",
+     "hive": "Lots. That's what this one got."
+    }
+   ]
+  },
+  {
+   "id": "dudu-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I tried to read the sign at the gate.",
+     "hive": "This one tried to read the sign at the gate."
+    },
+    {
+     "s": "B",
+     "t": "What did it say?"
+    },
+    {
+     "s": "A",
+     "t": "Something with a big letter at the front."
+    },
+    {
+     "s": "B",
+     "t": "Probably important."
+    }
+   ]
+  },
+  {
+   "id": "dudu-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You hit that bandit really hard."
+    },
+    {
+     "s": "A",
+     "t": "I closed my eyes.",
+     "hive": "This one closed its eyes."
+    },
+    {
+     "s": "B",
+     "t": "That's how I do it too.",
+     "hive": "That's how this one does it too."
+    }
+   ]
+  },
+  {
+   "id": "dudu-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do the others sigh at us?"
+    },
+    {
+     "s": "B",
+     "t": "They're tired."
+    },
+    {
+     "s": "A",
+     "t": "From what?"
+    },
+    {
+     "s": "B",
+     "t": "Thinking, I think.",
+     "hive": "Thinking, this one thinks."
+    }
+   ]
+  },
+  {
+   "id": "dudu-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Hold this."
+    },
+    {
+     "s": "A",
+     "t": "What is it?"
+    },
+    {
+     "s": "B",
+     "t": "Don't know. Found it. Seems important."
+    },
+    {
+     "s": "A",
+     "t": "I'll guard it with my life.",
+     "hive": "This one will guard it with its life."
+    }
+   ]
+  },
+  {
+   "id": "dudu-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I like being stupid with you.",
+     "hive": "This one likes being stupid with you."
+    },
+    {
+     "s": "B",
+     "t": "We're not stupid. We're relaxed."
+    },
+    {
+     "s": "A",
+     "t": "Oh. I like being relaxed with you, then.",
+     "hive": "Oh. This one likes being relaxed with you, then."
+    }
+   ]
+  },
+  {
+   "id": "dudu-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If you got lost I'd find you.",
+     "hive": "If you got lost this one would find you."
+    },
+    {
+     "s": "A",
+     "t": "How?"
+    },
+    {
+     "s": "B",
+     "t": "I'd get lost too. Then we'd be lost in the same place.",
+     "hive": "This one would get lost too. Then we'd be lost in the same place."
+    }
+   ]
+  },
+  {
+   "id": "dudu-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made you something.",
+     "hive": "This one made you something."
+    },
+    {
+     "s": "B",
+     "t": "It's a stick."
+    },
+    {
+     "s": "A",
+     "t": "It's a nice stick. I picked the best one.",
+     "hive": "It's a nice stick. This one picked the best one."
+    },
+    {
+     "s": "B",
+     "t": "It is a nice stick."
+    }
+   ]
+  },
+  {
+   "id": "dudu-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you think we're good at things?"
+    },
+    {
+     "s": "A",
+     "t": "We're good at us."
+    },
+    {
+     "s": "B",
+     "t": "That's the best thing to be good at."
+    }
+   ]
+  },
+  {
+   "id": "dudu-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "When the fighting starts, I look for you first.",
+     "hive": "When the fighting starts, this one looks for you first."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "So I know which way to run. Toward you.",
+     "hive": "So this one knows which way to run. Toward you."
+    }
+   ]
+  },
+  {
+   "id": "dudu-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I don't need to be clever when I'm with you.",
+     "hive": "This one doesn't need to be clever when it's with you."
+    },
+    {
+     "s": "A",
+     "t": "You never were clever."
+    },
+    {
+     "s": "B",
+     "t": "See? It's nice."
+    }
+   ]
+  },
+  {
+   "id": "dudu-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Let's build a house one day."
+    },
+    {
+     "s": "B",
+     "t": "Do we know how?"
+    },
+    {
+     "s": "A",
+     "t": "We'll lean things on other things until it stays up."
+    },
+    {
+     "s": "B",
+     "t": "That sounds like a house."
+    }
+   ]
+  },
+  {
+   "id": "dudu-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fell asleep on my shoulder on the walk."
+    },
+    {
+     "s": "A",
+     "t": "Walking?"
+    },
+    {
+     "s": "B",
+     "t": "Somehow."
+    },
+    {
+     "s": "A",
+     "t": "I'm very talented.",
+     "hive": "This one is very talented."
+    }
+   ]
+  },
+  {
+   "id": "dudu-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you remember when we met?"
+    },
+    {
+     "s": "B",
+     "t": "Not really."
+    },
+    {
+     "s": "A",
+     "t": "Me neither. But I'm glad we did.",
+     "hive": "This one neither. But it's glad we did."
+    }
+   ]
+  },
+  {
+   "id": "dudu-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I think you're the best person in the world.",
+     "hive": "This one thinks you're the best person in the world."
+    },
+    {
+     "s": "A",
+     "t": "How many people have you met?"
+    },
+    {
+     "s": "B",
+     "t": "Lots. You're still the best."
+    }
+   ]
+  },
+  {
+   "id": "dudu-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I got hit on the head today.",
+     "hive": "This one got hit on the head today."
+    },
+    {
+     "s": "B",
+     "t": "Does it hurt?"
+    },
+    {
+     "s": "A",
+     "t": "Only when I think.",
+     "hive": "Only when this one thinks."
+    },
+    {
+     "s": "B",
+     "t": "Then don't. I'll think for both of us.",
+     "hive": "Then don't. This one will think for both of us."
+    },
+    {
+     "s": "A",
+     "t": "Oh no."
+    }
+   ]
+  },
+  {
+   "id": "dudu-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The others say we're a bad match."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "Something about too little sense between us."
+    },
+    {
+     "s": "A",
+     "t": "We've got lots of sense. Just not the boring kind."
+    }
+   ]
+  },
+  {
+   "id": "dudu-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If I had all the cats in the world I'd buy you a pie.",
+     "hive": "If this one had all the cats in the world it would buy you a pie."
+    },
+    {
+     "s": "B",
+     "t": "Just one pie?"
+    },
+    {
+     "s": "A",
+     "t": "A really big one."
+    }
+   ]
+  },
+  {
+   "id": "dudu-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Promise you'll stay dumb with me forever.",
+     "hive": "Promise you'll stay dumb with this one forever."
+    },
+    {
+     "s": "A",
+     "t": "I don't think I could stop if I tried.",
+     "hive": "This one doesn't think it could stop if it tried."
+    },
+    {
+     "s": "B",
+     "t": "Good. Don't try."
+    }
+   ]
+  }
+ ]
+}

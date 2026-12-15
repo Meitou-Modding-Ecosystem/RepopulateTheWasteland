@@ -1,0 +1,370 @@
+{
+ "pair": [
+  "Brave",
+  "Fearful"
+ ],
+ "arc": "coward-and-fool",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "So I'm working with you. The one who hides behind the water barrels.",
+     "hive": "So this one is working with you. The one who hides behind the water barrels."
+    },
+    {
+     "s": "B",
+     "t": "And I'm working with you. The one who's going to get us both killed.",
+     "hive": "And this one is working with you. The one who will get us both killed."
+    },
+    {
+     "s": "A",
+     "t": "At least I'll die facing the right way.",
+     "hive": "At least this one will die facing the right way."
+    },
+    {
+     "s": "B",
+     "t": "Dead is dead, whichever way you face."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Someone should be on watch all night. Two people. And we should put the crates against the door."
+    },
+    {
+     "s": "A",
+     "t": "We've got walls. And swords. If something comes, we fight it."
+    },
+    {
+     "s": "B",
+     "t": "If something comes, I'd like to know before it's in the room.",
+     "hive": "If something comes, this one would like to know before it is in the room."
+    },
+    {
+     "s": "A",
+     "t": "You'd like to know so you can run."
+    },
+    {
+     "s": "B",
+     "t": "I'd like to know so I can live. Not the same thing.",
+     "hive": "This one would like to know so it can live. Not the same thing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Look at you. Jumping at your own shadow."
+    },
+    {
+     "s": "B",
+     "t": "My shadow moved.",
+     "hive": "This one's shadow moved."
+    },
+    {
+     "s": "A",
+     "t": "Shadows do that. It's the sun."
+    },
+    {
+     "s": "B",
+     "t": "And sometimes it's a Swamp Ninja behind you. You'd never know, would you? You never look."
+    },
+    {
+     "s": "A",
+     "t": "I don't need to look. I'll hear them when they scream.",
+     "hive": "This one does not need to look. It will hear them when they scream."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You ran. I saw you. Halfway through, you turned and ran."
+    },
+    {
+     "s": "B",
+     "t": "There were twelve of them. Twelve. And you charged."
+    },
+    {
+     "s": "A",
+     "t": "And we won!"
+    },
+    {
+     "s": "B",
+     "t": "Barely. You'd have got us killed. I went to find the others.",
+     "hive": "Barely. You would have got us killed. This one went to find the others."
+    },
+    {
+     "s": "A",
+     "t": "You went to find the rocks."
+    },
+    {
+     "s": "B",
+     "t": "The others were behind the rocks. And they came, didn't they?"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When the next fight starts, are you going to run?"
+     },
+     {
+      "s": "B",
+      "t": "If there are too many. Yes."
+     },
+     {
+      "s": "A",
+      "t": "Cowardice."
+     },
+     {
+      "s": "B",
+      "t": "Arithmetic. You should try it some time."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Don't. Those guards are looking for a fight. They want someone to swing first."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll give them one.",
+     "hive": "Then this one will give them one."
+    },
+    {
+     "s": "B",
+     "t": "And they'll fine us everything we have and lock you in a cage for a week. Look at their hands. They're waiting."
+    },
+    {
+     "s": "A",
+     "t": "...Fine. You're right. I hate that you're right.",
+     "hive": "Fine. You are right. This one hates that you are right."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we go into town, watch the guards' hands. If they're resting on their swords, they want trouble.",
+      "hive": "When we go into town, watch the guards' hands. If they rest on their swords, they want trouble."
+     },
+     {
+      "s": "A",
+      "t": "How do you know that?"
+     },
+     {
+      "s": "B",
+      "t": "Because I watch everything. You should try it.",
+      "hive": "Because this one watches everything. You should try it."
+     },
+     {
+      "s": "A",
+      "t": "Fine. I'll watch their hands. Once.",
+      "hive": "Fine. This one will watch their hands. Once."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You want to know why I run? I was in a squad once. Eight of us. Our leader saw a camp and charged without looking. There were forty of them.",
+     "hive": "You want to know why this one runs? It was in a squad once. Eight of them. Their leader saw a camp and charged without looking. There were forty."
+    },
+    {
+     "s": "A",
+     "t": "How many came back?"
+    },
+    {
+     "s": "B",
+     "t": "Me.",
+     "hive": "This one."
+    },
+    {
+     "s": "A",
+     "t": "Just you?"
+    },
+    {
+     "s": "B",
+     "t": "Just me. And I didn't run. I was knocked out under a body. That's the only reason I'm alive.",
+     "hive": "Just this one. And it did not run. It was knocked out under a body. That is the only reason it lives."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I lost someone too. A friend. She told me to wait. I didn't. I charged, and she followed me in.",
+     "hive": "This one lost someone too. A friend. She said to wait. This one did not. It charged, and she followed it in."
+    },
+    {
+     "s": "B",
+     "t": "And she didn't come out."
+    },
+    {
+     "s": "A",
+     "t": "No. I've charged first ever since. So nobody has to follow me in.",
+     "hive": "No. This one has charged first ever since. So nobody has to follow it in."
+    },
+    {
+     "s": "B",
+     "t": "That's not how it works. They follow anyway."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Don't move. I dragged you out. You're heavy.",
+     "hive": "Do not move. This one dragged you out. You are heavy."
+    },
+    {
+     "s": "A",
+     "t": "You came in. Into the middle of it."
+    },
+    {
+     "s": "B",
+     "t": "You'd gone down. I could see it happening again. I wasn't going to wake up under a body twice.",
+     "hive": "You had gone down. This one could see it happening again. It was not going to wake up under a body twice."
+    },
+    {
+     "s": "A",
+     "t": "You came back for me.",
+     "hive": "You came back for this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I need to tell you something. If you go down, I'll come back for you.",
+      "hive": "This one needs to tell you something. If you go down, it will come back for you."
+     },
+     {
+      "s": "A",
+      "t": "You? Into a fight?"
+     },
+     {
+      "s": "B",
+      "t": "Into a fight. I'll hate it and I'll come anyway.",
+      "hive": "Into a fight. This one will hate it and come anyway."
+     },
+     {
+      "s": "A",
+      "t": "Why?"
+     },
+     {
+      "s": "B",
+      "t": "Because I've already left one squad under the bodies. Not you.",
+      "hive": "Because this one has already left one squad under the bodies. Not you."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Thank you. For coming back. I've never said that to anyone, so I'm bad at it.",
+     "hive": "Thank you. For coming back. This one has never said that to anyone, so it is bad at it."
+    },
+    {
+     "s": "B",
+     "t": "And thank you. For listening about the guards. And the barrels. I know it's hard for you.",
+     "hive": "And thank you. For listening about the guards. And the barrels. This one knows it is hard for you."
+    },
+    {
+     "s": "A",
+     "t": "It is. You're very annoying."
+    },
+    {
+     "s": "B",
+     "t": "So are you. Go to sleep."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here's what I'll do. Before I charge, I'll look. Once. Properly.",
+     "hive": "Here is what this one will do. Before it charges, it will look. Once. Properly."
+    },
+    {
+     "s": "B",
+     "t": "And when it counts, I'll charge. Even scared.",
+     "hive": "And when it counts, this one will charge. Even scared."
+    },
+    {
+     "s": "A",
+     "t": "A coward and a fool."
+    },
+    {
+     "s": "B",
+     "t": "A careful one and a brave one."
+    },
+    {
+     "s": "A",
+     "t": "That sounds better."
+    },
+    {
+     "s": "B",
+     "t": "It does. It's also true."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}
