@@ -62,6 +62,7 @@ public static class BedRecords
         if (bed.Floats.TryGetValue("output rate", out float rate)) record.Floats["output rate"] = rate;
 
         record.Ints["max operators"] = Sleepers;
+        record.Bools[Families.BedKeys.DoubleBed] = true;
         record.Strings["building category"] = look.GetString("building category") is { Length: > 0 } c ? c : "INTERIOR";
         record.Strings["Description"] = "A wide bed for two. Couples who share it may start a family.";
         AddNodes(bed, record);

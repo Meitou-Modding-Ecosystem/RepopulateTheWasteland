@@ -1,3 +1,4 @@
+using RepopulateTheWasteland.Families;
 using System.Numerics;
 using Meitou.Data;
 using Meitou.Data.Fcs;
@@ -74,6 +75,28 @@ public sealed class BedRecordsTests
         var lift = new Vector3(0, BedRecords.LieRaise, 0);
         var across = new Vector3(0, 0, BedRecords.SideOffset);
         Assert.Equal([BedNode + lift - across, BedNode + lift + across], bed.Nodes!.Select(n => n.At));
+    }
+
+    [Fact]
+    public void The_double_bed_counts_as_one_and_so_does_any_bed_marked()
+    {
+        var game = Game();
+        Built(game);
+        var file = new FcsFile();
+        var other = new FcsRecord { StringId = "1-other.mod", Flags = 0x10, Name = "Hammock for two", RecordType = FcsRecordType.Building };
+        other.Bools[BedKeys.DoubleBed] = true;
+        file.Records.Add(other);
+        file.Records.Add(new FcsRecord { StringId = "2-other.mod", Flags = 0x10, Name = "Cot", RecordType = FcsRecordType.Building });
+        game.Apply(file, "other.mod");
+
+        var beds = BedBook.FromData(game);
+
+        Assert.True(beds.Has(Ids.DoubleBed));
+        Assert.True(beds.Has("1-other.mod"));
+        Assert.False(beds.Has("2-other.mod"));
+        Assert.False(beds.Has(null));
+        beds.Add("2-other.mod");
+        Assert.True(beds.Has("2-other.mod"));
     }
 
     [Fact]

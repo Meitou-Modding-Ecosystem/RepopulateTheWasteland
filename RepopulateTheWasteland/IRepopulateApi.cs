@@ -17,7 +17,14 @@ public interface IRepopulateApi
 
     /// <summary>
     /// Adds a couple animation players can choose for a couple (or replaces one with the same id): two clips, one per partner, played while they
-    /// lie together in a Double Bed.
+    /// lie together in a bed that counts as a double bed.
     /// </summary>
     void AddCoupleAnimation(CoupleAnimation animation);
+
+    /// <summary>
+    /// Makes a bed count as a double bed by its BUILDING string id: a couple lying in it together tries for a child and plays its couple
+    /// animation. A data mod sets <see cref="BedKeys.DoubleBed"/> on the record instead. The bed must hold two (<c>max operators</c> 2 and a
+    /// use node per sleeper).
+    /// </summary>
+    void AddDoubleBed(string building);
 }

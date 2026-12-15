@@ -109,6 +109,21 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public AnimationBook Animations => animations;
 
     /// <summary>
+    /// The buildings that count as double beds (<see cref="BedBook"/>); the mod's own Double Bed when none is given.
+    /// </summary>
+    public BedBook Beds { get; init; } = Single(Ids.DoubleBed);
+
+    /// <summary>
+    /// A book of one bed.
+    /// </summary>
+    static BedBook Single(string building)
+    {
+        var book = new BedBook();
+        book.Add(building);
+        return book;
+    }
+
+    /// <summary>
     /// The clip a carrier plays through labor (<see cref="KenshiClips.Labor"/> when the data has it); null: the knocked-out placeholder.
     /// </summary>
     public string? LaborClip { get; init; }
@@ -318,7 +333,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     #region Conception
 
     /// <summary>
-    /// Rolls each trying couple's night once a game day, while both lie in one of the mod's double beds.
+    /// Rolls each trying couple's night once a game day, while both lie in a bed that counts as a double bed.
     /// </summary>
     void Nights(World world, FamilySettings settings, double now)
     {
@@ -367,15 +382,15 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Whether both lie in the same bed and it is one of the mod's double beds.
+    /// Whether both lie in the same bed and it counts as a double bed (<see cref="Beds"/>).
     /// </summary>
-    static bool SharedDoubleBed(World world, CharacterId a, CharacterId b)
+    bool SharedDoubleBed(World world, CharacterId a, CharacterId b)
     {
         var ca = world.Characters.Cold(a.Slot);
         var cb = world.Characters.Cold(b.Slot);
         if (ca is not { InSomething: HeldState.Bed, InWhat: { } bed } || cb is not { InSomething: HeldState.Bed } || cb.InWhat != bed) return false;
 
-        return world.Fixtures.Find(bed) is { RecordId: Ids.DoubleBed };
+        return Beds.Has(world.Fixtures.Find(bed)?.RecordId);
     }
 
     /// <summary>

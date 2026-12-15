@@ -51,3 +51,44 @@ public sealed class AnimationBook
         return at + 1 < _all.Count ? _all[at + 1].Id : null;
     }
 }
+
+/// <summary>
+/// The BUILDING records that count as double beds: every one whose data sets <see cref="BedKeys.DoubleBed"/>, the mod's own Double Bed among
+/// them, and those code mods add (<see cref="IRepopulateApi.AddDoubleBed"/>).
+/// </summary>
+public sealed class BedBook
+{
+    /// <summary>
+    /// The beds' BUILDING string ids.
+    /// </summary>
+    readonly HashSet<string> _ids = [];
+
+    /// <summary>
+    /// The beds' BUILDING string ids.
+    /// </summary>
+    public IReadOnlyCollection<string> All => _ids;
+
+    /// <summary>
+    /// Adds a bed by its BUILDING string id (again: nothing).
+    /// </summary>
+    public void Add(string building) => _ids.Add(building);
+
+    /// <summary>
+    /// Whether the building <paramref name="recordId"/> counts as a double bed.
+    /// </summary>
+    public bool Has(string? recordId) => recordId is not null && _ids.Contains(recordId);
+
+    /// <summary>
+    /// The beds the data marks with <see cref="BedKeys.DoubleBed"/>.
+    /// </summary>
+    public static BedBook FromData(Meitou.Data.GameDatabase data)
+    {
+        var book = new BedBook();
+        foreach (var record in data.OfType(Meitou.Data.Fcs.FcsRecordType.Building))
+        {
+            if (record.GetBool(BedKeys.DoubleBed)) book.Add(record.StringId);
+        }
+
+        return book;
+    }
+}

@@ -38,6 +38,18 @@ public sealed record RaceOffspring(string Race, OffspringRole Male, OffspringRol
 }
 
 /// <summary>
+/// The BUILDING record field a data or code mod sets so a bed counts as a double bed (docs/depending-on-repopulate-the-wasteland.md "Beds"):
+/// a couple lying in it together tries for a child and plays its couple animation.
+/// </summary>
+public static class BedKeys
+{
+    /// <summary>
+    /// Bool: the bed counts as a double bed.
+    /// </summary>
+    public const string DoubleBed = "rtw double bed";
+}
+
+/// <summary>
 /// The RACE record fields a data or code mod sets to register a race with the mod (docs/depending-on-repopulate-the-wasteland.md), so no mod needs
 /// this mod's code to take part.
 /// </summary>

@@ -25,10 +25,37 @@ race replaces an earlier one, the data's included.
 
 ## Couple animations
 
+A couple lying together in a double bed (below) plays a pair of clips, one each. Register a pair from a code mod's `Initialize`:
+
 ```csharp
-families.AddCoupleAnimation(new CoupleAnimation("my.mod.spoon", "Spoon", ClipA: "my-spoon-front", ClipB: "my-spoon-back"));
+var families = context.Dependency<IRepopulateApi>("repopulate.the.wasteland");
+families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", ClipA: "my_cuddle_front", ClipB: "my_cuddle_back"));
 ```
 
-The couple's lower-id partner plays `ClipA`, the other `ClipB`, while both lie in the same Double Bed. Clip names are animation names the game
-knows: the game's own or ones your mod adds (Kenshi Animations' library included). Players pick per couple; ids must be unique across mods, so
-prefix them with your mod id.
+- `Id`: unique across mods, so prefix it with your mod id. Registering the same id again replaces it in place. `Name` is what the board shows.
+- The couple's lower-id partner plays `ClipA`, the other `ClipB`, looped while both lie in the same bed (`CharacterCold.ModClip`, renewed
+  every second, so it stops soon after they get up).
+- Clip names are animation names the game knows: the game's own, Kenshi Animations' (`kr_...`), or yours. A clip of your own plays only on
+  races whose `animation files` list your ANIMATION_FILE: link it to every race on the human skeletons in your data phase. Clips play in
+  place at each partner's spot in the bed, so author them for that spot.
+- Players pick per couple on the board's Couples tab ("In bed": Sleep, then each animation in registration order). New couples start on
+  Spooning when Kenshi Animations has its clips, else on Sleep.
+
+## Beds
+
+Only a bed that counts as a double bed lets a couple try for a child and play their couple animation. The mod's own Double Bed counts. To make
+another bed count, from a data mod's data phase:
+
+```csharp
+bed.Bools["rtw double bed"] = true;   // your BUILDING record
+```
+
+or from a code mod's `Initialize`:
+
+```csharp
+families.AddDoubleBed("12-my-mod.mod");   // the BUILDING's string id
+```
+
+The bed must hold two: the game's bed functionality, `max operators` 2 and a use node per sleeper (the Double Bed copies the game Bed's
+functionality and puts two nodes 4.2 units either side of its centre: `Records/BedRecords.cs`). Both partners must lie in that one bed at
+the same time. No dependency is needed for the data key: without this mod it does nothing.

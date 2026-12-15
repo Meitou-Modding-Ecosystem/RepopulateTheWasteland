@@ -31,6 +31,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     readonly AnimationBook _animations = new();
 
     /// <summary>
+    /// The buildings that count as double beds: the data's, then code mods'.
+    /// </summary>
+    BedBook _beds = new();
+
+    /// <summary>
     /// The system of the latest world.
     /// </summary>
     FamilySystem? _latest;
@@ -76,13 +81,14 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         FamilySettings.Current = new FamilySettings();
         WhatsNewWindow.Add(context, context.AddSettings(FamilySettings.Current));
         _races = RaceBook.FromData(context.Data);
+        _beds = BedBook.FromData(context.Data);
         string? laborClip = KenshiAnimations(context);
         foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate])
             context.AddStatusEffect(effect);
 
         var purpose = context.RngPurpose;
         context.AddSystem("families", build => _latest = new FamilySystem(build.Data, build.Find<PopulationSystem>(), _races, _animations, purpose,
-            context.Log) { LaborClip = laborClip }, SystemAnchor.End);
+            context.Log) { LaborClip = laborClip, Beds = _beds }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
         var family = new FamilyUi(() => _latest, context);
         context.AddUi(family);
@@ -129,4 +135,6 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     public void RegisterRace(RaceOffspring race) => _races.Register(race);
 
     public void AddCoupleAnimation(CoupleAnimation animation) => _animations.Register(animation);
+
+    public void AddDoubleBed(string building) => _beds.Add(building);
 }

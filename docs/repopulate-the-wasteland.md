@@ -82,13 +82,18 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 - Pair, trying and unpairing are on the board (above).
 
+## Double beds
+
+- A bed counts as a double bed when its BUILDING sets `rtw double bed` (the mod's own Double Bed does) or a code mod adds it
+  (`IRepopulateApi.AddDoubleBed`); how: docs/depending-on-repopulate-the-wasteland.md "Beds" (`Families/CoupleAnimations.cs` `BedBook`).
+
 ## Couple animations
 
 - Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`). The board's Couples tab shows "In bed" once any is added: press to
   cycle Sleep (the game's own), then each animation.
 - With Kenshi Animations 0.22.6 or later loaded (optional, found by clip name: `Families/KenshiClips.cs`) the mod adds **Spooning**
   (`kr_big_spoon` for the lower-id partner, `kr_little_spoon` for the other), and a couple paired after that starts on it.
-- While both lie in the same Double Bed, the couple's lower-id partner plays the first clip and the other the second (`ModClip`, renewed
+- While both lie in the same double bed, the couple's lower-id partner plays the first clip and the other the second (`ModClip`, renewed
   every check, so it ends soon after they get up).
 
 ## Races
@@ -117,7 +122,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Conception
 
-- Once a game day per couple, while both lie in the same Double Bed and are trying: the rules, room for a child, then the chance
+- Once a game day per couple, while both lie in the same double bed and are trying: the rules, room for a child, then the chance
   (setting, 10%). The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
 - Refused (logged once per couple and reason): not trying or conception off, a race not registered, nobody can birth for a siring partner,
   a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the squad.

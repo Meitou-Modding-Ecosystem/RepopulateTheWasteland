@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.12.0",
+    "lines": [
+      "Other mods can make their own beds count as a double bed for couples."
+    ]
+  },
+  {
     "version": "0.11.0",
     "lines": [
       "With Kenshi Animations installed, couples in a Double Bed can spoon (new couples start on it; change it on the board's Couples tab).",
