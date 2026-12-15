@@ -27,7 +27,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   | --- | --- | --- |
   | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
   | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner | **Pair as a couple**, once courting |
-  | Couples | each couple: trying, bed animation | switch trying, cycle the animation, **Unpair** |
+  | Couples | each couple: trying, bed animation | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
 
 - Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
@@ -89,10 +89,14 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Couple animations
 
-- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`); the player can turn each off or swap its parts (Settings below). The board's Couples tab shows "In bed" once any is added: press to
-  cycle Sleep (the game's own), then each animation.
+- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`); the player can turn each off or swap its parts for everyone (Settings
+  below). Once any is added, each couple's button on the board's Couples tab opens that couple's list: each animation with On/Off and Swap
+  parts for them alone (`Couple.Off`, `Couple.Swapped`, saved). A new couple has every animation on. One off in the settings stays off.
+  A couple's swap and the settings' swap each trade the parts (both: back again).
+- Each night (noon to noon) a couple lies together with one of their animations that are on, picked by the couple and the night
+  (`AnimationBook.Tonight`); with none on they sleep as the game has them. The button shows tonight's, or the last.
 - With Kenshi Animations 0.22.6 or later loaded (optional, found by clip name: `Families/KenshiClips.cs`) the mod adds **Spooning**
-  (`kr_big_spoon` for the one who sires, `kr_little_spoon` for the one who births), and a couple paired after that starts on it.
+  (`kr_big_spoon` for the one who sires, `kr_little_spoon` for the one who births).
 - A character holds a clip only by an ANIMATION record of its name; Kenshi Animations names its clips by disabled techniques only, so the late
   data phase adds an ANIMATION record for each such clip that has none (whole body, looped, never an idle or movement pick:
   `Records/HeldClipRecords.cs`).
@@ -173,7 +177,7 @@ birth, bond days to court, daily bond chance, together distance, bond talk, talk
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
 `Source`, else its sire clip record's mod file), its clips by part, and buttons to turn it on or off and to swap its parts. The choices are
 kept in the hidden setting `AnimationChoices` (`off=id,id;swap=id`, `Families/CoupleAnimations.cs` `AnimationChoices`). An animation that is
-off is skipped by the Couples tab's cycle and not given to new couples; a couple already on it sleeps as usual ("turned off in the settings").
+off is never picked for any couple.
 A swapped pair gives its sire clip to the partner who births and its birth clip to the one who sires, its placement's clips too.
 
 ## Debug rows
@@ -193,7 +197,8 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 
 ## Saving
 
-Couples, pregnancies, children, waits and overrides save with the game in the mod's own save data (`FamilyBook`, version 1); bonds, what
+Couples (with their animation choices), pregnancies, children, waits and overrides save with the game in the mod's own save data
+(`FamilyBook`, version 2; version 1 reads); bonds, what
 each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 2; version 1 reads). Fights under way and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 

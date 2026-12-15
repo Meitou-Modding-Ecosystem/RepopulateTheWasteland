@@ -115,6 +115,27 @@ public sealed class AnimationBook
     public string? StartWith => IsOn(Default) ? Default : null;
 
     /// <summary>
+    /// The animations <paramref name="couple"/> may lie together with: on in the settings and not turned off for them, in registration order.
+    /// </summary>
+    public IReadOnlyList<CoupleAnimation> ForCouple(Couple couple) =>
+        [.. _all.Where(a => !Choices().Off.Contains(a.Id) && !couple.Off.Contains(a.Id))];
+
+    /// <summary>
+    /// The animation <paramref name="couple"/> lies together with tonight (null: none may play): one of <see cref="ForCouple"/> by
+    /// <paramref name="roll"/>, a number fixed for the couple and the night, so it holds all night and changes night to night.
+    /// </summary>
+    public CoupleAnimation? Tonight(Couple couple, ulong roll)
+    {
+        var usable = ForCouple(couple);
+        return usable.Count == 0 ? null : usable[(int)(roll % (ulong)usable.Count)];
+    }
+
+    /// <summary>
+    /// Whether <paramref name="couple"/> plays <paramref name="animation"/> with its parts swapped: by the settings or for them, not both.
+    /// </summary>
+    public bool IsSwapped(Couple couple, string animation) => Choices().Swapped.Contains(animation) ^ couple.Swapped.Contains(animation);
+
+    /// <summary>
     /// Registers an animation, replacing one with the same id in place.
     /// </summary>
     public void Register(CoupleAnimation animation)

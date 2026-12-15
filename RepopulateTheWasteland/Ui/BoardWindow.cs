@@ -108,7 +108,12 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// <summary>
     /// Opens the window on <paramref name="tab"/>.
     /// </summary>
-    public void Open(Tab tab) => (IsOpen, _tab, _page) = (true, tab, 0);
+    public void Open(Tab tab) => (IsOpen, _tab, _page, _couple) = (true, tab, 0, CharacterId.None);
+
+    /// <summary>
+    /// The partner whose couple's animations the Couples tab shows (none: the list of couples).
+    /// </summary>
+    CharacterId _couple = CharacterId.None;
 
     /// <summary>
     /// Registers the styles, the action and the control, and puts the window in the HUD's overlay.
@@ -417,6 +422,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     {
         Tab.People => People(family.View),
         Tab.Bonds => [],
+        Tab.Couples when !_couple.IsNone && family.View.Of(_couple) is { Partner: { } partner } person =>
+            CoupleAnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf, _couple, person, partner.Name),
         Tab.Couples => Couples(family),
         Tab.Animations => AnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf),
         _ => FamilyRows(family.View),
@@ -459,10 +466,10 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                     Tooltip: "Click to switch. A trying couple may conceive on a night in a Double Bed."),
             };
             if (family.Animations is { All.Count: > 0 } animations)
-                cells.Add(new Cell(InBed(animations, person), 200, $"anim|{Arg(who)}",
+                cells.Add(new Cell(InBed(animations, person), 200, $"couple|{Arg(who)}",
                     Tooltip: person.AnimationNote is { } why
-                        ? $"They sleep as usual: {why}. Click to choose another."
-                        : "Click to choose how the couple lies together in a Double Bed."));
+                        ? $"They sleep as usual: {why}. Click to choose their animations."
+                        : "Click to choose which animations this couple lies together with in a Double Bed."));
             else cells.Add(new Cell("", 200));
             cells.Add(new Cell("Unpair", 120, $"unpair|{Arg(who)}"));
             rows.Add(new Row(cells));
@@ -491,6 +498,41 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 new Cell(on ? "On" : "Off", 100, $"aoff|{animation.Id}", Tooltip: "Click to turn it on or off. Couples using it sleep as usual while off."),
                 new Cell(swapped ? "Swapped" : "Swap parts", 140, $"aswap|{animation.Id}",
                     Tooltip: "Click to give the sire's clip to the partner who births and the birth clip to the one who sires."),
+            ]));
+        }
+
+        return rows;
+    }
+
+    /// <summary>
+    /// One couple's animations: a header with Back, then each animation with its mod, its clips by part as swapped for them, and buttons to turn
+    /// it off or on and swap its parts for this couple. One turned off in the settings stays off whatever the couple's choice.
+    /// </summary>
+    public static List<Row> CoupleAnimationRows(AnimationBook book, AnimationChoices choices, Func<string, bool> clipExists,
+        Func<CoupleAnimation, string> source, CharacterId who, PersonView person, string partner)
+    {
+        var rows = new List<Row>
+        {
+            new([new Cell($"{person.Name} and {partner}: animations in a Double Bed, one picked each night", 728), new Cell("Back", 140, "back")]),
+        };
+        var off = person.AnimationsOff ?? new HashSet<string>();
+        var swapped = person.AnimationsSwapped ?? new HashSet<string>();
+        foreach (var animation in book.All)
+        {
+            bool settingsOff = choices.Off.Contains(animation.Id), on = !settingsOff && !off.Contains(animation.Id);
+            bool swap = choices.Swapped.Contains(animation.Id) ^ swapped.Contains(animation.Id);
+            var (sire, birth) = swap ? (animation.BirthClip, animation.SireClip) : (animation.SireClip, animation.BirthClip);
+            string name = !clipExists(sire) || !clipExists(birth) ? $"{animation.Name} (clip missing)" : animation.Name;
+            string arg = $"canim|{Arg(who)}|{animation.Id}";
+            rows.Add(new Row(
+            [
+                new Cell(name, 180),
+                new Cell($"from {source(animation)}", 180),
+                new Cell($"Sire: {sire}, birth: {birth}", 268),
+                new Cell(settingsOff ? "Off in settings" : on ? "On" : "Off", 100, $"{arg}|0", !settingsOff,
+                    settingsOff ? "Turned off for everyone in the settings." : "Click to let this couple use it or not."),
+                new Cell(swapped.Contains(animation.Id) ? "Swapped" : "Swap parts", 140, $"{arg}|1",
+                    Tooltip: "Click to give this couple's sire the birth clip and the other the sire clip."),
             ]));
         }
 
@@ -579,7 +621,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     static string InBed(AnimationBook animations, PersonView person) =>
         animations.Find(person.Animation)?.Name is { } name
             ? person.AnimationNote is null ? $"In bed: {name}" : $"In bed: {name} (unavailable)"
-            : "In bed: Sleep";
+            : "Animations";
 
     /// <summary>
     /// The character an argument names.
@@ -602,7 +644,13 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 Close();
                 break;
             case "tab":
-                (_tab, _page) = (Enum.Parse<Tab>(parts[1]), 0);
+                (_tab, _page, _couple) = (Enum.Parse<Tab>(parts[1]), 0, CharacterId.None);
+                break;
+            case "couple":
+                (_couple, _page) = (Character(parts[1]), 0);
+                break;
+            case "back":
+                (_couple, _page) = (CharacterId.None, 0);
                 break;
             case "page":
                 _page += int.Parse(parts[1]);
@@ -643,8 +691,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             case "try":
                 Send(new TryingCommand(who, parts[2] == "1") { Tick = context.Tick });
                 break;
-            case "anim" when families()?.Animations is { } animations:
-                Send(new AnimationCommand(who, animations.Next(person?.Animation)) { Tick = context.Tick });
+            case "canim":
+                Send(new CoupleAnimationCommand(who, parts[2], parts[3] == "1") { Tick = context.Tick });
                 break;
             case "sire" when person is not null:
                 Send(new RolesCommand(who, Next(person.Override.Sire), person.Override.Birth) { Tick = context.Tick });

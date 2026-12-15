@@ -23,9 +23,9 @@ public sealed record TryingCommand(CharacterId Who, bool On) : SimCommand;
 public sealed record RolesCommand(CharacterId Who, bool? Sire, bool? Birth) : SimCommand;
 
 /// <summary>
-/// Chooses the couple animation for the couple a character is in (null: any).
+/// Turns a couple animation off or on for the couple a character is in, or (<paramref name="Swap"/>) swaps its parts for them or back.
 /// </summary>
-public sealed record AnimationCommand(CharacterId Who, string? Animation) : SimCommand;
+public sealed record CoupleAnimationCommand(CharacterId Who, string Animation, bool Swap) : SimCommand;
 
 /// <summary>
 /// What a debug row (F10) asks the family system to do (docs/repopulate-the-wasteland.md "Debug rows").

@@ -321,6 +321,8 @@ public sealed class FamiliesTests
         var couple = Trying(book, Mum, Dad);
         couple.RolledDay = 4;
         couple.Animation = "cuddle";
+        couple.Off.Add("hug");
+        couple.Swapped.UnionWith(["cuddle", "spoon"]);
         book.Pregnancies[Mum] = new Expecting(Mum, Dad, 12.5);
         book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 3) { StartHeight = 0.1f, AdultHeight = 0.9f, Shown = 0.4f };
         book.Lineages[Kid2] = new Lineage(Kid2, Mum, default, 4) { Grown = true };
@@ -335,6 +337,8 @@ public sealed class FamiliesTests
 
         var c = Assert.Single(loaded.Couples);
         Assert.Equal((Mum, Dad, true, 4L, "cuddle"), (c.A, c.B, c.Trying, c.RolledDay, c.Animation));
+        Assert.Equal(["hug"], c.Off);
+        Assert.Equal(["cuddle", "spoon"], c.Swapped.Order());
         Assert.Equal(book.Pregnancies[Mum], loaded.Pregnancies[Mum]);
         var kid = loaded.Lineages[Kid];
         Assert.Equal((Mum, Dad, 3.0, false, 0.1f, 0.9f, 0.4f), (kid.BirthParent, kid.OtherParent, kid.Born, kid.Grown, kid.StartHeight, kid.AdultHeight, kid.Shown));

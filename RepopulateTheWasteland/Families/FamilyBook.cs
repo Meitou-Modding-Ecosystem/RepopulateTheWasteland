@@ -5,7 +5,7 @@ namespace RepopulateTheWasteland.Families;
 
 /// <summary>
 /// A couple the player paired: two characters by lasting id, whether they are trying for a child, the last game day a night together was
-/// rolled, and the couple animation chosen for them (null: any).
+/// rolled, the couple animation they last lay together with, and the animations the player turned off or swapped for them.
 /// </summary>
 public sealed class Couple(LastingId a, LastingId b)
 {
@@ -30,9 +30,19 @@ public sealed class Couple(LastingId a, LastingId b)
     public long RolledDay { get; set; } = -1;
 
     /// <summary>
-    /// The couple animation chosen for them (an id of <see cref="CoupleAnimations"/>); null: any.
+    /// The couple animation they lie together with tonight, or last did (an id of <see cref="AnimationBook"/>); null: none yet.
     /// </summary>
     public string? Animation { get; set; }
+
+    /// <summary>
+    /// The couple animations turned off for them (every other one that is on in the settings may play).
+    /// </summary>
+    public HashSet<string> Off { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// The couple animations whose sire and birth clips are swapped for them (on top of the settings' swap).
+    /// </summary>
+    public HashSet<string> Swapped { get; } = new(StringComparer.Ordinal);
 
     /// <summary>
     /// Whether <paramref name="id"/> is one of them.
@@ -115,7 +125,7 @@ public sealed class FamilyBook
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 1;
+    public const int SaveVersion = 2;
 
     /// <summary>
     /// The couples.
@@ -182,6 +192,23 @@ public sealed class FamilyBook
     #region Saving
 
     /// <summary>
+    /// Writes a set of ids, sorted.
+    /// </summary>
+    static void WriteIds(BinaryWriter w, IReadOnlyCollection<string> ids)
+    {
+        w.Write(ids.Count);
+        foreach (string id in ids.Order(StringComparer.Ordinal)) w.Write(id);
+    }
+
+    /// <summary>
+    /// Reads a set of ids written by <see cref="WriteIds"/> into <paramref name="into"/>.
+    /// </summary>
+    static void ReadIds(BinaryReader r, HashSet<string> into)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--) into.Add(r.ReadString());
+    }
+
+    /// <summary>
     /// Writes the book.
     /// </summary>
     public void Write(Stream stream)
@@ -196,6 +223,8 @@ public sealed class FamilyBook
             w.Write(c.Trying);
             w.Write(c.RolledDay);
             w.Write(c.Animation ?? "");
+            WriteIds(w, c.Off);
+            WriteIds(w, c.Swapped);
         }
 
         w.Write(Pregnancies.Count);
@@ -242,12 +271,18 @@ public sealed class FamilyBook
     {
         Clear();
         using var r = new BinaryReader(stream, Encoding.UTF8, leaveOpen: true);
-        if (r.ReadInt32() is < 1 or > SaveVersion) return;
+        int version = r.ReadInt32();
+        if (version is < 1 or > SaveVersion) return;
 
         for (int n = r.ReadInt32(); n > 0; n--)
         {
             var couple = new Couple(new(r.ReadUInt64()), new(r.ReadUInt64())) { Trying = r.ReadBoolean(), RolledDay = r.ReadInt64() };
             couple.Animation = r.ReadString() is { Length: > 0 } animation ? animation : null;
+            if (version >= 2)
+            {
+                ReadIds(r, couple.Off);
+                ReadIds(r, couple.Swapped);
+            }
             Couples.Add(couple);
         }
 

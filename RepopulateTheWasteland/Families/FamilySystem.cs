@@ -187,8 +187,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             case RolesCommand roles when Id(world, roles.Who) is { IsNone: false } who:
                 SetRoles(who, roles.Sire, roles.Birth);
                 break;
-            case AnimationCommand animation when Book.CoupleOf(Id(world, animation.Who)) is { } couple:
-                couple.Animation = animation.Animation;
+            case CoupleAnimationCommand choice when Book.CoupleOf(Id(world, choice.Who)) is { } couple:
+                Toggle(choice.Swap ? couple.Swapped : couple.Off, choice.Animation);
                 break;
             case DebugCommand debug when Id(world, debug.Who) is { Value: > 0 } who:
                 world.Post(Debug(world, FamilySettings.Current, who, debug));
@@ -336,7 +336,14 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             return;
         }
 
-        if (Book.CoupleOf(la) is { } couple) couple.Animation ??= animations.StartWith;
+    }
+
+    /// <summary>
+    /// Adds <paramref name="id"/> to <paramref name="set"/>, or takes it out.
+    /// </summary>
+    static void Toggle(HashSet<string> set, string id)
+    {
+        if (!set.Remove(id)) set.Add(id);
     }
 
     /// <summary>
@@ -371,6 +378,18 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
+    /// The salt of <see cref="NightRoll"/>.
+    /// </summary>
+    const ulong NightSalt = 0x4E49474854;
+
+    /// <summary>
+    /// A number fixed for the couple and the night (a night runs noon to noon, so one does not change at midnight): which of their animations
+    /// they lie together with.
+    /// </summary>
+    ulong NightRoll(World world, Couple couple) =>
+        Rng.Hash(world.Seed, couple.A.Value ^ (couple.B.Value * 31), purpose, NightSalt ^ (ulong)Conception.Day(world.GameHours - 12));
+
+    /// <summary>
     /// Plays the couple's chosen animation on both until the next check and a little past it (each clip set again every check while they lie
     /// together, so it stops on its own once they get up): the clips its placement picks for this bed and pair (<see cref="CoupleStaging"/>),
     /// the sire clip on the one who sires and the birth clip on the one who births (<see cref="Conception.BirthClipFirst"/>). Both or neither:
@@ -380,19 +399,15 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         var key = (couple.A.Value, couple.B.Value);
         _staging.Remove(key);
+        couple.Animation = animations.Tonight(couple, NightRoll(world, couple))?.Id;
         if (animations.Find(couple.Animation) is not { } animation) return;
-        if (!animations.IsOn(animation.Id))
-        {
-            _staging[key] = "turned off in the settings";
-            return;
-        }
 
         var pa = PartnerOf(world, a, couple.A);
         var pb = PartnerOf(world, b, couple.B);
         bool aBirths = Conception.BirthClipFirst(Book, races, pa, pb);
         var placement = PlacementOf(world, a, b, pa, pb, aBirths);
         var (play, why) = placement is null ? (null, "no bed found") : CoupleStaging.Resolve(animation, placement,
-            animations.Choices().Swapped.Contains(animation.Id));
+            animations.IsSwapped(couple, animation.Id));
         if (play is null)
         {
             _staging[key] = why;
@@ -795,7 +810,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             animations.Find(couple?.Animation)?.Id,
             NameOf(world, who),
             RaceName(world, who),
-            couple is null ? null : _staging.GetValueOrDefault((couple.A.Value, couple.B.Value)));
+            couple is null ? null : _staging.GetValueOrDefault((couple.A.Value, couple.B.Value)),
+            couple is null ? null : couple.Off.ToFrozenSet(StringComparer.Ordinal),
+            couple is null ? null : couple.Swapped.ToFrozenSet(StringComparer.Ordinal));
     }
 
     /// <summary>
@@ -826,6 +843,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         p.DaysLeft is { } days ? $"pregnant, {days} days left" : null,
         p.GrowingDaysLeft is { } grow ? $"growing up, {grow} days left" : null,
     }.Where(s => s is not null));
+
+    /// <summary>
+    /// A text's FNV-1a hash (the same on every machine, unlike <see cref="string.GetHashCode()"/>).
+    /// </summary>
+    static ulong Fnv(string text)
+    {
+        ulong h = 0xcbf29ce484222325;
+        foreach (char ch in text) h = (h ^ ch) * 0x100000001b3;
+        return h;
+    }
 
     /// <summary>
     /// Whether a living parent stands within <see cref="LearningReach"/> of the child.
@@ -875,6 +902,10 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             hasher.Add((long)c.B.Value);
             hasher.Add(c.Trying);
             hasher.Add(c.RolledDay);
+            foreach (string id in c.Off.Order(StringComparer.Ordinal)) hasher.Add(Fnv(id));
+            hasher.Add(c.Off.Count);
+            foreach (string id in c.Swapped.Order(StringComparer.Ordinal)) hasher.Add(Fnv(id));
+            hasher.Add(c.Swapped.Count);
         }
 
         hasher.Add(Book.Pregnancies.Count);

@@ -26,7 +26,9 @@ public sealed record PersonView(
     string? Animation = null,
     string Name = "",
     string Race = "",
-    string? AnimationNote = null);
+    string? AnimationNote = null,
+    IReadOnlySet<string>? AnimationsOff = null,
+    IReadOnlySet<string>? AnimationsSwapped = null);
 
 /// <summary>
 /// Every character with family in this world, by character id; replaced whole at each check.

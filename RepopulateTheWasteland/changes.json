@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.16.0",
+    "lines": [
+      "Each couple has its own list of animations on the Family Planning Board: turn each on or off and swap who plays which part. A couple with several on picks one each night."
+    ]
+  },
+  {
     "version": "0.15.0",
     "lines": [
       "Settings and the Family Planning Board list every couple animation and the mod it comes from: turn each on or off, or swap which partner plays which part."

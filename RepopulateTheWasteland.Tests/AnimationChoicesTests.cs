@@ -85,4 +85,58 @@ public sealed class AnimationChoicesTests
         Assert.Equal(["aoff|my.hug", "aswap|my.hug"], rows[1].Cells.Skip(3).Select(c => c.Argument));
         Assert.Equal(868, rows[0].Cells.Sum(c => c.Width));
     }
+
+    /// <summary>
+    /// A couple lies together with one of the animations on in the settings and for them, by the night's roll; none left: they sleep.
+    /// </summary>
+    [Fact]
+    public void CouplePicksFromItsOwnAnimations()
+    {
+        var couple = new Couple(new(1), new(2));
+        var all = Book(AnimationChoices.None);
+        Assert.Equal([Spoon, Hug], all.ForCouple(couple));
+        Assert.Equal((Spoon, Hug), (all.Tonight(couple, 4), all.Tonight(couple, 7)));
+
+        couple.Off.Add(Spoon.Id);
+        Assert.Equal([Hug], all.ForCouple(couple));
+        Assert.Same(Hug, all.Tonight(couple, 4));
+
+        var hugOff = Book(AnimationChoices.None.Toggled(Hug.Id));
+        Assert.Null(hugOff.Tonight(couple, 4));
+        couple.Off.Clear();
+        Assert.Equal([Spoon], hugOff.ForCouple(couple));
+    }
+
+    /// <summary>
+    /// A couple's swap and the settings' swap each trade the parts; both together trade them back.
+    /// </summary>
+    [Fact]
+    public void CoupleSwapStacksWithTheSettings()
+    {
+        var couple = new Couple(new(1), new(2));
+        couple.Swapped.Add(Spoon.Id);
+        Assert.True(Book(AnimationChoices.None).IsSwapped(couple, Spoon.Id));
+        Assert.False(Book(AnimationChoices.None.SwappedOver(Spoon.Id)).IsSwapped(couple, Spoon.Id));
+        Assert.True(Book(AnimationChoices.None.SwappedOver(Hug.Id)).IsSwapped(new Couple(new(1), new(2)), Hug.Id));
+    }
+
+    /// <summary>
+    /// One couple's list: a header with Back, each animation with this couple's on/off and swap, one off in the settings shown so and locked.
+    /// </summary>
+    [Fact]
+    public void CoupleListShowsTheirChoices()
+    {
+        var choices = AnimationChoices.None.Toggled(Hug.Id);
+        var who = new Meitou.Simulation.CharacterId(3, 1);
+        var person = new PersonView(null, false, null, null, null, null, null, [], [], default, null, Name: "Ana",
+            AnimationsOff: new HashSet<string>(), AnimationsSwapped: new HashSet<string> { Spoon.Id });
+        var rows = BoardWindow.CoupleAnimationRows(Book(choices), choices, _ => true, a => a.Source ?? "My Mod", who, person, "Bo");
+
+        Assert.Equal(3, rows.Count);
+        Assert.Equal("back", rows[0].Cells[1].Argument);
+        Assert.Equal(["Spooning", "from Kenshi Animations", "Sire: little, birth: big", "On", "Swapped"], rows[1].Cells.Select(c => c.Text));
+        Assert.Equal(["canim|3.1|rtw.spooning|0", "canim|3.1|rtw.spooning|1"], rows[1].Cells.Skip(3).Select(c => c.Argument));
+        Assert.Equal(("Off in settings", false), (rows[2].Cells[3].Text, rows[2].Cells[3].Enabled));
+        Assert.All(rows.Skip(1), r => Assert.Equal(868, r.Cells.Sum(c => c.Width)));
+    }
 }
