@@ -76,12 +76,13 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         FamilySettings.Current = new FamilySettings();
         WhatsNewWindow.Add(context, context.AddSettings(FamilySettings.Current));
         _races = RaceBook.FromData(context.Data);
+        string? laborClip = KenshiAnimations(context);
         foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate])
             context.AddStatusEffect(effect);
 
         var purpose = context.RngPurpose;
         context.AddSystem("families", build => _latest = new FamilySystem(build.Data, build.Find<PopulationSystem>(), _races, _animations, purpose,
-            context.Log), SystemAnchor.End);
+            context.Log) { LaborClip = laborClip }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
         var family = new FamilyUi(() => _latest, context);
         context.AddUi(family);
@@ -95,6 +96,23 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         context.AddDebugCommand("Families: couples and pregnancies", _ => _latest?.Describe() ?? "no world yet");
         DebugRows.Add(context);
         BondDebug.Add(context);
+    }
+
+    /// <summary>
+    /// Kenshi Animations' clips, when its data is loaded: spooning as the couple animation new couples start with, and the labor clip it returns
+    /// (null without it).
+    /// </summary>
+    string? KenshiAnimations(ModContext context)
+    {
+        if (KenshiClips.Has(context.Data, KenshiClips.BigSpoon) && KenshiClips.Has(context.Data, KenshiClips.LittleSpoon))
+        {
+            _animations.Register(KenshiClips.Spooning);
+            _animations.Default = KenshiClips.Spooning.Id;
+        }
+
+        bool labor = KenshiClips.Has(context.Data, KenshiClips.Labor);
+        context.Log($"kenshi animations: spooning {(_animations.Default is null ? "missing" : "in")}, labor clip {(labor ? "in" : "missing")}");
+        return labor ? KenshiClips.Labor : null;
     }
 
     /// <summary>

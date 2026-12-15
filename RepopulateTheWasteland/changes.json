@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.11.0",
+    "lines": [
+      "With Kenshi Animations installed, couples in a Double Bed can spoon (new couples start on it; change it on the board's Couples tab).",
+      "With Kenshi Animations installed, labor plays its own animation in place of lying knocked out."
+    ]
+  },
+  {
     "version": "0.10.0",
     "lines": [
       "Labor before every birth: the mother lies down for about a minute while a gold notice flashes on screen (setting \"Labor (seconds)\")."

@@ -109,6 +109,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public AnimationBook Animations => animations;
 
     /// <summary>
+    /// The clip a carrier plays through labor (<see cref="KenshiClips.Labor"/> when the data has it); null: the knocked-out placeholder.
+    /// </summary>
+    public string? LaborClip { get; init; }
+
+    /// <summary>
     /// Whether two characters may be paired (the bond system's: Courting or better); null lets any pair.
     /// </summary>
     public Func<LastingId, LastingId, bool>? PairGate { get; set; }
@@ -290,7 +295,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             return;
         }
 
-        if (!Book.Pair(la, lb)) world.Post("They can't be a couple: one is a child, or they are close kin.");
+        if (!Book.Pair(la, lb))
+        {
+            world.Post("They can't be a couple: one is a child, or they are close kin.");
+            return;
+        }
+
+        if (Book.CoupleOf(la) is { } couple) couple.Animation ??= animations.Default;
     }
 
     /// <summary>
@@ -468,10 +479,26 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (settings.LaborSeconds <= 0) return end;
 
         var cold = world.Characters.Cold(carrier.Slot)!;
-        cold.Medical?.KnockOut(settings.LaborSeconds + Labor.KoMargin);
+        LieDown(world, carrier, cold, settings.LaborSeconds, end);
         world.Post($"{cold.Name} is going into labor!");
         log($"labor: {id.Value} until tick {end}");
         return end;
+    }
+
+    /// <summary>
+    /// Lays the carrier down for the labor: with <see cref="LaborClip"/>, stopped where she stands (a move order to her own spot, as the player's
+    /// move would) playing it until <paramref name="end"/>; without it, knocked out for the labor (<see cref="Labor"/>), the engine's lying pose.
+    /// </summary>
+    void LieDown(World world, CharacterId carrier, CharacterCold cold, int seconds, long end)
+    {
+        if (LaborClip is null)
+        {
+            cold.Medical?.KnockOut(seconds + Labor.KoMargin);
+            return;
+        }
+
+        world.GiveOrder(carrier, Meitou.Data.Gameplay.Ai.TaskType.MoveCusOrdered, point: world.Characters.Next[carrier.Slot].Position);
+        cold.ModClip = new Meitou.Simulation.Carriers.ModClip(LaborClip, end);
     }
 
     /// <summary>

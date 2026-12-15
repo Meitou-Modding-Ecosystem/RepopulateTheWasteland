@@ -84,8 +84,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Couple animations
 
-- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`); the mod ships none. The board's Couples tab shows "In bed" once any is
-  added: press to cycle Sleep (the game's own), then each animation.
+- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`). The board's Couples tab shows "In bed" once any is added: press to
+  cycle Sleep (the game's own), then each animation.
+- With Kenshi Animations 0.22.6 or later loaded (optional, found by clip name: `Families/KenshiClips.cs`) the mod adds **Spooning**
+  (`kr_big_spoon` for the lower-id partner, `kr_little_spoon` for the other), and a couple paired after that starts on it.
 - While both lie in the same Double Bed, the couple's lower-id partner plays the first clip and the other the second (`ModClip`, renewed
   every check, so it ends soon after they get up).
 
@@ -135,9 +137,11 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Birth
 
 - Labor comes first (setting "Labor (seconds)", 60 game seconds; 0 skips it), once the squad and faction have room: the carrier lies on the
-  ground (placeholder: a knock-out lasting the labor and 3 seconds, so the engine's knocked-out pose `sleeponfloor` shows) while
-  "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). Not saved: a labor
-  cut by a load starts again.
+  ground while
+  "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With Kenshi
+  Animations' `kr_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
+  it until the labor ends; without it, a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not
+  saved: a labor cut by a load starts again.
 - The child spawns beside the carrier in the carrier's squad, of the carrier's race, from the race's child record. It waits, with one
   notice, while the squad or faction is full.
 - Skills: 20% of each parent's stored level (a parent gone counts 0). Looks: each slider and colour at a random point between the

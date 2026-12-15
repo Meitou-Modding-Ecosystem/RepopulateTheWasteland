@@ -23,6 +23,11 @@ public sealed class AnimationBook
     public IReadOnlyList<CoupleAnimation> All => _all;
 
     /// <summary>
+    /// The animation a new couple starts with (the mod's own spooning when Kenshi Animations has its clips); null: the game's own sleeping.
+    /// </summary>
+    public string? Default { get; set; }
+
+    /// <summary>
     /// Registers an animation, replacing one with the same id in place.
     /// </summary>
     public void Register(CoupleAnimation animation)
