@@ -80,10 +80,13 @@ public sealed class AnimationChoicesTests
         var rows = BoardWindow.AnimationRows(Book(choices), choices, clip => clip != "hug_b", a => a.Source ?? "My Mod");
 
         Assert.Equal(2, rows.Count);
-        Assert.Equal(["Spooning", "from Kenshi Animations", "Sire: little, birth: big", "On", "Swapped"], rows[0].Cells.Select(c => c.Text));
-        Assert.Equal(["Hug (clip missing)", "from My Mod", "Sire: hug_a, birth: hug_b", "Off", "Swap parts"], rows[1].Cells.Select(c => c.Text));
-        Assert.Equal(["aoff|my.hug", "aswap|my.hug"], rows[1].Cells.Skip(3).Select(c => c.Argument));
-        Assert.Equal(868, rows[0].Cells.Sum(c => c.Width));
+        Assert.Equal(["Spooning, swapped", "from Kenshi Animations", "On", "Swapped"], rows[0].Cells.Select(c => c.Text));
+        Assert.Equal(["Hug (clip missing)", "from My Mod", "Off", "Swap parts"], rows[1].Cells.Select(c => c.Text));
+        Assert.Equal(["aoff|my.hug", "aswap|my.hug"], rows[1].Cells.Skip(2).Select(c => c.Argument));
+        Assert.Contains("The one who sires plays little", rows[0].Cells[0].Tooltip);
+        Assert.Contains("hug_b (missing from the game)", rows[1].Cells[1].Tooltip);
+        Assert.All(rows, r => Assert.Equal(868, r.Cells.Sum(c => c.Width)));
+        Assert.All(rows.SelectMany(r => r.Cells), c => Assert.Equal(c.Text, BoardWindow.Fitted(c).Text));
     }
 
     /// <summary>
@@ -134,9 +137,35 @@ public sealed class AnimationChoicesTests
 
         Assert.Equal(3, rows.Count);
         Assert.Equal("back", rows[0].Cells[1].Argument);
-        Assert.Equal(["Spooning", "from Kenshi Animations", "Sire: little, birth: big", "On", "Swapped"], rows[1].Cells.Select(c => c.Text));
-        Assert.Equal(["canim|3.1|rtw.spooning|0", "canim|3.1|rtw.spooning|1"], rows[1].Cells.Skip(3).Select(c => c.Argument));
-        Assert.Equal(("Off in settings", false), (rows[2].Cells[3].Text, rows[2].Cells[3].Enabled));
+        Assert.Equal(["Spooning, swapped", "from Kenshi Animations", "On", "Swapped"], rows[1].Cells.Select(c => c.Text));
+        Assert.Equal(["canim|3.1|rtw.spooning|0", "canim|3.1|rtw.spooning|1"], rows[1].Cells.Skip(2).Select(c => c.Argument));
+        Assert.Equal(("Off in settings", false), (rows[2].Cells[2].Text, rows[2].Cells[2].Enabled));
         Assert.All(rows.Skip(1), r => Assert.Equal(868, r.Cells.Sum(c => c.Width)));
+    }
+
+    /// <summary>
+    /// A text too long for its cell is cut with "..." and shown whole first in its tooltip; one that fits is left alone.
+    /// </summary>
+    [Fact]
+    public void LongTextIsCutWithItsWholeInTheTooltip()
+    {
+        var cut = BoardWindow.Fitted(new BoardWindow.Cell("Spooning (RTW Extensions) with a very long name", 180, Tooltip: "more"));
+        Assert.EndsWith("...", cut.Text);
+        Assert.True(cut.Text.Length <= (180 - 16) / 8);
+        Assert.Equal("Spooning (RTW Extensions) with a very long name\nmore", cut.Tooltip);
+        Assert.Equal(("On", "tip"), BoardWindow.Fitted(new BoardWindow.Cell("On", 150, Tooltip: "tip")));
+    }
+
+    /// <summary>
+    /// A code mod's assembly names its mod, spaced at word starts.
+    /// </summary>
+    [Fact]
+    public void ModSourceReadsTheAssembly()
+    {
+        Assert.Equal("RTW Extensions", ModSource.Spaced("RTWExtensions"));
+        Assert.Equal("Kenshi Races Inkol", ModSource.Spaced("KenshiRacesInkol"));
+        Assert.Equal("Repopulate The Wasteland", ModSource.Of(typeof(CoupleAnimation).Assembly));
+        Assert.Null(ModSource.Of(null));
+        Assert.Null(ModSource.Of(typeof(object).Assembly));
     }
 }

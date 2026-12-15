@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.17.1",
+    "lines": [
+      "The animation lists on the Family Planning Board fit their cells, name the mod each animation comes from, and show its clips when you hover a row."
+    ]
+  },
+  {
     "version": "0.17.0",
     "lines": [
       "A couple's two animations start together and stay in step; mods can line both up on the mattress (needs a Meitou with the matching engine change)."

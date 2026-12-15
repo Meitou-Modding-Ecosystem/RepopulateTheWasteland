@@ -37,7 +37,8 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireC
 - Each clip is the name of an ANIMATION record (what `CharacterCold.ModClip` looks up), whose `anim name` is in the characters' animation
   files. A clip that only a disabled COMBAT_TECHNIQUE names (as Kenshi Animations names its clips) gets such a record from this mod's late
   data phase, named after the clip (`Records/HeldClipRecords.cs`); otherwise add one in your data phase (category 0, layer `all`, `loop`).
-- `Source`: your mod's name, shown in the player's list of couple animations (default: the mod file of the sire clip's ANIMATION record).
+- `Source`: your mod's name, shown in the player's list of couple animations (default: your assembly's `AssemblyTitle`, else
+  its file name spaced out, `RTWExtensions` as "RTW Extensions"; `Families/ModSource.cs`).
   The player may turn a pair off or swap its parts; a swapped pair's clips are traded after your placement picks them.
 - `Id`: unique across mods, so prefix it with your mod id. Registering the same id again replaces it in place. `Name` is what the board shows.
 - Who plays which, looped while both lie in the same bed (`CharacterCold.ModClip`, renewed every second, so it stops soon after they get

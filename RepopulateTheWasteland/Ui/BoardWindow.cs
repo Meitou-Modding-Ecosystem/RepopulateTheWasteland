@@ -195,11 +195,29 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         float x = Margin;
         foreach (var cell in row.Cells)
         {
+            var (text, tooltip) = Fitted(cell);
             panel.Children.Add(cell.Argument is { } argument
-                ? Button(cell.Text, argument, x, y + 2, cell.Width - 8, cell.Enabled, cell.Tooltip)
-                : Label(cell.Text, x, y, cell.Width - 8, RowHeight, _text, cell.Tooltip));
+                ? Button(text, argument, x, y + 2, cell.Width - 8, cell.Enabled, tooltip)
+                : Label(text, x, y, cell.Width - 8, RowHeight, _text, tooltip));
             x += cell.Width;
         }
+    }
+
+    /// <summary>
+    /// A text's width estimate per character, pixels (the HUD font at the board's size, measured on its rows), and the room a cell keeps.
+    /// </summary>
+    const float CharWidth = 8, CellRoom = 16;
+
+    /// <summary>
+    /// A cell's text cut to its width with "..." and, when cut, the whole text leading its tooltip.
+    /// </summary>
+    public static (string Text, string Tooltip) Fitted(Cell cell)
+    {
+        int fits = Math.Max(4, (int)((cell.Width - CellRoom) / CharWidth));
+        if (cell.Text.Length <= fits) return (cell.Text, cell.Tooltip);
+
+        string whole = cell.Tooltip.Length > 0 ? $"{cell.Text}\n{cell.Tooltip}" : cell.Text;
+        return (cell.Text[..(fits - 3)].TrimEnd() + "...", whole);
     }
 
     static string Empty(Tab tab) => tab switch
@@ -488,21 +506,59 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         foreach (var animation in book.All)
         {
             bool on = !choices.Off.Contains(animation.Id), swapped = choices.Swapped.Contains(animation.Id);
-            var (sire, birth) = swapped ? (animation.BirthClip, animation.SireClip) : (animation.SireClip, animation.BirthClip);
-            bool missing = !clipExists(sire) || !clipExists(birth);
+            string details = Details(animation, swapped, clipExists, source(animation));
             rows.Add(new Row(
             [
-                new Cell(missing ? $"{animation.Name} (clip missing)" : animation.Name, 180, Tooltip: missing ? "A clip of this pair is not in the game." : ""),
-                new Cell($"from {source(animation)}", 180),
-                new Cell($"Sire: {sire}, birth: {birth}", 268, Tooltip: animation.Place is null ? "" : "This pair can pick other clips per bed."),
-                new Cell(on ? "On" : "Off", 100, $"aoff|{animation.Id}", Tooltip: "Click to turn it on or off. Couples using it sleep as usual while off."),
-                new Cell(swapped ? "Swapped" : "Swap parts", 140, $"aswap|{animation.Id}",
-                    Tooltip: "Click to give the sire's clip to the partner who births and the birth clip to the one who sires."),
+                .. AboutCells(animation, swapped, clipExists, source(animation), details),
+                new Cell(on ? "On" : "Off", OnWidth, $"aoff|{animation.Id}", Tooltip: $"Click to turn it on or off for everyone.\n{details}"),
+                new Cell(swapped ? "Swapped" : "Swap parts", SwapWidth, $"aswap|{animation.Id}", Tooltip: $"{SwapHint} for everyone.\n{details}"),
             ]));
         }
 
         return rows;
     }
+
+    /// <summary>
+    /// The widths of an animation row's cells: name, mod, on/off and swap (868 together, the list's width).
+    /// </summary>
+    const float NameWidth = 290, SourceWidth = 250, OnWidth = 150, SwapWidth = 178;
+
+    /// <summary>
+    /// What the swap button does.
+    /// </summary>
+    const string SwapHint = "Click to give the sire's clip to the partner who births and the birth clip to the one who sires";
+
+    /// <summary>
+    /// An animation's name (marked when a clip is missing) and mod, each with the details as its tooltip.
+    /// </summary>
+    static Cell[] AboutCells(CoupleAnimation animation, bool swapped, Func<string, bool> clipExists, string source, string details)
+    {
+        bool missing = !clipExists(animation.SireClip) || !clipExists(animation.BirthClip);
+        string name = (missing ? $"{animation.Name} (clip missing)" : animation.Name) + (swapped ? ", swapped" : "");
+        return [new Cell(name, NameWidth, Tooltip: details), new Cell($"from {source}", SourceWidth, Tooltip: details)];
+    }
+
+    /// <summary>
+    /// An animation's details for its tooltips: name, mod, id, which clip each partner plays (as swapped), what is missing and whether it picks
+    /// clips per bed.
+    /// </summary>
+    public static string Details(CoupleAnimation animation, bool swapped, Func<string, bool> clipExists, string source)
+    {
+        var (sire, birth) = swapped ? (animation.BirthClip, animation.SireClip) : (animation.SireClip, animation.BirthClip);
+        var lines = new List<string>
+        {
+            animation.Name,
+            $"From {source} ({animation.Id})",
+            $"The one who sires plays {sire}{Missing(sire, clipExists)}",
+            $"The one who births plays {birth}{Missing(birth, clipExists)}",
+        };
+        if (swapped) lines.Add("Parts swapped from how the mod set them");
+        if (animation.Place is not null) lines.Add("It can pick other clips for each bed and pair");
+
+        return string.Join("\n", lines);
+    }
+
+    static string Missing(string clip, Func<string, bool> clipExists) => clipExists(clip) ? "" : " (missing from the game)";
 
     /// <summary>
     /// One couple's animations: a header with Back, then each animation with its mod, its clips by part as swapped for them, and buttons to turn
@@ -521,18 +577,15 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         {
             bool settingsOff = choices.Off.Contains(animation.Id), on = !settingsOff && !off.Contains(animation.Id);
             bool swap = choices.Swapped.Contains(animation.Id) ^ swapped.Contains(animation.Id);
-            var (sire, birth) = swap ? (animation.BirthClip, animation.SireClip) : (animation.SireClip, animation.BirthClip);
-            string name = !clipExists(sire) || !clipExists(birth) ? $"{animation.Name} (clip missing)" : animation.Name;
+            string details = Details(animation, swap, clipExists, source(animation));
             string arg = $"canim|{Arg(who)}|{animation.Id}";
             rows.Add(new Row(
             [
-                new Cell(name, 180),
-                new Cell($"from {source(animation)}", 180),
-                new Cell($"Sire: {sire}, birth: {birth}", 268),
-                new Cell(settingsOff ? "Off in settings" : on ? "On" : "Off", 100, $"{arg}|0", !settingsOff,
-                    settingsOff ? "Turned off for everyone in the settings." : "Click to let this couple use it or not."),
-                new Cell(swapped.Contains(animation.Id) ? "Swapped" : "Swap parts", 140, $"{arg}|1",
-                    Tooltip: "Click to give this couple's sire the birth clip and the other the sire clip."),
+                .. AboutCells(animation, swap, clipExists, source(animation), details),
+                new Cell(settingsOff ? "Off in settings" : on ? "On" : "Off", OnWidth, $"{arg}|0", !settingsOff,
+                    (settingsOff ? "Turned off for everyone in the settings." : "Click to let this couple use it or not.") + $"\n{details}"),
+                new Cell(swapped.Contains(animation.Id) ? "Swapped" : "Swap parts", SwapWidth, $"{arg}|1",
+                    Tooltip: $"{SwapHint} for this couple.\n{details}"),
             ]));
         }
 
@@ -749,6 +802,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         Text = text,
         Style = style,
         Tooltip = tooltip,
+        Pickable = tooltip.Length > 0,
     };
 
     UiNode Button(string text, string argument, float x, float y, float w, bool enabled = true, string tooltip = "", string? style = null) =>

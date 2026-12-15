@@ -177,7 +177,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, rest after giving
 birth, bond days to court, daily bond chance, together distance, bond talk, talking distance, hours between small talk, chats a day before pairing (`Families/FamilySettings.cs`).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
-`Source`, else its sire clip record's mod file), its clips by part, and buttons to turn it on or off and to swap its parts. The choices are
+`Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its
+parts. Text too long for its cell is cut with "..."; hovering any cell of a row shows the whole name, the mod, the id and each part's clip. The choices are
 kept in the hidden setting `AnimationChoices` (`off=id,id;swap=id`, `Families/CoupleAnimations.cs` `AnimationChoices`). An animation that is
 off is never picked for any couple.
 A swapped pair gives its sire clip to the partner who births and its birth clip to the one who sires, its placement's clips too.

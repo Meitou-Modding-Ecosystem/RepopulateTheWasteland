@@ -157,7 +157,12 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
 
     public void RegisterRace(RaceOffspring race) => _races.Register(race);
 
-    public void AddCoupleAnimation(CoupleAnimation animation) => _animations.Register(animation);
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    public void AddCoupleAnimation(CoupleAnimation animation) =>
+        _animations.Register(animation.Source is { Length: > 0 } ? animation : animation with
+        {
+            Source = ModSource.Of(System.Reflection.Assembly.GetCallingAssembly()),
+        });
 
     public void AddDoubleBed(string building) => _beds.Add(building);
 
