@@ -29,6 +29,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner | **Pair as a couple**, once courting |
   | Couples | each couple: trying, bed animation | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
+  | Animations | every couple animation, the mod it comes from, its clips by part | **On/Off** and **Swap parts** for everyone (Settings) |
 
 - Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
   cousins can. A couple from a save made before bonds keeps its pairing and starts its arc.
@@ -104,7 +105,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   sire clip; with roles both ways the couple's first partner sires (`Conception.BirthClipFirst`; `ModClip`, renewed every check, so it ends
   soon after they get up). A pair with a placement chooses its clips per bed and pair from both partners' spots in the bed's mattress frame;
   a missing clip or a declined placement leaves both sleeping, and the board's "In bed" shows "(unavailable)" with why
-  (`Families/CoupleStaging.cs`).
+  (`Families/CoupleStaging.cs`). On a Meitou with the mod clip's shared clock and drawn pose, both clips start together and a placement
+  may anchor each clip's root to the mattress (`CouplePlay.SireRoot`/`BirthRoot`/`Rate`, `Families/ModClips.cs`, by reflection).
 
 ## Races
 

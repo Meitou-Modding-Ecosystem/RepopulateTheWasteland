@@ -367,7 +367,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         long day = Conception.Day(now);
         foreach (var couple in Book.Couples)
         {
-            if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b || !SharedDoubleBed(world, a, b)) continue;
+            if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b || !SharedDoubleBed(world, a, b))
+            {
+                _together.Remove((couple.A.Value, couple.B.Value));
+                continue;
+            }
 
             Cuddle(world, couple, a, b);
             if (couple.RolledDay == day || !couple.Trying) continue;
@@ -411,12 +415,44 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (play is null)
         {
             _staging[key] = why;
+            _together.Remove(key);
             return;
         }
 
+        Play(world, key, aBirths ? b : a, aBirths ? a : b, play, placement!);
+    }
+
+    /// <summary>
+    /// Each couple's shared clip start and the clips it began with: kept while they go on lying together with the same clips.
+    /// </summary>
+    readonly Dictionary<(ulong, ulong), (long Start, CouplePlay Play)> _together = [];
+
+    /// <summary>
+    /// Sets both partners' clips, from one shared start (the tick they began this pair of clips) and, where the play gives roots, drawn at
+    /// them in the bed's frame.
+    /// </summary>
+    void Play(World world, (ulong, ulong) key, CharacterId sire, CharacterId birth, CouplePlay play, CouplePlacement placement)
+    {
+        if (!_together.TryGetValue(key, out var together) || together.Play != play) _together[key] = together = (world.Tick, play);
+
         long until = world.Tick + CheckTicks + 1;
-        world.Characters.Cold(a.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? play.BirthClip : play.SireClip, until);
-        world.Characters.Cold(b.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? play.SireClip : play.BirthClip, until);
+        var (sireDrawn, birthDrawn) = Drawn(world, sire, placement.Frame, play);
+        world.Characters.Cold(sire.Slot)!.ModClip = ModClips.Make(play.SireClip, until, together.Start, play.Rate, sireDrawn);
+        world.Characters.Cold(birth.Slot)!.ModClip = ModClips.Make(play.BirthClip, until, together.Start, play.Rate, birthDrawn);
+    }
+
+    /// <summary>
+    /// Where the play's roots are drawn in the world (null: where each lies): the bed's frame placed as the bed is.
+    /// </summary>
+    ((Vector3, Quaternion)?, (Vector3, Quaternion)?) Drawn(World world, CharacterId inBed, BedFrame? frame, CouplePlay play)
+    {
+        if (frame is null || play.SireRoot is null && play.BirthRoot is null) return (null, null);
+        if (world.Characters.Cold(inBed.Slot)?.InWhat is not { } bedId || world.Fixtures.Find(bedId) is not { } bed) return (null, null);
+
+        var turn = bed.Rotation ?? Quaternion.CreateFromAxisAngle(Vector3.UnitY, bed.Yaw);
+        float scale = BuildingScale(bed.RecordId);
+        (Vector3, Quaternion)? At(FramePose? root) => root is { } r ? CoupleStaging.ToWorld(frame, scale, bed.Position, turn, r) : null;
+        return (At(play.SireRoot), At(play.BirthRoot));
     }
 
     /// <summary>

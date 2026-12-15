@@ -48,9 +48,39 @@ public sealed record PlacedPartner(CharacterId Character, LastingId Id, string R
 public sealed record CouplePlacement(string Building, BedFrame? Frame, PlacedPartner Sire, PlacedPartner Birth, Func<string, bool> HasClip);
 
 /// <summary>
-/// The two clips a placement chose: one for the siring partner, one for the birthing partner.
+/// The two clips a placement chose: one for the siring partner, one for the birthing partner, and optionally where each clip's root is drawn
+/// in the bed's mattress frame (needs a Meitou whose mod clips have a drawn pose; elsewhere each is drawn where it lies).
 /// </summary>
-public sealed record CouplePlay(string SireClip, string BirthClip);
+public sealed record CouplePlay(string SireClip, string BirthClip)
+{
+    /// <summary>
+    /// Where the sire clip's root is drawn, in the mattress frame (null: where the partner lies).
+    /// </summary>
+    public FramePose? SireRoot { get; init; }
+
+    /// <summary>
+    /// Where the birth clip's root is drawn, in the mattress frame (null: where the partner lies).
+    /// </summary>
+    public FramePose? BirthRoot { get; init; }
+
+    /// <summary>
+    /// The two clips' rate, seconds of clip a second (null: the bed's 0.1). Needs a Meitou whose mod clips have a rate.
+    /// </summary>
+    public float? Rate { get; init; }
+
+    /// <summary>
+    /// This play with the parts traded: each clip and its root go to the other partner.
+    /// </summary>
+    public CouplePlay Swapped() => this with { SireClip = BirthClip, BirthClip = SireClip, SireRoot = BirthRoot, BirthRoot = SireRoot };
+}
+
+/// <summary>
+/// A clip's root in a bed's mattress frame (<see cref="BedFrame.Axes"/>: X across, Y up, Z toward the pillows), in world units from the
+/// mattress centre (the building's scale applied).
+/// </summary>
+/// <param name="Position">The root's place in the frame.</param>
+/// <param name="Facing">The way the clip's front (+Z of the model) points, in the frame (any length).</param>
+public readonly record struct FramePose(Vector3 Position, Vector3 Facing);
 
 /// <summary>
 /// Picks the clips a couple plays in bed (docs/repopulate-the-wasteland.md "Couple animations"): the animation's placement when it has one,
@@ -81,7 +111,7 @@ public static class CoupleStaging
         }
 
         if (play is null) return (null, "not for this bed or pair");
-        if (swapped) play = new CouplePlay(play.BirthClip, play.SireClip);
+        if (swapped) play = play.Swapped();
         if (!placement.HasClip(play.SireClip)) return (null, $"clip {play.SireClip} is missing");
         if (!placement.HasClip(play.BirthClip)) return (null, $"clip {play.BirthClip} is missing");
 
@@ -99,6 +129,26 @@ public static class CoupleStaging
         var local = Vector3.Transform(world - at, toLocal) - frame.Centre * scale;
         var facing = Vector3.Transform(Vector3.Transform(Vector3.UnitZ, Quaternion.CreateFromAxisAngle(Vector3.UnitY, yaw)), toLocal);
         return (Project(local, across, up, pillows), Project(facing, across, up, pillows));
+    }
+
+    /// <summary>
+    /// A frame pose of a bed placed at <paramref name="at"/> turned by <paramref name="turn"/> with <paramref name="scale"/>, in the world: the
+    /// root's place, and the whole rotation that turns the model's +Z to the pose's facing and its +Y to the mattress's up.
+    /// </summary>
+    public static (Vector3 Position, Quaternion Rotation) ToWorld(BedFrame frame, float scale, Vector3 at, Quaternion turn, FramePose pose)
+    {
+        var (across, up, pillows) = frame.Axes();
+        var local = frame.Centre * scale + across * pose.Position.X + up * pose.Position.Y + pillows * pose.Position.Z;
+        var flat = across * pose.Facing.X + pillows * pose.Facing.Z;
+        var forward = Vector3.Transform(flat.LengthSquared() > 1e-8f ? Vector3.Normalize(flat) : pillows, turn);
+        var worldUp = Vector3.Transform(up, turn);
+        var side = Vector3.Cross(worldUp, forward);
+        var basis = new Matrix4x4(
+            side.X, side.Y, side.Z, 0,
+            worldUp.X, worldUp.Y, worldUp.Z, 0,
+            forward.X, forward.Y, forward.Z, 0,
+            0, 0, 0, 1);
+        return (at + Vector3.Transform(local, turn), Quaternion.Normalize(Quaternion.CreateFromRotationMatrix(basis)));
     }
 
     /// <summary>

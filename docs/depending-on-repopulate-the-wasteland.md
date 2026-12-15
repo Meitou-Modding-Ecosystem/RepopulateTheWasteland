@@ -73,6 +73,22 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.spoon", "Spoon", "my_big
 or null to have both sleep as usual. A placement that throws counts as declining. It runs on the simulation thread once a second per
 couple in bed: keep it cheap and deterministic.
 
+A `CouplePlay` may also anchor both clips to the mattress: `SireRoot` and `BirthRoot` are `FramePose(position, facing)` in the bed's frame
+(X across, Y up, Z toward the pillows, world units from the mattress centre), and `Rate` the clips' speed in seconds of clip a second (default
+the bed's 0.1). Both clips share one clock: their time starts the tick the couple began this play, so they stay in step whoever lay down
+first. The clock, `Rate` and the drawn roots need a Meitou whose `ModClip` has `Start`, `Rate` and `Drawn` (MeitouClientSandbox, not yet
+upstream); RTW finds them by reflection (`Families/ModClips.cs`), and on another Meitou each clip plays on its own clock, drawn where its
+partner lies. A drawn root moves only the drawing: the character stays where the bed put them.
+
+```csharp
+Place = p => p.Frame is null ? null : new CouplePlay("my_big", "my_little")
+{
+    SireRoot = new FramePose(new Vector3(-1.5f, 0, 0), Vector3.UnitZ),
+    BirthRoot = new FramePose(new Vector3(1.5f, 0, 0), Vector3.UnitZ),
+    Rate = 1,
+},
+```
+
 ### Bed frames
 
 A bed's mattress frame tells placements where each partner lies on it: `families.AddBedFrame(new BedFrame(building, centre, pillows, up))`,
