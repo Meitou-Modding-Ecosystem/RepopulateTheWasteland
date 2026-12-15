@@ -88,7 +88,14 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     public void Initialize(ModContext context)
     {
         FamilySettings.Current = new FamilySettings();
-        WhatsNewWindow.Add(context, context.AddSettings(FamilySettings.Current));
+        var settings = context.AddSettings(FamilySettings.Current);
+        WhatsNewWindow.Add(context, settings);
+        var choices = settings.Settings.FirstOrDefault(s => s.Key == nameof(FamilySettings.AnimationChoices));
+        FamilySettings.SaveChoices = text =>
+        {
+            if (choices is not null) choices.Set(text);
+            else FamilySettings.Current.AnimationChoices = text;
+        };
         _races = RaceBook.FromData(context.Data);
         _beds = BedBook.FromData(context.Data);
         if (BedRecords.Frame(context.Data) is { } frame) _frames.Add(frame);

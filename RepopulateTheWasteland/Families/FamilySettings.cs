@@ -128,6 +128,48 @@ public sealed class FamilySettings
     public int SmallTalkGapHours { get; set; } = 3;
 
     /// <summary>
+    /// Opens the list of couple animations (the Family Planning Board's Animations tab; in a game only).
+    /// </summary>
+    [Setting("Couple animations", Button = "Show the list",
+        Hint = "Every couple animation from every mod: turn each on or off, or swap which partner plays which part. Opens in a game.")]
+    public Action OpenAnimations => () => OpenAnimationsList?.Invoke();
+
+    /// <summary>
+    /// What <see cref="OpenAnimations"/> does: set by the board once it is registered.
+    /// </summary>
+    internal static Action? OpenAnimationsList { get; set; }
+
+    /// <summary>
+    /// The player's choices for couple animations as text (<see cref="Families.AnimationChoices"/>); set from the list, never shown.
+    /// </summary>
+    [Setting("Couple animation choices", VisibleWhen = nameof(HideSeenVersion), MaxLength = 4096)]
+    public string AnimationChoices
+    {
+        get => _choicesText;
+        set => (_choicesText, _choices) = (value ?? "", Families.AnimationChoices.Parse(value));
+    }
+
+    /// <summary>
+    /// <see cref="AnimationChoices"/>'s text and what it says.
+    /// </summary>
+    string _choicesText = "";
+
+    /// <summary>
+    /// What <see cref="AnimationChoices"/> says.
+    /// </summary>
+    Families.AnimationChoices _choices = Families.AnimationChoices.None;
+
+    /// <summary>
+    /// The player's choices for couple animations.
+    /// </summary>
+    public Families.AnimationChoices Choices => _choices;
+
+    /// <summary>
+    /// Keeps new choices: through the settings group once registered (so they are saved), else on this object.
+    /// </summary>
+    internal static Action<string>? SaveChoices { get; set; }
+
+    /// <summary>
     /// The mod version whose What's new window the player closed ("" for none; GutenStructure docs/whats-new.md). Never shown in the menu.
     /// </summary>
     [Setting("What's new seen at", VisibleWhen = nameof(HideSeenVersion))]

@@ -23,7 +23,7 @@ public static class KenshiClips
     /// <summary>
     /// The spooning couple animation: the one who sires is the big spoon, the one who births the little spoon.
     /// </summary>
-    public static readonly CoupleAnimation Spooning = new("rtw.spooning", "Spooning", BigSpoon, LittleSpoon);
+    public static readonly CoupleAnimation Spooning = new("rtw.spooning", "Spooning", BigSpoon, LittleSpoon) { Source = "Kenshi Animations" };
 
     /// <summary>
     /// Whether a character can hold the clip <paramref name="clip"/>: an ANIMATION record named after it that the game's library keeps (category

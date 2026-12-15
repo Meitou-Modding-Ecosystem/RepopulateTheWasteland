@@ -336,7 +336,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             return;
         }
 
-        if (Book.CoupleOf(la) is { } couple) couple.Animation ??= animations.Default;
+        if (Book.CoupleOf(la) is { } couple) couple.Animation ??= animations.StartWith;
     }
 
     /// <summary>
@@ -381,12 +381,18 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var key = (couple.A.Value, couple.B.Value);
         _staging.Remove(key);
         if (animations.Find(couple.Animation) is not { } animation) return;
+        if (!animations.IsOn(animation.Id))
+        {
+            _staging[key] = "turned off in the settings";
+            return;
+        }
 
         var pa = PartnerOf(world, a, couple.A);
         var pb = PartnerOf(world, b, couple.B);
         bool aBirths = Conception.BirthClipFirst(Book, races, pa, pb);
         var placement = PlacementOf(world, a, b, pa, pb, aBirths);
-        var (play, why) = placement is null ? (null, "no bed found") : CoupleStaging.Resolve(animation, placement);
+        var (play, why) = placement is null ? (null, "no bed found") : CoupleStaging.Resolve(animation, placement,
+            animations.Choices().Swapped.Contains(animation.Id));
         if (play is null)
         {
             _staging[key] = why;

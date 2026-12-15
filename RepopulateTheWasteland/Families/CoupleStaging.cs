@@ -61,7 +61,14 @@ public static class CoupleStaging
     /// <summary>
     /// The clips to play, or null with why both sleep as usual.
     /// </summary>
-    public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement)
+    public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement) =>
+        Resolve(animation, placement, swapped: false);
+
+    /// <summary>
+    /// As <see cref="Resolve(CoupleAnimation, CouplePlacement)"/>; <paramref name="swapped"/> (the player's choice) gives the sire clip to the
+    /// one who births and the birth clip to the one who sires.
+    /// </summary>
+    public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement, bool swapped)
     {
         CouplePlay? play;
         try
@@ -74,6 +81,7 @@ public static class CoupleStaging
         }
 
         if (play is null) return (null, "not for this bed or pair");
+        if (swapped) play = new CouplePlay(play.BirthClip, play.SireClip);
         if (!placement.HasClip(play.SireClip)) return (null, $"clip {play.SireClip} is missing");
         if (!placement.HasClip(play.BirthClip)) return (null, $"clip {play.BirthClip} is missing");
 

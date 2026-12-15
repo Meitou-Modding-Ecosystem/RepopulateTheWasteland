@@ -89,7 +89,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Couple animations
 
-- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`). The board's Couples tab shows "In bed" once any is added: press to
+- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`); the player can turn each off or swap its parts (Settings below). The board's Couples tab shows "In bed" once any is added: press to
   cycle Sleep (the game's own), then each animation.
 - With Kenshi Animations 0.22.6 or later loaded (optional, found by clip name: `Families/KenshiClips.cs`) the mod adds **Spooning**
   (`kr_big_spoon` for the one who sires, `kr_little_spoon` for the one who births), and a couple paired after that starts on it.
@@ -170,6 +170,11 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, rest after giving
 birth, bond days to court, daily bond chance, together distance, bond talk, talking distance, hours between small talk, chats a day before pairing (`Families/FamilySettings.cs`).
+"Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
+`Source`, else its sire clip record's mod file), its clips by part, and buttons to turn it on or off and to swap its parts. The choices are
+kept in the hidden setting `AnimationChoices` (`off=id,id;swap=id`, `Families/CoupleAnimations.cs` `AnimationChoices`). An animation that is
+off is skipped by the Couples tab's cycle and not given to new couples; a couple already on it sleeps as usual ("turned off in the settings").
+A swapped pair gives its sire clip to the partner who births and its birth clip to the one who sires, its placement's clips too.
 
 ## Debug rows
 

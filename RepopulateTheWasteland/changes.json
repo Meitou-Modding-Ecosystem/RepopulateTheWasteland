@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.15.0",
+    "lines": [
+      "Settings and the Family Planning Board list every couple animation and the mod it comes from: turn each on or off, or swap which partner plays which part."
+    ]
+  },
+  {
     "version": "0.14.1",
     "lines": [
       "Fixed: the spooning and labor animations from Kenshi Animations never played."

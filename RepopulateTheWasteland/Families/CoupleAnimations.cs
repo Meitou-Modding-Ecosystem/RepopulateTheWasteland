@@ -12,6 +12,70 @@ public sealed record CoupleAnimation(string Id, string Name, string SireClip, st
     /// race), or null to have both sleep as usual. Without it the pair plays <see cref="SireClip"/> and <see cref="BirthClip"/>.
     /// </summary>
     public Func<CouplePlacement, CouplePlay?>? Place { get; init; }
+
+    /// <summary>
+    /// The mod the pair comes from, shown in the list of couple animations (null: the mod file of the sire clip's record).
+    /// </summary>
+    public string? Source { get; init; }
+}
+
+/// <summary>
+/// The player's choices for couple animations, kept as text in <see cref="FamilySettings.AnimationChoices"/>: the ids turned off and the ids
+/// whose sire and birth clips are swapped (<c>off=a,b;swap=c</c>).
+/// </summary>
+public sealed record AnimationChoices(IReadOnlySet<string> Off, IReadOnlySet<string> Swapped)
+{
+    /// <summary>
+    /// No choices: every animation on, none swapped.
+    /// </summary>
+    public static readonly AnimationChoices None = new(new HashSet<string>(), new HashSet<string>());
+
+    /// <summary>
+    /// The choices in <paramref name="text"/>; parts it does not know are ignored.
+    /// </summary>
+    public static AnimationChoices Parse(string? text)
+    {
+        HashSet<string> off = new(StringComparer.Ordinal), swapped = new(StringComparer.Ordinal);
+        foreach (string part in (text ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            string[] pair = part.Split('=', 2);
+            if (pair.Length < 2) continue;
+
+            var ids = pair[1].Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            if (pair[0].Trim() == "off") off.UnionWith(ids);
+            else if (pair[0].Trim() == "swap") swapped.UnionWith(ids);
+        }
+
+        return new AnimationChoices(off, swapped);
+    }
+
+    /// <summary>
+    /// The choices as text, ids sorted (empty for none).
+    /// </summary>
+    public string Format()
+    {
+        var parts = new List<string>();
+        if (Off.Count > 0) parts.Add("off=" + string.Join(",", Off.Order(StringComparer.Ordinal)));
+        if (Swapped.Count > 0) parts.Add("swap=" + string.Join(",", Swapped.Order(StringComparer.Ordinal)));
+        return string.Join(";", parts);
+    }
+
+    /// <summary>
+    /// These choices with <paramref name="id"/> turned on or off.
+    /// </summary>
+    public AnimationChoices Toggled(string id) => this with { Off = Flip(Off, id) };
+
+    /// <summary>
+    /// These choices with <paramref name="id"/>'s sire and birth clips swapped, or swapped back.
+    /// </summary>
+    public AnimationChoices SwappedOver(string id) => this with { Swapped = Flip(Swapped, id) };
+
+    static HashSet<string> Flip(IReadOnlySet<string> set, string id)
+    {
+        var flipped = new HashSet<string>(set, StringComparer.Ordinal);
+        if (!flipped.Remove(id)) flipped.Add(id);
+        return flipped;
+    }
 }
 
 /// <summary>
@@ -36,6 +100,21 @@ public sealed class AnimationBook
     public string? Default { get; set; }
 
     /// <summary>
+    /// The player's choices in force (the settings' by default).
+    /// </summary>
+    public Func<AnimationChoices> Choices { get; set; } = () => FamilySettings.Current.Choices;
+
+    /// <summary>
+    /// Whether the animation <paramref name="id"/> is registered and not turned off.
+    /// </summary>
+    public bool IsOn(string? id) => Find(id) is not null && !Choices().Off.Contains(id!);
+
+    /// <summary>
+    /// The animation a new couple starts with: <see cref="Default"/> unless it is turned off (then the game's own sleeping).
+    /// </summary>
+    public string? StartWith => IsOn(Default) ? Default : null;
+
+    /// <summary>
     /// Registers an animation, replacing one with the same id in place.
     /// </summary>
     public void Register(CoupleAnimation animation)
@@ -51,12 +130,16 @@ public sealed class AnimationBook
     public CoupleAnimation? Find(string? id) => id is null ? null : _all.Find(a => a.Id == id);
 
     /// <summary>
-    /// The choice after <paramref name="id"/> in the player's cycle: none, then each registered animation, then none again.
+    /// The choice after <paramref name="id"/> in the player's cycle: none, then each animation that is on, then none again.
     /// </summary>
     public string? Next(string? id)
     {
         int at = Find(id) is { } current ? _all.IndexOf(current) : -1;
-        return at + 1 < _all.Count ? _all[at + 1].Id : null;
+        var off = Choices().Off;
+        for (int i = at + 1; i < _all.Count; i++)
+            if (!off.Contains(_all[i].Id)) return _all[i].Id;
+
+        return null;
     }
 }
 

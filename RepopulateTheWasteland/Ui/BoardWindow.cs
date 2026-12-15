@@ -55,6 +55,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         /// Pregnancies and growing children.
         /// </summary>
         Family,
+
+        /// <summary>
+        /// Every couple animation from every mod, each turned on or off or swapped.
+        /// </summary>
+        Animations,
     }
 
     #endregion
@@ -99,6 +104,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// Closes the window.
     /// </summary>
     public void Close() => IsOpen = false;
+
+    /// <summary>
+    /// Opens the window on <paramref name="tab"/>.
+    /// </summary>
+    public void Open(Tab tab) => (IsOpen, _tab, _page) = (true, tab, 0);
 
     /// <summary>
     /// Registers the styles, the action and the control, and puts the window in the HUD's overlay.
@@ -192,6 +202,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         Tab.Bonds => "Nobody here can bond yet.",
         Tab.Couples => "No couples yet. A pair who are courting can be paired on the Bonds tab.",
         Tab.Family => "No pregnancies or growing children.",
+        Tab.Animations => "No couple animations. Kenshi Animations adds Spooning; other mods can add more.",
         _ => "Nobody here.",
     };
 
@@ -407,6 +418,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         Tab.People => People(family.View),
         Tab.Bonds => [],
         Tab.Couples => Couples(family),
+        Tab.Animations => AnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf),
         _ => FamilyRows(family.View),
     };
 
@@ -457,6 +469,56 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         }
 
         return rows;
+    }
+
+    /// <summary>
+    /// One row per couple animation: its name, the mod it comes from, its clips by part (as swapped), and buttons to turn it on or off and to swap.
+    /// </summary>
+    public static List<Row> AnimationRows(AnimationBook book, AnimationChoices choices, Func<string, bool> clipExists,
+        Func<CoupleAnimation, string> source)
+    {
+        var rows = new List<Row>();
+        foreach (var animation in book.All)
+        {
+            bool on = !choices.Off.Contains(animation.Id), swapped = choices.Swapped.Contains(animation.Id);
+            var (sire, birth) = swapped ? (animation.BirthClip, animation.SireClip) : (animation.SireClip, animation.BirthClip);
+            bool missing = !clipExists(sire) || !clipExists(birth);
+            rows.Add(new Row(
+            [
+                new Cell(missing ? $"{animation.Name} (clip missing)" : animation.Name, 180, Tooltip: missing ? "A clip of this pair is not in the game." : ""),
+                new Cell($"from {source(animation)}", 180),
+                new Cell($"Sire: {sire}, birth: {birth}", 268, Tooltip: animation.Place is null ? "" : "This pair can pick other clips per bed."),
+                new Cell(on ? "On" : "Off", 100, $"aoff|{animation.Id}", Tooltip: "Click to turn it on or off. Couples using it sleep as usual while off."),
+                new Cell(swapped ? "Swapped" : "Swap parts", 140, $"aswap|{animation.Id}",
+                    Tooltip: "Click to give the sire's clip to the partner who births and the birth clip to the one who sires."),
+            ]));
+        }
+
+        return rows;
+    }
+
+    /// <summary>
+    /// The mod a couple animation comes from: its own <see cref="CoupleAnimation.Source"/>, else the mod file of its sire clip's record.
+    /// </summary>
+    string SourceOf(CoupleAnimation animation)
+    {
+        if (animation.Source is { Length: > 0 } named) return named;
+
+        var record = context.Data.OfType(Meitou.Data.Fcs.FcsRecordType.Animation).FirstOrDefault(r => r.BaseName == animation.SireClip);
+        string id = record?.StringId ?? "";
+        int dash = id.LastIndexOf('-');
+        return dash >= 0 && id.EndsWith(".mod", StringComparison.OrdinalIgnoreCase) ? id[(dash + 1)..^4] : "an unknown mod";
+    }
+
+    /// <summary>
+    /// Turns an animation on or off, or swaps its parts, and keeps the choice in the settings.
+    /// </summary>
+    static void Choose(string what, string id)
+    {
+        var choices = FamilySettings.Current.Choices;
+        var changed = what == "aoff" ? choices.Toggled(id) : choices.SwappedOver(id);
+        if (FamilySettings.SaveChoices is { } save) save(changed.Format());
+        else FamilySettings.Current.AnimationChoices = changed.Format();
     }
 
     /// <summary>
@@ -553,6 +615,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 break;
             case "pick":
                 _pick[int.Parse(parts[1])] = Character(parts[2]);
+                break;
+            case "aoff" or "aswap":
+                Choose(parts[0], parts[1]);
                 break;
             default:
                 Act(parts);
