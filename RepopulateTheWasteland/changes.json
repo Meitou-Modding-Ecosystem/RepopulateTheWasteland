@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.14.1",
+    "lines": [
+      "Fixed: the spooning and labor animations from Kenshi Animations never played."
+    ]
+  },
+  {
     "version": "0.14.0",
     "lines": [
       "A couple animation plays for both partners or neither: when it can't play in a bed, both sleep as usual and the board says why."

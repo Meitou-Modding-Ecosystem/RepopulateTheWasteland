@@ -26,10 +26,9 @@ public static class KenshiClips
     public static readonly CoupleAnimation Spooning = new("rtw.spooning", "Spooning", BigSpoon, LittleSpoon);
 
     /// <summary>
-    /// Whether the data has a clip named <paramref name="clip"/>: a COMBAT_TECHNIQUE or ANIMATION record playing it (Kenshi Animations names each
-    /// clip by a disabled technique).
+    /// Whether a character can hold the clip <paramref name="clip"/>: an ANIMATION record named after it that the game's library keeps (category
+    /// 0, not disabled). A clip only a technique names has one once the late data phase ran (<see cref="Records.HeldClipRecords"/>).
     /// </summary>
     public static bool Has(GameDatabase data, string clip) =>
-        data.OfType(FcsRecordType.CombatTechnique).Any(r => r.GetString("anim name", "") == clip)
-        || data.OfType(FcsRecordType.Animation).Any(r => r.GetString("anim name", "") == clip);
+        data.OfType(FcsRecordType.Animation).Any(r => r.BaseName == clip && !r.GetBool("disabled") && r.GetInt("category") == 0);
 }

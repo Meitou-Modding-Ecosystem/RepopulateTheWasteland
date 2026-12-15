@@ -71,14 +71,18 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     }
 
     /// <summary>
-    /// Once every mod has registered its races in the data: a child record for each.
+    /// Once every mod has registered its races in the data: a child record for each, and an ANIMATION record for each clip only a disabled
+    /// technique names, so couple and labor clips play (<see cref="HeldClipRecords"/>).
     /// </summary>
     public void EditLateData(ModDataContext context)
     {
         var children = RaceRecords.Children(context.Data);
         foreach (var record in children) context.Apply(record);
+        var held = HeldClipRecords.Build(context.Data);
+        foreach (var record in held) context.Apply(record);
 
         context.Log($"{children.Count} races can have children");
+        context.Log($"{held.Count} technique clips can be held");
     }
 
     public void Initialize(ModContext context)

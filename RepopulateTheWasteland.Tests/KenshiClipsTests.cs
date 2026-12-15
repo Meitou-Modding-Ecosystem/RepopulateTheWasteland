@@ -20,10 +20,14 @@ public sealed class KenshiClipsTests
         {
             var record = new FcsRecord { StringId = $"{526 + i}-KenshiRaces.mod", Flags = 0x10, Name = clips[i], RecordType = FcsRecordType.CombatTechnique };
             record.Strings["anim name"] = clips[i];
+            record.Bools["disabled"] = true;
             file.Records.Add(record);
         }
 
         db.Apply(file, "test.mod");
+        var late = new FcsFile();
+        late.Records.AddRange(Records.HeldClipRecords.Build(db));
+        db.Apply(late, "RepopulateTheWasteland.mod");
         return db;
     }
 

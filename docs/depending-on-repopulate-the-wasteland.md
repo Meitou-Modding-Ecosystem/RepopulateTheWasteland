@@ -34,6 +34,9 @@ var families = context.Dependency<IRepopulateApi>("repopulate.the.wasteland");
 families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireClip: "my_cuddle_behind", BirthClip: "my_cuddle_held"));
 ```
 
+- Each clip is the name of an ANIMATION record (what `CharacterCold.ModClip` looks up), whose `anim name` is in the characters' animation
+  files. A clip that only a disabled COMBAT_TECHNIQUE names (as Kenshi Animations names its clips) gets such a record from this mod's late
+  data phase, named after the clip (`Records/HeldClipRecords.cs`); otherwise add one in your data phase (category 0, layer `all`, `loop`).
 - `Id`: unique across mods, so prefix it with your mod id. Registering the same id again replaces it in place. `Name` is what the board shows.
 - Who plays which, looped while both lie in the same bed (`CharacterCold.ModClip`, renewed every second, so it stops soon after they get
   up): a pregnant partner plays `BirthClip`; otherwise the one who can birth plays `BirthClip` and the one who can sire `SireClip`, by race
