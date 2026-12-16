@@ -98,6 +98,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (`AnimationBook.Tonight`); with none on they sleep as the game has them. The button shows tonight's, or the last.
 - With Kenshi Animations 0.22.6 or later loaded (optional, found by clip name: `Families/KenshiClips.cs`) the mod adds **Spooning**
   (`kr_big_spoon` for the one who sires, `kr_little_spoon` for the one who births).
+- An ANIMATION_FILE marked `rtw couple clips` is linked to every race on the game's human skeletons in the late data phase, each body
+  getting the file of the skeleton its mesh uses, so its clips play on every such race whatever the load order (`Records/CoupleClipLinks.cs`;
+  docs/depending-on-repopulate-the-wasteland.md "Animation files").
 - A character holds a clip only by an ANIMATION record of its name; Kenshi Animations names its clips by disabled techniques only, so the late
   data phase adds an ANIMATION record for each such clip that has none (whole body, looped, never an idle or movement pick:
   `Records/HeldClipRecords.cs`).

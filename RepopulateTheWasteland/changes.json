@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.20.0",
+    "lines": [
+      "Couple animation packs can mark their animation files once and have them reach every race on the human skeletons, from any mod and in any load order."
+    ]
+  },
+  {
     "version": "0.19.1",
     "lines": [
       "A couple whose bodies can't play their bed animation sleeps as usual instead of standing in the bed, and the Family Planning Board says which clip is missing. Labor falls back the same way."

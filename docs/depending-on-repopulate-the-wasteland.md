@@ -46,8 +46,8 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireC
   and the editor's override (docs/repopulate-the-wasteland.md "Races"). When both could do either, or a race is not registered, the couple's
   first partner plays `SireClip`, so the couple keeps its places.
 - Clip names are animation names the game knows: the game's own, Kenshi Animations' (`kr_...`), or yours. A clip of your own plays only on
-  races whose `animation files` list your ANIMATION_FILE: link it to every race on the human skeletons in your data phase. Clips play in
-  place at each partner's spot in the bed, so author them for that spot.
+  races whose `animation files` reach your file: mark your ANIMATION_FILE and RTW links it to every race (below). Clips play in place at each
+  partner's spot in the bed, so author them for that spot.
 - Both or neither: when a clip is missing (in the loaded game's data) or a placement declines (below), both partners sleep as usual and the
   board marks the choice "(unavailable)" with the reason in its tooltip.
 - Timing (engine): a clip set while the character lies in a bed plays at the bed's flat rate, 0.1 seconds of clip per game second, from
@@ -102,6 +102,21 @@ the engine scales the building's parts and use nodes); `centre` is the middle of
 `up` is the mattress's up. The frame's axes are right-handed: X across (`up × pillows`), Y up, Z toward the pillows. A partner's spot is
 where they actually lie (the engine's position at their use node) in that frame, and their facing is the direction their yaw turns +Z to.
 The Double Bed's frame is centred between its two use nodes at their height (its mattress top is not measured), pillows toward -X.
+
+## Animation files
+
+Mark your ANIMATION_FILE with the bool `rtw couple clips` in your data phase and RTW links it to every race on the game's human skeletons,
+whichever mod adds the race and wherever either mod loads (`Records/CoupleClipLinks.cs`, in RTW's late data phase):
+
+- Put every clip for the game's male skeleton (`male_skeleton.skeleton`) in the file's `male animation`, and every clip for the female skeleton
+  in its `female animation`, both roles in each. Give the files names no other mod uses: the game finds an animation file by its bare name,
+  and the last-loaded mod's file of that name hides the others.
+- Each race gets a copy of your file (`rtw clips <your id> <m|f|x><m|f|x>`) that gives each body the file of the skeleton its mesh links to,
+  whatever the character's sex: a woman on the male skeleton plays your male skeleton's clips. A race already linking your file with men on
+  the male skeleton and women on the female one keeps it as it is. Don't link the file to races yourself.
+- A body on another skeleton (a creature's, the Hive Queen's, a mod's own) gets none, so a couple with one sleeps as usual
+  (the board says which clip is missing).
+- Races added in another mod's late data phase may be missed; add races in the data phase.
 
 ## Beds
 
