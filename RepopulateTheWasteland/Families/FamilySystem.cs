@@ -419,8 +419,25 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             return;
         }
 
-        Play(world, key, aBirths ? b : a, aBirths ? a : b, play, placement!);
+        var (sire, birth) = aBirths ? (b, a) : (a, b);
+        if (Unplayable(world, sire, play.SireClip, birth, play.BirthClip) is { } missing)
+        {
+            _staging[key] = missing;
+            _together.Remove(key);
+            return;
+        }
+
+        Play(world, key, sire, birth, play, placement!);
     }
+
+    /// <summary>
+    /// Why the pair of clips can't play on these two bodies (<see cref="BodyClips"/>); null when both can.
+    /// </summary>
+    static string? Unplayable(World world, CharacterId sire, string sireClip, CharacterId birth, string birthClip) => BodyClips.Missing(
+    [
+        (NameOf(world, sire), sireClip, BodyClips.Plays(world, sire, sireClip)),
+        (NameOf(world, birth), birthClip, BodyClips.Plays(world, birth, birthClip)),
+    ]);
 
     /// <summary>
     /// Each couple's shared clip start and the clips it began with: kept while they go on lying together with the same clips.
@@ -626,12 +643,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Lays the carrier down for the labor: with <see cref="LaborClip"/>, stopped where she stands (a move order to her own spot, as the player's
-    /// move would) playing it until <paramref name="end"/>; without it, knocked out for the labor (<see cref="Labor"/>), the engine's lying pose.
+    /// Lays the carrier down for the labor: with <see cref="LaborClip"/> her body can play (<see cref="BodyClips"/>), stopped where she stands (a
+    /// move order to her own spot, as the player's move would) playing it until <paramref name="end"/>; else knocked out for the labor
+    /// (<see cref="Labor"/>), the engine's lying pose.
     /// </summary>
     void LieDown(World world, CharacterId carrier, CharacterCold cold, int seconds, long end)
     {
-        if (LaborClip is null)
+        if (LaborClip is null || !BodyClips.Plays(world, carrier, LaborClip))
         {
             cold.Medical?.KnockOut(seconds + Labor.KoMargin);
             return;

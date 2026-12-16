@@ -104,8 +104,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - While both lie in the same double bed, the one who births (the pregnant one, else by roles) plays the pair's birth clip and the other its
   sire clip; with roles both ways the couple's first partner sires (`Conception.BirthClipFirst`; `ModClip`, renewed every check, so it ends
   soon after they get up). A pair with a placement chooses its clips per bed and pair from both partners' spots in the bed's mattress frame;
-  a missing clip or a declined placement leaves both sleeping, and the board's "In bed" shows "(unavailable)" with why
-  (`Families/CoupleStaging.cs`). On a Meitou with the mod clip's shared clock and drawn pose, both clips start together and a placement
+  a missing clip, a clip either body can't play or a declined placement leaves both sleeping, and the board's "In bed" shows
+  "(unavailable)" with why (`Families/CoupleStaging.cs`). A body can play a clip when its skeleton and linked animation files have it, as the
+  engine checks (`AnimationSystem.Rigs`, `Families/BodyClips.cs`): the engine drops a clip the body lacks, which would leave it standing in
+  the bed, and an older animation file of the same name in another mod can hide the one with the clip. On a Meitou with the mod clip's shared clock and drawn pose, both clips start together and a placement
   may anchor each clip's root to the mattress (`CouplePlay.SireRoot`/`BirthRoot`/`Rate`, `Families/ModClips.cs`, by reflection).
 
 ## Races
@@ -159,7 +161,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   ground while
   "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With Kenshi
   Animations' `kr_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
-  it until the labor ends; without it, a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not
+  it until the labor ends; without it (or when her body can't play it), a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not
   saved: a labor cut by a load starts again.
 - The child spawns beside the carrier in the carrier's squad, of the carrier's race, from the race's child record. It waits, with one
   notice, while the squad or faction is full.
