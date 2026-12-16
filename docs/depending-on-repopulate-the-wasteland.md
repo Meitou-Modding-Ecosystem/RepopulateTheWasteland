@@ -128,7 +128,8 @@ such a clip onto the mattress:
   pick it in `Place` by the partners' `InFrame.X` (the node at +X is the one nearer the mattress middle). RTW's Spooning does this
   (`Families/OwnClips.cs`, `tools/make-couple-clips.sh`): each spoon lifted 5.3, moved 1.5 toward the pillows and across to 1.75 behind
   (big spoon) or in front of (little spoon) the mattress middle, that is
-  big spoon -9.7 from the near node or -18.1 from the far one, little spoon -6.2 or -14.6, along the body's +X.
+  big spoon -9.7 from the near node or -18.1 from the far one, little spoon -6.7 or -15.1, along the body's +X; the little spoon is also
+  turned 10 degrees counterclockwise seen from above and rolled 15 degrees onto her side (`^10,-15`).
 - **Set roots** (`SireRoot`, `BirthRoot`) in the mattress frame, as in the example above: needs a Meitou that draws mod clip roots; on another
   Meitou each clip stays at its node.
 
