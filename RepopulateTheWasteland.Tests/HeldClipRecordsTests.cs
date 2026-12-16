@@ -51,18 +51,18 @@ public sealed class HeldClipRecordsTests
     [Fact]
     public void TechniqueClipsBecomeHeldClips()
     {
-        var db = Data(true, KenshiClips.BigSpoon, KenshiClips.LittleSpoon, KenshiClips.Labor);
-        Assert.Equal(-1, AnimationLibrary.FromDatabase(db).IndexOf(KenshiClips.Labor));
-        Assert.False(KenshiClips.Has(db, KenshiClips.Labor));
+        var db = Data(true, "kr_big_spoon", "kr_little_spoon", "kr_labor");
+        Assert.Equal(-1, AnimationLibrary.FromDatabase(db).IndexOf("kr_labor"));
+        Assert.False(OwnClips.Has(db, "kr_labor"));
 
         var library = AnimationLibrary.FromDatabase(Late(db));
-        foreach (string clip in (string[])[KenshiClips.BigSpoon, KenshiClips.LittleSpoon, KenshiClips.Labor])
+        foreach (string clip in (string[])["kr_big_spoon", "kr_little_spoon", "kr_labor"])
         {
             int index = library.IndexOf(clip);
             Assert.True(index >= 0, clip);
             var held = library.Definitions[index];
             Assert.Equal((clip, AnimationArea.All, true, false, 0f, 1f), (held.Clip, held.Area, held.Loop, held.Idle, held.MoveSpeed, held.PlaySpeed));
-            Assert.True(KenshiClips.Has(db, clip));
+            Assert.True(OwnClips.Has(db, clip));
         }
     }
 
@@ -72,11 +72,11 @@ public sealed class HeldClipRecordsTests
     [Fact]
     public void SkipsEnabledTechniquesAndNamedClips()
     {
-        Assert.Empty(HeldClipRecords.Build(Data(false, KenshiClips.Labor)));
+        Assert.Empty(HeldClipRecords.Build(Data(false, "kr_labor")));
         Assert.Empty(HeldClipRecords.Build(Data(true, "stand")));
 
-        var records = HeldClipRecords.Build(Data(true, KenshiClips.Labor, KenshiClips.BigSpoon, KenshiClips.Labor));
-        Assert.Equal([KenshiClips.BigSpoon, KenshiClips.Labor], records.Select(r => r.Name));
+        var records = HeldClipRecords.Build(Data(true, "kr_labor", "kr_big_spoon", "kr_labor"));
+        Assert.Equal(["kr_big_spoon", "kr_labor"], records.Select(r => r.Name));
         Assert.All(records, r => Assert.StartsWith(HeldClipRecords.Prefix, r.StringId));
     }
 }

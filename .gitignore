@@ -511,6 +511,8 @@ meitou.user.json
 *.phs
 *.layout
 *.mlod
+# The mod's own couple clips (tools/copy-clips.py), copied from the Kenshi Animations library.
+!/RepopulateTheWasteland/items/animations/*.skeleton
 
 # Claude Code agent worktrees
 .claude/worktrees/

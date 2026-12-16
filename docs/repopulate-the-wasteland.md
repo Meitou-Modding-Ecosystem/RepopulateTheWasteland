@@ -96,8 +96,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   A couple's swap and the settings' swap each trade the parts (both: back again).
 - Each night (noon to noon) a couple lies together with one of their animations that are on, picked by the couple and the night
   (`AnimationBook.Tonight`); with none on they sleep as the game has them. The button shows tonight's, or the last.
-- With Kenshi Animations 0.22.6 or later loaded (optional, found by clip name: `Families/KenshiClips.cs`) the mod adds **Spooning**
-  (`kr_big_spoon` for the one who sires, `kr_little_spoon` for the one who births).
+- The mod ships **Spooning** (`rtw_big_spoon` for the one who sires, `rtw_little_spoon` for the one who births) and the labor clip
+  `rtw_labor`: Kenshi Animations' Inkol clips, copied under RTW names into `items/animations/rtw_couple_male.skeleton` and `_female`, both
+  roles on each skeleton (`tools/copy-clips.py`; `Families/OwnClips.cs`, `Records/CoupleClipRecords.cs`). Its file is marked like an
+  extension's (below), so every race on the human skeletons plays it without Kenshi Animations. Spooning keeps the id `rtw.spooning`.
 - An ANIMATION_FILE marked `rtw couple clips` is linked to every race on the game's human skeletons in the late data phase, each body
   getting the file of the skeleton its mesh uses, so its clips play on every such race whatever the load order (`Records/CoupleClipLinks.cs`;
   docs/depending-on-repopulate-the-wasteland.md "Animation files").
@@ -162,8 +164,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 - Labor comes first (setting "Labor (seconds)", 60 game seconds; 0 skips it), once the squad and faction have room: the carrier lies on the
   ground while
-  "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With Kenshi
-  Animations' `kr_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
+  "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With `rtw_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
   it until the labor ends; without it (or when her body can't play it), a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not
   saved: a labor cut by a load starts again.
 - The child spawns beside the carrier in the carrier's squad, of the carrier's race, from the race's child record. It waits, with one

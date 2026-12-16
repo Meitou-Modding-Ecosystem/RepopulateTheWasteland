@@ -144,7 +144,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     readonly Dictionary<(ulong, ulong), string?> _staging = [];
 
     /// <summary>
-    /// The clip a carrier plays through labor (<see cref="KenshiClips.Labor"/> when the data has it); null: the knocked-out placeholder.
+    /// The clip a carrier plays through labor (<see cref="OwnClips.Labor"/> when the data has it); null: the knocked-out placeholder.
     /// </summary>
     public string? LaborClip { get; init; }
 

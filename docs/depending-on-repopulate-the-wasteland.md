@@ -45,7 +45,8 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireC
   up): a pregnant partner plays `BirthClip`; otherwise the one who can birth plays `BirthClip` and the one who can sire `SireClip`, by race
   and the editor's override (docs/repopulate-the-wasteland.md "Races"). When both could do either, or a race is not registered, the couple's
   first partner plays `SireClip`, so the couple keeps its places.
-- Clip names are animation names the game knows: the game's own, Kenshi Animations' (`kr_...`), or yours. A clip of your own plays only on
+- Clip names are animation names the game knows: the game's own, RTW's (`rtw_big_spoon`, `rtw_little_spoon`, `rtw_labor`), Kenshi
+  Animations' (`kr_...`), or yours. A clip of your own plays only on
   races whose `animation files` reach your file: mark your ANIMATION_FILE and RTW links it to every race (below). Clips play in place at each
   partner's spot in the bed, so author them for that spot.
 - Both or neither: when a clip is missing (in the loaded game's data) or a placement declines (below), both partners sleep as usual and the
@@ -54,7 +55,7 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireC
   where the character's own layer starts it; RTW sets both partners' clips on the same tick, the first check (once a second) with both in
   the bed, and renews them each check. Clips play at each partner's use node; the engine has no shared clock or pose offset for mod clips.
 - Players pick per couple on the board's Couples tab ("In bed": Sleep, then each animation in registration order). New couples start on
-  Spooning when Kenshi Animations has its clips, else on Sleep.
+  Spooning, which RTW ships.
 
 ### Placement per bed and pair
 

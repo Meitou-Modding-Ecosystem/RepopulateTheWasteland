@@ -4,26 +4,26 @@ using Meitou.Data.Fcs;
 namespace RepopulateTheWasteland.Families;
 
 /// <summary>
-/// Clips of Kenshi Animations (KenshiRaces' <c>kenshi.animations</c>, 0.22.6 and later) the mod plays when they are in the data
-/// (docs/repopulate-the-wasteland.md "Couple animations", "Birth"). Found by name: the mod never depends on Kenshi Animations, and without it
-/// the couple sleeps as the game has them and labor keeps its lying-down placeholder.
+/// The clips the mod ships (<see cref="Records.CoupleClipRecords"/>, from the Kenshi Animations library under RTW names) and the couple animation
+/// they make (docs/repopulate-the-wasteland.md "Couple animations", "Birth").
 /// </summary>
-public static class KenshiClips
+public static class OwnClips
 {
     /// <summary>
     /// Lying on the side holding the partner from behind, and lying on the side held from behind.
     /// </summary>
-    public const string BigSpoon = "kr_big_spoon", LittleSpoon = "kr_little_spoon";
+    public const string BigSpoon = "rtw_big_spoon", LittleSpoon = "rtw_little_spoon";
 
     /// <summary>
     /// Lying on the back in labor, a seamless loop.
     /// </summary>
-    public const string Labor = "kr_labor";
+    public const string Labor = "rtw_labor";
 
     /// <summary>
-    /// The spooning couple animation: the one who sires is the big spoon, the one who births the little spoon.
+    /// The spooning couple animation, the one new couples start with: the one who sires is the big spoon, the one who births the little spoon.
+    /// Its id is the one Kenshi Animations' spooning had, so couples' saved choices keep applying.
     /// </summary>
-    public static readonly CoupleAnimation Spooning = new("rtw.spooning", "Spooning", BigSpoon, LittleSpoon) { Source = "Kenshi Animations" };
+    public static readonly CoupleAnimation Spooning = new("rtw.spooning", "Spooning", BigSpoon, LittleSpoon) { Source = "Repopulate The Wasteland" };
 
     /// <summary>
     /// Whether a character can hold the clip <paramref name="clip"/>: an ANIMATION record named after it that the game's library keeps (category

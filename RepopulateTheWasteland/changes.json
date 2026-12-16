@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.21.0",
+    "lines": [
+      "Spooning and the labor animation now come with the mod, so couples cuddle and labor plays on every race on the human skeletons without Kenshi Animations or any other animation mod."
+    ]
+  },
+  {
     "version": "0.20.0",
     "lines": [
       "Couple animation packs can mark their animation files once and have them reach every race on the human skeletons, from any mod and in any load order."

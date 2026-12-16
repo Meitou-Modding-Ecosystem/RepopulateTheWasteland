@@ -43,6 +43,16 @@ public static class Ids
     public const int BoardResearchNumber = 10;
 
     /// <summary>
+    /// The mod's couple animation file (<see cref="CoupleClipRecords"/>).
+    /// </summary>
+    public const string CoupleClipFile = "20-" + FileName;
+
+    /// <summary>
+    /// The ANIMATION records of the mod's own clips: the big spoon, the little spoon and labor.
+    /// </summary>
+    public const string BigSpoonAnimation = "21-" + FileName, LittleSpoonAnimation = "22-" + FileName, LaborAnimation = "23-" + FileName;
+
+    /// <summary>
     /// The game's science book, what research costs.
     /// </summary>
     public const string ScienceBook = "16855-nodes_otto1.mod";

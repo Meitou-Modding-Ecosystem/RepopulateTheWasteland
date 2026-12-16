@@ -1,0 +1,61 @@
+using Meitou.Data.Fcs;
+using RepopulateTheWasteland.Families;
+
+namespace RepopulateTheWasteland.Records;
+
+/// <summary>
+/// The mod's own clips, from the Kenshi Animations library under RTW names so no other mod's file can hide them: the animation file
+/// (<c>items/animations/rtw_couple_male.skeleton</c> and <c>_female</c>, each with every clip on its skeleton), marked for
+/// <see cref="CoupleClipLinks"/> to link to every race, and an ANIMATION record per clip so a character can hold it (docs/repopulate-the-wasteland.md
+/// "Couple animations"; tools/copy-clips.py makes the files).
+/// </summary>
+public static class CoupleClipRecords
+{
+    /// <summary>
+    /// The mod's folder under the game's <c>mods</c>.
+    /// </summary>
+    public const string Folder = "RepopulateTheWasteland";
+
+    /// <summary>
+    /// The clip files for the game's male and female skeletons.
+    /// </summary>
+    public const string MaleFile = $@".\mods\{Folder}\items\animations\rtw_couple_male.skeleton",
+        FemaleFile = $@".\mods\{Folder}\items\animations\rtw_couple_female.skeleton";
+
+    /// <summary>
+    /// The animation file and the clips' ANIMATION records.
+    /// </summary>
+    public static IReadOnlyList<FcsRecord> Build() =>
+    [
+        File(),
+        Clip(Ids.BigSpoonAnimation, OwnClips.BigSpoon),
+        Clip(Ids.LittleSpoonAnimation, OwnClips.LittleSpoon),
+        Clip(Ids.LaborAnimation, OwnClips.Labor),
+    ];
+
+    /// <summary>
+    /// The animation file, marked for linking to every race.
+    /// </summary>
+    static FcsRecord File()
+    {
+        var file = new FcsRecord { StringId = Ids.CoupleClipFile, Flags = 0x10, Name = "RTW couple clips", RecordType = FcsRecordType.AnimationFile };
+        file.Filenames["male animation"] = MaleFile;
+        file.Filenames["female animation"] = FemaleFile;
+        file.Bools[CoupleClipLinks.Key] = true;
+        return file;
+    }
+
+    /// <summary>
+    /// A clip a character holds whole-body and looped, never picked as an idle or a movement (category 0).
+    /// </summary>
+    static FcsRecord Clip(string id, string clip)
+    {
+        var record = new FcsRecord { StringId = id, Flags = 0x10, Name = clip, RecordType = FcsRecordType.Animation };
+        record.Strings["anim name"] = clip;
+        record.Strings["layer"] = "all";
+        record.Bools["loop"] = true;
+        record.Floats["play speed"] = 1;
+        record.Ints["category"] = 0;
+        return record;
+    }
+}

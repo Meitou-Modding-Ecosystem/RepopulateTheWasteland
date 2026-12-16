@@ -56,7 +56,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     readonly BondLines _lines = BondLines.Embedded();
 
     /// <summary>
-    /// Adds the Double Bed and registers the base game's playable races.
+    /// Adds the Double Bed, the board, the mod's own clips and registers the base game's playable races.
     /// </summary>
     public void EditData(ModDataContext context)
     {
@@ -65,6 +65,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         var board = BoardRecords.Build(context.Data);
         foreach (var record in board) context.Apply(record);
         foreach (var record in RaceRecords.RegisterVanilla(context.Data)) context.Apply(record);
+        foreach (var record in CoupleClipRecords.Build()) context.Apply(record);
 
         context.Log(bed.Count > 0 ? "double bed added" : "double bed skipped: its model or the game Bed is missing");
         context.Log(board.Count > 0 ? "family planning board research added" : "family planning board skipped: its models are missing");
@@ -106,7 +107,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         if (BedRecords.Frame(context.Data) is { } frame) _frames.Add(frame);
         var data = context.Data;
         var clips = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
-        string? laborClip = KenshiAnimations(context);
+        string? laborClip = OwnAnimations(context);
         foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate])
             context.AddStatusEffect(effect);
 
@@ -115,7 +116,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             context.Log) {
             LaborClip = laborClip, Beds = _beds, Frames = _frames,
             BuildingScale = id => data.Find(id)?.GetFloat("scale", 1) is > 0 and var s ? s : 1,
-            ClipExists = name => clips.GetOrAdd(name, n => KenshiClips.Has(data, n)),
+            ClipExists = name => clips.GetOrAdd(name, n => OwnClips.Has(data, n)),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
         var family = new FamilyUi(() => _latest, context);
@@ -133,20 +134,18 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     }
 
     /// <summary>
-    /// Kenshi Animations' clips, when its data is loaded: spooning as the couple animation new couples start with, and the labor clip it returns
-    /// (null without it).
+    /// The mod's own clips: spooning as the couple animation new couples start with, and the labor clip it returns (null when its record is
+    /// missing from the data).
     /// </summary>
-    string? KenshiAnimations(ModContext context)
+    string? OwnAnimations(ModContext context)
     {
-        if (KenshiClips.Has(context.Data, KenshiClips.BigSpoon) && KenshiClips.Has(context.Data, KenshiClips.LittleSpoon))
-        {
-            _animations.Register(KenshiClips.Spooning);
-            _animations.Default = KenshiClips.Spooning.Id;
-        }
+        _animations.Register(OwnClips.Spooning);
+        _animations.Default = OwnClips.Spooning.Id;
 
-        bool labor = KenshiClips.Has(context.Data, KenshiClips.Labor);
-        context.Log($"kenshi animations: spooning {(_animations.Default is null ? "missing" : "in")}, labor clip {(labor ? "in" : "missing")}");
-        return labor ? KenshiClips.Labor : null;
+        bool labor = OwnClips.Has(context.Data, OwnClips.Labor);
+        bool spooning = OwnClips.Has(context.Data, OwnClips.BigSpoon) && OwnClips.Has(context.Data, OwnClips.LittleSpoon);
+        context.Log($"own clips: spooning {(spooning ? "in" : "missing")}, labor {(labor ? "in" : "missing")}");
+        return labor ? OwnClips.Labor : null;
     }
 
     /// <summary>
