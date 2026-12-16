@@ -9,7 +9,9 @@ public sealed record CoupleAnimation(string Id, string Name, string SireClip, st
 {
     /// <summary>
     /// Optional placement, asked each time the couple lies together: the two clips for this bed and pair (pre-baked variants per side, bed or
-    /// race), or null to have both sleep as usual. Without it the pair plays <see cref="SireClip"/> and <see cref="BirthClip"/>.
+    /// race), or null to have both sleep as usual. Without it the pair plays <see cref="SireClip"/> and <see cref="BirthClip"/>, each at its
+    /// partner's use node (on the Double Bed, on the floor beside the mattress: bake the move onto it into the clips, per node as
+    /// <see cref="OwnClips.Place"/> does, or set roots).
     /// </summary>
     public Func<CouplePlacement, CouplePlay?>? Place { get; init; }
 

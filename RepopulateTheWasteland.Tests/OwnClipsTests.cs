@@ -1,8 +1,10 @@
+using System.Numerics;
 using Meitou.Data;
 using Meitou.Data.Characters;
 using Meitou.Data.Fcs;
 using Meitou.Data.Gameplay;
 using Meitou.Data.Ogre;
+using Meitou.Simulation;
 using RepopulateTheWasteland.Families;
 using RepopulateTheWasteland.Records;
 
@@ -17,7 +19,22 @@ public sealed class OwnClipsTests
     /// <summary>
     /// Every clip the mod ships.
     /// </summary>
-    static readonly string[] Clips = [OwnClips.BigSpoon, OwnClips.LittleSpoon, OwnClips.Labor];
+    static readonly string[] Clips =
+    [
+        OwnClips.BigSpoon, OwnClips.LittleSpoon, OwnClips.Labor,
+        OwnClips.BigSpoonNear, OwnClips.BigSpoonFar, OwnClips.LittleSpoonNear, OwnClips.LittleSpoonFar,
+    ];
+
+    /// <summary>
+    /// The Double Bed's use nodes on the floor beside it, in ground units from the mattress middle toward a lying body's front (+X of the
+    /// model): the Double Bed's frame centre lies 12.15 to that side, its nodes 4.2 either side of it (Records/BedRecords.cs).
+    /// </summary>
+    const float NearNode = 7.95f, FarNode = 16.35f;
+
+    /// <summary>
+    /// The Double Bed's frame as RTW registers it: centred between the nodes, 12.15 toward -Z of the building, pillows toward -X.
+    /// </summary>
+    static readonly BedFrame DoubleBedFrame = new(Ids.DoubleBed, new Vector3(0, 0, -12.15f), -Vector3.UnitX, Vector3.UnitY);
 
     /// <summary>
     /// Data with the mod's records and a race from another mod loaded after it.
@@ -121,6 +138,73 @@ public sealed class OwnClipsTests
         Assert.Same(OwnClips.Spooning, book.Find(book.Default));
         Assert.Equal(OwnClips.Spooning.Id, book.Next(null));
         Assert.Null(book.Next(OwnClips.Spooning.Id));
+    }
+
+    /// <summary>
+    /// A placement on the Double Bed with the siring partner at the node <paramref name="sireNear"/> or the far one.
+    /// </summary>
+    static CouplePlacement OnDoubleBed(bool sireNear, string building = Ids.DoubleBed)
+    {
+        // The frame's +X (across) points from the far node toward the mattress middle: the near node is at +4.2.
+        var near = new PlacedPartner(CharacterId.None, new LastingId(1), "human", default, 0, new Vector3(4.2f, 0, 0), Vector3.UnitZ);
+        var far = new PlacedPartner(CharacterId.None, new LastingId(2), "human", default, 0, new Vector3(-4.2f, 0, 0), Vector3.UnitZ);
+        return new CouplePlacement(building, DoubleBedFrame with { Building = building }, sireNear ? near : far, sireNear ? far : near, _ => true);
+    }
+
+    /// <summary>
+    /// On the Double Bed the big spoon plays the variant for its node and the little spoon the other's, swapped parts included; other beds get
+    /// the plain spoons.
+    /// </summary>
+    [Fact]
+    public void SpooningPicksTheDoubleBedVariantByNode()
+    {
+        var spooning = OwnClips.Spooning;
+
+        Assert.Equal(new CouplePlay(OwnClips.BigSpoonNear, OwnClips.LittleSpoonFar), CoupleStaging.Resolve(spooning, OnDoubleBed(true)).Play);
+        Assert.Equal(new CouplePlay(OwnClips.BigSpoonFar, OwnClips.LittleSpoonNear), CoupleStaging.Resolve(spooning, OnDoubleBed(false)).Play);
+
+        // Swapped: the one who births is the big spoon; with the sire at the near node she lies at the far one.
+        Assert.Equal(new CouplePlay(OwnClips.LittleSpoonNear, OwnClips.BigSpoonFar), CoupleStaging.Resolve(spooning, OnDoubleBed(true), true).Play);
+        Assert.Equal(new CouplePlay(OwnClips.LittleSpoonFar, OwnClips.BigSpoonNear), CoupleStaging.Resolve(spooning, OnDoubleBed(false), true).Play);
+
+        Assert.Equal(new CouplePlay(OwnClips.BigSpoon, OwnClips.LittleSpoon), CoupleStaging.Resolve(spooning, OnDoubleBed(true, "1-bed.mod")).Play);
+    }
+
+    /// <summary>
+    /// Played from their nodes, the Double Bed variants put the big spoon just behind the mattress middle and the little spoon just in front of
+    /// it, both lifted onto the mattress (top about 6 units up) and a little toward the pillows, from either node.
+    /// </summary>
+    [Theory]
+    [InlineData("rtw_couple_male.skeleton")]
+    [InlineData("rtw_couple_female.skeleton")]
+    public void DoubleBedVariantsLieOnTheMattress(string name)
+    {
+        string path = Path.Combine(RepoRoot(), "RepopulateTheWasteland", "items", "animations", name);
+        var skeleton = OgreSkeletonReader.Read(File.ReadAllBytes(path));
+
+        var plainBig = Root(skeleton, OwnClips.BigSpoon);
+        var plainLittle = Root(skeleton, OwnClips.LittleSpoon);
+        foreach (var (clip, node, plain, across) in (ReadOnlySpan<(string, float, Vector3, float)>)
+        [
+            (OwnClips.BigSpoonNear, NearNode, plainBig, -1.75f), (OwnClips.BigSpoonFar, FarNode, plainBig, -1.75f),
+            (OwnClips.LittleSpoonNear, NearNode, plainLittle, 1.75f), (OwnClips.LittleSpoonFar, FarNode, plainLittle, 1.75f),
+        ])
+        {
+            var moved = Root(skeleton, clip) - plain;
+            Assert.Equal(across, node + plain.X + moved.X, 0.2f);
+            Assert.Equal(5.3f, moved.Y, 0.01f);
+            Assert.Equal(-1.5f, moved.Z, 0.01f);
+        }
+    }
+
+    /// <summary>
+    /// The root bone's place in the model at the first key of <paramref name="clip"/>.
+    /// </summary>
+    static Vector3 Root(OgreSkeleton skeleton, string clip)
+    {
+        var root = skeleton.Bones.Single(b => b.Parent is null);
+        var track = skeleton.Animations.Single(a => a.Name == clip).Tracks.Single(t => t.Bone == root.Handle);
+        return root.Position + track.KeyFrames[0].Translation;
     }
 
     /// <summary>

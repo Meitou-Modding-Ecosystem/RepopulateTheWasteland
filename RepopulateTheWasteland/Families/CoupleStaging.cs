@@ -9,7 +9,9 @@ namespace RepopulateTheWasteland.Families;
 /// the game's axes (+Y up), before the building's <c>scale</c>, which the mod applies as the engine scales the building's parts and use nodes.
 /// </summary>
 /// <param name="Building">The BUILDING's string id.</param>
-/// <param name="Centre">The mattress's centre on its top surface.</param>
+/// <param name="Centre">The frame's origin: for a bed of your own, the mattress's centre on its top surface. The Double Bed's is the point between
+/// its two use nodes, on the floor 12.15 units beside its mattress middle (its mattress top is 6 units up): docs/depending-on-repopulate-the-wasteland.md
+/// "Lining clips up with the Double Bed".</param>
 /// <param name="Pillows">The direction toward the pillows (any length).</param>
 /// <param name="Up">The mattress's up (any length; +Y for a level bed).</param>
 public sealed record BedFrame(string Building, Vector3 Centre, Vector3 Pillows, Vector3 Up)
@@ -94,10 +96,12 @@ public sealed record CouplePlay(string SireClip, string BirthClip)
 
 /// <summary>
 /// A clip's root in a bed's mattress frame (<see cref="BedFrame.Axes"/>: X across, Y up, Z toward the pillows), in world units from the
-/// mattress centre (the building's scale applied).
+/// frame's centre (the building's scale applied; on the Double Bed that centre is on the floor beside the mattress, so a root on its mattress
+/// is about (12.15, 6, 0) plus the root's own place: docs/depending-on-repopulate-the-wasteland.md "Lining clips up with the Double Bed").
 /// </summary>
 /// <param name="Position">The root's place in the frame.</param>
-/// <param name="Facing">The way the clip's front (+Z of the model) points, in the frame (any length).</param>
+/// <param name="Facing">The way the model's +Z points, in the frame (any length). A lying clip of the game's skeletons has its head toward the
+/// model's -Z, so a head on the pillows needs -Z here.</param>
 public readonly record struct FramePose(Vector3 Position, Vector3 Facing);
 
 /// <summary>

@@ -43,6 +43,10 @@ public static class CoupleClipRecords
         Clip(Ids.BigSpoonAnimation, OwnClips.BigSpoon),
         Clip(Ids.LittleSpoonAnimation, OwnClips.LittleSpoon),
         Clip(Ids.LaborAnimation, OwnClips.Labor),
+        Clip(Ids.BigSpoonNearAnimation, OwnClips.BigSpoonNear),
+        Clip(Ids.BigSpoonFarAnimation, OwnClips.BigSpoonFar),
+        Clip(Ids.LittleSpoonNearAnimation, OwnClips.LittleSpoonNear),
+        Clip(Ids.LittleSpoonFarAnimation, OwnClips.LittleSpoonFar),
     ];
 
     /// <summary>

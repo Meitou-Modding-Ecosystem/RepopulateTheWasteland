@@ -99,7 +99,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - The mod ships **Spooning** (`rtw_big_spoon` for the one who sires, `rtw_little_spoon` for the one who births) and the labor clip
   `rtw_labor`: Kenshi Animations' Inkol clips, copied under RTW names into `items/animations/rtw_couple_male.skeleton` and `_female`, both
   roles on each skeleton (`tools/copy-clips.py`; `Families/OwnClips.cs`, `Records/CoupleClipRecords.cs`). Its file is marked like an
-  extension's (below), so every race on the human skeletons plays it without Kenshi Animations. Spooning keeps the id `rtw.spooning`.
+  extension's (below), so every race on the human skeletons plays it without Kenshi Animations. Spooning keeps the id `rtw.spooning`. On the
+  Double Bed it plays copies moved from the use nodes (on the floor beside the bed) onto the mattress, one per role and node, picked by which
+  node each partner lies at (`OwnClips.Place`); on other double beds the spoons play at the nodes.
 - An ANIMATION_FILE marked `rtw couple clips` is linked to every race on the game's human skeletons in the late data phase, each body
   getting the file of the skeleton its mesh uses, so its clips play on every such race whatever the load order (`Records/CoupleClipLinks.cs`;
   docs/depending-on-repopulate-the-wasteland.md "Animation files").

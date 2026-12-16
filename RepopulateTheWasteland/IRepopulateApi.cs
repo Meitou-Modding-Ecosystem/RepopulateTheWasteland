@@ -18,6 +18,9 @@ public interface IRepopulateApi
     /// <summary>
     /// Adds a couple animation players can choose for a couple (or replaces one with the same id): two clips that fit together, the sire clip
     /// for the partner who sires and the birth clip for the one who births, played while they lie together in a bed that counts as a double bed.
+    /// Each clip plays at its partner's use node, which on the Double Bed lies on the floor beside the mattress: a clip lines up with the mattress
+    /// only when it carries the move onto it itself, or when its placement sets roots (on a Meitou that draws them). Measurements and a worked
+    /// example: docs/depending-on-repopulate-the-wasteland.md "Lining clips up with the Double Bed".
     /// </summary>
     void AddCoupleAnimation(CoupleAnimation animation);
 
@@ -30,7 +33,8 @@ public interface IRepopulateApi
 
     /// <summary>
     /// Registers a bed's mattress frame (replacing its earlier one): a couple animation's placement gets both partners' spots in it
-    /// (<see cref="CouplePlacement"/>). The Double Bed has one already.
+    /// (<see cref="CouplePlacement"/>). The Double Bed has one already, centred between its use nodes on the floor beside the mattress (not on
+    /// the mattress: docs/depending-on-repopulate-the-wasteland.md "Bed frames").
     /// </summary>
     void AddBedFrame(BedFrame frame);
 }

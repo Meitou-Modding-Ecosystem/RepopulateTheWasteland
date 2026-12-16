@@ -47,8 +47,10 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireC
   first partner plays `SireClip`, so the couple keeps its places.
 - Clip names are animation names the game knows: the game's own, RTW's (`rtw_big_spoon`, `rtw_little_spoon`, `rtw_labor`), Kenshi
   Animations' (`kr_...`), or yours. A clip of your own plays only on
-  races whose `animation files` reach your file: mark your ANIMATION_FILE and RTW links it to every race (below). Clips play in place at each
-  partner's spot in the bed, so author them for that spot.
+  races whose `animation files` reach your file: mark your ANIMATION_FILE and RTW links it to every race (below).
+- Each clip plays at its partner's use node, the root where the clip puts it. The Double Bed's nodes lie on the floor beside the mattress, as
+  the game Bed's do (the game's sleeping clip itself moves the body onto the mattress), so a clip authored to lie at its own origin ends up
+  on the floor. Move it onto the mattress in the clip, or with roots: "Lining clips up with the Double Bed" below.
 - Both or neither: when a clip is missing (in the loaded game's data) or a placement declines (below), both partners sleep as usual and the
   board marks the choice "(unavailable)" with the reason in its tooltip.
 - Timing (engine): a clip set while the character lies in a bed plays at the bed's flat rate, 0.1 seconds of clip per game second, from
@@ -87,10 +89,11 @@ upstream); RTW finds them by reflection (`Families/ModClips.cs`), and on another
 partner lies. A drawn root moves only the drawing: the character stays where the bed put them.
 
 ```csharp
+// On the Double Bed: roots on its mattress (frame centre on the floor 12.15 beside the mattress middle, top 6 up), heads on the pillows.
 Place = p => p.Frame is null ? null : new CouplePlay("my_big", "my_little")
 {
-    SireRoot = new FramePose(new Vector3(-1.5f, 0, 0), Vector3.UnitZ),
-    BirthRoot = new FramePose(new Vector3(1.5f, 0, 0), Vector3.UnitZ),
+    SireRoot = new FramePose(new Vector3(13.9f, 5.3f, 1.5f), -Vector3.UnitZ),
+    BirthRoot = new FramePose(new Vector3(10.4f, 5.3f, 1.5f), -Vector3.UnitZ),
     Rate = 1,
 },
 ```
@@ -102,7 +105,32 @@ a later one replacing an earlier. Coordinates are the BUILDING's own, in ground 
 the engine scales the building's parts and use nodes); `centre` is the middle of the mattress's top, `pillows` points toward the pillows,
 `up` is the mattress's up. The frame's axes are right-handed: X across (`up × pillows`), Y up, Z toward the pillows. A partner's spot is
 where they actually lie (the engine's position at their use node) in that frame, and their facing is the direction their yaw turns +Z to.
-The Double Bed's frame is centred between its two use nodes at their height (its mattress top is not measured), pillows toward -X.
+The Double Bed's frame is centred between its two use nodes at their height, pillows toward -X: on the floor beside the mattress, not on it
+(below). Its centre stays there, as placements already registered rely on it.
+
+### Lining clips up with the Double Bed
+
+Measured on the Double Bed (`Records/BedRecords.cs`, its model `Structures/double-bed.glb`), in ground units (0.1 m), at scale 1:
+
+| | Frame (X across, Y up, Z pillows) | A lying body's own frame at a node |
+| --- | --- | --- |
+| Frame centre (between the nodes) | (0, 0, 0), on the floor | |
+| Use nodes | X ±4.2 | |
+| Mattress middle | X +12.15 | 7.95 behind the near node's body, 16.35 behind the far one's |
+| Mattress top | Y about 6 (5.6 to 6.2) | |
+| A body's front (+X of its model), head (-Z) | front toward frame -X, head toward the pillows | |
+
+The game's lying clips (and RTW's) put the pelvis at the model's origin, about 2.9 up, head toward -Z and front toward +X. Two ways to get
+such a clip onto the mattress:
+
+- **Bake the move into the clip**, which works on every Meitou: add the offset to the root bone's keys (`tools/copy-clips.py` does it:
+  `old=new@dx,dy,dz` in the model's frame). The offset depends on which node the partner lies at, so make a variant per role and node and
+  pick it in `Place` by the partners' `InFrame.X` (the node at +X is the one nearer the mattress middle). RTW's Spooning does this
+  (`Families/OwnClips.cs`, `tools/make-couple-clips.sh`): each spoon lifted 5.3, moved 1.5 toward the pillows and across to 1.75 behind
+  (big spoon) or in front of (little spoon) the mattress middle, that is
+  big spoon -9.7 from the near node or -18.1 from the far one, little spoon -6.2 or -14.6, along the body's +X.
+- **Set roots** (`SireRoot`, `BirthRoot`) in the mattress frame, as in the example above: needs a Meitou that draws mod clip roots; on another
+  Meitou each clip stays at its node.
 
 ## Animation files
 
@@ -135,5 +163,5 @@ families.AddDoubleBed("12-my-mod.mod");   // the BUILDING's string id
 ```
 
 The bed must hold two: the game's bed functionality, `max operators` 2 and a use node per sleeper (the Double Bed copies the game Bed's
-functionality and puts two nodes 4.2 units either side of its centre: `Records/BedRecords.cs`). Both partners must lie in that one bed at
+functionality and puts two nodes 4.2 units either side of the game Bed's node, on the floor beside its mattress: `Records/BedRecords.cs`). Both partners must lie in that one bed at
 the same time. No dependency is needed for the data key: without this mod it does nothing.

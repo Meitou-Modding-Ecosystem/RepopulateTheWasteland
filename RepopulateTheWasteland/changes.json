@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.22.0",
+    "lines": [
+      "Spooning couples now lie together on the Double Bed's mattress instead of on the floor beside it."
+    ]
+  },
+  {
     "version": "0.21.1",
     "lines": [
       "The game log names the mod's animation files when they are missing from its folder, so a broken install is easy to spot."

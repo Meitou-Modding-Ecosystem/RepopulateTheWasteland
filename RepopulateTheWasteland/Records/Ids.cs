@@ -53,6 +53,12 @@ public static class Ids
     public const string BigSpoonAnimation = "21-" + FileName, LittleSpoonAnimation = "22-" + FileName, LaborAnimation = "23-" + FileName;
 
     /// <summary>
+    /// The ANIMATION records of the spoons moved onto the Double Bed's mattress, from its nearer and farther use node.
+    /// </summary>
+    public const string BigSpoonNearAnimation = "24-" + FileName, BigSpoonFarAnimation = "25-" + FileName,
+        LittleSpoonNearAnimation = "26-" + FileName, LittleSpoonFarAnimation = "27-" + FileName;
+
+    /// <summary>
     /// The game's science book, what research costs.
     /// </summary>
     public const string ScienceBook = "16855-nodes_otto1.mod";
