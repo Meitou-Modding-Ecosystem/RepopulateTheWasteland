@@ -145,6 +145,9 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         bool labor = OwnClips.Has(context.Data, OwnClips.Labor);
         bool spooning = OwnClips.Has(context.Data, OwnClips.BigSpoon) && OwnClips.Has(context.Data, OwnClips.LittleSpoon);
         context.Log($"own clips: spooning {(spooning ? "in" : "missing")}, labor {(labor ? "in" : "missing")}");
+        var missing = CoupleClipRecords.Missing(context.Folder);
+        if (missing.Count > 0)
+            context.LogError($"clip files missing from items/animations ({string.Join(", ", missing)}): couples sleep as usual; reinstall the mod");
         return labor ? OwnClips.Labor : null;
     }
 

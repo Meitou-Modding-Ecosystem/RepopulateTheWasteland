@@ -17,10 +17,22 @@ public static class CoupleClipRecords
     public const string Folder = "RepopulateTheWasteland";
 
     /// <summary>
+    /// The clip files' names, for the game's male and female skeletons.
+    /// </summary>
+    public const string MaleName = "rtw_couple_male.skeleton", FemaleName = "rtw_couple_female.skeleton";
+
+    /// <summary>
     /// The clip files for the game's male and female skeletons.
     /// </summary>
-    public const string MaleFile = $@".\mods\{Folder}\items\animations\rtw_couple_male.skeleton",
-        FemaleFile = $@".\mods\{Folder}\items\animations\rtw_couple_female.skeleton";
+    public const string MaleFile = $@".\mods\{Folder}\items\animations\{MaleName}",
+        FemaleFile = $@".\mods\{Folder}\items\animations\{FemaleName}";
+
+    /// <summary>
+    /// The clip files missing from the installed mod at <paramref name="modFolder"/>: the game skips a missing animation file without a word, and
+    /// the couple then sleeps as usual.
+    /// </summary>
+    public static IReadOnlyList<string> Missing(string modFolder) =>
+        [.. ((string[])[MaleName, FemaleName]).Where(name => !System.IO.File.Exists(Path.Combine(modFolder, "items", "animations", name)))];
 
     /// <summary>
     /// The animation file and the clips' ANIMATION records.

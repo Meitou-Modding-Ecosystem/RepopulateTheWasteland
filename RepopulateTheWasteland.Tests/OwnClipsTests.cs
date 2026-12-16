@@ -56,6 +56,24 @@ public sealed class OwnClipsTests
     }
 
     /// <summary>
+    /// An installed mod without its items folder misses both clip files; the repository's mod folder has them.
+    /// </summary>
+    [Fact]
+    public void FindsMissingClipFiles()
+    {
+        string empty = Directory.CreateTempSubdirectory("rtw-mod").FullName;
+        try
+        {
+            Assert.Equal([CoupleClipRecords.MaleName, CoupleClipRecords.FemaleName], CoupleClipRecords.Missing(empty));
+            Assert.Empty(CoupleClipRecords.Missing(Path.Combine(RepoRoot(), "RepopulateTheWasteland")));
+        }
+        finally
+        {
+            Directory.Delete(empty, true);
+        }
+    }
+
+    /// <summary>
     /// The records point at the shipped files by their bare names, and a character can hold each clip.
     /// </summary>
     [Fact]
