@@ -150,7 +150,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   term the belly comes about 1.5 units forward, the chest and groin about 0.1, measured on the base game's female body. Two more, centred 0.7 inside each breast (0.9 / -0.92 right, 3.85 up, 0.84 forward;
   reach 1.8, full push 0.8), enlarge the breasts slightly with the belly: up to about 0.23 units. They push the body and worn clothes and armour together, keeping each layer in front of the one under it (a coarse piece of armour can still clip). Needs the engine's look bulges
   (MeitouClientSandbox, not yet upstream), found by reflection: the mod's own layer (`ModContext.AddLookBulges`) where the game has one, set
-  once at full term and grown by the layer's strength in eighths (`Steps` 8), so other mods' bulges add to it; else the older shared list
+  once at full term and grown by the layer's strength in eighths (`Steps` 8), so other mods' bulges add to it; else the older shared list (yielding to another mod's list)
   `CharacterCold.LookBulges`; without either no belly shows.
 
 ## Birth

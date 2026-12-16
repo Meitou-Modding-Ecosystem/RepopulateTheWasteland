@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Numerics;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using Meitou.Simulation;
 
 namespace RepopulateTheWasteland.Families;
@@ -57,6 +58,11 @@ public static class Belly
     /// The mod's own bulge layer (<c>ModContext.AddLookBulges</c>), null until <see cref="Register"/> found one.
     /// </summary>
     static BulgeLayer? s_layer;
+
+    /// <summary>
+    /// Older forks expose just one shared slot. Replace or clear only the list this mod last installed on that character.
+    /// </summary>
+    static readonly ConditionalWeakTable<CharacterCold, IList> SharedLists = new();
 
     /// <summary>
     /// The engine's <c>LookBulge</c> type, null on a game without look bulges.
@@ -116,11 +122,17 @@ public static class Belly
     {
         if (!Available) return;
 
+        step = Math.Clamp(step, 0, Steps);
         int now = Current(cold);
         if (now == step) return;
 
         if (s_layer is { } layer) ShowLayered(layer, cold, step);
-        else Property!.SetValue(cold, step == 0 ? Empty() : List(step));
+        else if (now >= 0)
+        {
+            Property!.SetValue(cold, step == 0 ? Empty() : List(step));
+            SharedLists.Remove(cold);
+            if (step != 0 && Property.GetValue(cold) is IList stored) SharedLists.Add(cold, stored);
+        }
     }
 
     /// <summary>
@@ -141,7 +153,7 @@ public static class Belly
         }
 
         if (layer.Count(cold) != Shapes.Length) layer.Set(cold, List(Steps));
-        layer.SetStrength(cold, (float)Math.Clamp(step, 0, Steps) / Steps);
+        layer.SetStrength(cold, (float)step / Steps);
     }
 
     /// <summary>
@@ -160,7 +172,10 @@ public static class Belly
     /// </summary>
     static int CurrentShared(CharacterCold cold)
     {
-        if (Property!.GetValue(cold) is not IList { Count: > 0 } list) return 0;
+        var shared = Property!.GetValue(cold);
+        if (shared is null or IList { Count: 0 }) return 0;
+        if (shared is not IList list) return -1;
+        if (!SharedLists.TryGetValue(cold, out var owned) || !ReferenceEquals(list, owned)) return -1;
         if (list[0] is not { } bulge || BulgeType!.GetProperty("Push")?.GetValue(bulge) is not float push) return -1;
 
         return list.Count == Shapes.Length ? (int)Math.Round(push / Shapes[0].FullPush * Steps) : -1;
@@ -205,12 +220,12 @@ public static class Belly
         /// <summary>
         /// <c>StrengthOf(CharacterCold)</c>.
         /// </summary>
-        readonly MethodInfo _strengthOf;
+        readonly Func<CharacterCold, float> _strengthOf;
 
         /// <summary>
         /// <c>Of(CharacterCold)</c>.
         /// </summary>
-        readonly MethodInfo _of;
+        readonly Func<CharacterCold, IEnumerable> _of;
 
         /// <summary>
         /// <c>Clear(CharacterCold)</c>.
@@ -227,8 +242,8 @@ public static class Belly
             _layer = layer;
             _set = set;
             _setStrength = setStrength;
-            _strengthOf = strengthOf;
-            _of = of;
+            _strengthOf = strengthOf.CreateDelegate<Func<CharacterCold, float>>(layer);
+            _of = of.CreateDelegate<Func<CharacterCold, IEnumerable>>(layer);
             _clear = clear;
             BulgeType = bulgeType;
         }
@@ -245,7 +260,8 @@ public static class Belly
             var strengthOf = type.GetMethod("StrengthOf", [typeof(CharacterCold)]);
             var of = type.GetMethod("Of", [typeof(CharacterCold)]);
             var clear = type.GetMethod("Clear", [typeof(CharacterCold)]);
-            if (set is null || bulgeType is null || setStrength is null || strengthOf is null || of is null || clear is null) return null;
+            if (set is null || bulgeType is null || setStrength is null || strengthOf is null || of is null || clear is null
+                || strengthOf.ReturnType != typeof(float) || !typeof(IEnumerable).IsAssignableFrom(of.ReturnType)) return null;
 
             return new BulgeLayer(layer, set, setStrength, strengthOf, of, clear, bulgeType);
         }
@@ -268,12 +284,16 @@ public static class Belly
         /// <summary>
         /// The layer's strength on <paramref name="cold"/>.
         /// </summary>
-        public float StrengthOf(CharacterCold cold) => _strengthOf.Invoke(_layer, [cold]) is float strength ? strength : 1;
+        public float StrengthOf(CharacterCold cold) => _strengthOf(cold);
 
         /// <summary>
         /// How many bulges the layer has on <paramref name="cold"/>.
         /// </summary>
-        public int Count(CharacterCold cold) => _of.Invoke(_layer, [cold]) is IEnumerable list ? list.Cast<object>().Count() : 0;
+        public int Count(CharacterCold cold)
+        {
+            var list = _of(cold);
+            return list is ICollection collection ? collection.Count : list.Cast<object>().Count();
+        }
 
         /// <summary>
         /// Takes the layer's bulges off <paramref name="cold"/>.

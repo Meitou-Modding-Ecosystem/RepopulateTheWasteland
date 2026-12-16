@@ -478,10 +478,14 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     static PlacedPartner Placed(World world, CharacterId who, Partner partner, BedFrame? frame, float scale, Vector3 at, Quaternion turn)
     {
         var next = world.Characters.Next[who.Slot];
-        if (frame is null) return new PlacedPartner(who, partner.Id, partner.Race, next.Position, next.Yaw, null, null);
-
-        var (point, facing) = CoupleStaging.InFrame(frame, scale, at, turn, next.Position, next.Yaw);
-        return new PlacedPartner(who, partner.Id, partner.Race, next.Position, next.Yaw, point, facing);
+        var cold = world.Characters.Cold(who.Slot)!;
+        var spot = frame is null ? ((Vector3 Point, Vector3 Facing)?)null
+            : CoupleStaging.InFrame(frame, scale, at, turn, next.Position, next.Yaw);
+        return new PlacedPartner(who, partner.Id, partner.Race, next.Position, next.Yaw, spot?.Point, spot?.Facing)
+        {
+            Appearance = cold.Appearance,
+            LeavingBed = cold.LeavingBed,
+        };
     }
 
     /// <summary>

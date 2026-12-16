@@ -45,6 +45,21 @@ public sealed class CoupleStagingTests
         Assert.Equal("clip little is missing", why);
     }
 
+    [Fact]
+    public void PlacementSeesTheEffectiveSwapBeforeEitherClipStarts()
+    {
+        var p = Placement();
+        var fixedRoles = new CoupleAnimation("pair", "Pair", "a", "b")
+        {
+            Place = input => input.Swapped ? null : new CouplePlay("a", "b"),
+        };
+        Assert.Null(CoupleStaging.Resolve(fixedRoles, p, swapped: true).Play);
+        Assert.False(p.Swapped);
+        Assert.Equal(new CouplePlay("a", "b"), CoupleStaging.Resolve(fixedRoles, p).Play);
+        var flexible = fixedRoles with { Place = _ => new CouplePlay("a", "b") };
+        Assert.Equal(new CouplePlay("b", "a"), CoupleStaging.Resolve(flexible, p, swapped: true).Play);
+    }
+
     /// <summary>
     /// The frame's axes: X across (up × pillows), Y up, Z toward the pillows, orthonormal even for a tilted pillows direction.
     /// </summary>

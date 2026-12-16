@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.19.0",
+    "lines": [
+      "Animation packs can check both bodies and the Swap setting before either partner starts a shared bed animation.",
+      "Checking belly growth takes less work. On older engines with a single shared list, another mod's body changes take priority."
+    ]
+  },
+  {
     "version": "0.18.0",
     "lines": [
       "The belly keeps its own layer of body shapes, so other mods that reshape bodies (muscle, weight) can work alongside it. Older Meitou versions keep showing it as before."

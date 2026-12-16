@@ -1,4 +1,5 @@
 using System.Numerics;
+using Meitou.Data.Characters;
 using Meitou.Simulation;
 
 namespace RepopulateTheWasteland.Families;
@@ -34,7 +35,18 @@ public sealed record BedFrame(string Building, Vector3 Centre, Vector3 Pillows, 
 /// <param name="Yaw">Their yaw about +Y, radians.</param>
 /// <param name="InFrame">Where they lie in the bed's mattress frame (X across, Y up, Z toward the pillows); null for a bed with no frame.</param>
 /// <param name="FacingInFrame">The direction their yaw turns +Z to, in the mattress frame; null for a bed with no frame.</param>
-public sealed record PlacedPartner(CharacterId Character, LastingId Id, string Race, Vector3 World, float Yaw, Vector3? InFrame, Vector3? FacingInFrame);
+public sealed record PlacedPartner(CharacterId Character, LastingId Id, string Race, Vector3 World, float Yaw, Vector3? InFrame, Vector3? FacingInFrame)
+{
+    /// <summary>
+    /// The base appearance the engine uses to select the body's animation files, before display-only layers. Null without a body.
+    /// </summary>
+    public CharacterAppearance? Appearance { get; init; }
+
+    /// <summary>
+    /// Whether the partner has started getting out of bed.
+    /// </summary>
+    public bool LeavingBed { get; init; }
+}
 
 /// <summary>
 /// What a couple animation's placement is asked each time the couple lies together (<see cref="CoupleAnimation.Place"/>): the bed, its frame,
@@ -45,7 +57,13 @@ public sealed record PlacedPartner(CharacterId Character, LastingId Id, string R
 /// <param name="Sire">The partner in the siring role (<see cref="Conception.BirthClipFirst"/>).</param>
 /// <param name="Birth">The partner in the birthing role.</param>
 /// <param name="HasClip">Whether the loaded game has a clip of that name.</param>
-public sealed record CouplePlacement(string Building, BedFrame? Frame, PlacedPartner Sire, PlacedPartner Birth, Func<string, bool> HasClip);
+public sealed record CouplePlacement(string Building, BedFrame? Frame, PlacedPartner Sire, PlacedPartner Birth, Func<string, bool> HasClip)
+{
+    /// <summary>
+    /// Whether the player's choices will exchange the clips and roots after placement. A rig-specific pair can decline before either plays.
+    /// </summary>
+    public bool Swapped { get; internal init; }
+}
 
 /// <summary>
 /// The two clips a placement chose: one for the siring partner, one for the birthing partner, and optionally where each clip's root is drawn
@@ -103,6 +121,7 @@ public static class CoupleStaging
         CouplePlay? play;
         try
         {
+            if (placement.Swapped != swapped) placement = placement with { Swapped = swapped };
             play = animation.Place is { } place ? place(placement) : new CouplePlay(animation.SireClip, animation.BirthClip);
         }
         catch (Exception e)

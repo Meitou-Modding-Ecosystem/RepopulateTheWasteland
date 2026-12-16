@@ -74,6 +74,57 @@ public sealed class BellyTests
         Assert.Empty((System.Collections.IList)property.GetValue(cold)!);
     }
 
+    [Fact]
+    public void LegacyBellyYieldsToAnotherModsListEvenIfItLooksLikeOurs()
+    {
+        var property = typeof(CharacterCold).GetProperty("LookBulges");
+        Assert.SkipWhen(property is null, "no legacy shared list");
+        var cold = new CharacterCold();
+        Belly.Show(cold, 3);
+        var other = new CharacterCold();
+        Belly.Show(other, 5);
+        property!.SetValue(cold, property.GetValue(other));
+        var foreign = property.GetValue(cold);
+        Belly.Show(cold, 6);
+        Belly.Show(cold, 0);
+        Assert.Same(foreign, property.GetValue(cold));
+        Assert.Equal(-1, Belly.Current(cold));
+    }
+
+    [Fact]
+    public void RealEngineLayersKeepAnotherOwnersShapes()
+    {
+        var type = typeof(CharacterCold).Assembly.GetType("Meitou.Simulation.ModLookBulges");
+        Assert.SkipWhen(type is null, "no engine bulge layers");
+        object Layer(string name)
+        {
+            var layer = Activator.CreateInstance(type!, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic,
+                null, [name], null)!;
+            type!.GetMethod("Take", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(layer, null);
+            return layer;
+        }
+
+        var cold = new CharacterCold();
+        var other = Layer("other");
+        try
+        {
+            Belly.Use(other);
+            Belly.Show(cold, 3);
+            Belly.Use(Layer("rtw"));
+            foreach (int step in new[] { 1, 4, 8, 2, 0 })
+            {
+                Belly.Show(cold, step);
+                Assert.Equal(step, Belly.Current(cold));
+            }
+            Belly.Use(other);
+            Assert.Equal(3, Belly.Current(cold));
+        }
+        finally
+        {
+            Belly.Use(null);
+        }
+    }
+
     /// <summary>
     /// Each bulge's full push is within the engine's cap (0.45 of the reach), so the whole push is used, and its centre sits back from the reach's
     /// edge so the belly's surface is inside it.

@@ -74,6 +74,10 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.spoon", "Spoon", "my_big
 or null to have both sleep as usual. A placement that throws counts as declining. It runs on the simulation thread once a second per
 couple in bed: keep it cheap and deterministic.
 
+Since RTW 0.19, each partner exposes `Appearance` (the base body before display layers, null if unavailable) and `LeavingBed`.
+`p.Swapped` reports the effective swap before placement. Roles stay in their original order. Return null for unsupported swaps.
+RTW exchanges the clips and roots once after placement. Use the base appearance for rig checks so body shape mods can coexist.
+
 A `CouplePlay` may also anchor both clips to the mattress: `SireRoot` and `BirthRoot` are `FramePose(position, facing)` in the bed's frame
 (X across, Y up, Z toward the pillows, world units from the mattress centre), and `Rate` the clips' speed in seconds of clip a second (default
 the bed's 0.1). Both clips share one clock: their time starts the tick the couple began this play, so they stay in step whoever lay down
