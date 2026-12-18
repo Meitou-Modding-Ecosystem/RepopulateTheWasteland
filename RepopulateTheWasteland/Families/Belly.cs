@@ -1,16 +1,14 @@
 using System.Collections;
 using System.Numerics;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using Meitou.Simulation;
 
 namespace RepopulateTheWasteland.Families;
 
 /// <summary>
 /// The visible belly (docs/repopulate-the-wasteland.md "Belly"): look bulges in front of the lower spine that grows in steps through the
-/// pregnancy. It uses the engine's look bulges (MeitouClientSandbox, not yet upstream), found by reflection: the mod's own bulge layer
-/// (<c>ModContext.AddLookBulges</c>) where the game has one, else the older shared list <c>CharacterCold.LookBulges</c>; on a game without either
-/// the belly is not shown and nothing else changes.
+/// pregnancy. It uses the mod's own look bulge layer (<c>ModContext.AddLookBulges</c>, Meitou 0.34.0), found by reflection so older Meitou
+/// releases still load the mod: there the belly is not shown and nothing else changes.
 /// </summary>
 public static class Belly
 {
@@ -50,38 +48,23 @@ public static class Belly
     public const double Hidden = 1.0 / 6;
 
     /// <summary>
-    /// The engine's fork-only shared list <c>CharacterCold.LookBulges</c>, null on a game without it; used only when the game has no bulge layers.
-    /// </summary>
-    static readonly PropertyInfo? Property = typeof(CharacterCold).GetProperty("LookBulges");
-
-    /// <summary>
     /// The mod's own bulge layer (<c>ModContext.AddLookBulges</c>), null until <see cref="Register"/> found one.
     /// </summary>
     static BulgeLayer? s_layer;
 
     /// <summary>
-    /// Older forks expose just one shared slot. Replace or clear only the list this mod last installed on that character.
-    /// </summary>
-    static readonly ConditionalWeakTable<CharacterCold, IList> SharedLists = new();
-
-    /// <summary>
     /// The engine's <c>LookBulge</c> type, null on a game without look bulges.
     /// </summary>
-    static Type? BulgeType => s_layer?.BulgeType ?? Property?.PropertyType.GetGenericArguments().FirstOrDefault();
+    static Type? BulgeType => s_layer?.BulgeType;
 
     /// <summary>
     /// Whether this game can show the belly.
     /// </summary>
-    public static bool Available => s_layer is not null || (Property is not null && BulgeType is not null);
-
-    /// <summary>
-    /// Whether the belly is drawn through the mod's own bulge layer rather than the shared list.
-    /// </summary>
-    public static bool Layered => s_layer is not null;
+    public static bool Available => s_layer is not null;
 
     /// <summary>
     /// Takes the mod's own bulge layer when the game has them (<c>ModContext.AddLookBulges</c>, found by reflection), rounding its strength to
-    /// <see cref="Steps"/>. Call it from <c>Initialize</c>; on a game without layers the belly keeps to the shared list, or does nothing.
+    /// <see cref="Steps"/>. Call it from <c>Initialize</c>; on a game without layers the belly does nothing.
     /// </summary>
     public static void Register(object context)
     {
@@ -90,7 +73,7 @@ public static class Belly
     }
 
     /// <summary>
-    /// Draws the belly through <paramref name="layer"/> (null: back to the shared list), when it has the layer calls; tests hand in a stand-in.
+    /// Draws the belly through <paramref name="layer"/> (null: no belly), when it has the layer calls; tests hand in a stand-in.
     /// </summary>
     internal static void Use(object? layer)
     {
@@ -120,25 +103,16 @@ public static class Belly
     /// </summary>
     public static void Show(CharacterCold cold, int step)
     {
-        if (!Available) return;
+        if (s_layer is not { } layer) return;
 
         step = Math.Clamp(step, 0, Steps);
-        int now = Current(cold);
-        if (now == step) return;
-
-        if (s_layer is { } layer) ShowLayered(layer, cold, step);
-        else if (now >= 0)
-        {
-            Property!.SetValue(cold, step == 0 ? Empty() : List(step));
-            SharedLists.Remove(cold);
-            if (step != 0 && Property.GetValue(cold) is IList stored) SharedLists.Add(cold, stored);
-        }
+        if (Current(cold) != step) ShowLayered(layer, cold, step);
     }
 
     /// <summary>
-    /// The step <paramref name="cold"/> shows now (0 for none, -1 for a look the belly did not set).
+    /// The step <paramref name="cold"/> shows now (0 for none, -1 for bulges the belly did not set).
     /// </summary>
-    internal static int Current(CharacterCold cold) => s_layer is { } layer ? CurrentLayered(layer, cold) : CurrentShared(cold);
+    internal static int Current(CharacterCold cold) => s_layer is { } layer ? CurrentLayered(layer, cold) : 0;
 
     /// <summary>
     /// Shows <paramref name="step"/> through the mod's layer: the full-term bulges once, scaled by the layer's strength, so each step only
@@ -165,20 +139,6 @@ public static class Belly
         if (count == 0) return 0;
 
         return count == Shapes.Length ? (int)Math.Round(layer.StrengthOf(cold) * Steps) : -1;
-    }
-
-    /// <summary>
-    /// The step the shared list shows on <paramref name="cold"/>: read back from its first bulge's push, 0 for none.
-    /// </summary>
-    static int CurrentShared(CharacterCold cold)
-    {
-        var shared = Property!.GetValue(cold);
-        if (shared is null or IList { Count: 0 }) return 0;
-        if (shared is not IList list) return -1;
-        if (!SharedLists.TryGetValue(cold, out var owned) || !ReferenceEquals(list, owned)) return -1;
-        if (list[0] is not { } bulge || BulgeType!.GetProperty("Push")?.GetValue(bulge) is not float push) return -1;
-
-        return list.Count == Shapes.Length ? (int)Math.Round(push / Shapes[0].FullPush * Steps) : -1;
     }
 
     /// <summary>

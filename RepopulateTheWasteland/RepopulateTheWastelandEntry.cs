@@ -104,6 +104,8 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         };
         _races = RaceBook.FromData(context.Data);
         _beds = BedBook.FromData(context.Data);
+        int shared = SharedBeds.Register(context, _beds.All, context.LogError);
+        context.Log($"{shared} of {_beds.All.Count} double beds give each sleeper a spot of their own");
         if (BedRecords.Frame(context.Data) is { } frame) _frames.Add(frame);
         var data = context.Data;
         var clips = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();

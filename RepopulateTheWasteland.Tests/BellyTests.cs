@@ -5,7 +5,7 @@ using RepopulateTheWasteland.Families;
 namespace RepopulateTheWasteland.Tests;
 
 /// <summary>
-/// The visible belly's growth steps, its own bulge layer where the engine has one, and that it does nothing on an engine without look bulges.
+/// The visible belly's growth steps, its own bulge layer where the engine has one, and that it does nothing on an engine without bulge layers.
 /// </summary>
 [Collection(nameof(BellyTests))]
 public sealed class BellyTests
@@ -39,56 +39,17 @@ public sealed class BellyTests
     }
 
     /// <summary>
-    /// The pinned upstream engine has no look bulges: the belly is unavailable and showing it changes nothing.
+    /// With no bulge layer taken the belly is unavailable and showing it changes nothing.
     /// </summary>
     [Fact]
-    public void UnavailableWithoutLookBulges()
+    public void UnavailableWithoutALayer()
     {
-        bool engineHas = typeof(Meitou.Simulation.CharacterCold).GetProperty("LookBulges") is not null;
-
-        Assert.Equal(engineHas, Belly.Available);
-    }
-
-    /// <summary>
-    /// On an engine with look bulges, showing a step puts every bulge with its push on the character, the same step leaves the list alone, and 0 takes
-    /// it off.
-    /// </summary>
-    [Fact]
-    public void ShowsAndClearsOnAnEngineWithLookBulges()
-    {
-        Assert.SkipWhen(!Belly.Available, "the pinned engine has no look bulges");
-
-        var cold = new Meitou.Simulation.CharacterCold();
-        var property = typeof(Meitou.Simulation.CharacterCold).GetProperty("LookBulges")!;
-
-        Belly.Show(cold, 4);
-        var shown = (System.Collections.IList)property.GetValue(cold)!;
-        Assert.Equal(Belly.Shapes.Length, shown.Count);
-        for (int i = 0; i < shown.Count; i++)
-            Assert.Equal(Belly.Push(Belly.Shapes[i], 4), (float)shown[i]!.GetType().GetProperty("Push")!.GetValue(shown[i])!);
-
-        Belly.Show(cold, 4);
-        Assert.Same(shown, property.GetValue(cold));
-
-        Belly.Show(cold, 0);
-        Assert.Empty((System.Collections.IList)property.GetValue(cold)!);
-    }
-
-    [Fact]
-    public void LegacyBellyYieldsToAnotherModsListEvenIfItLooksLikeOurs()
-    {
-        var property = typeof(CharacterCold).GetProperty("LookBulges");
-        Assert.SkipWhen(property is null, "no legacy shared list");
+        Belly.Use(null);
         var cold = new CharacterCold();
-        Belly.Show(cold, 3);
-        var other = new CharacterCold();
-        Belly.Show(other, 5);
-        property!.SetValue(cold, property.GetValue(other));
-        var foreign = property.GetValue(cold);
-        Belly.Show(cold, 6);
-        Belly.Show(cold, 0);
-        Assert.Same(foreign, property.GetValue(cold));
-        Assert.Equal(-1, Belly.Current(cold));
+
+        Assert.False(Belly.Available);
+        Belly.Show(cold, 4);
+        Assert.Equal(0, Belly.Current(cold));
     }
 
     [Fact]
@@ -151,7 +112,6 @@ public sealed class BellyTests
         try
         {
             Belly.Register(context);
-            Assert.True(Belly.Layered);
             Assert.True(Belly.Available);
             Assert.Equal(Belly.Steps, context.Layer.Steps);
 
@@ -185,19 +145,18 @@ public sealed class BellyTests
     }
 
     /// <summary>
-    /// A context without bulge layers, or a layer without the calls the belly needs, leaves the belly on the shared list (or off).
+    /// A context without bulge layers (an older Meitou), or a layer without the calls the belly needs, leaves the belly off.
     /// </summary>
     [Fact]
-    public void KeepsTheSharedListWithoutLayers()
+    public void NoBellyWithoutLayers()
     {
         try
         {
             Belly.Register(new object());
-            Assert.False(Belly.Layered);
+            Assert.False(Belly.Available);
 
             Belly.Use(new object());
-            Assert.False(Belly.Layered);
-            Assert.Equal(typeof(CharacterCold).GetProperty("LookBulges") is not null, Belly.Available);
+            Assert.False(Belly.Available);
         }
         finally
         {

@@ -11,8 +11,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Look: `Structures/double-bed.glb` (block 0, `900000-RepopulateTheWasteland.mod`), converted from the Meshy OBJ with flat normals and a JPEG
   texture. The model's head end is its -Z; `double-bed.json` turns it 90° so the head lies at -X, as the game's Bed lies.
 - With no deployed look (a build without the structure import) or no game Bed, the data phase adds nothing and logs why.
-- On Meitou without the shared-bed fix (MeitouClientSandbox, upstream pending), each sleeper takes the node nearest itself, so two can end
-  up on one half.
+- Every double bed is registered as shared furniture (`ModContext.SetFurnitureUse`, Meitou after 0.35.0, by reflection in
+  `Families/SharedBeds.cs`), so each sleeper takes a use node of their own. On an older Meitou each takes the node nearest itself, so two can
+  end up on one half.
 
 ## Family Planning Board
 
@@ -138,7 +139,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).
 - A per-character override sits on top of the race's flags, set on the board's People tab or in the character editor: it shows **Can sire** and **Can birth** right of its name panel
   for a living player character, each cycling the race's default, yes and no. The boxes follow the editor's character on Meitou with the
-  editor screen-control fix (MeitouClientSandbox, upstream pending) and on the newborn the birth pop-up opened it on; on an older Meitou they
+  editor screen-control fix (Meitou after 0.35.0) and on the newborn the birth pop-up opened it on; on an older Meitou they
   follow the selected character otherwise.
 
 ## Conception
@@ -158,9 +159,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   centre 1.15 up and 0.43 back, reach 4.1, full push 1.84; centre 0.83 up and 0.54 forward, reach 4.5, full push 2.02 (model units). At full
   term the belly comes about 1.5 units forward, the chest and groin about 0.1, measured on the base game's female body. Two more, centred 0.7 inside each breast (0.9 / -0.92 right, 3.85 up, 0.84 forward;
   reach 1.8, full push 0.8), enlarge the breasts slightly with the belly: up to about 0.23 units. They push the body and worn clothes and armour together, keeping each layer in front of the one under it (a coarse piece of armour can still clip). Needs the engine's look bulges
-  (MeitouClientSandbox, not yet upstream), found by reflection: the mod's own layer (`ModContext.AddLookBulges`) where the game has one, set
-  once at full term and grown by the layer's strength in eighths (`Steps` 8), so other mods' bulges add to it; else the older shared list (yielding to another mod's list)
-  `CharacterCold.LookBulges`; without either no belly shows.
+  (Meitou 0.34.0), found by reflection: the mod's own layer (`ModContext.AddLookBulges`), set once at full term and grown by the layer's
+  strength in eighths (`Steps` 8), so other mods' bulges add to it; on an older Meitou no belly shows.
 
 ## Birth
 

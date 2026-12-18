@@ -84,8 +84,8 @@ RTW exchanges the clips and roots once after placement. Use the base appearance 
 A `CouplePlay` may also anchor both clips to the mattress: `SireRoot` and `BirthRoot` are `FramePose(position, facing)` in the bed's frame
 (X across, Y up, Z toward the pillows, world units from the mattress centre), and `Rate` the clips' speed in seconds of clip a second (default
 the bed's 0.1). Both clips share one clock: their time starts the tick the couple began this play, so they stay in step whoever lay down
-first. The clock, `Rate` and the drawn roots need a Meitou whose `ModClip` has `Start`, `Rate` and `Drawn` (MeitouClientSandbox, not yet
-upstream); RTW finds them by reflection (`Families/ModClips.cs`), and on another Meitou each clip plays on its own clock, drawn where its
+first. The clock, `Rate` and the drawn roots need a Meitou whose `ModClip` has `Start`, `Rate` and `Drawn` (Meitou after
+0.35.0); RTW finds them by reflection (`Families/ModClips.cs`), and on another Meitou each clip plays on its own clock, drawn where its
 partner lies. A drawn root moves only the drawing: the character stays where the bed put them.
 
 ```csharp
@@ -166,3 +166,11 @@ families.AddDoubleBed("12-my-mod.mod");   // the BUILDING's string id
 The bed must hold two: the game's bed functionality, `max operators` 2 and a use node per sleeper (the Double Bed copies the game Bed's
 functionality and puts two nodes 4.2 units either side of the game Bed's node, on the floor beside its mattress: `Records/BedRecords.cs`). Both partners must lie in that one bed at
 the same time. No dependency is needed for the data key: without this mod it does nothing.
+
+A bed with the data key is registered as shared furniture by this mod (`ModContext.SetFurnitureUse`, Meitou after 0.35.0), so each partner
+lies at a use node of their own. A bed added with `AddDoubleBed` is not: register it yourself in the same `Initialize`, or the two may share
+one node:
+
+```csharp
+context.SetFurnitureUse(new FurnitureUse("12-my-mod.mod", []));   // Meitou.Simulation.Production
+```

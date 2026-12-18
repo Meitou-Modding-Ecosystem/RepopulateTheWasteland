@@ -5,8 +5,8 @@ using Meitou.Simulation.Carriers;
 namespace RepopulateTheWasteland.Families;
 
 /// <summary>
-/// Mod clips with the engine's optional timing and drawn pose (<c>ModClip.Start</c>, <c>Rate</c>, <c>Drawn</c>; MeitouClientSandbox, not yet
-/// upstream), found by reflection: on a Meitou without them the clip is the plain name and end, as before.
+/// Mod clips with the engine's optional timing and drawn pose (<c>ModClip.Start</c>, <c>Rate</c>, <c>Drawn</c>; Meitou after
+/// 0.35.0), found by reflection: on a Meitou without them the clip is the plain name and end, as before.
 /// </summary>
 public static class ModClips
 {

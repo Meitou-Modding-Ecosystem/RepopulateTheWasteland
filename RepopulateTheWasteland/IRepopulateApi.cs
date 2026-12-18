@@ -27,7 +27,8 @@ public interface IRepopulateApi
     /// <summary>
     /// Makes a bed count as a double bed by its BUILDING string id: a couple lying in it together tries for a child and plays its couple
     /// animation. A data mod sets <see cref="BedKeys.DoubleBed"/> on the record instead. The bed must hold two (<c>max operators</c> 2 and a
-    /// use node per sleeper).
+    /// use node per sleeper). Beds with the key are registered as shared furniture by this mod, so each sleeper takes a node of their own; a bed
+    /// added here is not (this mod's <c>Initialize</c> has ended), so the caller registers it with <c>ModContext.SetFurnitureUse</c> itself.
     /// </summary>
     void AddDoubleBed(string building);
 
