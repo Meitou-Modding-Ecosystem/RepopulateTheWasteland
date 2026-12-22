@@ -5,6 +5,7 @@ using Meitou.Data.Fcs;
 using Meitou.Modding;
 using Meitou.Simulation;
 using Meitou.Simulation.Bodies;
+using Meitou.Simulation.Combat;
 using Meitou.Simulation.Editing;
 using Meitou.Simulation.Factions;
 using Meitou.Simulation.Locks;
@@ -19,7 +20,7 @@ namespace RepopulateTheWasteland.Families;
 /// step published.
 /// </summary>
 public sealed class FamilySystem(PopulationData data, PopulationSystem? population, RaceBook races, AnimationBook animations, RngPurpose purpose, Action<string> log)
-    : ITickSystem, IModSaveData, IWorldReady, IExperienceFilter, IPartMaxFilter, IStateHashed
+    : ITickSystem, IModSaveData, IWorldReady, IExperienceFilter, IPartMaxFilter, ICombatSpeedFilter, IStateHashed
 {
     /// <summary>
     /// Ticks between the family checks (one second of game time at 30 ticks a second).
@@ -70,6 +71,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// The children's body-part health factor, published each check for the part filter (any thread).
     /// </summary>
     FrozenDictionary<CharacterId, float> _frail = FrozenDictionary<CharacterId, float>.Empty;
+
+    /// <summary>
+    /// The characters with <see cref="Postpartum.Effect"/>, published each check for the combat speed filter (any thread).
+    /// </summary>
+    FrozenSet<CharacterId> _postpartum = FrozenSet<CharacterId>.Empty;
+
+    /// <summary>
+    /// The characters the mod's postpartum speed cap is on (not saved: the engine does not save caps, and the next check sets them again).
+    /// </summary>
+    readonly HashSet<CharacterId> _capped = [];
 
     /// <summary>
     /// The families as the interface shows them, published each check (any thread).
@@ -164,6 +175,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         double now = world.GameHours;
         Nights(world, settings, now);
         Pregnancies(world, settings, now);
+        Recovery(world, settings, now);
         Growth(world, settings, now);
         Publish(world, settings, now);
     }
@@ -686,7 +698,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var other = world.LastingIds.Find(p.Other);
         InheritSkills(world, child, carrier, other);
         InheritLooks(world, child, carrier, other, line);
-        if (settings.BirthRestHours > 0) cold.Medical?.KnockOut(settings.BirthRestHours * 3600f);
+        if (settings.PostpartumHours > 0) Postpartum.Effect.Apply(world, carrier, settings.PostpartumHours);
         world.Post($"{cold.Name} has given birth.");
         Births.Enqueue(child);
         log($"born: {childId.Value} to {p.Carrier.Value} and {p.Other.Value}");
@@ -761,6 +773,54 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         look.Floats[Inheritance.HeightSlider] = Inheritance.Height(line.StartHeight, line.AdultHeight, progress);
         Edit(world, child, look);
     }
+
+    #endregion
+
+    #region Postpartum
+
+    /// <summary>
+    /// Keeps each birth parent's Postpartum effect for the setting's hours after the birth, putting it back when something took it off early
+    /// (a bathhouse soak) unless the setting lets baths clear it; then holds everyone who has it at <see cref="Postpartum.MoveFactor"/> of their
+    /// top speed.
+    /// </summary>
+    void Recovery(World world, FamilySettings settings, double now)
+    {
+        if (!settings.BathsClearPostpartum)
+        {
+            foreach (var (parent, left) in Postpartum.Recovering(Book.Lineages.Values, now, settings.PostpartumHours).Values)
+            {
+                if (Resolve(world, parent) is { } who && Postpartum.Effect.On(world, who) is null) Postpartum.Effect.Apply(world, who, left);
+            }
+        }
+
+        var recovering = new HashSet<CharacterId>();
+        foreach (var line in Book.Lineages.Values)
+        {
+            if (Resolve(world, line.BirthParent) is { } who && world.Characters.Cold(who.Slot) is { } cold && Postpartum.On(cold))
+                recovering.Add(who);
+        }
+
+        foreach (var who in _capped.Where(c => !recovering.Contains(c)).ToArray()) Uncap(world, who);
+        foreach (var who in recovering.OrderBy(c => c.Slot))
+        {
+            float top = world.Characters.Next[who.Slot].MaxSpeed;
+            world.Characters.Cold(who.Slot)!.SpeedCaps.Set(Postpartum.CapKey, Postpartum.Cap(top));
+            _capped.Add(who);
+        }
+
+        _postpartum = recovering.ToFrozenSet();
+    }
+
+    /// <summary>
+    /// Takes the postpartum speed cap off <paramref name="who"/>.
+    /// </summary>
+    void Uncap(World world, CharacterId who)
+    {
+        _capped.Remove(who);
+        if (world.Characters.TryResolveNext(who, out int slot)) world.Characters.Cold(slot)?.SpeedCaps.Remove(Postpartum.CapKey);
+    }
+
+    public float Rate(World world, in CombatSpeedAsk ask) => Postpartum.Rate(ask.Kind, ask.Rate, _postpartum.Contains(ask.Character));
 
     #endregion
 
@@ -944,6 +1004,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
                 ShowStage(world, carrier, Stages.StageAt(Stages.Progress(p.Conceived, world.GameHours, settings.PregnancyDays)), settings.Penalties);
         }
 
+        _capped.Clear();
+        Recovery(world, settings, world.GameHours);
         Publish(world, settings, world.GameHours);
     }
 

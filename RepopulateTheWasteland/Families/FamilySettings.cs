@@ -62,10 +62,10 @@ public sealed class FamilySettings
     public bool ShowBelly { get; set; } = true;
 
     /// <summary>
-    /// A newborn's body-part health, in percent of an adult's, rising to full as it grows (100: children are as sturdy as adults).
+    /// A newborn's body-part health, in percent of an adult's, rising to full as it grows (decided: 50).
     /// </summary>
     [Setting("Newborn health (%)", Hint = "Body-part health of a newborn, rising to full as the child grows.", Min = 10, Max = 100, Step = 5)]
-    public int NewbornHealthPercent { get; set; } = 100;
+    public int NewbornHealthPercent { get; set; } = 50;
 
     /// <summary>
     /// Game seconds of labor before a birth, the carrier lying down meanwhile (0: the child comes at once).
@@ -74,10 +74,17 @@ public sealed class FamilySettings
     public int LaborSeconds { get; set; } = 60;
 
     /// <summary>
-    /// Game hours the birth parent rests (knocked out) after giving birth (0: none).
+    /// Game hours the birth parent has the Postpartum effect after giving birth (decided: 24; 0: none).
     /// </summary>
-    [Setting("Rest after giving birth (hours)", Min = 0, Max = 24, Step = 1)]
-    public int BirthRestHours { get; set; }
+    [Setting("Postpartum (hours)", Hint = "After giving birth: a fifth of the usual speed, and half speed at work and in a fight.", Min = 0,
+        Max = 168, Step = 1)]
+    public int PostpartumHours { get; set; } = 24;
+
+    /// <summary>
+    /// Whether a bath or a massage at a bathhouse may clear the Postpartum effect early (decided: off).
+    /// </summary>
+    [Setting("Baths clear postpartum", Hint = "Off: Postpartum lasts its hours even through a bath or a massage.")]
+    public bool BathsClearPostpartum { get; set; }
 
     /// <summary>
     /// Bond days (game days with something shared) a pair needs to reach Courting, when the board lets them pair (decided: at least 10). Friendly
@@ -116,16 +123,16 @@ public sealed class FamilySettings
     public int ChatsBeforePairing { get; set; } = 3;
 
     /// <summary>
-    /// Metres within which two characters can talk (a first value, to be checked in game).
+    /// Metres within which two characters can talk (decided: 8).
     /// </summary>
     [Setting("Talking distance (m)", Hint = "How near two characters must stand to talk.", Min = 2, Max = 30, Step = 1)]
     public int TalkMetres { get; set; } = 8;
 
     /// <summary>
-    /// Game hours between two small talks of one pair (a first value, to be checked in game).
+    /// Game hours between two chats of one pair (decided: 12).
     /// </summary>
-    [Setting("Hours between small talk", Hint = "Least game hours between two chats of the same pair.", Min = 0, Max = 12, Step = 1)]
-    public int SmallTalkGapHours { get; set; } = 3;
+    [Setting("Hours between chats", Hint = "Least game hours between two chats of the same pair.", Min = 1, Max = 48, Step = 1)]
+    public int SmallTalkGapHours { get; set; } = 12;
 
     /// <summary>
     /// Opens the list of couple animations (the Family Planning Board's Animations tab; in a game only).

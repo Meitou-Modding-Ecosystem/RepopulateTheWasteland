@@ -74,7 +74,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   | Downed | the beat's `down` speaker came round, or was treated by the other, within a game hour, the other beside them |
 
   A Fight, Downed or Town beat still waiting 48 game hours after it could start plays its fallback on the next Together.
-- Small talk and race exchanges play on Together, at least the setting's hours apart (3), drawn without repeats per pair until all that suit
+- Small talk and race exchanges play on Together, at least the setting's hours apart (12), drawn without repeats per pair until all that suit
   have played. Before a pair is a couple only Close or Courting pairs talk, one chat a day each (race exchange on odd days, small talk on
   even ones), and the squad has at most the setting's chats a day before pairing (3; 0 = none), so most lines wait for couples. A couple has
   two small talks a day; race exchanges daily for a race pair the matrix marks (liked or distrusted either way), every third day otherwise.
@@ -174,8 +174,21 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Skills: 20% of each parent's stored level (a parent gone counts 0). Looks: each slider and colour at a random point between the
   parents' (the one parent's where only one has it), applied as the editor would, so the race's limits hold.
 - A pop-up names the child: **Name the child** opens the character editor on it.
-- Both parents wait 6 days (setting) before another conception. Optional knock-out after the birth (setting "Rest after giving birth",
-  0 h by default) and newborn body-part health (setting, 100% by default, rising to full while growing).
+- Both parents wait 6 days (setting) before another conception. The newborn's body-part health starts at 50% of an adult's (setting) and rises
+  to full while it grows.
+
+## Postpartum
+
+- The birth parent has the Postpartum effect (`rtw.postpartum`, Bad) for 24 game hours after the birth (setting "Postpartum (hours)"; 0: none),
+  counted from the child's birth time in the family book, so it needs no save data of its own (`Families/Postpartum.cs`).
+- Speed: a fifth of the top speed. Out of a fight a speed cap (`SpeedCaps`, key `repopulate.the.wasteland.postpartum`) holds walks at 0.2 of the
+  character's top speed, set again each check; in a fight the effect multiplies the race's combat move speed by 0.2.
+- Work: half speed at machines (production, crafting, research, farming), building, repairing doors and dismantling. The engine has no work
+  speed for mods, so Harmony prefixes on `ProductionSystem.WorkStep` and `ConstructionSystem.BuildStep`/`DoorStep`/`DismantleStep` halve the
+  frame they are handed (`Families/PostpartumWork.cs`); a game without one logs it and that work goes at the usual speed.
+- Fights: half the attack, block and reload rate (`ICombatSpeedFilter`); a bolt's flight is unchanged.
+- A bathhouse soak or massage clears every Bad effect; the family check puts Postpartum back with the hours left unless the setting "Baths clear
+  postpartum" (off) allows it.
 
 ## Growing up
 
@@ -184,8 +197,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Settings
 
-Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, rest after giving
-birth, bond days to court, daily bond chance, together distance, bond talk, talking distance, hours between small talk, chats a day before pairing (`Families/FamilySettings.cs`).
+Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
+baths clear postpartum, bond days to court, daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing (`Families/FamilySettings.cs`).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
 `Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its
 parts. Text too long for its cell is cut with "..."; hovering any cell of a row shows the whole name, the mod, the id and each part's clip. The choices are

@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.24.0",
+    "lines": [
+      "Needs Meitou 0.36.0 or newer.",
+      "After giving birth a parent is worn out for a day: a fifth of the usual speed, and half speed at work and in a fight. A bath doesn't cure it unless the new setting allows it.",
+      "Newborns start at half an adult's health and grow into the rest.",
+      "Pairs chat at most every 12 hours instead of every 3."
+    ]
+  },
+  {
     "version": "0.23.0",
     "lines": [
       "On the newest Meitou each partner in a Double Bed lies in a spot of their own instead of sharing one."
