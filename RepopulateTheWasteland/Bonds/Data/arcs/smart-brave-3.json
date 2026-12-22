@@ -1,0 +1,365 @@
+{
+ "pair": [
+  "Smart",
+  "Brave"
+ ],
+ "arc": "the-retreat",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We should have retreated. That fight. We lost three people."
+    },
+    {
+     "s": "B",
+     "t": "Retreating is losing."
+    },
+    {
+     "s": "A",
+     "t": "Losing three people is losing."
+    },
+    {
+     "s": "B",
+     "t": "We won the fight."
+    },
+    {
+     "s": "A",
+     "t": "We won the field. We lost three friends."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I keep thinking about the three.",
+     "hive": "This one keeps thinking about the three."
+    },
+    {
+     "s": "A",
+     "t": "So do I.",
+     "hive": "So does this one."
+    },
+    {
+     "s": "B",
+     "t": "Could we have saved them? If I'd stopped?",
+     "hive": "Could we have saved them? If this one had stopped?"
+    },
+    {
+     "s": "A",
+     "t": "Maybe. I don't know. I just know nobody tried.",
+     "hive": "Maybe. This one does not know. It just knows nobody tried."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've worked out a signal. If I shout it, everyone falls back to me.",
+     "hive": "This one has worked out a signal. If it shouts it, everyone falls back to it."
+    },
+    {
+     "s": "B",
+     "t": "What's the signal?"
+    },
+    {
+     "s": "A",
+     "t": "Your name."
+    },
+    {
+     "s": "B",
+     "t": "My name?",
+     "hive": "This one's name?"
+    },
+    {
+     "s": "A",
+     "t": "You're the one who'll never fall back. If you do, everyone will."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You shouted my name. I fell back.",
+     "hive": "You shouted this one's name. It fell back."
+    },
+    {
+     "s": "A",
+     "t": "You did. And everyone followed you."
+    },
+    {
+     "s": "B",
+     "t": "And nobody died."
+    },
+    {
+     "s": "A",
+     "t": "Nobody died."
+    },
+    {
+     "s": "B",
+     "t": "That felt worse than winning. And better."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if you shout my name and I don't hear?",
+      "hive": "What if you shout this one's name and it does not hear?"
+     },
+     {
+      "s": "A",
+      "t": "I'll shout louder.",
+      "hive": "This one will shout louder."
+     },
+     {
+      "s": "B",
+      "t": "And if I still don't?"
+     },
+     {
+      "s": "A",
+      "t": "Then I'll come and get you. Personally.",
+      "hive": "Then this one will come and get you. Personally."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The town guard here. They're talking about our retreat."
+    },
+    {
+     "s": "B",
+     "t": "Laughing?"
+    },
+    {
+     "s": "A",
+     "t": "Praising. They said it was the best fighting withdrawal they'd ever seen."
+    },
+    {
+     "s": "B",
+     "t": "It was a retreat."
+    },
+    {
+     "s": "A",
+     "t": "It was a plan. You followed it. That's rarer than courage.",
+     "hive": "It was a plan. You followed it. That is rarer than courage."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Retreating takes more nerve than charging. Did you know that?"
+     },
+     {
+      "s": "B",
+      "t": "That's not true.",
+      "hive": "That is not true."
+     },
+     {
+      "s": "A",
+      "t": "It is. Anyone can run forward. Running back while they chase you takes real nerve."
+     },
+     {
+      "s": "B",
+      "t": "I hadn't thought of it like that.",
+      "hive": "This one had not thought of it like that."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My father never retreated. Not once. He died in his fourth fight.",
+     "hive": "This one's father never retreated. Not once. He died in his fourth fight."
+    },
+    {
+     "s": "A",
+     "t": "How old were you?"
+    },
+    {
+     "s": "B",
+     "t": "Ten. I always thought he was a hero.",
+     "hive": "Ten. This one always thought he was a hero."
+    },
+    {
+     "s": "A",
+     "t": "He was brave. But you're braver. You'll live."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I shouted my own name. Everyone fell back. Then I carried you.",
+     "hive": "You are awake. This one shouted its own name. Everyone fell back. Then it carried you."
+    },
+    {
+     "s": "A",
+     "t": "You called the retreat?"
+    },
+    {
+     "s": "B",
+     "t": "I did. For you.",
+     "hive": "This one did. For you."
+    },
+    {
+     "s": "A",
+     "t": "That's the bravest thing you've ever done.",
+     "hive": "That is the bravest thing you have ever done."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever down, call the retreat. Don't wait for me to shout.",
+      "hive": "If this one is ever down, call the retreat. Do not wait for it to shout."
+     },
+     {
+      "s": "B",
+      "t": "Retreat without you?"
+     },
+     {
+      "s": "A",
+      "t": "Retreat and take me with you.",
+      "hive": "Retreat and take this one with you."
+     },
+     {
+      "s": "B",
+      "t": "That I can do.",
+      "hive": "That this one can do."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The squad trusts you now. More than before."
+    },
+    {
+     "s": "B",
+     "t": "Because I fall back?"
+    },
+    {
+     "s": "A",
+     "t": "Because they know you'll stop when it matters."
+    },
+    {
+     "s": "B",
+     "t": "I used to think that was weakness.",
+     "hive": "This one used to think that was weakness."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been teaching the new ones. When to charge and when to fall back.",
+     "hive": "This one has been teaching the new ones. When to charge and when to fall back."
+    },
+    {
+     "s": "A",
+     "t": "You? Teaching retreat?"
+    },
+    {
+     "s": "B",
+     "t": "I tell them about my father. And about you.",
+     "hive": "This one tells them about its father. And about you."
+    },
+    {
+     "s": "A",
+     "t": "What do you say about me?"
+    },
+    {
+     "s": "B",
+     "t": "That you keep me alive.",
+     "hive": "That you keep this one alive."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want to keep you alive for a long time.",
+     "hive": "This one wants to keep you alive for a long time."
+    },
+    {
+     "s": "B",
+     "t": "How long?"
+    },
+    {
+     "s": "A",
+     "t": "Longer than your father. Longer than anyone."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll listen when you shout.",
+     "hive": "Then this one will listen when you shout."
+    },
+    {
+     "s": "A",
+     "t": "Always?"
+    },
+    {
+     "s": "B",
+     "t": "Always. You and your shouting. Forever."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

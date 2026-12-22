@@ -1,0 +1,377 @@
+{
+ "pair": [
+  "Traitorous",
+  "Dumb"
+ ],
+ "arc": "the-trust",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can you hold my money? I always lose it.",
+     "hive": "Can you hold this one's money? It always loses it."
+    },
+    {
+     "s": "A",
+     "t": "You want me to hold your money.",
+     "hive": "You want this one to hold your money."
+    },
+    {
+     "s": "B",
+     "t": "You're good with money. You're always counting it."
+    },
+    {
+     "s": "A",
+     "t": "That's because it's usually other people's money.",
+     "hive": "That is because it is usually other people's money."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You know I could just take it. Walk away tonight.",
+     "hive": "You know this one could just take it. Walk away tonight."
+    },
+    {
+     "s": "B",
+     "t": "You won't."
+    },
+    {
+     "s": "A",
+     "t": "How do you know?"
+    },
+    {
+     "s": "B",
+     "t": "Because you'd have to walk away from me too. And you like me.",
+     "hive": "Because you would have to walk away from this one too. And you like it."
+    },
+    {
+     "s": "A",
+     "t": "That's a very simple thought."
+    },
+    {
+     "s": "B",
+     "t": "I'm a very simple person.",
+     "hive": "This one is a very simple person."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I counted your money. You've got a hundred and twelve cats.",
+     "hive": "This one counted your money. You have got a hundred and twelve cats."
+    },
+    {
+     "s": "B",
+     "t": "Is that a lot?"
+    },
+    {
+     "s": "A",
+     "t": "It's enough for a good sword. Or a lot of beer."
+    },
+    {
+     "s": "B",
+     "t": "Beer."
+    },
+    {
+     "s": "A",
+     "t": "Sword. You're getting a sword."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Is that the sword shop?"
+    },
+    {
+     "s": "A",
+     "t": "It is. And I've already talked him down to ninety.",
+     "hive": "It is. And this one has already talked him down to ninety."
+    },
+    {
+     "s": "B",
+     "t": "How?"
+    },
+    {
+     "s": "A",
+     "t": "I told him you were a famous warrior. He wants you to be seen with it.",
+     "hive": "This one told him you were a famous warrior. He wants you to be seen with it."
+    },
+    {
+     "s": "B",
+     "t": "Am I famous?"
+    },
+    {
+     "s": "A",
+     "t": "You are now."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Next town, I'm getting you a proper sword. With your money.",
+      "hive": "Next town, this one is getting you a proper sword. With your money."
+     },
+     {
+      "s": "B",
+      "t": "And beer?"
+     },
+     {
+      "s": "A",
+      "t": "With whatever's left."
+     },
+     {
+      "s": "B",
+      "t": "How much will be left?"
+     },
+     {
+      "s": "A",
+      "t": "About one beer's worth. If I haggle.",
+      "hive": "About one beer's worth. If this one haggles."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The sword works!"
+    },
+    {
+     "s": "A",
+     "t": "It does when you hold the right end."
+    },
+    {
+     "s": "B",
+     "t": "I held the right end the second time.",
+     "hive": "This one held the right end the second time."
+    },
+    {
+     "s": "A",
+     "t": "You did. And you saved my life with it."
+    },
+    {
+     "s": "B",
+     "t": "Then it was a good sword."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When I use the sword, will you tell me if I'm holding it wrong?",
+      "hive": "When this one uses the sword, will you tell it if it is holding it wrong?"
+     },
+     {
+      "s": "A",
+      "t": "Every time."
+     },
+     {
+      "s": "B",
+      "t": "You won't lie?"
+     },
+     {
+      "s": "A",
+      "t": "Not about swords. Swords are serious."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you trust me? Truly? Everyone else counts their purse when I walk past.",
+     "hive": "Why do you trust this one? Truly? Everyone else counts their purse when it walks past."
+    },
+    {
+     "s": "B",
+     "t": "Because you give things back. And you count my money when I can't.",
+     "hive": "Because you give things back. And you count this one's money when it cannot."
+    },
+    {
+     "s": "A",
+     "t": "That's not enough to trust someone."
+    },
+    {
+     "s": "B",
+     "t": "It's enough for me.",
+     "hive": "It is enough for this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I didn't know what to do. I just held your hand.",
+     "hive": "You are awake. This one did not know what to do. It just held your hand."
+    },
+    {
+     "s": "A",
+     "t": "That was the right thing."
+    },
+    {
+     "s": "B",
+     "t": "The medic said so too. He said hold the hand and stop crying."
+    },
+    {
+     "s": "A",
+     "t": "Did you stop crying?"
+    },
+    {
+     "s": "B",
+     "t": "No. But I held the hand.",
+     "hive": "No. But this one held the hand."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever badly hurt, keep my money safe.",
+      "hive": "If this one is ever badly hurt, keep its money safe."
+     },
+     {
+      "s": "B",
+      "t": "I'll lose it.",
+      "hive": "This one will lose it."
+     },
+     {
+      "s": "A",
+      "t": "Then lose it near me. So I can find it.",
+      "hive": "Then lose it near this one. So it can find it."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I gave your money back. All of it. It's in your pack.",
+     "hive": "This one gave your money back. All of it. It is in your pack."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because I want you to choose to give it to me. Not just because you forget.",
+     "hive": "Because this one wants you to choose to give it to it. Not just because you forget."
+    },
+    {
+     "s": "B",
+     "t": "Here. I choose.",
+     "hive": "Here. This one chooses."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The others asked me why I trust you.",
+     "hive": "The others asked this one why it trusts you."
+    },
+    {
+     "s": "A",
+     "t": "What did you tell them?"
+    },
+    {
+     "s": "B",
+     "t": "I said you're a liar to everyone except me.",
+     "hive": "This one said you are a liar to everyone except it."
+    },
+    {
+     "s": "A",
+     "t": "That's a strange thing to be proud of."
+    },
+    {
+     "s": "B",
+     "t": "I'm very proud.",
+     "hive": "This one is very proud."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've never had someone trust me before. Not once.",
+     "hive": "This one has never had someone trust it before. Not once."
+    },
+    {
+     "s": "B",
+     "t": "I trust you all the way. Like a big hole you fall into.",
+     "hive": "This one trusts you all the way. Like a big hole you fall into."
+    },
+    {
+     "s": "A",
+     "t": "That's a terrible way to describe it."
+    },
+    {
+     "s": "B",
+     "t": "But you know what I mean.",
+     "hive": "But you know what this one means."
+    },
+    {
+     "s": "A",
+     "t": "I do. I trust you too. All the way down.",
+     "hive": "This one does. It trusts you too. All the way down."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

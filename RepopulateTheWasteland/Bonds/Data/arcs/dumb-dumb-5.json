@@ -1,0 +1,348 @@
+{
+ "pair": [
+  "Dumb",
+  "Dumb"
+ ],
+ "arc": "the-big-fish",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I saw a fish in the lake. It was as big as a house.",
+     "hive": "This one saw a fish in the lake. It was as big as a house."
+    },
+    {
+     "s": "A",
+     "t": "A house?"
+    },
+    {
+     "s": "B",
+     "t": "A small house. But a house."
+    },
+    {
+     "s": "A",
+     "t": "We should catch it."
+    },
+    {
+     "s": "B",
+     "t": "With what?"
+    },
+    {
+     "s": "A",
+     "t": "A really big stick."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking. A stick won't work.",
+     "hive": "This one has been thinking. A stick will not work."
+    },
+    {
+     "s": "B",
+     "t": "Why not?"
+    },
+    {
+     "s": "A",
+     "t": "The fish is bigger than the stick."
+    },
+    {
+     "s": "B",
+     "t": "Then we need a bigger stick."
+    },
+    {
+     "s": "A",
+     "t": "Or a net."
+    },
+    {
+     "s": "B",
+     "t": "A net is a lot of small sticks. Tied together."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made a net. Out of string and bandages.",
+     "hive": "This one made a net. Out of string and bandages."
+    },
+    {
+     "s": "A",
+     "t": "The medic's going to be angry."
+    },
+    {
+     "s": "B",
+     "t": "The medic's going to eat fish. He won't be angry.",
+     "hive": "The medic is going to eat fish. He will not be angry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We threw the net. It sank."
+    },
+    {
+     "s": "B",
+     "t": "The fish laughed at us. I saw it.",
+     "hive": "The fish laughed at us. This one saw it."
+    },
+    {
+     "s": "A",
+     "t": "Fish can't laugh."
+    },
+    {
+     "s": "B",
+     "t": "This one can. It's a very big fish."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The fish came out of the water! In the fight!"
+    },
+    {
+     "s": "A",
+     "t": "That was a crab."
+    },
+    {
+     "s": "B",
+     "t": "A crab as big as a house!"
+    },
+    {
+     "s": "A",
+     "t": "A small house."
+    },
+    {
+     "s": "B",
+     "t": "It was the fish's friend. I know it.",
+     "hive": "It was the fish's friend. This one knows it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if the fish comes out of the water and fights us?"
+     },
+     {
+      "s": "A",
+      "t": "Then we fight it back. With our net."
+     },
+     {
+      "s": "B",
+      "t": "The net sank."
+     },
+     {
+      "s": "A",
+      "t": "Then with our hands."
+     },
+     {
+      "s": "B",
+      "t": "That's brave.",
+      "hive": "That is brave."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My dad was a fisherman. He caught a big fish once. Bigger than a man.",
+     "hive": "This one's dad was a fisherman. He caught a big fish once. Bigger than a man."
+    },
+    {
+     "s": "B",
+     "t": "Really?"
+    },
+    {
+     "s": "A",
+     "t": "He told the story every night. Till he died."
+    },
+    {
+     "s": "B",
+     "t": "That's why you want the fish.",
+     "hive": "That is why you want the fish."
+    },
+    {
+     "s": "A",
+     "t": "I want a story too.",
+     "hive": "This one wants a story too."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fell in the lake. Trying to grab the fish."
+    },
+    {
+     "s": "A",
+     "t": "Did I get it?",
+     "hive": "Did this one get it?"
+    },
+    {
+     "s": "B",
+     "t": "No. But I got you. I pulled you out.",
+     "hive": "No. But this one got you. It pulled you out."
+    },
+    {
+     "s": "A",
+     "t": "You're my fish.",
+     "hive": "You are this one's fish."
+    },
+    {
+     "s": "B",
+     "t": "That doesn't make sense."
+    },
+    {
+     "s": "A",
+     "t": "It does to me.",
+     "hive": "It does to this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I fall in the lake, will you pull me out?",
+      "hive": "If this one falls in the lake, will you pull it out?"
+     },
+     {
+      "s": "B",
+      "t": "Every time."
+     },
+     {
+      "s": "A",
+      "t": "Even if I'm holding the fish?"
+     },
+     {
+      "s": "B",
+      "t": "Especially then. We'll have dinner."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've got a new plan. We sit by the lake. All day. With bread.",
+     "hive": "This one has got a new plan. We sit by the lake. All day. With bread."
+    },
+    {
+     "s": "A",
+     "t": "For the fish?"
+    },
+    {
+     "s": "B",
+     "t": "For us. The fish can come if it wants."
+    },
+    {
+     "s": "A",
+     "t": "That's a good plan.",
+     "hive": "That is a good plan."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We sat by the lake all day. We didn't catch it.",
+     "hive": "We sat by the lake all day. We did not catch it."
+    },
+    {
+     "s": "B",
+     "t": "It was the best day."
+    },
+    {
+     "s": "A",
+     "t": "It was. I forgot about the fish for a bit.",
+     "hive": "It was. This one forgot about the fish for a bit."
+    },
+    {
+     "s": "B",
+     "t": "Me too. I was looking at you.",
+     "hive": "This one too. It was looking at you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've got a story now. Like my dad.",
+     "hive": "This one has got a story now. Like its dad."
+    },
+    {
+     "s": "B",
+     "t": "About the fish?"
+    },
+    {
+     "s": "A",
+     "t": "About you. The day we didn't catch the fish."
+    },
+    {
+     "s": "B",
+     "t": "That's the best kind of fish story.",
+     "hive": "That is the best kind of fish story."
+    },
+    {
+     "s": "A",
+     "t": "The one that got away. And the one who stayed."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

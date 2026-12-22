@@ -1,0 +1,354 @@
+{
+ "pair": [
+  "Dumb",
+  "Brave"
+ ],
+ "arc": "the-big-one",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a beast in the canyon. The biggest anyone's seen.",
+     "hive": "There is a beast in the canyon. The biggest anyone has seen."
+    },
+    {
+     "s": "A",
+     "t": "How big?"
+    },
+    {
+     "s": "B",
+     "t": "Bigger than a house."
+    },
+    {
+     "s": "A",
+     "t": "Bigger than a big house?"
+    },
+    {
+     "s": "B",
+     "t": "Bigger than two houses stacked up."
+    },
+    {
+     "s": "A",
+     "t": "That's very big.",
+     "hive": "That is very big."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Are we going to fight it?"
+    },
+    {
+     "s": "B",
+     "t": "I want to.",
+     "hive": "This one wants to."
+    },
+    {
+     "s": "A",
+     "t": "Then I want to.",
+     "hive": "Then this one wants to."
+    },
+    {
+     "s": "B",
+     "t": "You don't have to just because I do.",
+     "hive": "You do not have to just because this one does."
+    },
+    {
+     "s": "A",
+     "t": "I know. But I want to be where you are.",
+     "hive": "This one knows. But it wants to be where you are."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been watching it. It sleeps in the day. Hunts at night.",
+     "hive": "This one has been watching it. It sleeps in the day. Hunts at night."
+    },
+    {
+     "s": "A",
+     "t": "Then we fight it in the day."
+    },
+    {
+     "s": "B",
+     "t": "That's clever.",
+     "hive": "That is clever."
+    },
+    {
+     "s": "A",
+     "t": "I'm clever sometimes.",
+     "hive": "This one is clever sometimes."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I sharpened your sword. And mine. And the cook's knife.",
+     "hive": "This one sharpened your sword. And its own. And the cook's knife."
+    },
+    {
+     "s": "B",
+     "t": "Why the cook's knife?"
+    },
+    {
+     "s": "A",
+     "t": "In case we need a third weapon. Or dinner after."
+    },
+    {
+     "s": "B",
+     "t": "Dinner from the beast?"
+    },
+    {
+     "s": "A",
+     "t": "It's big. It'll feed everyone.",
+     "hive": "It is big. It will feed everyone."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We did it! It's dead!",
+     "hive": "We did it! It is dead!"
+    },
+    {
+     "s": "A",
+     "t": "You hit it in the eye!"
+    },
+    {
+     "s": "B",
+     "t": "You held its leg! You held a leg bigger than a tree!"
+    },
+    {
+     "s": "A",
+     "t": "I didn't know I could do that.",
+     "hive": "This one did not know it could do that."
+    },
+    {
+     "s": "B",
+     "t": "Neither did I. Neither did the beast."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we fight the big one, what will you do?"
+     },
+     {
+      "s": "A",
+      "t": "Hold its leg."
+     },
+     {
+      "s": "B",
+      "t": "Its leg is bigger than a tree."
+     },
+     {
+      "s": "A",
+      "t": "I've held trees.",
+      "hive": "This one has held trees."
+     },
+     {
+      "s": "B",
+      "t": "Have you?"
+     },
+     {
+      "s": "A",
+      "t": "Small ones. Practice."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you want to fight the biggest things?"
+    },
+    {
+     "s": "B",
+     "t": "Because nobody remembers you for fighting small things."
+    },
+    {
+     "s": "A",
+     "t": "I'll remember you. Even for small things.",
+     "hive": "This one will remember you. Even for small things."
+    },
+    {
+     "s": "B",
+     "t": "Even for small things?"
+    },
+    {
+     "s": "A",
+     "t": "Even the time you killed a fly. You were very proud."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. The beast stepped on you. You held on anyway.",
+     "hive": "You are awake. The beast stepped on you. You held on anyway."
+    },
+    {
+     "s": "A",
+     "t": "Did we win?"
+    },
+    {
+     "s": "B",
+     "t": "We won. You held on till I got the eye.",
+     "hive": "We won. You held on till this one got the eye."
+    },
+    {
+     "s": "A",
+     "t": "My chest hurts.",
+     "hive": "This one's chest hurts."
+    },
+    {
+     "s": "B",
+     "t": "You were stepped on by a beast bigger than two houses. That's allowed.",
+     "hive": "You were stepped on by a beast bigger than two houses. That is allowed."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If the big one steps on me, will you still win?",
+      "hive": "If the big one steps on this one, will you still win?"
+     },
+     {
+      "s": "B",
+      "t": "I'll win. Then I'll come and get you out.",
+      "hive": "This one will win. Then it will come and get you out."
+     },
+     {
+      "s": "A",
+      "t": "In that order?"
+     },
+     {
+      "s": "B",
+      "t": "At the same time. I'm very fast.",
+      "hive": "At the same time. This one is very fast."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Everyone's talking about us. The beast killers."
+    },
+    {
+     "s": "B",
+     "t": "They're talking about you. The one who held the leg."
+    },
+    {
+     "s": "A",
+     "t": "They're talking about you. The one who got the eye."
+    },
+    {
+     "s": "B",
+     "t": "They're talking about us."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've got the beast's tooth. I'm making you a necklace.",
+     "hive": "This one has got the beast's tooth. It is making you a necklace."
+    },
+    {
+     "s": "A",
+     "t": "For me?",
+     "hive": "For this one?"
+    },
+    {
+     "s": "B",
+     "t": "For the one who held the leg."
+    },
+    {
+     "s": "A",
+     "t": "I'll wear it every day.",
+     "hive": "This one will wear it every day."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're the bravest person I know.",
+     "hive": "You are the bravest person this one knows."
+    },
+    {
+     "s": "B",
+     "t": "You held a leg bigger than a tree."
+    },
+    {
+     "s": "A",
+     "t": "Because you were on the other end. I'd hold anything for you.",
+     "hive": "Because you were on the other end. This one would hold anything for you."
+    },
+    {
+     "s": "B",
+     "t": "Then hold me. That's the biggest thing I've got.",
+     "hive": "Then hold this one. That is the biggest thing it has got."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

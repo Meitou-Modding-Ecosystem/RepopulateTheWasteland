@@ -23,6 +23,11 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     const ulong SideSalt = 0x5254_5753_4944_4500;
 
     /// <summary>
+    /// Salt of the roll that orders a couple's arcs.
+    /// </summary>
+    const ulong ArcSalt = 0x5254_5741_5243_0000;
+
+    /// <summary>
     /// Every pair's bond.
     /// </summary>
     public BondBook Book { get; } = new();
@@ -159,7 +164,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
             var bond = Bond(world, couple.A, couple.B);
             paired.Add(BondBook.Key(couple.A, couple.B));
             if (bond.PairedDay < 0) Paired(bond, today, now);
-            if (bond.Arc is null) StartArc(bond, members);
+            if (bond.Arc is null) StartArc(world, bond, members);
         }
 
         foreach (var (key, bond) in Book.Bonds)
@@ -187,9 +192,9 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// <summary>
     /// Gives the couple its arc once both are in the world and one is written for them, noting it for both.
     /// </summary>
-    void StartArc(Bond bond, List<BondMember> members)
+    void StartArc(World world, Bond bond, List<BondMember> members)
     {
-        if (ChooseArc(bond, members) is not { } arc) return;
+        if (ChooseArc(world, bond, members) is not { } arc) return;
 
         bond.Arc = arc;
         Book.Had(bond.A, arc);
@@ -197,20 +202,30 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     }
 
     /// <summary>
-    /// The pair's arc: of the arcs for their personalities, the first neither has played, else the one they have played least; null while the
-    /// pair has no arc yet (either is not in the world, or no arc is written for them).
+    /// The pair's arc (<see cref="BondRules.PickArc"/>), rolled per pair and arc; null while the pair has no arc yet (either is not in the
+    /// world, or no arc is written for them).
     /// </summary>
-    string? ChooseArc(Bond bond, List<BondMember> members)
+    string? ChooseArc(World world, Bond bond, List<BondMember> members)
     {
         if (members.Find(m => m.Lasting == bond.A) is not { Id.IsNone: false } a || members.Find(m => m.Lasting == bond.B) is not { Id.IsNone: false } b)
             return null;
 
-        var arcs = lines.ArcsFor(a.Temper, b.Temper);
-        if (arcs.Count == 0) return null;
+        var inUse = Book.Bonds.Values
+            .Where(other => other != bond && other.Arc is not null)
+            .Select(other => other.Arc!)
+            .ToHashSet(StringComparer.Ordinal);
+        ulong pair = bond.A.Value ^ (bond.B.Value * 31);
+        return BondRules.PickArc(lines.ArcsFor(a.Temper, b.Temper), arc => Played(bond, arc), inUse.Contains,
+            id => Rng.Hash(world.Seed, pair ^ Rng.StableHash(id), purpose, ArcSalt));
+    }
 
-        int Played(BondArc arc) => (Book.ArcsHad.GetValueOrDefault(bond.A)?.Contains(arc.Id) == true ? 1 : 0)
+    /// <summary>
+    /// How many of the pair have played <paramref name="arc"/> before.
+    /// </summary>
+    int Played(Bond bond, BondArc arc)
+    {
+        return (Book.ArcsHad.GetValueOrDefault(bond.A)?.Contains(arc.Id) == true ? 1 : 0)
             + (Book.ArcsHad.GetValueOrDefault(bond.B)?.Contains(arc.Id) == true ? 1 : 0);
-        return arcs.OrderBy(Played).ThenBy(arc => arc.Id, StringComparer.Ordinal).First().Id;
     }
 
     /// <summary>

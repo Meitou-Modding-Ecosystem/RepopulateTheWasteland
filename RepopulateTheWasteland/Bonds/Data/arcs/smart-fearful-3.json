@@ -1,0 +1,358 @@
+{
+ "pair": [
+  "Smart",
+  "Fearful"
+ ],
+ "arc": "the-sickness",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That trader coughed on me. What if I'm sick?",
+     "hive": "That trader coughed on this one. What if it is sick?"
+    },
+    {
+     "s": "A",
+     "t": "Did he have a rash?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. I didn't look.",
+     "hive": "This one does not know. It did not look."
+    },
+    {
+     "s": "A",
+     "t": "Then you're probably fine. Rashes come first."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I feel hot. Am I hot?",
+     "hive": "This one feels hot. Is it hot?"
+    },
+    {
+     "s": "A",
+     "t": "Let me feel. No. You're normal."
+    },
+    {
+     "s": "B",
+     "t": "Are you sure?"
+    },
+    {
+     "s": "A",
+     "t": "You're the same as me. We're both normal."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been reading about sickness. Out here, most of it comes from bad water.",
+     "hive": "This one has been reading about sickness. Out here, most of it comes from bad water."
+    },
+    {
+     "s": "B",
+     "t": "Bad water?"
+    },
+    {
+     "s": "A",
+     "t": "Water that sits still. Boil it, and you're safe."
+    },
+    {
+     "s": "B",
+     "t": "I'll boil everything.",
+     "hive": "This one will boil everything."
+    },
+    {
+     "s": "A",
+     "t": "Not everything. Just water."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a doctor here. A real one. Let's ask him about your worry."
+    },
+    {
+     "s": "B",
+     "t": "He'll laugh."
+    },
+    {
+     "s": "A",
+     "t": "He won't. I'll make sure.",
+     "hive": "He will not. This one will make sure."
+    },
+    {
+     "s": "B",
+     "t": "You'll stand with me?"
+    },
+    {
+     "s": "A",
+     "t": "The whole time."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When we find a doctor, I'll ask him everything. For you.",
+      "hive": "When we find a doctor, this one will ask him everything. For you."
+     },
+     {
+      "s": "B",
+      "t": "Everything?"
+     },
+     {
+      "s": "A",
+      "t": "Every question you've ever been scared to ask."
+     },
+     {
+      "s": "B",
+      "t": "That's a lot of questions.",
+      "hive": "That is a lot of questions."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm cut. Is it going to rot?",
+     "hive": "This one is cut. Is it going to rot?"
+    },
+    {
+     "s": "A",
+     "t": "Not if we clean it. Here. Hold still."
+    },
+    {
+     "s": "B",
+     "t": "It stings!"
+    },
+    {
+     "s": "A",
+     "t": "The sting means it's clean. Rot doesn't sting."
+    },
+    {
+     "s": "B",
+     "t": "How do you know?"
+    },
+    {
+     "s": "A",
+     "t": "I read it. And I've had both.",
+     "hive": "This one read it. And it has had both."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if I get cut and it goes bad?",
+      "hive": "What if this one gets cut and it goes bad?"
+     },
+     {
+      "s": "A",
+      "t": "Then we clean it. Every day. Until it's not bad."
+     },
+     {
+      "s": "B",
+      "t": "You'll help?"
+     },
+     {
+      "s": "A",
+      "t": "I'll do the cleaning. You do the shouting.",
+      "hive": "This one will do the cleaning. You do the shouting."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My mother died of a fever. I was nine. Nobody knew why.",
+     "hive": "This one's mother died of a fever. It was nine. Nobody knew why."
+    },
+    {
+     "s": "A",
+     "t": "So you watch for it."
+    },
+    {
+     "s": "B",
+     "t": "Every cough. Every hot day."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll watch too. Two pairs of eyes catch more."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. You had a fever. For two days.",
+     "hive": "You are awake. You had a fever. For two days."
+    },
+    {
+     "s": "A",
+     "t": "Did I?"
+    },
+    {
+     "s": "B",
+     "t": "I boiled every cup of water. I washed every cloth. I didn't sleep.",
+     "hive": "This one boiled every cup of water. It washed every cloth. It did not sleep."
+    },
+    {
+     "s": "A",
+     "t": "You took care of me.",
+     "hive": "You took care of this one."
+    },
+    {
+     "s": "B",
+     "t": "I knew what to do. You taught me.",
+     "hive": "This one knew what to do. You taught it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I ever get sick, I want you looking after me.",
+      "hive": "If this one ever gets sick, it wants you looking after it."
+     },
+     {
+      "s": "B",
+      "t": "Me? I panic.",
+      "hive": "This one? It panics."
+     },
+     {
+      "s": "A",
+      "t": "You panic and then you do everything right. I've seen it.",
+      "hive": "You panic and then you do everything right. This one has seen it."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've written down everything you taught me. About sickness.",
+     "hive": "This one has written down everything you taught it. About sickness."
+    },
+    {
+     "s": "A",
+     "t": "All of it?"
+    },
+    {
+     "s": "B",
+     "t": "Bad water. Rashes. Rot. Fever. And the one about stinging."
+    },
+    {
+     "s": "A",
+     "t": "That's a doctor's notebook.",
+     "hive": "That is a doctor's notebook."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You helped the farmer's boy. With the fever. Without me."
+    },
+    {
+     "s": "B",
+     "t": "He was so scared. Like I was.",
+     "hive": "He was so scared. Like this one was."
+    },
+    {
+     "s": "A",
+     "t": "You were calm."
+    },
+    {
+     "s": "B",
+     "t": "I wasn't. I just pretended. For him.",
+     "hive": "This one was not. It just pretended. For him."
+    },
+    {
+     "s": "A",
+     "t": "That's what doctors do.",
+     "hive": "That is what doctors do."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm still scared of sickness. But I'm not scared alone any more.",
+     "hive": "This one is still scared of sickness. But it is not scared alone any more."
+    },
+    {
+     "s": "A",
+     "t": "You'll never be alone with it. I promise.",
+     "hive": "You will never be alone with it. This one promises."
+    },
+    {
+     "s": "B",
+     "t": "And if you get sick?"
+    },
+    {
+     "s": "A",
+     "t": "Then you'll be my doctor. And I'll be the scared one.",
+     "hive": "Then you will be this one's doctor. And it will be the scared one."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

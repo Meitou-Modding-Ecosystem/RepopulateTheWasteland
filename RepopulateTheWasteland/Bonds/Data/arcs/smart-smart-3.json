@@ -1,0 +1,353 @@
+{
+ "pair": [
+  "Smart",
+  "Smart"
+ ],
+ "arc": "the-argument",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're wrong about the Skeletons. They weren't built for war."
+    },
+    {
+     "s": "B",
+     "t": "They were. Look at the joints. Built to carry weight."
+    },
+    {
+     "s": "A",
+     "t": "Or to carry crops. Farmers carry weight too."
+    },
+    {
+     "s": "B",
+     "t": "Farmers don't need armoured skulls."
+    },
+    {
+     "s": "A",
+     "t": "They do if the farm has bandits."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been thinking about your farmers.",
+     "hive": "This one has been thinking about your farmers."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "I still think you're wrong. But I can't prove it.",
+     "hive": "This one still thinks you are wrong. But it cannot prove it."
+    },
+    {
+     "s": "A",
+     "t": "Neither can I. That's what makes it fun.",
+     "hive": "Neither can this one. That is what makes it fun."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Let's ask one. A Skeleton. There's one in our squad."
+    },
+    {
+     "s": "B",
+     "t": "He won't remember. Their memories were wiped."
+    },
+    {
+     "s": "A",
+     "t": "Not all of them. Some keep fragments."
+    },
+    {
+     "s": "B",
+     "t": "You'd ask him? Directly?"
+    },
+    {
+     "s": "A",
+     "t": "Why not? He's a person."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you see how the Skeleton fought? Like a soldier."
+    },
+    {
+     "s": "A",
+     "t": "Like someone who learned to fight. Not someone built for it."
+    },
+    {
+     "s": "B",
+     "t": "There's no difference.",
+     "hive": "There is no difference."
+    },
+    {
+     "s": "A",
+     "t": "There's every difference. One chooses."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next fight, watch the Skeleton. You'll see I'm right.",
+      "hive": "Next fight, watch the Skeleton. You will see this one is right."
+     },
+     {
+      "s": "A",
+      "t": "I'll watch. You'll see I'm right.",
+      "hive": "This one will watch. You will see it is right."
+     },
+     {
+      "s": "B",
+      "t": "We'll both see what we want."
+     },
+     {
+      "s": "A",
+      "t": "That's the problem with science."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a scholar here. He studies Skeletons. Let's ask him."
+    },
+    {
+     "s": "B",
+     "t": "He'll take my side."
+    },
+    {
+     "s": "A",
+     "t": "He'll take mine."
+    },
+    {
+     "s": "B",
+     "t": "Let's bet. Loser cooks for a week."
+    },
+    {
+     "s": "A",
+     "t": "You're on."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "One day we'll find someone who knows the answer."
+     },
+     {
+      "s": "B",
+      "t": "Then one of us will have to cook for a week."
+     },
+     {
+      "s": "A",
+      "t": "That's the bet?"
+     },
+     {
+      "s": "B",
+      "t": "That's always been the bet. I'm a terrible cook.",
+      "hive": "That has always been the bet. This one is a terrible cook."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why does it matter so much to you? Being right?"
+    },
+    {
+     "s": "B",
+     "t": "When I was young, nobody listened to me. I had to prove everything.",
+     "hive": "When this one was young, nobody listened to it. It had to prove everything."
+    },
+    {
+     "s": "A",
+     "t": "I'm listening.",
+     "hive": "This one is listening."
+    },
+    {
+     "s": "B",
+     "t": "I know. That's why I can argue with you. You listen.",
+     "hive": "This one knows. That is why it can argue with you. You listen."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. The Skeleton carried you. All the way.",
+     "hive": "You are awake. The Skeleton carried you. All the way."
+    },
+    {
+     "s": "B",
+     "t": "Did he?"
+    },
+    {
+     "s": "A",
+     "t": "I asked him why. He said he didn't know. It just felt like the right thing."
+    },
+    {
+     "s": "B",
+     "t": "That proves nothing."
+    },
+    {
+     "s": "A",
+     "t": "It proves he chooses."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm ever hurt, I hope a Skeleton carries me. Just to win the argument.",
+      "hive": "If this one is ever hurt, it hopes a Skeleton carries it. Just to win the argument."
+     },
+     {
+      "s": "A",
+      "t": "How would that win it?"
+     },
+     {
+      "s": "B",
+      "t": "Built for carrying. Like I said.",
+      "hive": "Built for carrying. Like this one said."
+     },
+     {
+      "s": "A",
+      "t": "Or chose to carry. Like I said."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've changed my mind. Partly. They were built for war. But they chose peace.",
+     "hive": "This one has changed its mind. Partly. They were built for war. But they chose peace."
+    },
+    {
+     "s": "B",
+     "t": "You've never changed your mind."
+    },
+    {
+     "s": "A",
+     "t": "I've never had someone worth changing it for.",
+     "hive": "This one has never had someone worth changing it for."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've changed mine too. Partly. Built for war. But not only for war.",
+     "hive": "This one has changed its mind too. Partly. Built for war. But not only for war."
+    },
+    {
+     "s": "A",
+     "t": "Then we're both right."
+    },
+    {
+     "s": "B",
+     "t": "Then we both cook."
+    },
+    {
+     "s": "A",
+     "t": "Together?"
+    },
+    {
+     "s": "B",
+     "t": "Together. It'll be terrible.",
+     "hive": "Together. It will be terrible."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want to argue with you for the rest of my life.",
+     "hive": "This one wants to argue with you for the rest of its life."
+    },
+    {
+     "s": "B",
+     "t": "Is that a proposal?"
+    },
+    {
+     "s": "A",
+     "t": "It's a hypothesis."
+    },
+    {
+     "s": "B",
+     "t": "Then let's test it. For as long as it takes."
+    },
+    {
+     "s": "A",
+     "t": "That could be a very long experiment."
+    },
+    {
+     "s": "B",
+     "t": "I'm counting on it.",
+     "hive": "This one is counting on it."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

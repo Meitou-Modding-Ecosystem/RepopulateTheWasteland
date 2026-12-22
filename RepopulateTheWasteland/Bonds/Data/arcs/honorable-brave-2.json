@@ -1,0 +1,371 @@
+{
+ "pair": [
+  "Honorable",
+  "Brave"
+ ],
+ "arc": "the-scars",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That scar on your neck. How'd you get it?"
+    },
+    {
+     "s": "A",
+     "t": "A Holy Nation inquisitor. I wouldn't confess to something I hadn't done.",
+     "hive": "A Holy Nation inquisitor. This one would not confess to something it had not done."
+    },
+    {
+     "s": "B",
+     "t": "And this one on my arm? Beak thing. I punched it.",
+     "hive": "And this one on this one's arm? Beak thing. It punched it."
+    },
+    {
+     "s": "A",
+     "t": "You punched a beak thing."
+    },
+    {
+     "s": "B",
+     "t": "It was a very good punch."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Show me another one. I'll show you mine.",
+     "hive": "Show this one another. It will show you its own."
+    },
+    {
+     "s": "A",
+     "t": "This one here, across the ribs. A man I was guarding tried to stab his wife. I got between them.",
+     "hive": "This one here, across the ribs. A man this one was guarding tried to stab his wife. It got between them."
+    },
+    {
+     "s": "B",
+     "t": "Mine's on my back. I'm not telling that story.",
+     "hive": "This one's is on its back. It is not telling that story."
+    },
+    {
+     "s": "A",
+     "t": "Why not?"
+    },
+    {
+     "s": "B",
+     "t": "Because I ran. It's the only time.",
+     "hive": "Because this one ran. It is the only time."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You keep a count of your scars, don't you?"
+    },
+    {
+     "s": "B",
+     "t": "Thirty one. Not counting the back one."
+    },
+    {
+     "s": "A",
+     "t": "Why not count it?"
+    },
+    {
+     "s": "B",
+     "t": "Because it's not a brave scar. The others are."
+    },
+    {
+     "s": "A",
+     "t": "Every scar is a story of surviving. That's brave enough."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Ha! Thirty two. Look at this one. Right across the knuckles."
+    },
+    {
+     "s": "A",
+     "t": "You're bleeding all over yourself and grinning."
+    },
+    {
+     "s": "B",
+     "t": "That's what brave looks like up close."
+    },
+    {
+     "s": "A",
+     "t": "It looks a lot like stupid up close."
+    },
+    {
+     "s": "B",
+     "t": "Same thing, from far away."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next fight I'm getting thirty two. Somewhere good. The face maybe.",
+      "hive": "Next fight this one is getting thirty two. Somewhere good. The face maybe."
+     },
+     {
+      "s": "A",
+      "t": "Please not the face."
+     },
+     {
+      "s": "B",
+      "t": "You'd still look at me.",
+      "hive": "You would still look at this one."
+     },
+     {
+      "s": "A",
+      "t": "I would. I'd just wince first.",
+      "hive": "This one would. It would just wince first."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a man here who stitches scars into pictures. Tattoos over them."
+    },
+    {
+     "s": "B",
+     "t": "Over my scars? Never. They're my story.",
+     "hive": "Over this one's scars? Never. They are its story."
+    },
+    {
+     "s": "A",
+     "t": "What about the back one?"
+    },
+    {
+     "s": "B",
+     "t": "Maybe that one. Maybe something that means I'd turn around next time.",
+     "hive": "Maybe that one. Maybe something that means this one would turn around next time."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I ever cover the back scar, what should the picture be?",
+      "hive": "If this one ever covers the back scar, what should the picture be?"
+     },
+     {
+      "s": "A",
+      "t": "A shield. Something that faces forward."
+     },
+     {
+      "s": "B",
+      "t": "A shield on my back. That's funny.",
+      "hive": "A shield on this one's back. That is funny."
+     },
+     {
+      "s": "A",
+      "t": "It's honest. You'll never show anyone your back again."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The back scar. I'll tell you. I was fifteen. Raiders hit our farm. I ran and my brother didn't.",
+     "hive": "The back scar. This one will tell you. It was fifteen. Raiders hit our farm. It ran and its brother did not."
+    },
+    {
+     "s": "A",
+     "t": "And he?"
+    },
+    {
+     "s": "B",
+     "t": "Didn't make it. I've been running at things ever since. Never away.",
+     "hive": "Did not make it. This one has been running at things ever since. Never away."
+    },
+    {
+     "s": "A",
+     "t": "That's not cowardice you're carrying. It's grief."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've got a new one. Down the side. Deep."
+    },
+    {
+     "s": "B",
+     "t": "How many's that?"
+    },
+    {
+     "s": "A",
+     "t": "Thirty three. And I held your hand while they stitched it.",
+     "hive": "Thirty three. And this one held your hand while they stitched it."
+    },
+    {
+     "s": "B",
+     "t": "That doesn't sound very brave."
+    },
+    {
+     "s": "A",
+     "t": "It was the bravest thing I've seen you do. You let someone help.",
+     "hive": "It was the bravest thing this one has seen you do. You let someone help."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you get a scar defending me, I want to be the one to stitch it.",
+      "hive": "If you get a scar defending this one, it wants to be the one to stitch it."
+     },
+     {
+      "s": "B",
+      "t": "Are you any good at stitching?"
+     },
+     {
+      "s": "A",
+      "t": "Terrible."
+     },
+     {
+      "s": "B",
+      "t": "Then it'll be a good story. Do it."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've decided. The back scar's getting a shield. Next town.",
+     "hive": "This one has decided. The back scar is getting a shield. Next town."
+    },
+    {
+     "s": "A",
+     "t": "What made you decide?"
+    },
+    {
+     "s": "B",
+     "t": "You did. I'm not ashamed of it now. It's just a scar. My brother would want me to stop running at things.",
+     "hive": "You did. This one is not ashamed of it now. It is just a scar. Its brother would want it to stop running at things."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You waited. In that fight. You let them come to you."
+    },
+    {
+     "s": "B",
+     "t": "I did. It felt strange."
+    },
+    {
+     "s": "A",
+     "t": "It felt smart."
+    },
+    {
+     "s": "B",
+     "t": "Don't tell anyone. They'll think I've gone soft.",
+     "hive": "Do not tell anyone. They will think this one has gone soft."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I've been thinking about waiting in a fight. Letting them come.",
+      "hive": "This one has been thinking about waiting in a fight. Letting them come."
+     },
+     {
+      "s": "A",
+      "t": "That's called patience."
+     },
+     {
+      "s": "B",
+      "t": "It's called boring. But I think it's how you get old.",
+      "hive": "It is called boring. But this one thinks it is how you get old."
+     }
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here. Touch the new one. The thirty third."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "Because I want you to know every one. Every story. Even the bad ones.",
+     "hive": "Because this one wants you to know every one. Every story. Even the bad ones."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll learn them all. And I'll be in the next ones.",
+     "hive": "Then this one will learn them all. And it will be in the next ones."
+    },
+    {
+     "s": "B",
+     "t": "You'll be in all of them. From now on."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

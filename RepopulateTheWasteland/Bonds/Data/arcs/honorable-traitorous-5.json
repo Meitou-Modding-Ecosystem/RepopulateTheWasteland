@@ -1,0 +1,372 @@
+{
+ "pair": [
+  "Honorable",
+  "Traitorous"
+ ],
+ "arc": "second-chance",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You sold out your last squad. I heard the story in Squin."
+    },
+    {
+     "s": "B",
+     "t": "Which version?"
+    },
+    {
+     "s": "A",
+     "t": "The one where you led them into a Reaver camp for a fee."
+    },
+    {
+     "s": "B",
+     "t": "That's the true one. Not much to say.",
+     "hive": "That is the true one. Not much to say."
+    },
+    {
+     "s": "A",
+     "t": "I'm not going anywhere. But I'm watching.",
+     "hive": "This one is not going anywhere. But it is watching."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can't sleep with me nearby?",
+     "hive": "Cannot sleep with this one nearby?"
+    },
+    {
+     "s": "A",
+     "t": "I can sleep. I just sleep lightly.",
+     "hive": "This one can sleep. It just sleeps lightly."
+    },
+    {
+     "s": "B",
+     "t": "Fair. I would too.",
+     "hive": "Fair. This one would too."
+    },
+    {
+     "s": "A",
+     "t": "Why did you do it?"
+    },
+    {
+     "s": "B",
+     "t": "The Reavers were going to kill me otherwise. I chose me. I always choose me.",
+     "hive": "The Reavers were going to kill this one otherwise. It chose itself. It always does."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You carried the wounded one back today. Nobody asked you to."
+    },
+    {
+     "s": "B",
+     "t": "It was quicker than listening to him cry."
+    },
+    {
+     "s": "A",
+     "t": "That's not why."
+    },
+    {
+     "s": "B",
+     "t": "No. It isn't. Don't tell anyone."
+    },
+    {
+     "s": "A",
+     "t": "I won't. But I'll remember.",
+     "hive": "This one will not. But it will remember."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I had a chance to run in that fight. A clear gap. Nobody watching.",
+     "hive": "This one had a chance to run in that fight. A clear gap. Nobody watching."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "And I didn't. I don't know why.",
+     "hive": "And this one did not. It does not know why."
+    },
+    {
+     "s": "A",
+     "t": "I do. You've got something to stay for now.",
+     "hive": "This one does. You have something to stay for now."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "There will be a day when running is the smart choice. What then?"
+     },
+     {
+      "s": "A",
+      "t": "Then make the right choice instead of the smart one."
+     },
+     {
+      "s": "B",
+      "t": "That's how people die."
+     },
+     {
+      "s": "A",
+      "t": "It's also how people stay people."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That man at the bar was in my old squad. The one I sold.",
+     "hive": "That man at the bar was in this one's old squad. The one it sold."
+    },
+    {
+     "s": "A",
+     "t": "He survived?"
+    },
+    {
+     "s": "B",
+     "t": "Lost an arm. He looked right at me.",
+     "hive": "Lost an arm. He looked right at this one."
+    },
+    {
+     "s": "A",
+     "t": "Do you want to speak to him?"
+    },
+    {
+     "s": "B",
+     "t": "No. Yes. I don't know. Come with me.",
+     "hive": "No. Yes. This one does not know. Come with it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I ever meet someone from my old squad, I don't know what I'll do.",
+      "hive": "If this one ever meets someone from its old squad, it does not know what it will do."
+     },
+     {
+      "s": "A",
+      "t": "Say sorry."
+     },
+     {
+      "s": "B",
+      "t": "That's not enough."
+     },
+     {
+      "s": "A",
+      "t": "No. But it's the start of enough."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I said sorry to him. The one armed man.",
+     "hive": "This one said sorry to him. The one armed man."
+    },
+    {
+     "s": "A",
+     "t": "What did he say?"
+    },
+    {
+     "s": "B",
+     "t": "He said he'd have done the same. Then he said he hoped I'd never do it again.",
+     "hive": "He said he would have done the same. Then he said he hoped this one would never do it again."
+    },
+    {
+     "s": "A",
+     "t": "Will you?"
+    },
+    {
+     "s": "B",
+     "t": "I'm trying not to be the kind of person who answers that quickly.",
+     "hive": "This one is trying not to be the kind of person who answers that quickly."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You were down and they were coming. I had the whole road open behind me.",
+     "hive": "You were down and they were coming. This one had the whole road open behind it."
+    },
+    {
+     "s": "A",
+     "t": "You stayed."
+    },
+    {
+     "s": "B",
+     "t": "I stayed. It was the stupidest thing I've ever done.",
+     "hive": "This one stayed. It was the stupidest thing it has ever done."
+    },
+    {
+     "s": "A",
+     "t": "It was the best thing."
+    },
+    {
+     "s": "B",
+     "t": "Yes. That too."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever down and you're the only one standing, what will you do?",
+      "hive": "If this one is ever down and you are the only one standing, what will you do?"
+     },
+     {
+      "s": "B",
+      "t": "Ask me then. I want to find out with you.",
+      "hive": "Ask this one then. It wants to find out with you."
+     },
+     {
+      "s": "A",
+      "t": "That's an honest answer."
+     },
+     {
+      "s": "B",
+      "t": "It's the only kind I've got for you.",
+      "hive": "It is the only kind this one has for you."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've stopped sleeping lightly.",
+     "hive": "This one has stopped sleeping lightly."
+    },
+    {
+     "s": "B",
+     "t": "When?"
+    },
+    {
+     "s": "A",
+     "t": "About a week ago. I didn't notice until this morning.",
+     "hive": "About a week ago. This one did not notice until this morning."
+    },
+    {
+     "s": "B",
+     "t": "That might be the nicest thing anyone's ever not done for me.",
+     "hive": "That might be the nicest thing anyone has ever not done for this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The old me would have sold you a dozen times by now.",
+     "hive": "The old this one would have sold you a dozen times by now."
+    },
+    {
+     "s": "A",
+     "t": "And the new you?"
+    },
+    {
+     "s": "B",
+     "t": "The new me keeps thinking about who'd make your tea in the morning.",
+     "hive": "The new this one keeps thinking about who would make your tea in the morning."
+    },
+    {
+     "s": "A",
+     "t": "That's the whole secret, isn't it. Somebody to make tea for."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm going to say something and I need you to believe it.",
+     "hive": "This one is going to say something and needs you to believe it."
+    },
+    {
+     "s": "A",
+     "t": "Alright."
+    },
+    {
+     "s": "B",
+     "t": "I will never sell you. Not for money. Not for my life.",
+     "hive": "This one will never sell you. Not for money. Not for its life."
+    },
+    {
+     "s": "A",
+     "t": "I believe you.",
+     "hive": "This one believes you."
+    },
+    {
+     "s": "B",
+     "t": "Just like that?"
+    },
+    {
+     "s": "A",
+     "t": "Just like that. You've earned your second chance. Now spend it on me."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

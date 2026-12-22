@@ -1,0 +1,340 @@
+{
+ "pair": [
+  "Honorable",
+  "Smart"
+ ],
+ "arc": "the-trial",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You argued that guard out of arresting us. With words."
+    },
+    {
+     "s": "B",
+     "t": "With the right words. He didn't know his own law.",
+     "hive": "With the right words. He did not know his own law."
+    },
+    {
+     "s": "A",
+     "t": "Did you?"
+    },
+    {
+     "s": "B",
+     "t": "Not until I made it up. He didn't know that either.",
+     "hive": "Not until this one made it up. He did not know that either."
+    },
+    {
+     "s": "A",
+     "t": "I don't know whether to thank you or report you.",
+     "hive": "This one does not know whether to thank you or report you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You lied to a guard."
+    },
+    {
+     "s": "B",
+     "t": "I gave him a version of the law he'd prefer. That's not a lie, it's a service.",
+     "hive": "This one gave him a version of the law he would prefer. That is not a lie, it is a service."
+    },
+    {
+     "s": "A",
+     "t": "It's a lie."
+    },
+    {
+     "s": "B",
+     "t": "Alright, it's a lie. It kept you out of the mines. Weigh that."
+    },
+    {
+     "s": "A",
+     "t": "I'm weighing it. I don't like the scales.",
+     "hive": "This one is weighing it. It does not like the scales."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If you were on trial, what would you say?"
+    },
+    {
+     "s": "A",
+     "t": "The truth."
+    },
+    {
+     "s": "B",
+     "t": "Even if the truth hanged you?"
+    },
+    {
+     "s": "A",
+     "t": "Then I'd hang honest.",
+     "hive": "Then this one would hang honest."
+    },
+    {
+     "s": "B",
+     "t": "That's a terrible defence. Let me be your advocate. Please.",
+     "hive": "That is a terrible defence. Let this one be your advocate. Please."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That noble's accused a hiver worker of theft. There's a hearing in an hour."
+    },
+    {
+     "s": "A",
+     "t": "Did the hiver do it?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. Let's find out.",
+     "hive": "This one does not know. Let us find out."
+    },
+    {
+     "s": "A",
+     "t": "And if he did?"
+    },
+    {
+     "s": "B",
+     "t": "Then he gets the truth. And if he didn't, he gets me.",
+     "hive": "Then he gets the truth. And if he did not, he gets this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "One day I'd like to argue a case in a proper court. A fair one.",
+      "hive": "One day this one would like to argue a case in a proper court. A fair one."
+     },
+     {
+      "s": "A",
+      "t": "Is there such a thing?"
+     },
+     {
+      "s": "B",
+      "t": "Somewhere. Or we'll build one."
+     },
+     {
+      "s": "A",
+      "t": "I'll be your witness. I won't lie for you though.",
+      "hive": "This one will be your witness. It will not lie for you though."
+     },
+     {
+      "s": "B",
+      "t": "I'd never ask. That's why you'd be such a good one.",
+      "hive": "This one would never ask. That is why you would be such a good one."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The hiver was innocent. You proved it."
+    },
+    {
+     "s": "B",
+     "t": "The noble's ledger had two hands in it. His own son was skimming."
+    },
+    {
+     "s": "A",
+     "t": "You did it without a single lie."
+    },
+    {
+     "s": "B",
+     "t": "I did. It was very hard. You've ruined me.",
+     "hive": "This one did. It was very hard. You have ruined it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My father was hanged for a crime he didn't commit. I was nine.",
+     "hive": "This one's father was hanged for a crime he did not commit. This one was nine."
+    },
+    {
+     "s": "A",
+     "t": "Is that why you argue?"
+    },
+    {
+     "s": "B",
+     "t": "That's why I learnt every law I could find. So nobody I love ever hangs for a lie.",
+     "hive": "That is why this one learnt every law it could find. So nobody it loves ever hangs for a lie."
+    },
+    {
+     "s": "A",
+     "t": "Then we want the same thing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That was the noble's son. With hired swords."
+    },
+    {
+     "s": "B",
+     "t": "He didn't like losing in court.",
+     "hive": "He did not like losing in court."
+    },
+    {
+     "s": "A",
+     "t": "So he tried to win with steel."
+    },
+    {
+     "s": "B",
+     "t": "And lost again. That's twice. I'm starting to enjoy this.",
+     "hive": "And lost again. That is twice. This one is starting to enjoy this."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Someone is going to come after us for that hearing. Mark me.",
+      "hive": "Someone is going to come after us for that hearing. Mark this one."
+     },
+     {
+      "s": "A",
+      "t": "Then let them. I'll stand in front.",
+      "hive": "Then let them. This one will stand in front."
+     },
+     {
+      "s": "B",
+      "t": "I'll stand behind you shouting the relevant laws.",
+      "hive": "This one will stand behind you shouting the relevant laws."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking about your father.",
+     "hive": "This one has been thinking about your father."
+    },
+    {
+     "s": "B",
+     "t": "And?"
+    },
+    {
+     "s": "A",
+     "t": "You keep the law for him. I keep my word for mine. We're both keeping something for someone who's gone."
+    },
+    {
+     "s": "B",
+     "t": "That's a good argument."
+    },
+    {
+     "s": "A",
+     "t": "It's not an argument. It's just true."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've decided to stop lying to guards. Mostly.",
+     "hive": "This one has decided to stop lying to guards. Mostly."
+    },
+    {
+     "s": "A",
+     "t": "Mostly?"
+    },
+    {
+     "s": "B",
+     "t": "I'll keep it for emergencies. Like when you're about to tell the truth and get us both killed.",
+     "hive": "This one will keep it for emergencies. Like when you are about to tell the truth and get us both killed."
+    },
+    {
+     "s": "A",
+     "t": "That's fair."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If I'm ever on trial, will you speak for me?",
+     "hive": "If this one is ever on trial, will you speak for it?"
+    },
+    {
+     "s": "B",
+     "t": "Every word. True ones, too."
+    },
+    {
+     "s": "A",
+     "t": "And if they hang me anyway?",
+     "hive": "And if they hang this one anyway?"
+    },
+    {
+     "s": "B",
+     "t": "Then I'll find a way to unhang you. I'm very clever.",
+     "hive": "Then this one will find a way to unhang you. It is very clever."
+    },
+    {
+     "s": "A",
+     "t": "You are. And I trust you with my life.",
+     "hive": "You are. And this one trusts you with its life."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

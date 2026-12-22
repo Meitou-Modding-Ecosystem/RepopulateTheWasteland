@@ -337,16 +337,42 @@ public sealed class BondsTests
         var lines = BondLines.Embedded();
 
         Assert.Empty(lines.Errors);
-        Assert.True(lines.Counts.Arcs >= 21);
+        Assert.True(lines.Counts.Arcs >= 105);
+        var ids = new List<string>();
         foreach (var a in Enum.GetValues<Temper>())
         {
             foreach (var b in Enum.GetValues<Temper>().Where(b => b >= a))
             {
-                var arc = Assert.Single(lines.ArcsFor(a, b).Take(1));
-                ArcIsWhole(arc);
+                var arcs = lines.ArcsFor(a, b);
+                Assert.True(arcs.Count >= 5, $"{a} {b} has {arcs.Count} arcs");
+                foreach (var arc in arcs) ArcIsWhole(arc);
+                ids.AddRange(arcs.Select(arc => arc.Id));
             }
         }
+
+        Assert.Equal(ids.Count, ids.Distinct(StringComparer.Ordinal).Count());
     }
+
+    /// <summary>
+    /// A couple starts an arc it has not played, then one no other couple is playing, then the one its roll puts first.
+    /// </summary>
+    [Fact]
+    public void PickArcPrefersNewArcsNoOtherCoupleIsPlaying()
+    {
+        BondArc[] arcs = [Arc("a"), Arc("b"), Arc("c")];
+        ulong Roll(string id) => id switch { "a" => 3, "b" => 1, _ => 2 };
+
+        Assert.Equal("b", BondRules.PickArc(arcs, _ => 0, _ => false, Roll));
+        Assert.Equal("c", BondRules.PickArc(arcs, _ => 0, id => id == "b", Roll));
+        Assert.Equal("a", BondRules.PickArc(arcs, arc => arc.Id == "a" ? 0 : 1, _ => false, Roll));
+        Assert.Equal("b", BondRules.PickArc(arcs, _ => 2, _ => true, Roll));
+        Assert.Null(BondRules.PickArc([], _ => 0, _ => false, Roll));
+    }
+
+    /// <summary>
+    /// An arc with only an id.
+    /// </summary>
+    static BondArc Arc(string id) => new(["Brave", "Brave"], id, []);
 
     /// <summary>
     /// Every personality pair has small talk with unique ids and A and B speakers only, some of it fit for a pair not yet close.

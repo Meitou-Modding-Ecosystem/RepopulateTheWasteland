@@ -1,0 +1,349 @@
+{
+ "pair": [
+  "Traitorous",
+  "Smart"
+ ],
+ "arc": "the-informant",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've noticed you talking to that Shinobi. Every time we're in town.",
+     "hive": "This one has noticed you talking to that Shinobi. Every time we are in town."
+    },
+    {
+     "s": "A",
+     "t": "You notice too much."
+    },
+    {
+     "s": "B",
+     "t": "What do you tell him?"
+    },
+    {
+     "s": "A",
+     "t": "Little things. Who's in town. Who's carrying money."
+    },
+    {
+     "s": "B",
+     "t": "And what do you tell him about us?"
+    },
+    {
+     "s": "A",
+     "t": "Nothing. I've never told him a word about us.",
+     "hive": "Nothing. This one has never told him a word about us."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why should I believe you?",
+     "hive": "Why should this one believe you?"
+    },
+    {
+     "s": "A",
+     "t": "You shouldn't. But you can check. You're clever."
+    },
+    {
+     "s": "B",
+     "t": "I will check.",
+     "hive": "This one will check."
+    },
+    {
+     "s": "A",
+     "t": "I know. That's why I told you.",
+     "hive": "This one knows. That is why it told you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I checked. You haven't told him anything about us.",
+     "hive": "This one checked. You have not told him anything about us."
+    },
+    {
+     "s": "A",
+     "t": "How did you check?"
+    },
+    {
+     "s": "B",
+     "t": "I paid him more than you do.",
+     "hive": "This one paid him more than you do."
+    },
+    {
+     "s": "A",
+     "t": "You bribed my informant?"
+    },
+    {
+     "s": "B",
+     "t": "He's very cheap. You've been overpaying him."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "He's not on his corner. The Shinobi."
+    },
+    {
+     "s": "B",
+     "t": "He's gone. Somebody took him in the night."
+    },
+    {
+     "s": "A",
+     "t": "Who?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. But I know who he sold, the week before. A noble's son. To slavers.",
+     "hive": "This one does not know. But it knows who he sold, the week before. A noble's son. To slavers."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Your informant. Do you know everyone he sells?"
+     },
+     {
+      "s": "A",
+      "t": "No. That's not how it works."
+     },
+     {
+      "s": "B",
+      "t": "Maybe it should be."
+     },
+     {
+      "s": "A",
+      "t": "You're very moral for someone who bribes Shinobi."
+     },
+     {
+      "s": "B",
+      "t": "I'm moral about the outcomes. The methods are flexible.",
+      "hive": "This one is moral about the outcomes. The methods are flexible."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Those were slavers. The ones who bought the noble's son."
+    },
+    {
+     "s": "B",
+     "t": "And now they're dead and he's free. Because you knew where to find them."
+    },
+    {
+     "s": "A",
+     "t": "Because you figured out who they were. I just knew the street.",
+     "hive": "Because you figured out who they were. This one just knew the street."
+    },
+    {
+     "s": "B",
+     "t": "A good pair, then."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Do you ever think about who the information hurts?"
+     },
+     {
+      "s": "A",
+      "t": "I try not to.",
+      "hive": "This one tries not to."
+     },
+     {
+      "s": "B",
+      "t": "Try thinking about it. Just once. With me.",
+      "hive": "Try thinking about it. Just once. With this one."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I sold someone once. A real person. For a hundred cats.",
+     "hive": "This one sold someone once. A real person. For a hundred cats."
+    },
+    {
+     "s": "B",
+     "t": "What happened to them?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know. I never looked. I've been scared to look for ten years.",
+     "hive": "This one does not know. It never looked. It has been scared to look for ten years."
+    },
+    {
+     "s": "B",
+     "t": "Tell me the name. I'll find out.",
+     "hive": "Tell this one the name. It will find out."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. You got stabbed asking questions in the wrong bar.",
+     "hive": "You are awake. You got stabbed asking questions in the wrong bar."
+    },
+    {
+     "s": "A",
+     "t": "Did I find anything?"
+    },
+    {
+     "s": "B",
+     "t": "You did. She's alive. The one you sold. She's a farmer in the Greenlands now."
+    },
+    {
+     "s": "A",
+     "t": "Alive?"
+    },
+    {
+     "s": "B",
+     "t": "Married. Two children. She doesn't remember your face."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I found her. The woman you sold. She's alive.",
+      "hive": "This one found her. The woman you sold. She is alive."
+     },
+     {
+      "s": "A",
+      "t": "Alive?"
+     },
+     {
+      "s": "B",
+      "t": "A farmer. Married. She's alright."
+     },
+     {
+      "s": "A",
+      "t": "Ten years. I've been scared for ten years.",
+      "hive": "Ten years. This one has been scared for ten years."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm done selling people. Information, maybe. People, never.",
+     "hive": "This one is done selling people. Information, maybe. People, never."
+    },
+    {
+     "s": "B",
+     "t": "That's a good line to draw."
+    },
+    {
+     "s": "A",
+     "t": "You drew it. I just stepped behind it.",
+     "hive": "You drew it. This one just stepped behind it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We could be informants. A different kind. For the people who need it."
+    },
+    {
+     "s": "A",
+     "t": "Selling slavers' routes to the people they hunt?"
+    },
+    {
+     "s": "B",
+     "t": "Giving them away. For free."
+    },
+    {
+     "s": "A",
+     "t": "Free? That hurts me deep inside.",
+     "hive": "Free? That hurts this one deep inside."
+    },
+    {
+     "s": "B",
+     "t": "You'll survive."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've made me better. I don't know how. You just keep asking questions.",
+     "hive": "You have made this one better. It does not know how. You just keep asking questions."
+    },
+    {
+     "s": "B",
+     "t": "Questions are how you find out what someone is."
+    },
+    {
+     "s": "A",
+     "t": "And what am I?"
+    },
+    {
+     "s": "B",
+     "t": "Mine. That's my favourite answer.",
+     "hive": "This one's. That is its favourite answer."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

@@ -1,0 +1,363 @@
+{
+ "pair": [
+  "Traitorous",
+  "Dumb"
+ ],
+ "arc": "the-pet",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found a little bonedog. Its leg is hurt.",
+     "hive": "This one found a little bonedog. Its leg is hurt."
+    },
+    {
+     "s": "A",
+     "t": "Leave it. They bite."
+    },
+    {
+     "s": "B",
+     "t": "It didn't bite me. It licked me.",
+     "hive": "It did not bite this one. It licked it."
+    },
+    {
+     "s": "A",
+     "t": "It was tasting you."
+    },
+    {
+     "s": "B",
+     "t": "It was saying hello."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Is that bonedog in our room?"
+    },
+    {
+     "s": "B",
+     "t": "He's cold."
+    },
+    {
+     "s": "A",
+     "t": "He's a bonedog. They live in the desert."
+    },
+    {
+     "s": "B",
+     "t": "He's a cold bonedog. I named him Biscuit.",
+     "hive": "He is a cold bonedog. This one named him Biscuit."
+    },
+    {
+     "s": "A",
+     "t": "Biscuit."
+    },
+    {
+     "s": "B",
+     "t": "Because he's crunchy.",
+     "hive": "Because he is crunchy."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I could sell Biscuit to a ranger. Trained bonedogs are worth a lot."
+    },
+    {
+     "s": "B",
+     "t": "He's not trained."
+    },
+    {
+     "s": "A",
+     "t": "I could train him. Then sell him."
+    },
+    {
+     "s": "B",
+     "t": "You'd miss him."
+    },
+    {
+     "s": "A",
+     "t": "I wouldn't."
+    },
+    {
+     "s": "B",
+     "t": "You fed him your jerky this morning. I saw.",
+     "hive": "You fed him your jerky this morning. This one saw."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Biscuit bit a bandit! Right on the ankle!"
+    },
+    {
+     "s": "A",
+     "t": "He did. He went straight for the one hitting me.",
+     "hive": "He did. He went straight for the one hitting this one."
+    },
+    {
+     "s": "B",
+     "t": "He likes you."
+    },
+    {
+     "s": "A",
+     "t": "He likes my jerky."
+    },
+    {
+     "s": "B",
+     "t": "He likes you. He bit for you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If there's a fight, Biscuit will protect us.",
+      "hive": "If there is a fight, Biscuit will protect us."
+     },
+     {
+      "s": "A",
+      "t": "He's the size of a boot."
+     },
+     {
+      "s": "B",
+      "t": "He's brave. Like a boot with teeth.",
+      "hive": "He is brave. Like a boot with teeth."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "A man here offered three hundred for Biscuit."
+    },
+    {
+     "s": "B",
+     "t": "Did you sell him?"
+    },
+    {
+     "s": "A",
+     "t": "I said he wasn't for sale.",
+     "hive": "This one said he was not for sale."
+    },
+    {
+     "s": "B",
+     "t": "You said that?"
+    },
+    {
+     "s": "A",
+     "t": "I said it twice. The second time I was rude."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "People keep offering money for Biscuit."
+     },
+     {
+      "s": "B",
+      "t": "You keep saying no."
+     },
+     {
+      "s": "A",
+      "t": "I do. I don't know why.",
+      "hive": "This one does. It does not know why."
+     },
+     {
+      "s": "B",
+      "t": "Because he's family.",
+      "hive": "Because he is family."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I had a dog when I was small. My dad sold it for food.",
+     "hive": "This one had a dog when it was small. Its dad sold it for food."
+    },
+    {
+     "s": "A",
+     "t": "I'm sorry.",
+     "hive": "This one is sorry."
+    },
+    {
+     "s": "B",
+     "t": "That's why I'll never sell Biscuit. Never. Even if I'm hungry.",
+     "hive": "That is why this one will never sell Biscuit. Never. Even if it is hungry."
+    },
+    {
+     "s": "A",
+     "t": "Then I won't either. Even if I'm very hungry.",
+     "hive": "Then this one will not either. Even if it is very hungry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. Biscuit wouldn't leave your side. He growled at the medic.",
+     "hive": "You are awake. Biscuit would not leave your side. He growled at the medic."
+    },
+    {
+     "s": "B",
+     "t": "Good boy."
+    },
+    {
+     "s": "A",
+     "t": "I had to hold him so they could stitch you.",
+     "hive": "This one had to hold him so they could stitch you."
+    },
+    {
+     "s": "B",
+     "t": "Did he bite you?"
+    },
+    {
+     "s": "A",
+     "t": "Twice. I deserved it.",
+     "hive": "Twice. This one deserved it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I get hurt, look after Biscuit.",
+      "hive": "If this one gets hurt, look after Biscuit."
+     },
+     {
+      "s": "A",
+      "t": "I will.",
+      "hive": "This one will."
+     },
+     {
+      "s": "B",
+      "t": "Promise? Even though you're a liar?"
+     },
+     {
+      "s": "A",
+      "t": "Especially then. I only lie to people. Not to dogs.",
+      "hive": "Especially then. This one only lies to people. Not to dogs."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made Biscuit a collar. With a little bell.",
+     "hive": "This one made Biscuit a collar. With a little bell."
+    },
+    {
+     "s": "B",
+     "t": "Why a bell?"
+    },
+    {
+     "s": "A",
+     "t": "So nobody can steal him quietly. I'd know. I'd steal him quietly.",
+     "hive": "So nobody can steal him quietly. This one would know. It would steal him quietly."
+    },
+    {
+     "s": "B",
+     "t": "You're a good dog dad."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Biscuit sleeps on your feet now. Not mine.",
+     "hive": "Biscuit sleeps on your feet now. Not this one's."
+    },
+    {
+     "s": "A",
+     "t": "My feet are warmer."
+    },
+    {
+     "s": "B",
+     "t": "Your heart's warmer. You just hide it."
+    },
+    {
+     "s": "A",
+     "t": "Don't tell anyone."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You and me and Biscuit. That's a family, isn't it?",
+     "hive": "You and this one and Biscuit. That is a family, is it not?"
+    },
+    {
+     "s": "A",
+     "t": "The strangest family in the Wastes."
+    },
+    {
+     "s": "B",
+     "t": "The best one."
+    },
+    {
+     "s": "A",
+     "t": "Yes. The best one. Even with a crunchy dog."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "pair": [
+  "Smart",
+  "Smart"
+ ],
+ "arc": "the-stars",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There are more stars here than in the city. Look."
+    },
+    {
+     "s": "B",
+     "t": "I count four hundred in that patch alone.",
+     "hive": "This one counts four hundred in that patch alone."
+    },
+    {
+     "s": "A",
+     "t": "You counted?"
+    },
+    {
+     "s": "B",
+     "t": "I always count. It calms me.",
+     "hive": "This one always counts. It calms it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you know the names? Of the stars?"
+    },
+    {
+     "s": "A",
+     "t": "Some. Old Empire names. The sailors used them."
+    },
+    {
+     "s": "B",
+     "t": "Tell me one.",
+     "hive": "Tell this one one."
+    },
+    {
+     "s": "A",
+     "t": "That one. The bright red one. They called it the Ember."
+    },
+    {
+     "s": "B",
+     "t": "The Ember. I like that.",
+     "hive": "The Ember. This one likes that."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been mapping them. The ones that move.",
+     "hive": "This one has been mapping them. The ones that move."
+    },
+    {
+     "s": "B",
+     "t": "Stars don't move."
+    },
+    {
+     "s": "A",
+     "t": "Some do. Slowly. Over weeks."
+    },
+    {
+     "s": "B",
+     "t": "Those aren't stars. They're something else."
+    },
+    {
+     "s": "A",
+     "t": "Then what?"
+    },
+    {
+     "s": "B",
+     "t": "Machines. Up there. Still turning. From before."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You looked up. In the middle of the fight. At the sky."
+    },
+    {
+     "s": "A",
+     "t": "There was a light. Moving fast. Did you see it?"
+    },
+    {
+     "s": "B",
+     "t": "I saw you nearly get your head cut off.",
+     "hive": "This one saw you nearly get your head cut off."
+    },
+    {
+     "s": "A",
+     "t": "It was worth it. It was the fastest one yet."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Promise me you won't look at the sky in a fight.",
+      "hive": "Promise this one you will not look at the sky in a fight."
+     },
+     {
+      "s": "A",
+      "t": "Only if something very interesting happens up there."
+     },
+     {
+      "s": "B",
+      "t": "Nothing up there is more interesting than staying alive."
+     },
+     {
+      "s": "A",
+      "t": "That depends what's up there."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's an old astronomer here. He has a lens. Like a giant eye."
+    },
+    {
+     "s": "B",
+     "t": "Can we look through it?"
+    },
+    {
+     "s": "A",
+     "t": "He said yes. If we bring him sake."
+    },
+    {
+     "s": "B",
+     "t": "I'll steal some.",
+     "hive": "This one will steal some."
+    },
+    {
+     "s": "A",
+     "t": "You'll buy some."
+    },
+    {
+     "s": "B",
+     "t": "Fine. I'll buy some.",
+     "hive": "Fine. This one will buy some."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "One day I'd like a lens. For looking at the sky properly.",
+      "hive": "One day this one would like a lens. For looking at the sky properly."
+     },
+     {
+      "s": "B",
+      "t": "I could make one. With enough glass.",
+      "hive": "This one could make one. With enough glass."
+     },
+     {
+      "s": "A",
+      "t": "You could?"
+     },
+     {
+      "s": "B",
+      "t": "Probably. Badly. But yes."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When I was a child, I thought the stars were holes. In a big black sheet.",
+     "hive": "When this one was a child, it thought the stars were holes. In a big black sheet."
+    },
+    {
+     "s": "A",
+     "t": "Holes to what?"
+    },
+    {
+     "s": "B",
+     "t": "To a better place. Somewhere with water. And no slavers."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now I think the better place is down here. If you make it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. It's night. Look up.",
+     "hive": "You are awake. It is night. Look up."
+    },
+    {
+     "s": "B",
+     "t": "The Ember."
+    },
+    {
+     "s": "A",
+     "t": "I thought you'd want to see it. First thing.",
+     "hive": "This one thought you would want to see it. First thing."
+    },
+    {
+     "s": "B",
+     "t": "The first thing I wanted to see was you. The Ember was second.",
+     "hive": "The first thing this one wanted to see was you. The Ember was second."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm ever hurt, take me outside at night. Let me see the sky.",
+      "hive": "If this one is ever hurt, take it outside at night. Let it see the sky."
+     },
+     {
+      "s": "A",
+      "t": "Even if it's cold?"
+     },
+     {
+      "s": "B",
+      "t": "Even if it's cold. Wrap me up.",
+      "hive": "Even if it is cold. Wrap this one up."
+     },
+     {
+      "s": "A",
+      "t": "I'll wrap you up and name the stars for you.",
+      "hive": "This one will wrap you up and name the stars for you."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've named a star. One of the machines. The one that moves the slowest.",
+     "hive": "This one has named a star. One of the machines. The one that moves the slowest."
+    },
+    {
+     "s": "B",
+     "t": "What did you call it?"
+    },
+    {
+     "s": "A",
+     "t": "Your name."
+    },
+    {
+     "s": "B",
+     "t": "Why the slowest?"
+    },
+    {
+     "s": "A",
+     "t": "Because it's patient. And it never stops turning.",
+     "hive": "Because it is patient. And it never stops turning."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I named one too. The brightest one near the horizon.",
+     "hive": "This one named one too. The brightest one near the horizon."
+    },
+    {
+     "s": "A",
+     "t": "After me?",
+     "hive": "After this one?"
+    },
+    {
+     "s": "B",
+     "t": "After you. It's always the first one out at night.",
+     "hive": "After you. It is always the first one out at night."
+    },
+    {
+     "s": "A",
+     "t": "That's a better star than mine."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Two machine stars. Turning around the world. Forever."
+    },
+    {
+     "s": "B",
+     "t": "Long after we're gone."
+    },
+    {
+     "s": "A",
+     "t": "Then something of us stays. Up there. Together."
+    },
+    {
+     "s": "B",
+     "t": "I like that. I'd like to be a star with you.",
+     "hive": "This one likes that. It would like to be a star with you."
+    },
+    {
+     "s": "A",
+     "t": "Then let's be. For as long as the machines turn."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

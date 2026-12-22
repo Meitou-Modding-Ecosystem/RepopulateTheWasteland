@@ -1,0 +1,371 @@
+{
+ "pair": [
+  "Traitorous",
+  "Traitorous"
+ ],
+ "arc": "honest-thieves",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You lied to the squad about how many cats we found in that ruin."
+    },
+    {
+     "s": "B",
+     "t": "So did you. You said three hundred. I said two hundred.",
+     "hive": "So did you. You said three hundred. This one said two hundred."
+    },
+    {
+     "s": "A",
+     "t": "It was six hundred."
+    },
+    {
+     "s": "B",
+     "t": "I know. Where's the rest?",
+     "hive": "This one knows. Where is the rest?"
+    },
+    {
+     "s": "A",
+     "t": "In my boot. Where's yours?",
+     "hive": "In this one's boot. Where is yours?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Let's have a rule. Between us. No lies."
+    },
+    {
+     "s": "A",
+     "t": "No lies at all?"
+    },
+    {
+     "s": "B",
+     "t": "To each other. Everyone else is fair game."
+    },
+    {
+     "s": "A",
+     "t": "That's a terrible rule."
+    },
+    {
+     "s": "B",
+     "t": "It's the only rule I've ever wanted to keep.",
+     "hive": "It is the only rule this one has ever wanted to keep."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Alright. Truth. I've lied to you nine times since we met.",
+     "hive": "Alright. Truth. This one has lied to you nine times since we met."
+    },
+    {
+     "s": "B",
+     "t": "I counted twelve.",
+     "hive": "This one counted twelve."
+    },
+    {
+     "s": "A",
+     "t": "Three of those were jokes."
+    },
+    {
+     "s": "B",
+     "t": "Fine. Nine. And I've lied to you seven.",
+     "hive": "Fine. Nine. And this one has lied to you seven."
+    },
+    {
+     "s": "A",
+     "t": "I counted fifteen.",
+     "hive": "This one counted fifteen."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You told the bandits we were Holy Nation soldiers."
+    },
+    {
+     "s": "B",
+     "t": "It nearly worked."
+    },
+    {
+     "s": "A",
+     "t": "It nearly got us burnt."
+    },
+    {
+     "s": "B",
+     "t": "Nearly. I lied to them, not you. Rule kept.",
+     "hive": "Nearly. This one lied to them, not you. Rule kept."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "The rule doesn't count in a fight, does it? Lying to bandits?"
+     },
+     {
+      "s": "A",
+      "t": "Lie to bandits all you like. Just shout it so I know which lie we're in.",
+      "hive": "Lie to bandits all you like. Just shout it so this one knows which lie we are in."
+     },
+     {
+      "s": "B",
+      "t": "That's a good addition."
+     },
+     {
+      "s": "A",
+      "t": "I'm full of good additions.",
+      "hive": "This one is full of good additions."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That merchant asked if we were honest people."
+    },
+    {
+     "s": "A",
+     "t": "What did you say?"
+    },
+    {
+     "s": "B",
+     "t": "I said yes. To him. Then I looked at you and you were laughing.",
+     "hive": "This one said yes. To him. Then it looked at you and you were laughing."
+    },
+    {
+     "s": "A",
+     "t": "Because it's true, in a way. We're honest with each other."
+    },
+    {
+     "s": "B",
+     "t": "That's a new kind of honest."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If anyone ever asks if we're honest, what do we say?"
+     },
+     {
+      "s": "B",
+      "t": "Yes. To each other."
+     },
+     {
+      "s": "A",
+      "t": "And to them?"
+     },
+     {
+      "s": "B",
+      "t": "To them, whatever gets us the best price."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The truth? I'm scared of this. Of not lying to you.",
+     "hive": "The truth? This one is scared of this. Of not lying to you."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because if you know everything about me and leave anyway, there's nothing left to blame.",
+     "hive": "Because if you know everything about this one and leave anyway, there is nothing left to blame."
+    },
+    {
+     "s": "B",
+     "t": "I'm not leaving.",
+     "hive": "This one is not leaving."
+    },
+    {
+     "s": "A",
+     "t": "That's the scary part. I believe you.",
+     "hive": "That is the scary part. This one believes you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. Truth: I was terrified.",
+     "hive": "You are awake. Truth: this one was terrified."
+    },
+    {
+     "s": "A",
+     "t": "Truth: so was I.",
+     "hive": "Truth: so was this one."
+    },
+    {
+     "s": "B",
+     "t": "Truth: I'd have given every cat I've ever stolen to have you wake up.",
+     "hive": "Truth: this one would have given every cat it has ever stolen to have you wake up."
+    },
+    {
+     "s": "A",
+     "t": "That's a lot of cats."
+    },
+    {
+     "s": "B",
+     "t": "It's not enough.",
+     "hive": "It is not enough."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm dying, will you tell me the truth?",
+      "hive": "If this one is dying, will you tell it the truth?"
+     },
+     {
+      "s": "B",
+      "t": "Always. Even if it's ugly."
+     },
+     {
+      "s": "A",
+      "t": "Even if it's that you stole my boots?",
+      "hive": "Even if it is that you stole this one's boots?"
+     },
+     {
+      "s": "B",
+      "t": "I did steal your boots.",
+      "hive": "This one did steal your boots."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Fifty days without lying to you."
+    },
+    {
+     "s": "B",
+     "t": "Fifty one for me.",
+     "hive": "Fifty one for this one."
+    },
+    {
+     "s": "A",
+     "t": "What happened on the first day?"
+    },
+    {
+     "s": "B",
+     "t": "I said I didn't take your boots.",
+     "hive": "This one said it did not take your boots."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been thinking. The truth thing. I want to try it with the squad too.",
+     "hive": "This one has been thinking. The truth thing. It wants to try it with the squad too."
+    },
+    {
+     "s": "A",
+     "t": "That's madness."
+    },
+    {
+     "s": "B",
+     "t": "A little. Maybe just one person a week."
+    },
+    {
+     "s": "A",
+     "t": "Start with the cook. He's the least dangerous."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Truth. I love you.",
+     "hive": "Truth. This one loves you."
+    },
+    {
+     "s": "B",
+     "t": "Is that a lie?"
+    },
+    {
+     "s": "A",
+     "t": "You know it isn't. We have a rule."
+    },
+    {
+     "s": "B",
+     "t": "Truth. I love you too. I've been waiting to say it till you did.",
+     "hive": "Truth. This one loves you too. It has been waiting to say it till you did."
+    },
+    {
+     "s": "A",
+     "t": "That's sneaky."
+    },
+    {
+     "s": "B",
+     "t": "I'm still a thief. Just an honest one.",
+     "hive": "This one is still a thief. Just an honest one."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

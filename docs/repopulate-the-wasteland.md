@@ -56,13 +56,14 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Bond talk
 
-- Lines live in `Bonds/Data/` as JSON, embedded in the DLL (`Bonds/BondLines.cs`): `arcs/<a>-<b>.json` (one arc of ten beats per personality
-  pair), `smalltalk/<a>-<b>.json`, `race/<a>-<b>.json`, names in matrix order (Honorable, Traitorous, Smart, Dumb, Brave, Fearful; Greenlander,
+- Lines live in `Bonds/Data/` as JSON, embedded in the DLL (`Bonds/BondLines.cs`): `arcs/<a>-<b>[-<n>].json` (five arcs of ten
+  beats per personality pair), `smalltalk/<a>-<b>.json`, `race/<a>-<b>.json`, names in matrix order (Honorable, Traitorous, Smart, Dumb, Brave, Fearful; Greenlander,
   Scorchlander, Shek, Hive, Skeleton). Speaker `A` is the first of the pair; for two alike, a side rolled per pair and kept. A line's `hive`
   text is said by a Hive speaker. A chat's `minLevel` / `maxLevel` limit it to those levels. A file that does not read is logged and skipped.
 - Personality: Kenshi's hidden personality tag; a tag outside the six defaults takes one of the six by lasting id. Race: robots are Skeletons,
   restricted races Hive, Greenlander, Scorchlander and Shek by name; other races have no race exchanges (`Bonds/BondCast.cs`).
-- A couple plays its arc: beat N waits for arc day N (day 1 is the pairing) and the beat before, then plays on its trigger:
+- A new couple starts one arc of its pair (`BondRules.PickArc`): one neither partner has played, then one no other couple is playing, then
+  one rolled per couple. A couple plays its arc: beat N waits for arc day N (day 1 is the pairing) and the beat before, then plays on its trigger:
 
   | Trigger | When |
   | --- | --- |

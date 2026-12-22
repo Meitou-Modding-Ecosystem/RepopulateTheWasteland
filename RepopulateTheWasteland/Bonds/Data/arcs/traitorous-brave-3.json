@@ -1,0 +1,370 @@
+{
+ "pair": [
+  "Traitorous",
+  "Brave"
+ ],
+ "arc": "the-deserter",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a wanted poster for you in the last town. Deserter, United Cities army.",
+     "hive": "There is a wanted poster for you in the last town. Deserter, United Cities army."
+    },
+    {
+     "s": "A",
+     "t": "It's a bad likeness."
+    },
+    {
+     "s": "B",
+     "t": "It's a perfect likeness. Did you desert?"
+    },
+    {
+     "s": "A",
+     "t": "I left. Quietly. In the middle of a battle.",
+     "hive": "This one left. Quietly. In the middle of a battle."
+    },
+    {
+     "s": "B",
+     "t": "That's the worst thing a soldier can do.",
+     "hive": "That is the worst thing a soldier can do."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You haven't spoken to me since the poster.",
+     "hive": "You have not spoken to this one since the poster."
+    },
+    {
+     "s": "B",
+     "t": "I'm thinking.",
+     "hive": "This one is thinking."
+    },
+    {
+     "s": "A",
+     "t": "About turning me in?",
+     "hive": "About turning this one in?"
+    },
+    {
+     "s": "B",
+     "t": "About why. Why would you run?"
+    },
+    {
+     "s": "A",
+     "t": "Because the general was going to sacrifice us. Thirty men to slow down the Holy Nation."
+    },
+    {
+     "s": "B",
+     "t": "And you knew?"
+    },
+    {
+     "s": "A",
+     "t": "I heard him say it. So I ran. And I took six with me.",
+     "hive": "This one heard him say it. So it ran. And it took six with it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Six men. You saved six men."
+    },
+    {
+     "s": "A",
+     "t": "I abandoned twenty four."
+    },
+    {
+     "s": "B",
+     "t": "Did you try to warn them?"
+    },
+    {
+     "s": "A",
+     "t": "I did. They called me a coward and stayed.",
+     "hive": "This one did. They called it a coward and stayed."
+    },
+    {
+     "s": "B",
+     "t": "Then they chose. You didn't."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Those were bounty hunters. For you."
+    },
+    {
+     "s": "A",
+     "t": "I know. They won't be the last."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll fight every one. You saved six men. That deserves a sword at your back.",
+     "hive": "Then this one will fight every one. You saved six men. That deserves a sword at your back."
+    },
+    {
+     "s": "A",
+     "t": "You're mad."
+    },
+    {
+     "s": "B",
+     "t": "I'm loyal. It looks the same from far away.",
+     "hive": "This one is loyal. It looks the same from far away."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If bounty hunters ever come for you, I'll fight them.",
+      "hive": "If bounty hunters ever come for you, this one will fight them."
+     },
+     {
+      "s": "A",
+      "t": "Even though I ran?",
+      "hive": "Even though this one ran?"
+     },
+     {
+      "s": "B",
+      "t": "You ran to save lives. I'd run for that too.",
+      "hive": "You ran to save lives. This one would run for that too."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "One of the six lives here. A man called Doran. He's a baker now."
+    },
+    {
+     "s": "B",
+     "t": "Let's go see him."
+    },
+    {
+     "s": "A",
+     "t": "He might hate me.",
+     "hive": "He might hate this one."
+    },
+    {
+     "s": "B",
+     "t": "He might thank you. Only one way to know."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "The six men. I wonder where they are now."
+     },
+     {
+      "s": "B",
+      "t": "Alive, probably. Because of you."
+     },
+     {
+      "s": "A",
+      "t": "Or hating me for making them run.",
+      "hive": "Or hating this one for making them run."
+     },
+     {
+      "s": "B",
+      "t": "Nobody hates the person who kept them alive."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Doran gave me bread. For free. He cried.",
+     "hive": "Doran gave this one bread. For free. He cried."
+    },
+    {
+     "s": "B",
+     "t": "I told you.",
+     "hive": "This one told you."
+    },
+    {
+     "s": "A",
+     "t": "He said he named his son after me.",
+     "hive": "He said he named his son after this one."
+    },
+    {
+     "s": "B",
+     "t": "Then you're not a deserter. You're somebody's namesake."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. Another bounty hunter. I broke his jaw.",
+     "hive": "You are awake. Another bounty hunter. This one broke his jaw."
+    },
+    {
+     "s": "A",
+     "t": "You didn't have to."
+    },
+    {
+     "s": "B",
+     "t": "He called you a coward. I don't like that word for you.",
+     "hive": "He called you a coward. This one does not like that word for you."
+    },
+    {
+     "s": "A",
+     "t": "I've been called worse."
+    },
+    {
+     "s": "B",
+     "t": "Not near me."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If someone calls me a coward in front of you, what will you do?",
+      "hive": "If someone calls this one a coward in front of you, what will you do?"
+     },
+     {
+      "s": "B",
+      "t": "Break their jaw."
+     },
+     {
+      "s": "A",
+      "t": "That seems excessive."
+     },
+     {
+      "s": "B",
+      "t": "It seems fair."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been thinking. Maybe running isn't always cowardice.",
+     "hive": "This one has been thinking. Maybe running is not always cowardice."
+    },
+    {
+     "s": "A",
+     "t": "That's a big thing for you to say."
+    },
+    {
+     "s": "B",
+     "t": "It is. Sometimes you run to fight another day. Or to save six men."
+    },
+    {
+     "s": "A",
+     "t": "You'd never run."
+    },
+    {
+     "s": "B",
+     "t": "For you I might. Just once.",
+     "hive": "For you this one might. Just once."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want to pay off the bounty. With the money from the last job.",
+     "hive": "This one wants to pay off the bounty. With the money from the last job."
+    },
+    {
+     "s": "B",
+     "t": "Can you do that?"
+    },
+    {
+     "s": "A",
+     "t": "In the United Cities you can buy anything. Even forgiveness."
+    },
+    {
+     "s": "B",
+     "t": "Then buy it. I want to walk into towns with you without fighting.",
+     "hive": "Then buy it. This one wants to walk into towns with you without fighting."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "It's done. The poster's down. I'm free.",
+     "hive": "It is done. The poster is down. This one is free."
+    },
+    {
+     "s": "B",
+     "t": "How does it feel?"
+    },
+    {
+     "s": "A",
+     "t": "Like I can stop running. From everything."
+    },
+    {
+     "s": "B",
+     "t": "Then stay. With me.",
+     "hive": "Then stay. With this one."
+    },
+    {
+     "s": "A",
+     "t": "I'm not going anywhere. Not without you.",
+     "hive": "This one is not going anywhere. Not without you."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

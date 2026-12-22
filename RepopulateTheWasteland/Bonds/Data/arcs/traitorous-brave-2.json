@@ -1,0 +1,359 @@
+{
+ "pair": [
+  "Traitorous",
+  "Brave"
+ ],
+ "arc": "the-wager",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I bet the cook you'd charge first in that fight. Won twenty cats."
+    },
+    {
+     "s": "B",
+     "t": "You bet on me?",
+     "hive": "You bet on this one?"
+    },
+    {
+     "s": "A",
+     "t": "I bet on you every fight. You never disappoint."
+    },
+    {
+     "s": "B",
+     "t": "What did you bet the last time?"
+    },
+    {
+     "s": "A",
+     "t": "That you'd lose a tooth. You did."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You've been making money off me.",
+     "hive": "You have been making money off this one."
+    },
+    {
+     "s": "A",
+     "t": "A little. I'll split it."
+    },
+    {
+     "s": "B",
+     "t": "I don't want money. I want to bet too.",
+     "hive": "This one does not want money. It wants to bet too."
+    },
+    {
+     "s": "A",
+     "t": "On what?"
+    },
+    {
+     "s": "B",
+     "t": "On me. I always know what I'll do.",
+     "hive": "On this one. It always knows what it will do."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Alright. Next fight. What will you do?"
+    },
+    {
+     "s": "B",
+     "t": "Charge the biggest one."
+    },
+    {
+     "s": "A",
+     "t": "Everyone knows that. Nobody will bet against it."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll charge the smallest one. Nobody will see it coming.",
+     "hive": "Then this one will charge the smallest one. Nobody will see it coming."
+    },
+    {
+     "s": "A",
+     "t": "You're a natural cheat."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You charged the smallest one! I made two hundred cats!"
+    },
+    {
+     "s": "B",
+     "t": "And he was the toughest. Small ones always are."
+    },
+    {
+     "s": "A",
+     "t": "You knew that?"
+    },
+    {
+     "s": "B",
+     "t": "Everyone who fights knows that. Only gamblers don't."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When's the next fight? I want to win my bet.",
+      "hive": "When is the next fight? This one wants to win its bet."
+     },
+     {
+      "s": "A",
+      "t": "You can't just start a fight to win a bet."
+     },
+     {
+      "s": "B",
+      "t": "Why not?"
+     },
+     {
+      "s": "A",
+      "t": "That's what I'd do. That's how I know it's wrong.",
+      "hive": "That is what this one would do. That is how it knows it is wrong."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The bookmaker here won't take bets on you any more."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "You're too predictable. You always win."
+    },
+    {
+     "s": "B",
+     "t": "That's the nicest thing a bookmaker's ever said about me.",
+     "hive": "That is the nicest thing a bookmaker has ever said about this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Word's spreading about you. Nobody wants to bet against you."
+     },
+     {
+      "s": "B",
+      "t": "Good. Let them be scared."
+     },
+     {
+      "s": "A",
+      "t": "It's bad for business."
+     },
+     {
+      "s": "B",
+      "t": "It's good for fighting.",
+      "hive": "It is good for fighting."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You never bet against me. Not once. Why?",
+     "hive": "You never bet against this one. Not once. Why?"
+    },
+    {
+     "s": "A",
+     "t": "I did once. Early on. I lost.",
+     "hive": "This one did once. Early on. It lost."
+    },
+    {
+     "s": "B",
+     "t": "How much?"
+    },
+    {
+     "s": "A",
+     "t": "Fifty cats. And I felt sick the whole fight.",
+     "hive": "Fifty cats. And this one felt sick the whole fight."
+    },
+    {
+     "s": "B",
+     "t": "Because you might win?"
+    },
+    {
+     "s": "A",
+     "t": "Because I wanted you to.",
+     "hive": "Because this one wanted you to."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I had a bet on you getting up.",
+     "hive": "You are awake. This one had a bet on you getting up."
+    },
+    {
+     "s": "B",
+     "t": "How much?"
+    },
+    {
+     "s": "A",
+     "t": "Everything I own."
+    },
+    {
+     "s": "B",
+     "t": "That's a lot.",
+     "hive": "That is a lot."
+    },
+    {
+     "s": "A",
+     "t": "It's not enough. I'd have bet more if I had it.",
+     "hive": "It is not enough. This one would have bet more if it had it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I ever go down, what will you bet?",
+      "hive": "If this one ever goes down, what will you bet?"
+     },
+     {
+      "s": "A",
+      "t": "Everything. On you getting up."
+     },
+     {
+      "s": "B",
+      "t": "And if I don't?"
+     },
+     {
+      "s": "A",
+      "t": "Then I won't care about the money.",
+      "hive": "Then this one will not care about the money."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've stopped betting on fights. On you.",
+     "hive": "This one has stopped betting on fights. On you."
+    },
+    {
+     "s": "B",
+     "t": "Why? You always won."
+    },
+    {
+     "s": "A",
+     "t": "Because I can't bear to put a price on you any more.",
+     "hive": "Because this one cannot bear to put a price on you any more."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Bet me something. Just once more.",
+     "hive": "Bet this one something. Just once more."
+    },
+    {
+     "s": "A",
+     "t": "What?"
+    },
+    {
+     "s": "B",
+     "t": "Bet me we'll still be together in a year.",
+     "hive": "Bet this one we will still be together in a year."
+    },
+    {
+     "s": "A",
+     "t": "That's not a bet. That's a sure thing."
+    },
+    {
+     "s": "B",
+     "t": "Then you'll win."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here's my last bet. Everything I've got. On us.",
+     "hive": "Here is this one's last bet. Everything it has got. On us."
+    },
+    {
+     "s": "B",
+     "t": "I'll match it.",
+     "hive": "This one will match it."
+    },
+    {
+     "s": "A",
+     "t": "Then nobody wins."
+    },
+    {
+     "s": "B",
+     "t": "We both win. That's how it works with us.",
+     "hive": "We both win. That is how it works with us."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

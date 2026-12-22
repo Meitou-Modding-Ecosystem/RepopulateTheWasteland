@@ -1,0 +1,333 @@
+{
+ "pair": [
+  "Traitorous",
+  "Brave"
+ ],
+ "arc": "the-cage",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You picked that lock in four seconds."
+    },
+    {
+     "s": "A",
+     "t": "Three. You blinked."
+    },
+    {
+     "s": "B",
+     "t": "Where did you learn that?"
+    },
+    {
+     "s": "A",
+     "t": "In a cage. You learn quickly when your life depends on it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How long were you in a cage?"
+    },
+    {
+     "s": "A",
+     "t": "Two months. In a Manhunter camp."
+    },
+    {
+     "s": "B",
+     "t": "How did you get out?"
+    },
+    {
+     "s": "A",
+     "t": "I picked it with a fishbone. Then I picked everyone else's.",
+     "hive": "This one picked it with a fishbone. Then it picked everyone else's."
+    },
+    {
+     "s": "B",
+     "t": "You freed them all?"
+    },
+    {
+     "s": "A",
+     "t": "Freeing them made a better distraction."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Teach me. To pick locks.",
+     "hive": "Teach this one. To pick locks."
+    },
+    {
+     "s": "A",
+     "t": "You'd just break them."
+    },
+    {
+     "s": "B",
+     "t": "I'd break them smartly.",
+     "hive": "This one would break them smartly."
+    },
+    {
+     "s": "A",
+     "t": "That's not a thing."
+    },
+    {
+     "s": "B",
+     "t": "Teach me anyway.",
+     "hive": "Teach this one anyway."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Gently. Feel for the pin. Don't force it."
+    },
+    {
+     "s": "B",
+     "t": "I don't like gently.",
+     "hive": "This one does not like gently."
+    },
+    {
+     "s": "A",
+     "t": "I know. Do it anyway."
+    },
+    {
+     "s": "B",
+     "t": "It opened! It opened!"
+    },
+    {
+     "s": "A",
+     "t": "It did. You're a natural criminal. Don't tell anyone."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "They put me in a cage. In the fight. When I went down.",
+     "hive": "They put this one in a cage. In the fight. When it went down."
+    },
+    {
+     "s": "A",
+     "t": "I know. I got you out.",
+     "hive": "This one knows. It got you out."
+    },
+    {
+     "s": "B",
+     "t": "In three seconds."
+    },
+    {
+     "s": "A",
+     "t": "Two. I was very motivated.",
+     "hive": "Two. This one was very motivated."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I ever end up in a cage, what do I do?",
+      "hive": "If this one ever ends up in a cage, what does it do?"
+     },
+     {
+      "s": "A",
+      "t": "Wait for me.",
+      "hive": "Wait for this one."
+     },
+     {
+      "s": "B",
+      "t": "I'm bad at waiting.",
+      "hive": "This one is bad at waiting."
+     },
+     {
+      "s": "A",
+      "t": "Then pick the lock. I taught you. Then wait for me anyway.",
+      "hive": "Then pick the lock. This one taught you. Then wait for it anyway."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The cage I was in. It was the first time I was ever scared.",
+     "hive": "The cage this one was in. It was the first time it was ever scared."
+    },
+    {
+     "s": "A",
+     "t": "Really? The first?"
+    },
+    {
+     "s": "B",
+     "t": "Fighting I'm never scared. Being stuck, unable to fight. That's what scares me.",
+     "hive": "Fighting this one is never scared. Being stuck, unable to fight. That is what scares it."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll always have a lockpick for you. Always.",
+     "hive": "Then this one will always have a lockpick for you. Always."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I bought you a lockpick set. A good one. Hide it in your boot.",
+     "hive": "This one bought you a lockpick set. A good one. Hide it in your boot."
+    },
+    {
+     "s": "B",
+     "t": "You bought it? You didn't steal it?"
+    },
+    {
+     "s": "A",
+     "t": "Some things should be bought. Your freedom is one of them."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I want you to have your own lockpicks. Always on you.",
+      "hive": "This one wants you to have your own lockpicks. Always on you."
+     },
+     {
+      "s": "B",
+      "t": "In my boot?"
+     },
+     {
+      "s": "A",
+      "t": "In your boot. And one in your hair."
+     },
+     {
+      "s": "B",
+      "t": "My hair's too short.",
+      "hive": "This one's hair is too short."
+     },
+     {
+      "s": "A",
+      "t": "Then grow it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I picked a lock in a fight. A gate. We got through and flanked them.",
+     "hive": "This one picked a lock in a fight. A gate. We got through and flanked them."
+    },
+    {
+     "s": "A",
+     "t": "I saw. That was beautiful.",
+     "hive": "This one saw. That was beautiful."
+    },
+    {
+     "s": "B",
+     "t": "You taught me.",
+     "hive": "You taught this one."
+    },
+    {
+     "s": "A",
+     "t": "I taught you. You made it brave.",
+     "hive": "This one taught you. You made it brave."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Every cage we pass, I look inside. For people.",
+     "hive": "Every cage we pass, this one looks inside. For people."
+    },
+    {
+     "s": "B",
+     "t": "I've noticed. You always stop.",
+     "hive": "This one has noticed. You always stop."
+    },
+    {
+     "s": "A",
+     "t": "Somebody stopped for me once. In that camp. An old man. He died before I got out.",
+     "hive": "Somebody stopped for this one once. In that camp. An old man. He died before it got out."
+    },
+    {
+     "s": "B",
+     "t": "Then we'll stop for him. Every time."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I don't think I'll ever be scared of a cage again.",
+     "hive": "This one does not think it will ever be scared of a cage again."
+    },
+    {
+     "s": "A",
+     "t": "Why not?"
+    },
+    {
+     "s": "B",
+     "t": "Because there's a lockpick in my boot and a thief who'll come for me.",
+     "hive": "Because there is a lockpick in this one's boot and a thief who will come for it."
+    },
+    {
+     "s": "A",
+     "t": "Every time. No cage in the world will keep you from me.",
+     "hive": "Every time. No cage in the world will keep you from this one."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

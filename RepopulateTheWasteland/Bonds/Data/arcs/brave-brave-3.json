@@ -1,0 +1,343 @@
+{
+ "pair": [
+  "Brave",
+  "Brave"
+ ],
+ "arc": "the-beast",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a gorillo in the hills. Killed a whole hunting party.",
+     "hive": "There is a gorillo in the hills. Killed a whole hunting party."
+    },
+    {
+     "s": "A",
+     "t": "Then it's ours.",
+     "hive": "Then it is ours."
+    },
+    {
+     "s": "B",
+     "t": "Ours?"
+    },
+    {
+     "s": "A",
+     "t": "I'm not letting you fight it alone. And I'm not letting it live.",
+     "hive": "This one is not letting you fight it alone. And it is not letting it live."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Have you ever fought one? A gorillo?"
+    },
+    {
+     "s": "B",
+     "t": "Once. I lost an ear.",
+     "hive": "Once. This one lost an ear."
+    },
+    {
+     "s": "A",
+     "t": "You've got both ears."
+    },
+    {
+     "s": "B",
+     "t": "I lost it and found it again. It was in the grass. Sewed it back on.",
+     "hive": "This one lost it and found it again. It was in the grass. Sewed it back on."
+    },
+    {
+     "s": "A",
+     "t": "That's disgusting. And brilliant.",
+     "hive": "That is disgusting. And brilliant."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How do you fight a gorillo? Properly?"
+    },
+    {
+     "s": "A",
+     "t": "Two people. One in front. One behind. It can't face both."
+    },
+    {
+     "s": "B",
+     "t": "Who goes in front?"
+    },
+    {
+     "s": "A",
+     "t": "Me.",
+     "hive": "This one."
+    },
+    {
+     "s": "B",
+     "t": "No. Me.",
+     "hive": "No. This one."
+    },
+    {
+     "s": "A",
+     "t": "We'll flip a coin."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I found its tracks. Big ones. By the stream.",
+     "hive": "This one found its tracks. Big ones. By the stream."
+    },
+    {
+     "s": "B",
+     "t": "And you came back? Without following them?"
+    },
+    {
+     "s": "A",
+     "t": "I wanted you there. When we found it.",
+     "hive": "This one wanted you there. When we found it."
+    },
+    {
+     "s": "B",
+     "t": "That's the first time you've ever waited for anything.",
+     "hive": "That is the first time you have ever waited for anything."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "It's dead! We did it!"
+    },
+    {
+     "s": "A",
+     "t": "You went in front! You lost the coin flip and went in front anyway!"
+    },
+    {
+     "s": "B",
+     "t": "You were too slow!"
+    },
+    {
+     "s": "A",
+     "t": "I was exactly the right speed for behind!",
+     "hive": "This one was exactly the right speed for behind!"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we fight the gorillo, I'm going in front. No coin.",
+      "hive": "When we fight the gorillo, this one is going in front. No coin."
+     },
+     {
+      "s": "A",
+      "t": "We agreed on a coin."
+     },
+     {
+      "s": "B",
+      "t": "I'll flip it. Then go in front anyway.",
+      "hive": "This one will flip it. Then go in front anyway."
+     },
+     {
+      "s": "A",
+      "t": "You're impossible."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why'd you go in front? Really?"
+    },
+    {
+     "s": "B",
+     "t": "Because if it hurt one of us, I wanted it to be me.",
+     "hive": "Because if it hurt one of us, this one wanted it to be it."
+    },
+    {
+     "s": "A",
+     "t": "That's what I wanted.",
+     "hive": "That is what this one wanted."
+    },
+    {
+     "s": "B",
+     "t": "I know. I got there first.",
+     "hive": "This one knows. It got there first."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. The gorillo's mate came. You jumped in front of me.",
+     "hive": "You are awake. The gorillo's mate came. You jumped in front of this one."
+    },
+    {
+     "s": "A",
+     "t": "Did I?",
+     "hive": "Did this one?"
+    },
+    {
+     "s": "B",
+     "t": "You did. You got there first this time."
+    },
+    {
+     "s": "A",
+     "t": "Good. Now we're even."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If something big ever comes for you, I'm jumping in front.",
+      "hive": "If something big ever comes for you, this one is jumping in front."
+     },
+     {
+      "s": "B",
+      "t": "Not if I jump first.",
+      "hive": "Not if this one jumps first."
+     },
+     {
+      "s": "A",
+      "t": "Then we'll jump together and both get hit."
+     },
+     {
+      "s": "B",
+      "t": "That's romantic.",
+      "hive": "That is romantic."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The town made us a trophy. The gorillo's skull."
+    },
+    {
+     "s": "A",
+     "t": "Where should we put it?"
+    },
+    {
+     "s": "B",
+     "t": "Over our bed."
+    },
+    {
+     "s": "A",
+     "t": "That's terrifying."
+    },
+    {
+     "s": "B",
+     "t": "That's perfect.",
+     "hive": "That is perfect."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking. Maybe we don't always need to be in front.",
+     "hive": "This one has been thinking. Maybe we do not always need to be in front."
+    },
+    {
+     "s": "B",
+     "t": "Side by side?"
+    },
+    {
+     "s": "A",
+     "t": "Side by side. Both in front. Nobody behind."
+    },
+    {
+     "s": "B",
+     "t": "Then who watches our backs?"
+    },
+    {
+     "s": "A",
+     "t": "Each other. Sideways."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Side by side. Facing everything. Together."
+    },
+    {
+     "s": "A",
+     "t": "Even the scary things."
+    },
+    {
+     "s": "B",
+     "t": "Especially the scary things."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll be there. Every beast. Every fight.",
+     "hive": "Then this one will be there. Every beast. Every fight."
+    },
+    {
+     "s": "B",
+     "t": "And every quiet night after."
+    },
+    {
+     "s": "A",
+     "t": "Those too."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

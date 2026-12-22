@@ -1,0 +1,335 @@
+{
+ "pair": [
+  "Honorable",
+  "Smart"
+ ],
+ "arc": "the-cure",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You cough at night. Have done for weeks."
+    },
+    {
+     "s": "A",
+     "t": "It's nothing. Dust.",
+     "hive": "It is nothing. Dust."
+    },
+    {
+     "s": "B",
+     "t": "Dust doesn't make that sound. I've been listening.",
+     "hive": "Dust does not make that sound. This one has been listening."
+    },
+    {
+     "s": "A",
+     "t": "Then you've been losing sleep for nothing."
+    },
+    {
+     "s": "B",
+     "t": "I never lose sleep for nothing. I lose it for puzzles.",
+     "hive": "This one never loses sleep for nothing. It loses it for puzzles."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Breathe in. Slowly. Now out."
+    },
+    {
+     "s": "A",
+     "t": "Is this a medical exam?"
+    },
+    {
+     "s": "B",
+     "t": "It's a curious exam. Medical is a strong word.",
+     "hive": "It is a curious exam. Medical is a strong word."
+    },
+    {
+     "s": "A",
+     "t": "And your finding?"
+    },
+    {
+     "s": "B",
+     "t": "Your lungs sound like a bellows full of sand. You've been somewhere with spores.",
+     "hive": "Your lungs sound like a bellows full of sand. You have been somewhere with spores."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I worked a mine in the Grey Desert. Two years.",
+     "hive": "This one worked a mine in the Grey Desert. Two years."
+    },
+    {
+     "s": "B",
+     "t": "That explains it. Miners' lung. The old books call it the slow choke."
+    },
+    {
+     "s": "A",
+     "t": "Is there a cure?"
+    },
+    {
+     "s": "B",
+     "t": "There's a mention of one. In a book I haven't found yet.",
+     "hive": "There is a mention of one. In a book this one has not found yet."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The bookseller here has a medical text. Old world. He wants six thousand cats."
+    },
+    {
+     "s": "A",
+     "t": "That's too much. For a maybe."
+    },
+    {
+     "s": "B",
+     "t": "I've already bought it.",
+     "hive": "This one has already bought it."
+    },
+    {
+     "s": "A",
+     "t": "With what?"
+    },
+    {
+     "s": "B",
+     "t": "With everything I had. You'd have said no, so I didn't ask.",
+     "hive": "With everything this one had. You would have said no, so it did not ask."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I keep a list of every bookseller we pass. I'm looking for one book in particular.",
+      "hive": "This one keeps a list of every bookseller we pass. It is looking for one book in particular."
+     },
+     {
+      "s": "A",
+      "t": "Is it for me?",
+      "hive": "Is it for this one?"
+     },
+     {
+      "s": "B",
+      "t": "It's for the puzzle. You just happen to be the puzzle.",
+      "hive": "It is for the puzzle. You just happen to be the puzzle."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You spent everything you had on my lungs. I can't let that stand.",
+     "hive": "You spent everything you had on this one's lungs. It cannot let that stand."
+    },
+    {
+     "s": "B",
+     "t": "Then pay me back by breathing. Slowly. In and out.",
+     "hive": "Then pay this one back by breathing. Slowly. In and out."
+    },
+    {
+     "s": "A",
+     "t": "I mean it. I'll pay you every cat.",
+     "hive": "This one means it. It will pay you every cat."
+    },
+    {
+     "s": "B",
+     "t": "You'll try. I'll refuse. We'll argue about it for years. That's my plan.",
+     "hive": "You will try. This one will refuse. We will argue about it for years. That is the plan."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The book says the spores can be killed with heat. Hot steam, every night, for a month."
+    },
+    {
+     "s": "A",
+     "t": "Steam. That's it?"
+    },
+    {
+     "s": "B",
+     "t": "Steam and a herb that grows in the Swamp. I'll get it.",
+     "hive": "Steam and a herb that grows in the Swamp. This one will get it."
+    },
+    {
+     "s": "A",
+     "t": "The Swamp is full of ninjas."
+    },
+    {
+     "s": "B",
+     "t": "The Swamp is full of herbs. The ninjas are just in the way."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You walked into that fight carrying a sack of leaves."
+    },
+    {
+     "s": "B",
+     "t": "Swamp herbs. I wasn't putting them down.",
+     "hive": "Swamp herbs. This one was not putting them down."
+    },
+    {
+     "s": "A",
+     "t": "You nearly lost an arm protecting a sack of leaves."
+    },
+    {
+     "s": "B",
+     "t": "I nearly lost an arm protecting your lungs. It's a better sentence.",
+     "hive": "This one nearly lost an arm protecting your lungs. It is a better sentence."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Promise me you won't get hurt fetching some herb for me.",
+      "hive": "Promise this one you will not get hurt fetching some herb for it."
+     },
+     {
+      "s": "B",
+      "t": "I can't promise that. I can promise I'll be clever about it.",
+      "hive": "This one cannot promise that. It can promise to be clever about it."
+     },
+     {
+      "s": "A",
+      "t": "That's not the same."
+     },
+     {
+      "s": "B",
+      "t": "It's better. Promises break. Cleverness bends."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Two weeks of steam. How's the cough?"
+    },
+    {
+     "s": "A",
+     "t": "Quieter. I slept through last night.",
+     "hive": "Quieter. This one slept through last night."
+    },
+    {
+     "s": "B",
+     "t": "I know. I was listening.",
+     "hive": "This one knows. It was listening."
+    },
+    {
+     "s": "A",
+     "t": "You don't have to stay up listening anymore."
+    },
+    {
+     "s": "B",
+     "t": "I know. I'm going to keep doing it for a while anyway.",
+     "hive": "This one knows. It is going to keep doing it for a while anyway."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I never thanked you properly. For the book. For all of it.",
+     "hive": "This one never thanked you properly. For the book. For all of it."
+    },
+    {
+     "s": "B",
+     "t": "You thanked me every night by not coughing.",
+     "hive": "You thanked this one every night by not coughing."
+    },
+    {
+     "s": "A",
+     "t": "That's not a proper thank you."
+    },
+    {
+     "s": "B",
+     "t": "It's the only kind I wanted.",
+     "hive": "It is the only kind this one wanted."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want to give you something back. My oath. Whatever you need, whenever.",
+     "hive": "This one wants to give you something back. Its oath. Whatever you need, whenever."
+    },
+    {
+     "s": "B",
+     "t": "That's too much."
+    },
+    {
+     "s": "A",
+     "t": "You spent everything you had on me. This is everything I have.",
+     "hive": "You spent everything you had on this one. This is everything it has."
+    },
+    {
+     "s": "B",
+     "t": "Then I accept. And I'll keep listening at night anyway.",
+     "hive": "Then this one accepts. And it will keep listening at night anyway."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

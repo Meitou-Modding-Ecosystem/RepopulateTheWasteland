@@ -1,0 +1,356 @@
+{
+ "pair": [
+  "Brave",
+  "Brave"
+ ],
+ "arc": "the-duel",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Fight me. A proper duel. Wooden swords.",
+     "hive": "Fight this one. A proper duel. Wooden swords."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because everyone says you're the best in the squad. I want to see.",
+     "hive": "Because everyone says you are the best in the squad. This one wants to see."
+    },
+    {
+     "s": "B",
+     "t": "And if I win?",
+     "hive": "And if this one wins?"
+    },
+    {
+     "s": "A",
+     "t": "Then they're right."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You won. By a hair."
+    },
+    {
+     "s": "A",
+     "t": "By a whole hair."
+    },
+    {
+     "s": "B",
+     "t": "Rematch."
+    },
+    {
+     "s": "A",
+     "t": "Every day. Until one of us is clearly better."
+    },
+    {
+     "s": "B",
+     "t": "That might take forever."
+    },
+    {
+     "s": "A",
+     "t": "Good."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've worked out your trick. You drop your left shoulder before you swing.",
+     "hive": "This one has worked out your trick. You drop your left shoulder before you swing."
+    },
+    {
+     "s": "A",
+     "t": "I don't!",
+     "hive": "This one does not!"
+    },
+    {
+     "s": "B",
+     "t": "You do. Every time. I'll beat you tomorrow.",
+     "hive": "You do. Every time. This one will beat you tomorrow."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll drop my right shoulder.",
+     "hive": "Then this one will drop its right shoulder."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I saw you in that fight. You fought like you were duelling me.",
+     "hive": "This one saw you in that fight. You fought like you were duelling it."
+    },
+    {
+     "s": "B",
+     "t": "Your tricks are good. I stole them.",
+     "hive": "Your tricks are good. This one stole them."
+    },
+    {
+     "s": "A",
+     "t": "You stole my shoulder drop?",
+     "hive": "You stole this one's shoulder drop?"
+    },
+    {
+     "s": "B",
+     "t": "And it works. Thank you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we fight for real, I'll use your moves. See if they work.",
+      "hive": "When we fight for real, this one will use your moves. See if they work."
+     },
+     {
+      "s": "A",
+      "t": "They work."
+     },
+     {
+      "s": "B",
+      "t": "On bandits?"
+     },
+     {
+      "s": "A",
+      "t": "On everyone. Except you."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a dojo here. A real one. With a master."
+    },
+    {
+     "s": "B",
+     "t": "Let's train. Both of us."
+    },
+    {
+     "s": "A",
+     "t": "And see who he says is better?"
+    },
+    {
+     "s": "B",
+     "t": "And get better together. Then decide."
+    },
+    {
+     "s": "A",
+     "t": "That's very grown up of you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I want to find a real teacher. To train with. Both of us.",
+      "hive": "This one wants to find a real teacher. To train with. Both of us."
+     },
+     {
+      "s": "A",
+      "t": "And then?"
+     },
+     {
+      "s": "B",
+      "t": "And then we beat everyone. Except each other."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My father taught me to fight. He said never lose to anyone.",
+     "hive": "This one's father taught it to fight. He said never lose to anyone."
+    },
+    {
+     "s": "B",
+     "t": "You've lost to me. Six times.",
+     "hive": "You have lost to this one. Six times."
+    },
+    {
+     "s": "A",
+     "t": "I know. It's the best losing I've ever done.",
+     "hive": "This one knows. It is the best losing it has ever done."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. You took a spear in the side.",
+     "hive": "You are awake. You took a spear in the side."
+    },
+    {
+     "s": "B",
+     "t": "Did you see my parry before that?",
+     "hive": "Did you see this one's parry before that?"
+    },
+    {
+     "s": "A",
+     "t": "I saw it. It was perfect. Better than mine.",
+     "hive": "This one saw it. It was perfect. Better than its own."
+    },
+    {
+     "s": "B",
+     "t": "Then I'm better than you.",
+     "hive": "Then this one is better than you."
+    },
+    {
+     "s": "A",
+     "t": "For one parry. Don't get ahead of yourself."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you ever go down, I'll finish your fight for you.",
+      "hive": "If you ever go down, this one will finish your fight for you."
+     },
+     {
+      "s": "B",
+      "t": "Using my moves?",
+      "hive": "Using this one's moves?"
+     },
+     {
+      "s": "A",
+      "t": "Using our moves. They're mixed up now."
+     },
+     {
+      "s": "B",
+      "t": "That's true. I can't tell whose is whose.",
+      "hive": "That is true. This one cannot tell whose is whose."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you still want to know who's better?"
+    },
+    {
+     "s": "A",
+     "t": "Not really."
+    },
+    {
+     "s": "B",
+     "t": "Me neither. I like not knowing.",
+     "hive": "This one neither. It likes not knowing."
+    },
+    {
+     "s": "A",
+     "t": "Then let's never find out."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The new ones want us to teach them."
+    },
+    {
+     "s": "B",
+     "t": "Both of us?"
+    },
+    {
+     "s": "A",
+     "t": "Together. They say our style is the best they've seen."
+    },
+    {
+     "s": "B",
+     "t": "Our style. I like that.",
+     "hive": "Our style. This one likes that."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "One last duel. For old times."
+    },
+    {
+     "s": "A",
+     "t": "And who wins?"
+    },
+    {
+     "s": "B",
+     "t": "Nobody. We put the swords down halfway. Like this."
+    },
+    {
+     "s": "A",
+     "t": "That's not a duel."
+    },
+    {
+     "s": "B",
+     "t": "It's a better one. Neither of us loses.",
+     "hive": "It is a better one. Neither of us loses."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll call it a draw. Forever.",
+     "hive": "Then this one will call it a draw. Forever."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

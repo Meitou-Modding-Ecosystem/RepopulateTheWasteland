@@ -1,0 +1,368 @@
+{
+ "pair": [
+  "Honorable",
+  "Honorable"
+ ],
+ "arc": "the-debt",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You count your coin twice before you sleep. Every night."
+    },
+    {
+     "s": "B",
+     "t": "It isn't mine. Most of it, anyway."
+    },
+    {
+     "s": "A",
+     "t": "Whose is it?"
+    },
+    {
+     "s": "B",
+     "t": "A widow in Stack. Her husband died covering my retreat. I pay her what he would have earned.",
+     "hive": "A widow in Stack. Her husband died covering this one's retreat. This one pays her what he would have earned."
+    },
+    {
+     "s": "A",
+     "t": "For how long?"
+    },
+    {
+     "s": "B",
+     "t": "Until I can't.",
+     "hive": "Until this one can't."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Does she know who sends it?"
+    },
+    {
+     "s": "B",
+     "t": "She knows. She spat at me the first time.",
+     "hive": "She knows. She spat at this one the first time."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now she counts it in front of me and says nothing. That's something.",
+     "hive": "Now she counts it in front of this one and says nothing. That is something."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I put twenty cats in your purse this morning."
+    },
+    {
+     "s": "B",
+     "t": "Take it back."
+    },
+    {
+     "s": "A",
+     "t": "It's not for you. It's for her."
+    },
+    {
+     "s": "B",
+     "t": "That's my debt to carry.",
+     "hive": "That is this one's debt to carry."
+    },
+    {
+     "s": "A",
+     "t": "Then let me carry the other end of it.",
+     "hive": "Then let this one carry the other end of it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Those were the same kind of men who killed him. Same colours."
+    },
+    {
+     "s": "A",
+     "t": "You fought like you were settling an account."
+    },
+    {
+     "s": "B",
+     "t": "Maybe I was. It didn't feel like I'd paid anything off.",
+     "hive": "Maybe this one was. It did not feel like anything was paid off."
+    },
+    {
+     "s": "A",
+     "t": "Blood doesn't pay debts. Coin does. Kindness does."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Do you think a debt like mine ever ends?",
+      "hive": "Do you think a debt like this one's ever ends?"
+     },
+     {
+      "s": "A",
+      "t": "I think it changes. One day it stops being a debt and starts being a habit.",
+      "hive": "This one thinks it changes. One day it stops being a debt and starts being a habit."
+     },
+     {
+      "s": "B",
+      "t": "A good habit?"
+     },
+     {
+      "s": "A",
+      "t": "The best kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a stall here that sells toys. Wooden skimmers. Did he have children?"
+    },
+    {
+     "s": "B",
+     "t": "Two boys."
+    },
+    {
+     "s": "A",
+     "t": "Then we're buying two skimmers."
+    },
+    {
+     "s": "B",
+     "t": "You don't even know them."
+    },
+    {
+     "s": "A",
+     "t": "I know you. That's enough.",
+     "hive": "This one knows you. That is enough."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next town we pass, remind me to buy something for the boys.",
+      "hive": "Next town we pass, remind this one to buy something for the boys."
+     },
+     {
+      "s": "A",
+      "t": "Already on my list. Wooden skimmers, if they have them.",
+      "hive": "Already on this one's list. Wooden skimmers, if they have them."
+     },
+     {
+      "s": "B",
+      "t": "You make lists for my debts now?"
+     },
+     {
+      "s": "A",
+      "t": "I make lists for everything. You're just on one now."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I never told you why I ran that day.",
+     "hive": "This one never told you why it ran that day."
+    },
+    {
+     "s": "A",
+     "t": "You don't have to."
+    },
+    {
+     "s": "B",
+     "t": "My captain ordered it. I obeyed. He stayed because nobody told him to go."
+    },
+    {
+     "s": "A",
+     "t": "Then the debt isn't only yours."
+    },
+    {
+     "s": "B",
+     "t": "The captain's dead too. I'm all that's left of the order.",
+     "hive": "The captain is dead too. This one is all that is left of the order."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You went down and all I could think was who'd pay the widow.",
+     "hive": "You went down and all this one could think was who would pay the widow."
+    },
+    {
+     "s": "B",
+     "t": "I'm touched.",
+     "hive": "This one is touched."
+    },
+    {
+     "s": "A",
+     "t": "I'm serious. I'd have done it. Every month, the same as you.",
+     "hive": "This one is serious. It would have done it. Every month, the same as you."
+    },
+    {
+     "s": "B",
+     "t": "I know you would. That's why I can breathe.",
+     "hive": "This one knows. That is why it can breathe."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I fall and don't get up, will you keep paying her?",
+      "hive": "If this one falls and does not get up, will you keep paying her?"
+     },
+     {
+      "s": "A",
+      "t": "Every month. And I'll tell her it came from you.",
+      "hive": "Every month. And this one will tell her it came from you."
+     },
+     {
+      "s": "B",
+      "t": "Don't lie to her."
+     },
+     {
+      "s": "A",
+      "t": "It won't be a lie. It'll be your coin. I'll have earned it beside you.",
+      "hive": "It will not be a lie. It will be your coin. This one earned it beside you."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I got a letter. Through a caravan. The older boy wants to be a guard."
+    },
+    {
+     "s": "A",
+     "t": "What will you tell him?"
+    },
+    {
+     "s": "B",
+     "t": "That his father was the bravest man I ever served with.",
+     "hive": "That his father was the bravest man this one ever served with."
+    },
+    {
+     "s": "A",
+     "t": "And that he should be careful."
+    },
+    {
+     "s": "B",
+     "t": "And that he should come find me first. I'll teach him myself.",
+     "hive": "And that he should come find this one first. It will teach him itself."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You laughed today. Properly. I haven't heard that before.",
+     "hive": "You laughed today. Properly. This one has not heard that before."
+    },
+    {
+     "s": "B",
+     "t": "Did I?",
+     "hive": "Did this one?"
+    },
+    {
+     "s": "A",
+     "t": "At the cook. Over the burnt rice."
+    },
+    {
+     "s": "B",
+     "t": "Huh. I suppose the weight's a bit lighter with two carrying it.",
+     "hive": "Huh. The weight is a bit lighter with two carrying it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I want you to meet her. The widow. When we pass through Stack.",
+     "hive": "This one wants you to meet her. The widow. When we pass through Stack."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "Because she should know there's someone keeping me honest.",
+     "hive": "Because she should know someone keeps this one honest."
+    },
+    {
+     "s": "A",
+     "t": "You were honest long before me.",
+     "hive": "You were honest long before this one."
+    },
+    {
+     "s": "B",
+     "t": "I was honest alone. It's better this way.",
+     "hive": "This one was honest alone. It is better this way."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

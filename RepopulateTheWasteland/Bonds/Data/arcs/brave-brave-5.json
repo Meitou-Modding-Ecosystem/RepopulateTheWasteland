@@ -1,0 +1,362 @@
+{
+ "pair": [
+  "Brave",
+  "Brave"
+ ],
+ "arc": "the-last-fight",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever think about it? Your last fight?"
+    },
+    {
+     "s": "A",
+     "t": "All the time. I want it to be a big one.",
+     "hive": "All the time. This one wants it to be a big one."
+    },
+    {
+     "s": "B",
+     "t": "Me too. Something worth a song.",
+     "hive": "This one too. Something worth a song."
+    },
+    {
+     "s": "A",
+     "t": "Then we'll find one. Together."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What would make it worth a song?"
+    },
+    {
+     "s": "B",
+     "t": "Saving someone. A whole town."
+    },
+    {
+     "s": "A",
+     "t": "Not a dragon?"
+    },
+    {
+     "s": "B",
+     "t": "There aren't any dragons.",
+     "hive": "There are not any dragons."
+    },
+    {
+     "s": "A",
+     "t": "There might be. Nobody's looked properly."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I met an old fighter today. Sixty years old. Still fighting.",
+     "hive": "This one met an old fighter today. Sixty years old. Still fighting."
+    },
+    {
+     "s": "A",
+     "t": "Sixty?"
+    },
+    {
+     "s": "B",
+     "t": "He said the trick is to stop looking for the last fight."
+    },
+    {
+     "s": "A",
+     "t": "What does he look for?"
+    },
+    {
+     "s": "B",
+     "t": "The next breakfast."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That nearly was my last fight.",
+     "hive": "That nearly was this one's last fight."
+    },
+    {
+     "s": "B",
+     "t": "I know. I saw.",
+     "hive": "This one knows. It saw."
+    },
+    {
+     "s": "A",
+     "t": "It wasn't worth a song. It was six bandits in a ditch."
+    },
+    {
+     "s": "B",
+     "t": "Then don't let it be your last. Not for that."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if your last fight is something stupid? A ditch. Some bandits."
+     },
+     {
+      "s": "A",
+      "t": "Then that's how it goes."
+     },
+     {
+      "s": "B",
+      "t": "I don't want that for you.",
+      "hive": "This one does not want that for you."
+     },
+     {
+      "s": "A",
+      "t": "Then don't let it happen."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I bought us breakfast. Proper breakfast. Eggs.",
+     "hive": "This one bought us breakfast. Proper breakfast. Eggs."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "The old man's trick. Look for the next breakfast."
+    },
+    {
+     "s": "B",
+     "t": "Not the next fight?"
+    },
+    {
+     "s": "A",
+     "t": "The next breakfast. With you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I keep thinking about what the old fighter said. The next breakfast.",
+      "hive": "This one keeps thinking about what the old fighter said. The next breakfast."
+     },
+     {
+      "s": "B",
+      "t": "Me too.",
+      "hive": "This one too."
+     },
+     {
+      "s": "A",
+      "t": "Maybe he's right. Maybe it's not about the fight."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to want to die fighting. Gloriously.",
+     "hive": "This one used to want to die fighting. Gloriously."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now I want to die old. In a bed. With you annoying me.",
+     "hive": "Now this one wants to die old. In a bed. With you annoying it."
+    },
+    {
+     "s": "A",
+     "t": "That's not very brave.",
+     "hive": "That is not very brave."
+    },
+    {
+     "s": "B",
+     "t": "It's the bravest thing I've ever wanted.",
+     "hive": "It is the bravest thing this one has ever wanted."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. You were bad. Very bad.",
+     "hive": "You are awake. You were bad. Very bad."
+    },
+    {
+     "s": "A",
+     "t": "Was it my last fight?",
+     "hive": "Was it this one's last fight?"
+    },
+    {
+     "s": "B",
+     "t": "No. I didn't let it be.",
+     "hive": "No. This one did not let it be."
+    },
+    {
+     "s": "A",
+     "t": "You carried me?",
+     "hive": "You carried this one?"
+    },
+    {
+     "s": "B",
+     "t": "I carried you. You owe me breakfast.",
+     "hive": "This one carried you. You owe it breakfast."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If my last fight comes, will you be there?",
+      "hive": "If this one's last fight comes, will you be there?"
+     },
+     {
+      "s": "B",
+      "t": "I'll be there. And I'll stop it being the last.",
+      "hive": "This one will be there. And it will stop it being the last."
+     },
+     {
+      "s": "A",
+      "t": "You can't stop that."
+     },
+     {
+      "s": "B",
+      "t": "Watch me.",
+      "hive": "Watch this one."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm going to keep fighting. But not looking for the last one.",
+     "hive": "This one is going to keep fighting. But not looking for the last one."
+    },
+    {
+     "s": "B",
+     "t": "What are you looking for?"
+    },
+    {
+     "s": "A",
+     "t": "The next one we both walk away from."
+    },
+    {
+     "s": "B",
+     "t": "That's a better thing to look for.",
+     "hive": "That is a better thing to look for."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I wrote a song. About us. It's not very good.",
+     "hive": "This one wrote a song. About us. It is not very good."
+    },
+    {
+     "s": "A",
+     "t": "Sing it."
+    },
+    {
+     "s": "B",
+     "t": "Two fighters walked into a ditch. They walked out. The end."
+    },
+    {
+     "s": "A",
+     "t": "That's terrible.",
+     "hive": "That is terrible."
+    },
+    {
+     "s": "B",
+     "t": "It's true though. That's what matters.",
+     "hive": "It is true though. That is what matters."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Let's be the old fighters. Sixty years. Still going."
+    },
+    {
+     "s": "B",
+     "t": "Still annoying each other."
+    },
+    {
+     "s": "A",
+     "t": "Still having breakfast."
+    },
+    {
+     "s": "B",
+     "t": "Together?"
+    },
+    {
+     "s": "A",
+     "t": "Together. That's the only song worth singing.",
+     "hive": "Together. That is the only song worth singing."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

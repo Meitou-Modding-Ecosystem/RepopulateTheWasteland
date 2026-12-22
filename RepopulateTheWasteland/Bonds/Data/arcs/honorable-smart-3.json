@@ -1,0 +1,365 @@
+{
+ "pair": [
+  "Honorable",
+  "Smart"
+ ],
+ "arc": "the-library",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you read?"
+    },
+    {
+     "s": "A",
+     "t": "Not well. My letters are slow.",
+     "hive": "Not well. This one's letters are slow."
+    },
+    {
+     "s": "B",
+     "t": "That's alright. Slow readers remember more."
+    },
+    {
+     "s": "A",
+     "t": "Is that true?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. It sounded kind.",
+     "hive": "This one does not know. It sounded kind."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When I was a girl I found a library under the sand. Old Empire. Shelves and shelves.",
+     "hive": "When this one was young it found a library under the sand. Old Empire. Shelves and shelves."
+    },
+    {
+     "s": "A",
+     "t": "What was in the books?"
+    },
+    {
+     "s": "B",
+     "t": "Most had turned to dust. One hadn't. It was about the stars.",
+     "hive": "Most had turned to dust. One had not. It was about the stars."
+    },
+    {
+     "s": "A",
+     "t": "Do you still have it?"
+    },
+    {
+     "s": "B",
+     "t": "I know it by heart.",
+     "hive": "This one knows it by heart."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here. Read me this line. Slowly.",
+     "hive": "Here. Read this one this line. Slowly."
+    },
+    {
+     "s": "A",
+     "t": "The... the sun is a... star."
+    },
+    {
+     "s": "B",
+     "t": "Good. Next."
+    },
+    {
+     "s": "A",
+     "t": "This is a child's book."
+    },
+    {
+     "s": "B",
+     "t": "Everyone starts with a child's book. I started with that very one.",
+     "hive": "Everyone starts with a child's book. This one started with that very one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I read the bandit's sign before the fight. It said they were from the Hub.",
+     "hive": "This one read the bandit's sign before the fight. It said they were from the Hub."
+    },
+    {
+     "s": "B",
+     "t": "You read it?"
+    },
+    {
+     "s": "A",
+     "t": "Slowly. But I read it.",
+     "hive": "Slowly. But this one read it."
+    },
+    {
+     "s": "B",
+     "t": "That's how we knew which way they'd run. You did that."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "One day you'll read a sign in a fight that saves us. Watch."
+     },
+     {
+      "s": "A",
+      "t": "I'll read it, you'll know what it means, and we'll both look clever.",
+      "hive": "This one will read it, you will know what it means, and we will both look clever."
+     },
+     {
+      "s": "B",
+      "t": "That's the dream."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a Tech Hunter here selling books. Can we look?"
+    },
+    {
+     "s": "B",
+     "t": "You want to look at books?"
+    },
+    {
+     "s": "A",
+     "t": "I want to find one I can read on my own.",
+     "hive": "This one wants to find one it can read on its own."
+    },
+    {
+     "s": "B",
+     "t": "Then we're spending everything we have on books. I've been waiting for this.",
+     "hive": "Then we are spending everything we have on books. This one has been waiting for this."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Next time we see a bookseller, I want to pick something myself.",
+      "hive": "Next time we see a bookseller, this one wants to pick something itself."
+     },
+     {
+      "s": "B",
+      "t": "What sort of book?"
+     },
+     {
+      "s": "A",
+      "t": "Something about knights. Old ones. People who kept their word."
+     },
+     {
+      "s": "B",
+      "t": "Those are mostly lies."
+     },
+     {
+      "s": "A",
+      "t": "Then I'll read the lies and keep the good parts.",
+      "hive": "Then this one will read the lies and keep the good parts."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you love books so much?"
+    },
+    {
+     "s": "B",
+     "t": "Because the people who wrote them are all dead, and they still talk to me.",
+     "hive": "Because the people who wrote them are all dead, and they still talk to this one."
+    },
+    {
+     "s": "A",
+     "t": "That's a little sad."
+    },
+    {
+     "s": "B",
+     "t": "It's the least sad thing I know. It means nothing is ever completely lost.",
+     "hive": "It is the least sad thing this one knows. It means nothing is ever completely lost."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I read to you while you were out. From the star book.",
+     "hive": "This one read to you while you were out. From the star book."
+    },
+    {
+     "s": "B",
+     "t": "You read the whole thing?"
+    },
+    {
+     "s": "A",
+     "t": "Three pages. Slowly. It's very hard."
+    },
+    {
+     "s": "B",
+     "t": "That's the nicest thing anyone's ever done for me.",
+     "hive": "That is the nicest thing anyone has ever done for this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm ever hurt and can't sleep, read to me.",
+      "hive": "If this one is ever hurt and cannot sleep, read to it."
+     },
+     {
+      "s": "A",
+      "t": "I'm too slow.",
+      "hive": "This one is too slow."
+     },
+     {
+      "s": "B",
+      "t": "Slow is perfect. It lasts longer."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I finished it. The knight book. On my own.",
+     "hive": "This one finished it. The knight book. On its own."
+    },
+    {
+     "s": "B",
+     "t": "All of it?"
+    },
+    {
+     "s": "A",
+     "t": "Took nine nights. He kept his word to the very end."
+    },
+    {
+     "s": "B",
+     "t": "And?"
+    },
+    {
+     "s": "A",
+     "t": "And he died. I'm not sure I liked that part.",
+     "hive": "And he died. This one is not sure it liked that part."
+    },
+    {
+     "s": "B",
+     "t": "The ending is never the part that matters."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm going to write something. A book. About our squad.",
+     "hive": "This one is going to write something. A book. About our squad."
+    },
+    {
+     "s": "A",
+     "t": "Who'd read it?"
+    },
+    {
+     "s": "B",
+     "t": "Someone, someday. Under the sand, like I found mine.",
+     "hive": "Someone, someday. Under the sand, like this one found its own."
+    },
+    {
+     "s": "A",
+     "t": "Put me in it.",
+     "hive": "Put this one in it."
+    },
+    {
+     "s": "B",
+     "t": "You're already on the first page."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Read me the first page.",
+     "hive": "Read this one the first page."
+    },
+    {
+     "s": "B",
+     "t": "It says there was a soldier who couldn't read, and then he could, and he never broke his word once."
+    },
+    {
+     "s": "A",
+     "t": "That's me.",
+     "hive": "That is this one."
+    },
+    {
+     "s": "B",
+     "t": "And it says the one who taught him to read loved him very much."
+    },
+    {
+     "s": "A",
+     "t": "Is that true?"
+    },
+    {
+     "s": "B",
+     "t": "It's a book. Everything in it is true."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}
