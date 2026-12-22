@@ -27,7 +27,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   | Tab | Shows | Actions |
   | --- | --- | --- |
   | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
-  | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner | **Pair as a couple**, once courting |
+  | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner, any encouragement | **Encourage them** / **Stop encouraging**; **Pair as a couple**, once courting |
   | Couples | each couple: trying, bed animation | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
   | Animations | every couple animation, the mod it comes from, its clips by part | **On/Off** and **Swap parts** for everyone (Settings) |
@@ -79,6 +79,16 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   even ones), and the squad has at most the setting's chats a day before pairing (3; 0 = none), so most lines wait for couples. A couple has
   two small talks a day; race exchanges daily for a race pair the matrix marks (liked or distrusted either way), every third day otherwise.
 - Lines play as speech chains in the dialogue log, each speaker facing the other; one chain at a time per character.
+
+## Encouragement
+
+- The board's **Encourage them** marks two characters as encouraged (`Bonds/Encouragement.cs`); a character is encouraged with one other at
+  most, so encouraging a new pair ends either one's old one. **Stop encouraging** ends it.
+- Chat slots are whole spans of the setting's hours between chats (12) since the game's start. In each slot each encouraged character holds
+  the slot for the partner with a 1 in 2 roll, fixed per world, character and slot. While held they chat (small talk or race exchange) with no
+  one but the partner, waiting for a moment with them, and the slot goes unused when none comes. A couple's arc beats are never held.
+- An encouraged pair not yet a couple may chat at any level, one chat a day, outside the squad's chats a day before pairing; lines still suit
+  their level.
 
 ## Couples
 
@@ -225,7 +235,7 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 
 Couples (with their animation choices), pregnancies, children, waits and overrides save with the game in the mod's own save data
 (`FamilyBook`, version 2; version 1 reads); bonds, what
-each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 2; version 1 reads). Fights under way and the talk's timers are not
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 
 ## What's new

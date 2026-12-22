@@ -202,7 +202,7 @@ public sealed class BondBook
     /// <summary>
     /// The save layout's version.
     /// </summary>
-    public const int SaveVersion = 2;
+    public const int SaveVersion = 3;
 
     /// <summary>
     /// The bonds by their ids, lower first.
@@ -218,6 +218,36 @@ public sealed class BondBook
     /// The game day each character last bonded on through a paced trigger (<see cref="BondPace"/>): once a day at most.
     /// </summary>
     public Dictionary<LastingId, long> BondedDay { get; } = [];
+
+    /// <summary>
+    /// The pairs the player encouraged on the board, by key (<see cref="Encouragement"/>); a character is in one at most.
+    /// </summary>
+    public SortedSet<(ulong, ulong)> Encouraged { get; } = [];
+
+    /// <summary>
+    /// Encourages the pair, ending any other encouragement either one had; or (<paramref name="on"/> false) ends theirs.
+    /// </summary>
+    public void Encourage(LastingId a, LastingId b, bool on)
+    {
+        var key = Key(a, b);
+        Encouraged.RemoveWhere(k => k == key || (on && (Holds(k, a.Value) || Holds(k, b.Value))));
+        if (on && a != b) Encouraged.Add(key);
+    }
+
+    /// <summary>
+    /// Whom <paramref name="who"/> is encouraged with, null for no one.
+    /// </summary>
+    public LastingId? EncouragedWith(LastingId who)
+    {
+        foreach (var key in Encouraged)
+        {
+            if (Holds(key, who.Value)) return new LastingId(key.Item1 == who.Value ? key.Item2 : key.Item1);
+        }
+
+        return null;
+    }
+
+    static bool Holds((ulong, ulong) key, ulong id) => key.Item1 == id || key.Item2 == id;
 
     /// <summary>
     /// The key of the pair <paramref name="a"/> and <paramref name="b"/>.
@@ -276,6 +306,13 @@ public sealed class BondBook
             w.Write(id.Value);
             w.Write(day);
         }
+
+        w.Write(Encouraged.Count);
+        foreach (var (a, b) in Encouraged)
+        {
+            w.Write(a);
+            w.Write(b);
+        }
     }
 
     /// <summary>
@@ -298,6 +335,9 @@ public sealed class BondBook
         if (version < 2) return;
 
         for (int n = r.ReadInt32(); n > 0; n--) BondedDay[new(r.ReadUInt64())] = r.ReadInt64();
+        if (version < 3) return;
+
+        for (int n = r.ReadInt32(); n > 0; n--) Encouraged.Add((r.ReadUInt64(), r.ReadUInt64()));
     }
 
     /// <summary>
@@ -308,6 +348,7 @@ public sealed class BondBook
         Bonds.Clear();
         ArcsHad.Clear();
         BondedDay.Clear();
+        Encouraged.Clear();
     }
 
     static void WriteBond(BinaryWriter w, Bond b)

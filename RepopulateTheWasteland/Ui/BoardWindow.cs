@@ -322,9 +322,10 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     {
         var a = Find(view, _pick[0]);
         var b = Find(view, _pick[1]);
-        var lines = a is null || b is null
+        List<string> lines = a is null || b is null
             ? ["Pick a pair", "Choose someone on the left", "and someone on the right", "to see how they get along."]
-            : PairLines(a, b, view.Find(a.Id, b.Id), view.CourtingDays, families.Of(a.Id)?.Partner?.Name, families.Of(b.Id)?.Partner?.Name);
+            : [.. PairLines(a, b, view.Find(a.Id, b.Id), view.CourtingDays, families.Of(a.Id)?.Partner?.Name, families.Of(b.Id)?.Partner?.Name),
+                .. EncourageLines(view, a, b)];
 
         float y = ListTop;
         foreach (string line in lines)
@@ -333,7 +334,14 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             y += 28;
         }
 
-        if (a is null || b is null || a.Id == b.Id || view.Find(a.Id, b.Id) is { Couple: true }) return;
+        if (a is null || b is null || a.Id == b.Id) return;
+
+        bool encouraged = view.EncouragedWith(a.Id) == b.Id;
+        panel.Children.Add(Button(encouraged ? "Stop encouraging" : "Encourage them", $"encourage|{Arg(a.Id)}|{Arg(b.Id)}|{(encouraged ? 0 : 1)}",
+            CentreLeft, Height - Margin - 74, CentreWidth, tooltip: encouraged
+                ? "They go back to talking with whoever is around."
+                : "Half of each one's chats wait for a moment with the other. Ends any other encouragement either has."));
+        if (view.Find(a.Id, b.Id) is { Couple: true }) return;
 
         bool can = view.Find(a.Id, b.Id)?.CanPair == true;
         panel.Children.Add(Button("Pair as a couple", $"pair|{Arg(a.Id)}|{Arg(b.Id)}", CentreLeft, Height - Margin - 34, CentreWidth, can,
@@ -378,6 +386,24 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         {
             if (partnerA is not null) lines.Add($"{a.Name} is already with {partnerA}");
             if (partnerB is not null) lines.Add($"{b.Name} is already with {partnerB}");
+        }
+
+        return lines;
+    }
+
+    /// <summary>
+    /// The pair panel's encouragement lines: that the two are encouraged, or whom either is encouraged with instead.
+    /// </summary>
+    public static List<string> EncourageLines(BondView view, BondPerson a, BondPerson b)
+    {
+        if (a.Id == b.Id) return [];
+        if (view.EncouragedWith(a.Id) == b.Id) return ["Encouraged to spend time together"];
+
+        var lines = new List<string>();
+        foreach (var who in (BondPerson[])[a, b])
+        {
+            var with = view.EncouragedWith(who.Id);
+            if (!with.IsNone && Find(view, with) is { } partner) lines.Add($"{who.Name} is encouraged with {partner.Name}");
         }
 
         return lines;
@@ -737,6 +763,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         {
             case "pair":
                 Send(new PairCommand(who, Character(parts[2])) { Tick = context.Tick });
+                break;
+            case "encourage":
+                Send(new EncourageCommand(who, Character(parts[2]), parts[3] == "1") { Tick = context.Tick });
                 break;
             case "unpair":
                 Send(new UnpairCommand(who) { Tick = context.Tick });

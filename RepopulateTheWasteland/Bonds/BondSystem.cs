@@ -64,6 +64,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         foreach (var command in commands)
         {
             if (command is BondDebugCommand debug) world.Post(AddPoints(world, debug));
+            else if (command is EncourageCommand encourage) Encourage(world, encourage);
         }
 
         if (world.Tick % FamilySystem.CheckTicks != 0) return;
@@ -81,7 +82,22 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         {
             Squads = BondView.SquadsOf(squads, members),
             CourtingDays = settings.CourtingDays,
+            Encouraged = BondView.EncouragedOf(Book, members),
         };
+    }
+
+    /// <summary>
+    /// Encourages two living characters (making their bond, so they can talk before any bond day), or ends their encouragement.
+    /// </summary>
+    void Encourage(World world, EncourageCommand command)
+    {
+        if (!world.Characters.IsAlive(command.A) || !world.Characters.IsAlive(command.B) || command.A == command.B) return;
+
+        var a = world.LastingIds.GetOrGive(command.A);
+        var b = world.LastingIds.GetOrGive(command.B);
+        if (command.On) Bond(world, a, b);
+        Book.Encourage(a, b, command.On);
+        log($"encouraged {a.Value} and {b.Value}: {command.On}");
     }
 
     /// <summary>
@@ -389,6 +405,13 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
             hasher.Add(bond.Days);
             hasher.Add(bond.NextBeat);
         }
+
+        hasher.Add(Book.Encouraged.Count);
+        foreach (var (a, b) in Book.Encouraged)
+        {
+            hasher.Add((long)a);
+            hasher.Add((long)b);
+        }
     }
 
     #endregion
@@ -414,3 +437,8 @@ sealed class SharedFight
     /// </summary>
     public bool Counted;
 }
+
+/// <summary>
+/// Encourages two characters on the board (<see cref="Encouragement"/>), or (<paramref name="On"/> false) ends it.
+/// </summary>
+public sealed record EncourageCommand(CharacterId A, CharacterId B, bool On) : SimCommand;
