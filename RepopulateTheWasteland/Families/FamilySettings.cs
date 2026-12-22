@@ -95,6 +95,12 @@ public sealed class FamilySettings
     public int CourtingDays { get; set; } = 10;
 
     /// <summary>
+    /// Whether the board pairs any two people whatever their bond (off: only Courting pairs). Bonding and talk run as before.
+    /// </summary>
+    [Setting("Pair at any bond level", Hint = "On: the board can pair any two people, even strangers. Off: only pairs who are courting.")]
+    public bool PairAnyLevel { get; set; }
+
+    /// <summary>
     /// The chance, percent, that a character is ready to bond on a game day (decided: 2 in 3); a ready character bonds once that day, on the first
     /// thing shared (<see cref="Bonds.BondPace"/>). Bathing or a meal together is not paced.
     /// </summary>

@@ -47,6 +47,22 @@ public sealed record BondView(IReadOnlyList<BondRow> Rows)
     public int CourtingDays { get; init; } = 10;
 
     /// <summary>
+    /// Whether the board pairs any two people whatever their bond (the setting).
+    /// </summary>
+    public bool PairAnyLevel { get; init; }
+
+    /// <summary>
+    /// Whether the board can pair <paramref name="a"/> and <paramref name="b"/> now: not a couple already, and Courting or the setting on.
+    /// </summary>
+    public bool CanPair(CharacterId a, CharacterId b)
+    {
+        var row = Find(a, b);
+        if (row is { Couple: true }) return false;
+
+        return PairAnyLevel || row?.CanPair == true;
+    }
+
+    /// <summary>
     /// Whom each encouraged character in the world is encouraged with (<see cref="Encouragement"/>).
     /// </summary>
     public IReadOnlyDictionary<CharacterId, CharacterId> Encouraged { get; init; } = new Dictionary<CharacterId, CharacterId>();

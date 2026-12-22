@@ -27,7 +27,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   | Tab | Shows | Actions |
   | --- | --- | --- |
   | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
-  | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner, any encouragement | **Encourage them** / **Stop encouraging**; **Pair as a couple**, once courting |
+  | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner, any encouragement | **Encourage them** / **Stop encouraging**; **Pair as a couple**, once courting (any level with the setting) |
   | Couples | each couple: trying, bed animation | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
   | Animations | every couple animation, the mod it comes from, its clips by part | **On/Off** and **Swap parts** for everyone (Settings) |
@@ -209,7 +209,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Settings
 
 Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
-baths clear postpartum, bond days to court, daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing (`Families/FamilySettings.cs`).
+baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing (`Families/FamilySettings.cs`).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
 `Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its
 parts. Text too long for its cell is cut with "..."; hovering any cell of a row shows the whole name, the mod, the id and each part's clip. The choices are

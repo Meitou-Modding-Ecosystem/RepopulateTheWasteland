@@ -87,6 +87,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         {
             Squads = BondView.SquadsOf(squads, members),
             CourtingDays = settings.CourtingDays,
+            PairAnyLevel = settings.PairAnyLevel,
             Encouraged = BondView.EncouragedOf(Book, members),
         };
     }
@@ -106,14 +107,16 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     }
 
     /// <summary>
-    /// Whether the board may pair <paramref name="a"/> and <paramref name="b"/>: they are Courting, or a couple already.
+    /// Whether the board may pair <paramref name="a"/> and <paramref name="b"/>: they are Courting (any level with the setting), or a couple
+    /// already.
     /// </summary>
     public bool CanPair(LastingId a, LastingId b)
     {
         if (families.Book.CoupleOf(a)?.Has(b) == true) return true;
 
         int days = Book.Find(a, b)?.Days ?? 0;
-        return BondRules.LevelOf(days, FamilySettings.Current.CourtingDays, false) >= BondLevel.Courting;
+        var settings = FamilySettings.Current;
+        return BondRules.MayPair(days, settings.CourtingDays, settings.PairAnyLevel);
     }
 
     #endregion

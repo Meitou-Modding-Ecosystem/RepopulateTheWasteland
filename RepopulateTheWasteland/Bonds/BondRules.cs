@@ -32,6 +32,12 @@ public static class BondRules
     }
 
     /// <summary>
+    /// Whether a pair with <paramref name="days"/> bond days may be paired: Courting at <paramref name="courting"/>, or any level when
+    /// <paramref name="anyLevel"/> (the setting).
+    /// </summary>
+    public static bool MayPair(int days, int courting, bool anyLevel) => anyLevel || LevelOf(days, courting, false) >= BondLevel.Courting;
+
+    /// <summary>
     /// Gives <paramref name="bond"/> a bond day for <paramref name="day"/> from <paramref name="source"/>; false when that day gave one already.
     /// </summary>
     public static bool Credit(Bond bond, long day, BondSource source)

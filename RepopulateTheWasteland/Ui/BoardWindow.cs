@@ -324,7 +324,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         var b = Find(view, _pick[1]);
         List<string> lines = a is null || b is null
             ? ["Pick a pair", "Choose someone on the left", "and someone on the right", "to see how they get along."]
-            : [.. PairLines(a, b, view.Find(a.Id, b.Id), view.CourtingDays, families.Of(a.Id)?.Partner?.Name, families.Of(b.Id)?.Partner?.Name),
+            : [.. PairLines(a, b, view.Find(a.Id, b.Id), view.CourtingDays, families.Of(a.Id)?.Partner?.Name, families.Of(b.Id)?.Partner?.Name,
+                    view.PairAnyLevel),
                 .. EncourageLines(view, a, b)];
 
         float y = ListTop;
@@ -343,7 +344,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 : "Half of each one's chats wait for a moment with the other. Ends any other encouragement either has."));
         if (view.Find(a.Id, b.Id) is { Couple: true }) return;
 
-        bool can = view.Find(a.Id, b.Id)?.CanPair == true;
+        bool can = view.CanPair(a.Id, b.Id);
         panel.Children.Add(Button("Pair as a couple", $"pair|{Arg(a.Id)}|{Arg(b.Id)}", CentreLeft, Height - Margin - 34, CentreWidth, can,
             can ? "Make them a couple." : "They can be paired once they are courting."));
     }
@@ -363,7 +364,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// The pair panel's lines: the pair, each one's personality and race, how their personalities and races take to each other, their bond and
     /// bond days, what last raised it, and any partner either already has.
     /// </summary>
-    public static List<string> PairLines(BondPerson a, BondPerson b, BondRow? row, int courting, string? partnerA, string? partnerB)
+    public static List<string> PairLines(BondPerson a, BondPerson b, BondRow? row, int courting, string? partnerA, string? partnerB,
+        bool anyLevel = false)
     {
         if (a.Id == b.Id) return [a.Name, "Pick two different people."];
 
@@ -380,7 +382,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         var level = row?.Level ?? BondLevel.Strangers;
         lines.Add(row is { Couple: true } ? "Bond: a couple" : $"Bond: {BondRules.Name(level)}");
         lines.Add(days == 1 ? "Bonding for 1 day" : $"Bonding for {days} days");
-        if (row is not { Couple: true }) lines.Add(days >= courting ? "Courting: ready to pair" : $"Courting in {courting - days} more bond days");
+        if (row is not { Couple: true }) lines.Add(CourtingLine(days, courting, anyLevel));
         if (row is { } r && Source(r.Source) is { Length: > 0 } source) lines.Add(source);
         if (row is not { Couple: true })
         {
@@ -407,6 +409,17 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         }
 
         return lines;
+    }
+
+    /// <summary>
+    /// The pair panel's courting line: ready, the days still to go, or that the setting lets them pair now.
+    /// </summary>
+    public static string CourtingLine(int days, int courting, bool anyLevel)
+    {
+        if (days >= courting) return "Courting: ready to pair";
+        if (anyLevel) return $"Courting in {courting - days} more bond days, but they can pair now";
+
+        return $"Courting in {courting - days} more bond days";
     }
 
     /// <summary>

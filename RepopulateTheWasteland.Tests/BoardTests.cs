@@ -140,6 +140,56 @@ public sealed class BoardTests
     }
 
     /// <summary>
+    /// With the setting off only a Courting pair can be paired; with it on any two people can, strangers too, but never a couple again.
+    /// </summary>
+    [Fact]
+    public void PairAnyLevelLetsTheBoardPairStrangers()
+    {
+        var ana = new CharacterId(1, 0);
+        var bo = new CharacterId(2, 0);
+        var cy = new CharacterId(3, 0);
+        var dee = new CharacterId(4, 0);
+        BondRow[] rows =
+        [
+            new(ana, bo, "Ana", "Bo", BondLevel.Friendly, 4, 10, BondSource.Fight, false),
+            new(cy, dee, "Cy", "Dee", BondLevel.Partners, 12, 10, BondSource.Bath, true),
+        ];
+        var off = new BondView(rows);
+        var on = new BondView(rows) { PairAnyLevel = true };
+
+        Assert.False(off.CanPair(ana, bo));
+        Assert.False(off.CanPair(ana, cy));
+        Assert.True(on.CanPair(ana, bo));
+        Assert.True(on.CanPair(ana, cy));
+        Assert.False(on.CanPair(cy, dee));
+    }
+
+    /// <summary>
+    /// The courting line says the pair can pair now when the setting lets them before courting.
+    /// </summary>
+    [Fact]
+    public void CourtingLineNamesTheSetting()
+    {
+        Assert.Equal("Courting: ready to pair", BoardWindow.CourtingLine(10, 10, false));
+        Assert.Equal("Courting: ready to pair", BoardWindow.CourtingLine(12, 10, true));
+        Assert.Equal("Courting in 6 more bond days", BoardWindow.CourtingLine(4, 10, false));
+        Assert.Equal("Courting in 6 more bond days, but they can pair now", BoardWindow.CourtingLine(4, 10, true));
+    }
+
+    /// <summary>
+    /// The pair rule: Courting's days, or any days with the setting on; off by default.
+    /// </summary>
+    [Fact]
+    public void MayPairAtCourtingOrWithTheSetting()
+    {
+        Assert.False(BondRules.MayPair(0, 10, false));
+        Assert.False(BondRules.MayPair(9, 10, false));
+        Assert.True(BondRules.MayPair(10, 10, false));
+        Assert.True(BondRules.MayPair(0, 10, true));
+        Assert.False(new FamilySettings().PairAnyLevel);
+    }
+
+    /// <summary>
     /// The squads keep their order and only the members who can bond; a squad with nobody is left out, an unnamed one is numbered.
     /// </summary>
     [Fact]
