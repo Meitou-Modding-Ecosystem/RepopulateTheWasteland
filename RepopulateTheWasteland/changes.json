@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.28.5",
+    "lines": [
+      "Bond talk is now in French."
+    ]
+  },
+  {
     "version": "0.28.4",
     "lines": [
       "Bond talk is now in Spanish."
