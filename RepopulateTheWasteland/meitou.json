@@ -1,6 +1,6 @@
 {
   "id": "repopulate.the.wasteland",
-  "version": "0.28.6",
+  "version": "0.28.7",
   "apiVersion": 3,
   "gameVersion": ">=0.36.0",
   "assemblies": [
