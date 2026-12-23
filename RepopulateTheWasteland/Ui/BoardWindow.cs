@@ -1,4 +1,5 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Game.Ui;
 using Meitou.Modding;
 using Meitou.Simulation;
@@ -146,7 +147,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             Placement = new UiPlacement(Width, Height, Left: new UiLength(-Width / 2, 0.5f), Top: new UiLength(-Height / 2, 0.5f)),
             Style = _window,
         };
-        panel.Children.Add(Label("Family planning", Margin, 12, 400, 30, _title));
+        panel.Children.Add(Label(ModText.Get("Family planning"), Margin, 12, 400, 30, _title));
         panel.Children.Add(Button("×", "close", Width - Margin - 32, 12, 32));
         Tabs(panel);
         if (_tab == Tab.Bonds) BondsTab(panel, bonds()?.View ?? BondView.Empty, family.View);
@@ -165,7 +166,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         float x = Margin;
         foreach (var tab in Enum.GetValues<Tab>())
         {
-            panel.Children.Add(Button(tab.ToString(), $"tab|{tab}", x, TabsTop, 130, style: tab == _tab ? _active : null));
+            panel.Children.Add(Button(TabName(tab), $"tab|{tab}", x, TabsTop, 130, style: tab == _tab ? _active : null));
             x += 138;
         }
     }
@@ -182,9 +183,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         if (pages <= 1) return;
 
         float y = Height - Margin - 30;
-        panel.Children.Add(Button("Previous", "page|-1", Margin, y, 110, _page > 0));
-        panel.Children.Add(Label($"Page {_page + 1} of {pages}", Margin + 124, y, 140, 30, _dim));
-        panel.Children.Add(Button("Next", "page|1", Margin + 270, y, 110, _page < pages - 1));
+        panel.Children.Add(Button(ModText.Get("Previous"), "page|-1", Margin, y, 110, _page > 0));
+        panel.Children.Add(Label(ModText.Format("Page {1} of {2}", _page + 1, pages), Margin + 124, y, 140, 30, _dim));
+        panel.Children.Add(Button(ModText.Get("Next"), "page|1", Margin + 270, y, 110, _page < pages - 1));
     }
 
     /// <summary>
@@ -220,14 +221,26 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         return (cell.Text[..(fits - 3)].TrimEnd() + "...", whole);
     }
 
-    static string Empty(Tab tab) => tab switch
+    static string Empty(Tab tab) => ModText.Get(tab switch
     {
-        Tab.Bonds => "Nobody here can bond yet.",
-        Tab.Couples => "No couples yet. A pair who are courting can be paired on the Bonds tab.",
-        Tab.Family => "No pregnancies or growing children.",
-        Tab.Animations => "No couple animations. Kenshi Animations adds Spooning; other mods can add more.",
-        _ => "Nobody here.",
-    };
+        Tab.Bonds => ModText.Mark("Nobody here can bond yet."),
+        Tab.Couples => ModText.Mark("No couples yet. A pair who are courting can be paired on the Bonds tab."),
+        Tab.Family => ModText.Mark("No pregnancies or growing children."),
+        Tab.Animations => ModText.Mark("No couple animations. Kenshi Animations adds Spooning, and other mods can add more."),
+        _ => ModText.Mark("Nobody here."),
+    });
+
+    /// <summary>
+    /// A tab's button text.
+    /// </summary>
+    static string TabName(Tab tab) => ModText.Get(tab switch
+    {
+        Tab.People => ModText.Mark("People"),
+        Tab.Bonds => ModText.Mark("Bonds"),
+        Tab.Couples => ModText.Mark("Couples"),
+        Tab.Family => ModText.Mark("Family"),
+        _ => ModText.Mark("Animations"),
+    });
 
     #endregion
 
@@ -275,7 +288,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     {
         float x = side == 0 ? Margin : Width - Margin - SideWidth;
         var squad = SquadOf(view, _squad[side]);
-        panel.Children.Add(Button($"Squad: {squad.Name}", $"open|{side}", x, ListTop, SideWidth, tooltip: "Click to choose a squad.",
+        panel.Children.Add(Button(ModText.Format("Squad: {1}", squad.Name), $"open|{side}", x, ListTop, SideWidth, tooltip: ModText.Get("Click to choose a squad."),
             style: _open == side ? _active : null));
 
         var list = new UiNode($"rtw-board-side{side}", UiNodeKind.ScrollView)
@@ -323,7 +336,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         var a = Find(view, _pick[0]);
         var b = Find(view, _pick[1]);
         List<string> lines = a is null || b is null
-            ? ["Pick a pair", "Choose someone on the left", "and someone on the right", "to see how they get along."]
+            ? [ModText.Get("Pick a pair"), ModText.Get("Choose someone on the left"), ModText.Get("and someone on the right"),
+                ModText.Get("to see how they get along.")]
             : [.. PairLines(a, b, view.Find(a.Id, b.Id), view.CourtingDays, families.Of(a.Id)?.Partner?.Name, families.Of(b.Id)?.Partner?.Name,
                     view.PairAnyLevel),
                 .. EncourageLines(view, a, b)];
@@ -338,15 +352,15 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         if (a is null || b is null || a.Id == b.Id) return;
 
         bool encouraged = view.EncouragedWith(a.Id) == b.Id;
-        panel.Children.Add(Button(encouraged ? "Stop encouraging" : "Encourage them", $"encourage|{Arg(a.Id)}|{Arg(b.Id)}|{(encouraged ? 0 : 1)}",
+        panel.Children.Add(Button(encouraged ? ModText.Get("Stop encouraging") : ModText.Get("Encourage them"), $"encourage|{Arg(a.Id)}|{Arg(b.Id)}|{(encouraged ? 0 : 1)}",
             CentreLeft, Height - Margin - 74, CentreWidth, tooltip: encouraged
-                ? "They go back to talking with whoever is around."
-                : "Half of each one's chats wait for a moment with the other. Ends any other encouragement either has."));
+                ? ModText.Get("They go back to talking with whoever is around.")
+                : ModText.Get("Half of each one's chats wait for a moment with the other. Ends any other encouragement either has.")));
         if (view.Find(a.Id, b.Id) is { Couple: true }) return;
 
         bool can = view.CanPair(a.Id, b.Id);
-        panel.Children.Add(Button("Pair as a couple", $"pair|{Arg(a.Id)}|{Arg(b.Id)}", CentreLeft, Height - Margin - 34, CentreWidth, can,
-            can ? "Make them a couple." : "They can be paired once they are courting."));
+        panel.Children.Add(Button(ModText.Get("Pair as a couple"), $"pair|{Arg(a.Id)}|{Arg(b.Id)}", CentreLeft, Height - Margin - 34, CentreWidth, can,
+            can ? ModText.Get("Make them a couple.") : ModText.Get("They can be paired once they are courting.")));
     }
 
     /// <summary>
@@ -357,7 +371,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         if (other.IsNone || other == person.Id) return person.Name;
 
         var row = view.Find(person.Id, other);
-        return $"{person.Name}: {BondRules.Name(row?.Level ?? BondLevel.Strangers)}";
+        return ModText.Format("{1}: {2}", person.Name, ModText.Get(BondRules.Name(row?.Level ?? BondLevel.Strangers)));
     }
 
     /// <summary>
@@ -367,27 +381,27 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     public static List<string> PairLines(BondPerson a, BondPerson b, BondRow? row, int courting, string? partnerA, string? partnerB,
         bool anyLevel = false)
     {
-        if (a.Id == b.Id) return [a.Name, "Pick two different people."];
+        if (a.Id == b.Id) return [a.Name, ModText.Get("Pick two different people.")];
 
         var lines = new List<string>
         {
-            $"{a.Name} and {b.Name}",
-            $"{a.Name}: {a.Temper}, {Race(a)}",
-            $"{b.Name}: {b.Temper}, {Race(b)}",
-            $"Personalities: {BondCast.TemperFeel(a.Temper, b.Temper)}",
+            ModText.Format("{1} and {2}", a.Name, b.Name),
+            ModText.Format("{1}: {2}, {3}", a.Name, BondCast.TemperName(a.Temper), Race(a)),
+            ModText.Format("{1}: {2}, {3}", b.Name, BondCast.TemperName(b.Temper), Race(b)),
+            ModText.Format("Personalities: {1}", ModText.Get(BondCast.TemperFeel(a.Temper, b.Temper))),
         };
         lines.AddRange(RaceLines(a, b));
 
         int days = row?.Days ?? 0;
         var level = row?.Level ?? BondLevel.Strangers;
-        lines.Add(row is { Couple: true } ? "Bond: a couple" : $"Bond: {BondRules.Name(level)}");
-        lines.Add(days == 1 ? "Bonding for 1 day" : $"Bonding for {days} days");
+        lines.Add(row is { Couple: true } ? ModText.Get("Bond: a couple") : ModText.Format("Bond: {1}", ModText.Get(BondRules.Name(level))));
+        lines.Add(days == 1 ? ModText.Get("Bonding for 1 day") : ModText.Format("Bonding for {1} days", days));
         if (row is not { Couple: true }) lines.Add(CourtingLine(days, courting, anyLevel));
         if (row is { } r && Source(r.Source) is { Length: > 0 } source) lines.Add(source);
         if (row is not { Couple: true })
         {
-            if (partnerA is not null) lines.Add($"{a.Name} is already with {partnerA}");
-            if (partnerB is not null) lines.Add($"{b.Name} is already with {partnerB}");
+            if (partnerA is not null) lines.Add(ModText.Format("{1} is already with {2}", a.Name, partnerA));
+            if (partnerB is not null) lines.Add(ModText.Format("{1} is already with {2}", b.Name, partnerB));
         }
 
         return lines;
@@ -399,13 +413,13 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     public static List<string> EncourageLines(BondView view, BondPerson a, BondPerson b)
     {
         if (a.Id == b.Id) return [];
-        if (view.EncouragedWith(a.Id) == b.Id) return ["Encouraged to spend time together"];
+        if (view.EncouragedWith(a.Id) == b.Id) return [ModText.Get("Encouraged to spend time together")];
 
         var lines = new List<string>();
         foreach (var who in (BondPerson[])[a, b])
         {
             var with = view.EncouragedWith(who.Id);
-            if (!with.IsNone && Find(view, with) is { } partner) lines.Add($"{who.Name} is encouraged with {partner.Name}");
+            if (!with.IsNone && Find(view, with) is { } partner) lines.Add(ModText.Format("{1} is encouraged with {2}", who.Name, partner.Name));
         }
 
         return lines;
@@ -416,10 +430,10 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// </summary>
     public static string CourtingLine(int days, int courting, bool anyLevel)
     {
-        if (days >= courting) return "Courting: ready to pair";
-        if (anyLevel) return $"Courting in {courting - days} more bond days, but they can pair now";
+        if (days >= courting) return ModText.Get("Courting: ready to pair");
+        if (anyLevel) return ModText.Format("Courting in {1} more bond days, but they can pair now", courting - days);
 
-        return $"Courting in {courting - days} more bond days";
+        return ModText.Format("Courting in {1} more bond days", courting - days);
     }
 
     /// <summary>
@@ -428,14 +442,15 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     static List<string> RaceLines(BondPerson a, BondPerson b)
     {
         var lines = new List<string>();
-        if (BondCast.KinFeel(a.Kin, b.Kin) is { } feelA) lines.Add($"{a.Name} {feelA} {BondCast.Plural(b.Kin)}");
-        if (BondCast.KinFeel(b.Kin, a.Kin) is { } feelB) lines.Add($"{b.Name} {feelB} {BondCast.Plural(a.Kin)}");
-        if (lines.Count == 0) lines.Add(a.Kin == b.Kin && a.Kin != Kin.Other ? "Races: the same people" : "Races: nothing special either way");
+        if (BondCast.KinLine(a.Name, a.Kin, b.Kin) is { } lineA) lines.Add(lineA);
+        if (BondCast.KinLine(b.Name, b.Kin, a.Kin) is { } lineB) lines.Add(lineB);
+        if (lines.Count == 0)
+            lines.Add(a.Kin == b.Kin && a.Kin != Kin.Other ? ModText.Get("Races: the same people") : ModText.Get("Races: nothing special either way"));
 
         return lines;
     }
 
-    static string Race(BondPerson person) => person.Race.Length > 0 ? person.Race : person.Kin.ToString();
+    static string Race(BondPerson person) => person.Race.Length > 0 ? person.Race : BondCast.KinName(person.Kin);
 
     /// <summary>
     /// The squad with <paramref name="id"/>, or the first.
@@ -498,11 +513,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             [
                 new Cell(p.Value.Name, 220),
                 new Cell(p.Value.Race, 170),
-                new Cell($"Sire: {Role(p.Value.Override.Sire, p.Value.Role, OffspringRole.Sire)}", 150, $"sire|{Arg(p.Key)}",
-                    Tooltip: "Click to cycle the race's default, yes and no."),
-                new Cell($"Birth: {Role(p.Value.Override.Birth, p.Value.Role, OffspringRole.Birth)}", 150, $"birth|{Arg(p.Key)}",
-                    Tooltip: "Click to cycle the race's default, yes and no."),
-                new Cell(p.Value.Partner is { } partner ? $"Partner: {partner.Name}" : "", 180),
+                new Cell(ModText.Format("Sire: {1}", Role(p.Value.Override.Sire, p.Value.Role, OffspringRole.Sire)), 150, $"sire|{Arg(p.Key)}",
+                    Tooltip: ModText.Get("Click to cycle the race's default, yes and no.")),
+                new Cell(ModText.Format("Birth: {1}", Role(p.Value.Override.Birth, p.Value.Role, OffspringRole.Birth)), 150, $"birth|{Arg(p.Key)}",
+                    Tooltip: ModText.Get("Click to cycle the race's default, yes and no.")),
+                new Cell(p.Value.Partner is { } partner ? ModText.Format("Partner: {1}", partner.Name) : "", 180),
             ])),
     ];
 
@@ -518,17 +533,17 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
 
             var cells = new List<Cell>
             {
-                new($"{person.Name} and {partner.Name}", 300),
-                new(person.Trying ? "Trying for a child" : "Not trying", 190, $"try|{Arg(who)}|{(person.Trying ? 0 : 1)}",
-                    Tooltip: "Click to switch. A trying couple may conceive on a night in a Double Bed."),
+                new(ModText.Format("{1} and {2}", person.Name, partner.Name), 300),
+                new(person.Trying ? ModText.Get("Trying for a child") : ModText.Get("Not trying"), 190, $"try|{Arg(who)}|{(person.Trying ? 0 : 1)}",
+                    Tooltip: ModText.Get("Click to switch. A trying couple may conceive on a night in a Double Bed.")),
             };
             if (family.Animations is { All.Count: > 0 } animations)
                 cells.Add(new Cell(InBed(animations, person), 200, $"couple|{Arg(who)}",
                     Tooltip: person.AnimationNote is { } why
-                        ? $"They sleep as usual: {why}. Click to choose their animations."
-                        : "Click to choose which animations this couple lies together with in a Double Bed."));
+                        ? ModText.Format("They sleep as usual: {1}. Click to choose their animations.", why)
+                        : ModText.Get("Click to choose which animations this couple lies together with in a Double Bed.")));
             else cells.Add(new Cell("", 200));
-            cells.Add(new Cell("Unpair", 120, $"unpair|{Arg(who)}"));
+            cells.Add(new Cell(ModText.Get("Unpair"), 120, $"unpair|{Arg(who)}"));
             rows.Add(new Row(cells));
         }
 
@@ -549,8 +564,10 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             rows.Add(new Row(
             [
                 .. AboutCells(animation, swapped, clipExists, source(animation), details),
-                new Cell(on ? "On" : "Off", OnWidth, $"aoff|{animation.Id}", Tooltip: $"Click to turn it on or off for everyone.\n{details}"),
-                new Cell(swapped ? "Swapped" : "Swap parts", SwapWidth, $"aswap|{animation.Id}", Tooltip: $"{SwapHint} for everyone.\n{details}"),
+                new Cell(on ? ModText.Get("On") : ModText.Get("Off"), OnWidth, $"aoff|{animation.Id}",
+                    Tooltip: ModText.Get("Click to turn it on or off for everyone.") + $"\n{details}"),
+                new Cell(swapped ? ModText.Get("Swapped") : ModText.Get("Swap parts"), SwapWidth, $"aswap|{animation.Id}",
+                    Tooltip: ModText.Get(SwapEveryone) + $"\n{details}"),
             ]));
         }
 
@@ -563,9 +580,10 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     const float NameWidth = 290, SourceWidth = 250, OnWidth = 150, SwapWidth = 178;
 
     /// <summary>
-    /// What the swap button does.
+    /// What the swap button does, for everyone and for one couple.
     /// </summary>
-    const string SwapHint = "Click to give the sire's clip to the partner who births and the birth clip to the one who sires";
+    static readonly string SwapEveryone = ModText.Mark("Click to give the sire's clip to the partner who births and the birth clip to the one who sires, for everyone."),
+        SwapCouple = ModText.Mark("Click to give the sire's clip to the partner who births and the birth clip to the one who sires, for this couple.");
 
     /// <summary>
     /// An animation's name (marked when a clip is missing) and mod, each with the details as its tooltip.
@@ -573,8 +591,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     static Cell[] AboutCells(CoupleAnimation animation, bool swapped, Func<string, bool> clipExists, string source, string details)
     {
         bool missing = !clipExists(animation.SireClip) || !clipExists(animation.BirthClip);
-        string name = (missing ? $"{animation.Name} (clip missing)" : animation.Name) + (swapped ? ", swapped" : "");
-        return [new Cell(name, NameWidth, Tooltip: details), new Cell($"from {source}", SourceWidth, Tooltip: details)];
+        string name = (missing ? ModText.Format("{1} (clip missing)", animation.Name) : animation.Name) + (swapped ? ModText.Get(", swapped") : "");
+        return [new Cell(name, NameWidth, Tooltip: details), new Cell(ModText.Format("from {1}", source), SourceWidth, Tooltip: details)];
     }
 
     /// <summary>
@@ -587,17 +605,17 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         var lines = new List<string>
         {
             animation.Name,
-            $"From {source} ({animation.Id})",
-            $"The one who sires plays {sire}{Missing(sire, clipExists)}",
-            $"The one who births plays {birth}{Missing(birth, clipExists)}",
+            ModText.Format("From {1} ({2})", source, animation.Id),
+            ModText.Format("The one who sires plays {1}", sire) + Missing(sire, clipExists),
+            ModText.Format("The one who births plays {1}", birth) + Missing(birth, clipExists),
         };
-        if (swapped) lines.Add("Parts swapped from how the mod set them");
-        if (animation.Place is not null) lines.Add("It can pick other clips for each bed and pair");
+        if (swapped) lines.Add(ModText.Get("Parts swapped from how the mod set them"));
+        if (animation.Place is not null) lines.Add(ModText.Get("It can pick other clips for each bed and pair"));
 
         return string.Join("\n", lines);
     }
 
-    static string Missing(string clip, Func<string, bool> clipExists) => clipExists(clip) ? "" : " (missing from the game)";
+    static string Missing(string clip, Func<string, bool> clipExists) => clipExists(clip) ? "" : ModText.Get(" (missing from the game)");
 
     /// <summary>
     /// One couple's animations: a header with Back, then each animation with its mod, its clips by part as swapped for them, and buttons to turn
@@ -608,7 +626,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     {
         var rows = new List<Row>
         {
-            new([new Cell($"{person.Name} and {partner}: animations in a Double Bed, one picked each night", 728), new Cell("Back", 140, "back")]),
+            new([new Cell(ModText.Format("{1} and {2}: animations in a Double Bed, one picked each night", person.Name, partner), 728),
+                new Cell(ModText.Get("Back"), 140, "back")]),
         };
         var off = person.AnimationsOff ?? new HashSet<string>();
         var swapped = person.AnimationsSwapped ?? new HashSet<string>();
@@ -621,10 +640,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             rows.Add(new Row(
             [
                 .. AboutCells(animation, swap, clipExists, source(animation), details),
-                new Cell(settingsOff ? "Off in settings" : on ? "On" : "Off", OnWidth, $"{arg}|0", !settingsOff,
-                    (settingsOff ? "Turned off for everyone in the settings." : "Click to let this couple use it or not.") + $"\n{details}"),
-                new Cell(swapped.Contains(animation.Id) ? "Swapped" : "Swap parts", SwapWidth, $"{arg}|1",
-                    Tooltip: $"{SwapHint} for this couple.\n{details}"),
+                new Cell(settingsOff ? ModText.Get("Off in settings") : on ? ModText.Get("On") : ModText.Get("Off"), OnWidth, $"{arg}|0", !settingsOff,
+                    (settingsOff ? ModText.Get("Turned off for everyone in the settings.") : ModText.Get("Click to let this couple use it or not."))
+                    + $"\n{details}"),
+                new Cell(swapped.Contains(animation.Id) ? ModText.Get("Swapped") : ModText.Get("Swap parts"), SwapWidth, $"{arg}|1",
+                    Tooltip: ModText.Get(SwapCouple) + $"\n{details}"),
             ]));
         }
 
@@ -641,7 +661,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         var record = context.Data.OfType(Meitou.Data.Fcs.FcsRecordType.Animation).FirstOrDefault(r => r.BaseName == animation.SireClip);
         string id = record?.StringId ?? "";
         int dash = id.LastIndexOf('-');
-        return dash >= 0 && id.EndsWith(".mod", StringComparison.OrdinalIgnoreCase) ? id[(dash + 1)..^4] : "an unknown mod";
+        return dash >= 0 && id.EndsWith(".mod", StringComparison.OrdinalIgnoreCase) ? id[(dash + 1)..^4] : ModText.Get("an unknown mod");
     }
 
     /// <summary>
@@ -663,14 +683,14 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         var rows = new List<Row>();
         foreach (var (who, p) in view.People.OrderBy(p => p.Value.Name, StringComparer.Ordinal))
         {
-            if (p.DaysLeft is { } days) rows.Add(new Row([new Cell($"{p.Name}: pregnant, {Days(days)} ({p.Stage} stage)", 740)]));
+            if (p.DaysLeft is { } days) rows.Add(new Row([new Cell(ModText.Format("{1}: pregnant, {2} ({3})", p.Name, Words.DaysLeft(days), Words.StageName(p.Stage)), 740)]));
             if (p.GrowingDaysLeft is not { } grow) continue;
 
-            string parents = $"{p.BirthParent?.Name ?? "unknown"} and {p.OtherParent?.Name ?? "unknown"}";
+            string parents = ModText.Format("{1} and {2}", p.BirthParent?.Name ?? ModText.Get("unknown"), p.OtherParent?.Name ?? ModText.Get("unknown"));
             rows.Add(new Row(
             [
-                new Cell($"{p.Name}: growing up, {Days(grow)}. Parents: {parents}", 620),
-                new Cell("Name", 120, $"name|{Arg(who)}", Tooltip: "Open the character editor on this child."),
+                new Cell(ModText.Format("{1}: growing up, {2}. Parents: {3}", p.Name, Words.DaysLeft(grow), parents), 620),
+                new Cell(ModText.Get("Name"), 120, $"name|{Arg(who)}", Tooltip: ModText.Get("Open the character editor on this child.")),
             ]));
         }
 
@@ -679,24 +699,22 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
 
     static string Role(bool? own, OffspringRole? race, OffspringRole flag) => own switch
     {
-        true => "yes",
-        false => "no",
-        _ => race is { } r ? r.HasFlag(flag) ? "race (yes)" : "race (no)" : "race (none)",
+        true => ModText.Get("yes"),
+        false => ModText.Get("no"),
+        _ => race is { } r ? r.HasFlag(flag) ? ModText.Get("race (yes)") : ModText.Get("race (no)") : ModText.Get("race (none)"),
     };
 
-    static string Source(BondSource source) => source switch
+    static string Source(BondSource source) => ModText.Get(source switch
     {
-        BondSource.Fight => "Last: fought side by side",
-        BondSource.FirstAid => "Last: first aid",
-        BondSource.Training => "Last: trained together",
-        BondSource.Bath => "Last: bathed together",
-        BondSource.Rest => "Last: rested side by side",
-        BondSource.Town => "Last: came into town together",
-        BondSource.Meal => "Last: shared a meal",
+        BondSource.Fight => ModText.Mark("Last: fought side by side"),
+        BondSource.FirstAid => ModText.Mark("Last: first aid"),
+        BondSource.Training => ModText.Mark("Last: trained together"),
+        BondSource.Bath => ModText.Mark("Last: bathed together"),
+        BondSource.Rest => ModText.Mark("Last: rested side by side"),
+        BondSource.Town => ModText.Mark("Last: came into town together"),
+        BondSource.Meal => ModText.Mark("Last: shared a meal"),
         _ => "",
-    };
-
-    static string Days(int days) => days == 1 ? "1 day left" : $"{days} days left";
+    });
 
     #endregion
 
@@ -712,8 +730,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// </summary>
     static string InBed(AnimationBook animations, PersonView person) =>
         animations.Find(person.Animation)?.Name is { } name
-            ? person.AnimationNote is null ? $"In bed: {name}" : $"In bed: {name} (unavailable)"
-            : "Animations";
+            ? person.AnimationNote is null ? ModText.Format("In bed: {1}", name) : ModText.Format("In bed: {1} (unavailable)", name)
+            : ModText.Get("Animations");
 
     /// <summary>
     /// The character an argument names.

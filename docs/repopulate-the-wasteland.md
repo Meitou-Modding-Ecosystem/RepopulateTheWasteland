@@ -232,6 +232,27 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 | Families: show full belly (test) | shows a full-term belly on the selected character to check the engine draws it; a pregnancy sets its own size again at the next check |
 | Bonds: add points (points name) | adds the points as bond days between the selected character and the first squadmate by squad order with that name ("3 Ana" or "Ana 3"; negative takes away), posting a new level as usual |
 
+## Languages
+
+The mod shows its text in every language Kenshi ships (de_DE, es_ES, fr_FR, it_IT, ja_JP, ko_KR, pt_BR, ru_RU, zh_CN;
+[GutenStructure docs/translations.md](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/translations.md)):
+`RepopulateTheWasteland/Locale/<code>.json` maps each English menu, setting, notice and record text to its translation (`ModText`), checked
+by the shared `ModTextTests`. Notices and the staging notes the board shows are made on the host, in its language. Translations have no
+dashes or semicolons.
+
+The bond talk has its own catalogues, `RepopulateTheWasteland/Bonds/Locale/<code>.json` (English line to translation, `Bonds/BondText.cs`);
+a line without one is said in English. After writing or changing lines, fill them with Claude's Message Batches API (Python 3.10+,
+`pip install anthropic`, signed in with `ant auth login` or with `ANTHROPIC_API_KEY` set):
+
+```powershell
+python tools\translate-bond-lines.py estimate
+python tools\translate-bond-lines.py run
+```
+
+`estimate` counts the lines each language lacks and a rough cost; `run` sends only those, waits for the batch (usually under an hour) and
+writes the files, dropping translations of lines the mod no longer has. If `run` is stopped while it waits, `collect` finishes that batch.
+Then commit the files. `BondTextTests` checks every key is a shipped line and no translation has a dash or semicolon.
+
 ## Saving
 
 Couples (with their animation choices), pregnancies, children, waits and overrides save with the game in the mod's own save data

@@ -539,3 +539,6 @@ macos-runtime/
 
 # Frameworks downloaded from meitou.lock.json
 deps/
+
+# The bond talk fill script's batch in flight (tools/translate-bond-lines.py)
+.bond-translate.json

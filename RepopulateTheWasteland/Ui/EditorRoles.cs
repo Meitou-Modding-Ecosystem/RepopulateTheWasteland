@@ -1,4 +1,5 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Game.Ui;
 using Meitou.Simulation;
 using RepopulateTheWasteland.Families;
@@ -74,8 +75,8 @@ public sealed class EditorRoles(Func<FamilySystem?> system)
         _enqueue = context.Enqueue;
         _tick = context.Tick;
         var root = new UiNode("families-roles") { Pickable = false };
-        root.Children.Add(Box("families-sire", Caption("Can sire", person.Override.Sire, person.Role, OffspringRole.Sire), 0, "sire"));
-        root.Children.Add(Box("families-birth", Caption("Can birth", person.Override.Birth, person.Role, OffspringRole.Birth), 1, "birth"));
+        root.Children.Add(Box("families-sire", Caption(ModText.Get("Can sire"), person.Override.Sire, person.Role, OffspringRole.Sire), 0, "sire"));
+        root.Children.Add(Box("families-birth", Caption(ModText.Get("Can birth"), person.Override.Birth, person.Role, OffspringRole.Birth), 1, "birth"));
         return root;
     }
 
@@ -89,7 +90,7 @@ public sealed class EditorRoles(Func<FamilySystem?> system)
         Style = _style,
         Action = _cycle,
         Argument = argument,
-        Tooltip = "Click to cycle: the race's default, yes, no.",
+        Tooltip = ModText.Get("Click to cycle: the race's default, yes, no."),
     };
 
     /// <summary>
@@ -97,9 +98,10 @@ public sealed class EditorRoles(Func<FamilySystem?> system)
     /// </summary>
     public static string Caption(string label, bool? over, OffspringRole? role, OffspringRole flag) => over switch
     {
-        true => $"{label}: yes",
-        false => $"{label}: no",
-        null => role is { } r ? $"{label}: {(r.HasFlag(flag) ? "yes" : "no")} (race)" : $"{label}: race not registered",
+        true => ModText.Format("{1}: yes", label),
+        false => ModText.Format("{1}: no", label),
+        null => role is not { } r ? ModText.Format("{1}: race not registered", label)
+            : r.HasFlag(flag) ? ModText.Format("{1}: yes (race)", label) : ModText.Format("{1}: no (race)", label),
     };
 
     /// <summary>

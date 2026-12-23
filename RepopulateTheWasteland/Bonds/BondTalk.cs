@@ -391,7 +391,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
             var who = Speaker(pair, line.Speaker, names, name);
             var other = who.Id == pair.Low.Id ? pair.High : pair.Low;
             var options = new SpeechOptions { Logged = true, Facing = other.Id };
-            turns.Add(new SpeechTurn(who.Id, line.For(who.Kin == Kin.Hive)) { Options = options, PauseAfter = Pause });
+            turns.Add(new SpeechTurn(who.Id, BondText.Get(line.For(who.Kin == Kin.Hive))) { Options = options, PauseAfter = Pause });
         }
 
         int chain = speech.StartChain(world, turns);

@@ -1,8 +1,9 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Modding;
 using Meitou.Simulation;
-using Meitou.Simulation.Factions;
 using Meitou.Simulation.Combat;
+using Meitou.Simulation.Factions;
 using Meitou.Simulation.Population;
 using RepopulateTheWasteland.Families;
 
@@ -382,9 +383,9 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// </summary>
     static string? Told(BondLevel level, string a, string b) => level switch
     {
-        BondLevel.Friendly => $"{a} and {b} have become friends.",
-        BondLevel.Close => $"{a} and {b} have grown close.",
-        BondLevel.Courting => $"{a} and {b} are courting. A Family Planning Board can now pair them.",
+        BondLevel.Friendly => ModText.Format("{1} and {2} have become friends.", a, b),
+        BondLevel.Close => ModText.Format("{1} and {2} have grown close.", a, b),
+        BondLevel.Courting => ModText.Format("{1} and {2} are courting. A Family Planning Board can now pair them.", a, b),
         _ => null,
     };
 

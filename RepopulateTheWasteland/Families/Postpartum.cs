@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Simulation;
 using Meitou.Simulation.Bodies;
 using Meitou.Simulation.Combat;
@@ -35,9 +36,9 @@ public static class Postpartum
     /// <summary>
     /// The effect: Bad, so it shows red on the State line; its own term slows the steps of a fight, the speed cap the rest.
     /// </summary>
-    public static readonly StatusEffect Effect = new("rtw.postpartum", "Postpartum")
+    public static readonly StatusEffect Effect = new("rtw.postpartum", ModText.Get("Postpartum"))
     {
-        Description = "Recovering from giving birth: moves at a fifth of the usual speed, and works and fights at half speed.",
+        Description = ModText.Get("Recovering from giving birth: moves at a fifth of the usual speed, and works and fights at half speed."),
         Tone = StatusEffectTone.Bad,
         Stacking = StatusEffectStacking.Refresh,
         Terms = [new StatusEffectTerm(ModifierTarget.Of(BodyNumber.CombatMoveSpeed), ModifierOp.Multiply, MoveFactor)],

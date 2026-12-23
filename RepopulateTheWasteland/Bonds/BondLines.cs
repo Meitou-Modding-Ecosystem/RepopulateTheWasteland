@@ -186,6 +186,20 @@ public sealed class BondLines
     /// </summary>
     public (int Arcs, int Chats, int Race) Counts => (_byId.Count, _chats.Values.Sum(c => c.Count), _race.Values.Sum(c => c.Count));
 
+    /// <summary>
+    /// Every text a line can say: each line's own and its Hive wording, in arcs (fallbacks too), small talk and race exchanges.
+    /// </summary>
+    public IEnumerable<string> Texts()
+    {
+        var said = _byId.Values.SelectMany(a => a.Beats).SelectMany(b => b.Fallback is { } f ? [.. b.Lines, .. f.Lines] : b.Lines)
+            .Concat(_chats.Values.Concat(_race.Values).SelectMany(c => c).SelectMany(c => c.Lines));
+        foreach (var line in said)
+        {
+            yield return line.Text;
+            if (line.Hive is { Length: > 0 } hive) yield return hive;
+        }
+    }
+
     #region Reading
 
     /// <summary>

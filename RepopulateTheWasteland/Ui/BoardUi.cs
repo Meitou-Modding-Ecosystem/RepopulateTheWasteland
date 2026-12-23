@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Game.Ui;
 using Meitou.Modding;
 using RepopulateTheWasteland.Bonds;
@@ -40,8 +41,8 @@ public sealed class BoardUi(Func<FamilySystem?> families, Func<BondSystem?> bond
         var building = context.Building;
         if (!building.Owned || building.Record is not { } record || !Ids.Boards.Contains(record) || families() is null) return [];
 
-        string caption = _window.IsOpen ? "Close family planning" : "Family planning";
-        return [new UiBuildingAction(caption, "Who has grown close, the couples, and the family.", _window.Toggle) { Priority = PanelPriority }];
+        string caption = _window.IsOpen ? ModText.Get("Close family planning") : ModText.Get("Family planning");
+        return [new UiBuildingAction(caption, ModText.Get("Who has grown close, the couples, and the family."), _window.Toggle) { Priority = PanelPriority }];
     }
 
     /// <summary>

@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Data;
 using RepopulateTheWasteland.Families;
 
@@ -72,14 +73,14 @@ public static class BondCast
     /// </summary>
     public static string TemperFeel(Temper a, Temper b)
     {
-        if (a == b) return "Two of a kind";
+        if (a == b) return ModText.Mark("Two of a kind");
 
         var pair = a < b ? (a, b) : (b, a);
         return pair switch
         {
-            (Temper.Honorable, Temper.Brave) or (Temper.Smart, Temper.Fearful) or (Temper.Traitorous, Temper.Dumb) => "They get on well",
-            (Temper.Honorable, Temper.Traitorous) or (Temper.Smart, Temper.Dumb) or (Temper.Brave, Temper.Fearful) => "They clash",
-            _ => "Nothing special either way",
+            (Temper.Honorable, Temper.Brave) or (Temper.Smart, Temper.Fearful) or (Temper.Traitorous, Temper.Dumb) => ModText.Mark("They get on well"),
+            (Temper.Honorable, Temper.Traitorous) or (Temper.Smart, Temper.Dumb) or (Temper.Brave, Temper.Fearful) => ModText.Mark("They clash"),
+            _ => ModText.Mark("Nothing special either way"),
         };
     }
 
@@ -96,13 +97,57 @@ public static class BondCast
     }
 
     /// <summary>
-    /// A race as a plural, for "likes Scorchlanders".
+    /// What <paramref name="name"/>, of race <paramref name="own"/>, thinks of the other's race, as the board shows it ("Ana likes Scorchlanders");
+    /// null for nothing special.
     /// </summary>
-    public static string Plural(Kin kin) => kin switch
+    public static string? KinLine(string name, Kin own, Kin other) => KinFeel(own, other) switch
     {
-        Kin.Greenlander => "Greenlanders",
-        Kin.Scorchlander => "Scorchlanders",
-        Kin.Skeleton => "Skeletons",
-        _ => kin.ToString(),
+        "likes" => ModText.Format(Likes(other), name),
+        "distrusts" => ModText.Format(Distrusts(other), name),
+        _ => null,
     };
+
+    static string Likes(Kin kin) => kin switch
+    {
+        Kin.Greenlander => ModText.Mark("{1} likes Greenlanders"),
+        Kin.Scorchlander => ModText.Mark("{1} likes Scorchlanders"),
+        Kin.Shek => ModText.Mark("{1} likes Shek"),
+        Kin.Hive => ModText.Mark("{1} likes Hive"),
+        _ => ModText.Mark("{1} likes Skeletons"),
+    };
+
+    static string Distrusts(Kin kin) => kin switch
+    {
+        Kin.Greenlander => ModText.Mark("{1} distrusts Greenlanders"),
+        Kin.Scorchlander => ModText.Mark("{1} distrusts Scorchlanders"),
+        Kin.Shek => ModText.Mark("{1} distrusts Shek"),
+        Kin.Hive => ModText.Mark("{1} distrusts Hive"),
+        _ => ModText.Mark("{1} distrusts Skeletons"),
+    };
+
+    /// <summary>
+    /// A race's name as the board shows it, for a race whose record has no name.
+    /// </summary>
+    public static string KinName(Kin kin) => ModText.Get(kin switch
+    {
+        Kin.Greenlander => ModText.Mark("Greenlander"),
+        Kin.Scorchlander => ModText.Mark("Scorchlander"),
+        Kin.Shek => ModText.Mark("Shek"),
+        Kin.Hive => ModText.Mark("Hive"),
+        Kin.Skeleton => ModText.Mark("Skeleton"),
+        _ => ModText.Mark("Other"),
+    });
+
+    /// <summary>
+    /// A personality as the board shows it.
+    /// </summary>
+    public static string TemperName(Temper temper) => ModText.Get(temper switch
+    {
+        Temper.Honorable => ModText.Mark("Honorable"),
+        Temper.Traitorous => ModText.Mark("Traitorous"),
+        Temper.Smart => ModText.Mark("Smart"),
+        Temper.Dumb => ModText.Mark("Dumb"),
+        Temper.Brave => ModText.Mark("Brave"),
+        _ => ModText.Mark("Fearful"),
+    });
 }

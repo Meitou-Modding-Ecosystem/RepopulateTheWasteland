@@ -1,4 +1,5 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Data.Characters;
 using Meitou.Simulation;
 
@@ -130,13 +131,13 @@ public static class CoupleStaging
         }
         catch (Exception e)
         {
-            return (null, $"its placement failed ({e.GetType().Name})");
+            return (null, ModText.Format("its placement failed ({1})", e.GetType().Name));
         }
 
-        if (play is null) return (null, "not for this bed or pair");
+        if (play is null) return (null, ModText.Get("not for this bed or pair"));
         if (swapped) play = play.Swapped();
-        if (!placement.HasClip(play.SireClip)) return (null, $"clip {play.SireClip} is missing");
-        if (!placement.HasClip(play.BirthClip)) return (null, $"clip {play.BirthClip} is missing");
+        if (!placement.HasClip(play.SireClip)) return (null, ModText.Format("clip {1} is missing", play.SireClip));
+        if (!placement.HasClip(play.BirthClip)) return (null, ModText.Format("clip {1} is missing", play.BirthClip));
 
         return (play, null);
     }

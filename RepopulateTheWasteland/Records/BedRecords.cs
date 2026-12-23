@@ -1,4 +1,5 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Fcs;
 
@@ -71,7 +72,7 @@ public static class BedRecords
     /// </summary>
     static FcsRecord DoubleBed(GameRecord look, GameRecord bed)
     {
-        var record = Copy(look, Ids.DoubleBed, "Double Bed");
+        var record = Copy(look, Ids.DoubleBed, ModText.Get("Double Bed"));
         CopyLinks(bed, record, "functionality");
         CopyLinks(bed, record, "construction");
         if (bed.Ints.TryGetValue("build materials", out int bulk)) record.Ints["build materials"] = bulk;
@@ -80,7 +81,7 @@ public static class BedRecords
         record.Ints["max operators"] = Sleepers;
         record.Bools[Families.BedKeys.DoubleBed] = true;
         record.Strings["building category"] = look.GetString("building category") is { Length: > 0 } c ? c : "INTERIOR";
-        record.Strings["Description"] = "A wide bed for two. Couples who share it may start a family.";
+        record.Strings["Description"] = ModText.Get("A wide bed for two. Couples who share it may start a family.");
         AddNodes(bed, record);
         return record;
     }

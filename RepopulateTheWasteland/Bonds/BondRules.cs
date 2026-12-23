@@ -1,3 +1,5 @@
+using GutenStructure.Localisation;
+
 namespace RepopulateTheWasteland.Bonds;
 
 /// <summary>
@@ -85,10 +87,10 @@ public static class BondRules
     /// </summary>
     public static string Name(BondLevel level) => level switch
     {
-        BondLevel.Friendly => "Friendly",
-        BondLevel.Close => "Close",
-        BondLevel.Courting => "Courting",
-        BondLevel.Partners => "Partners",
-        _ => "Strangers",
+        BondLevel.Friendly => ModText.Mark("Friendly"),
+        BondLevel.Close => ModText.Mark("Close"),
+        BondLevel.Courting => ModText.Mark("Courting"),
+        BondLevel.Partners => ModText.Mark("Partners"),
+        _ => ModText.Mark("Strangers"),
     };
 }

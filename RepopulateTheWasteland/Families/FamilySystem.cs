@@ -1,5 +1,6 @@
 using System.Collections.Frozen;
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Fcs;
 using Meitou.Modding;
@@ -110,9 +111,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// <summary>
     /// The pregnancy effects by stage, with and without penalties.
     /// </summary>
-    public static readonly StatusEffect Pregnant = Effect("rtw.pregnant", "Pregnant", 1),
-        PregnantMiddle = Effect("rtw.pregnant.middle", "Pregnant (middle)", Stages.MiddleFactor),
-        PregnantLate = Effect("rtw.pregnant.late", "Pregnant (late)", Stages.LateFactor);
+    public static readonly StatusEffect Pregnant = Effect("rtw.pregnant", ModText.Get("Pregnant"), 1),
+        PregnantMiddle = Effect("rtw.pregnant.middle", ModText.Get("Pregnant (middle)"), Stages.MiddleFactor),
+        PregnantLate = Effect("rtw.pregnant.late", ModText.Get("Pregnant (late)"), Stages.LateFactor);
 
     /// <summary>
     /// The couple animations players can choose from.
@@ -338,13 +339,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var lb = world.LastingIds.GetOrGive(b);
         if (PairGate?.Invoke(la, lb) == false)
         {
-            world.Post("They aren't close enough yet. A pair can be paired once they are courting.");
+            world.Post(ModText.Get("They aren't close enough yet. A pair can be paired once they are courting."));
             return;
         }
 
         if (!Book.Pair(la, lb))
         {
-            world.Post("They can't be a couple: one is a child, or they are close kin.");
+            world.Post(ModText.Get("They can't be a couple: one is a child, or they are close kin."));
             return;
         }
 
@@ -422,7 +423,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var pb = PartnerOf(world, b, couple.B);
         bool aBirths = Conception.BirthClipFirst(Book, races, pa, pb);
         var placement = PlacementOf(world, a, b, pa, pb, aBirths);
-        var (play, why) = placement is null ? (null, "no bed found") : CoupleStaging.Resolve(animation, placement,
+        var (play, why) = placement is null ? (null, ModText.Get("no bed found")) : CoupleStaging.Resolve(animation, placement,
             animations.IsSwapped(couple, animation.Id));
         if (play is null)
         {
@@ -531,7 +532,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         Book.Pregnancies[carrier.Id] = new Expecting(carrier.Id, other.Id, now);
         var carrierId = world.LastingIds.Find(carrier.Id);
-        world.Post($"{NameOf(world, carrierId)} is pregnant.");
+        world.Post(ModText.Format("{1} is pregnant.", NameOf(world, carrierId)));
         log($"conceived: {carrier.Id.Value} with {other.Id.Value}");
     }
 
@@ -627,7 +628,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         {
             if (!HasRoom(world, carrier))
             {
-                if (_noRoom.Add(p.Carrier)) world.Post($"{NameOf(world, carrier)} is ready to give birth, but there is no room in the squad.");
+                if (_noRoom.Add(p.Carrier)) world.Post(ModText.Format("{1} is ready to give birth, but there is no room in the squad.", NameOf(world, carrier)));
                 return;
             }
 
@@ -649,7 +650,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         var cold = world.Characters.Cold(carrier.Slot)!;
         LieDown(world, carrier, cold, settings.LaborSeconds, end);
-        world.Post($"{cold.Name} is going into labor!");
+        world.Post(ModText.Format("{1} is going into labor!", cold.Name));
         log($"labor: {id.Value} until tick {end}");
         return end;
     }
@@ -683,7 +684,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var child = population?.SpawnIntoPlayerSquad(world, cold.SquadId, record, new Vector2(at.X + BirthOffset, at.Z)) ?? CharacterId.None;
         if (child.IsNone)
         {
-            if (_noRoom.Add(p.Carrier)) world.Post($"{cold.Name} is ready to give birth, but there is no room in the squad.");
+            if (_noRoom.Add(p.Carrier)) world.Post(ModText.Format("{1} is ready to give birth, but there is no room in the squad.", cold.Name));
             return false;
         }
 
@@ -699,7 +700,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         InheritSkills(world, child, carrier, other);
         InheritLooks(world, child, carrier, other, line);
         if (settings.PostpartumHours > 0) Postpartum.Effect.Apply(world, carrier, settings.PostpartumHours);
-        world.Post($"{cold.Name} has given birth.");
+        world.Post(ModText.Format("{1} has given birth.", cold.Name));
         Births.Enqueue(child);
         log($"born: {childId.Value} to {p.Carrier.Value} and {p.Other.Value}");
         return true;
@@ -1041,7 +1042,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     static StatusEffect Effect(string id, string name, float factor) => new(id, name)
     {
-        Description = "Expecting a child. The family window shows the days left.",
+        Description = ModText.Get("Expecting a child. The family window shows the days left."),
         Terms = factor >= 1
             ? []
             :
@@ -1081,7 +1082,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// The character's name, or "Someone".
     /// </summary>
     static string NameOf(World world, CharacterId who) =>
-        !who.IsNone && world.Characters.TryResolveNext(who, out int s) && world.Characters.Cold(s) is { Name.Length: > 0 } c ? c.Name : "Someone";
+        !who.IsNone && world.Characters.TryResolveNext(who, out int s) && world.Characters.Cold(s) is { Name.Length: > 0 } c ? c.Name : ModText.Get("Someone");
 
     /// <summary>
     /// The name of the character's race, or "".

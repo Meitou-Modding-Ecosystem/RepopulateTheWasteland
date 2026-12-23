@@ -1,4 +1,5 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Fcs;
 
@@ -34,7 +35,7 @@ public static class OwnClips
     /// Its id is the one Kenshi Animations' spooning had, so couples' saved choices keep applying. On the Double Bed it plays the variants moved
     /// onto the mattress (<see cref="Place"/>); on other beds the spoons as they lie, at each partner's use node.
     /// </summary>
-    public static readonly CoupleAnimation Spooning = new("rtw.spooning", "Spooning", BigSpoon, LittleSpoon)
+    public static readonly CoupleAnimation Spooning = new("rtw.spooning", ModText.Get("Spooning"), BigSpoon, LittleSpoon)
     {
         Source = "Repopulate The Wasteland",
         Place = Place,

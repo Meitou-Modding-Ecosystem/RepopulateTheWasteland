@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.28.0",
+    "lines": [
+      "The menus, settings, notices and the board now show in every language Kenshi ships. Bond talk follows as its translations arrive."
+    ]
+  },
+  {
     "version": "0.27.0",
     "lines": [
       "New setting, Pair at any bond level: when on, the planning board can pair any two people, even strangers."

@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Fcs;
 
@@ -13,7 +14,7 @@ public static class BoardRecords
     /// <summary>
     /// The research window's category.
     /// </summary>
-    public const string Category = "Families";
+    public static readonly string Category = ModText.Mark("Families");
 
     /// <summary>
     /// The topic's bench level, hours and books (decided).
@@ -44,14 +45,51 @@ public static class BoardRecords
     {
         var record = new FcsRecord
         {
-            Id = Ids.BoardResearchNumber, StringId = Ids.BoardResearch, Flags = 0x10, Name = "Family Planning Board", RecordType = FcsRecordType.Research,
+            Id = Ids.BoardResearchNumber, StringId = Ids.BoardResearch, Flags = 0x10, Name = ModText.Get("Family Planning Board"),
+            RecordType = FcsRecordType.Research,
         };
-        record.Strings["category"] = Category;
-        record.Strings["description"] = "A board where the squad plans its days, its training and its travels, and sees who has grown close.";
+        record.Strings["category"] = ModText.Get(Category);
+        record.Strings["description"] = ModText.Get("A board where the squad plans its days, its training and its travels, and sees who has grown close.");
         record.Ints["level"] = Level;
         record.Ints["time"] = Hours;
         record.References["enable buildings"] = [.. boards.Select(b => new FcsReference(b, 0, 0, 0))];
         if (book is not null) record.References["cost"] = [new FcsReference(book, Books, 0, 0)];
         return record;
     }
+
+    /// <summary>
+    /// The imported boards' build menu names and texts (<c>Structures/*-board.json</c>), for the catalogues.
+    /// </summary>
+    public static readonly string[] BoardTexts =
+    [
+        ModText.Mark("Family Planning Board (Wasteland)"), ModText.Mark("Family Planning Board (Independent)"),
+        ModText.Mark("Family Planning Board (Spring)"),
+        ModText.Mark("A board where the squad plans its days, training and travels. Open it to see who has grown close."),
+    ];
+
+    /// <summary>
+    /// Each imported board renamed into the game's language, its build menu text too; none in English or without the boards.
+    /// </summary>
+    public static IReadOnlyList<FcsRecord> Translated(GameDatabase game)
+    {
+        var records = new List<FcsRecord>();
+        foreach (string id in Ids.Boards)
+        {
+            if (game.Find(id) is not { Type: FcsRecordType.Building } board) continue;
+
+            string name = ModText.Get(board.Name), text = ModText.Get(board.GetString("Description"));
+            if (name == board.Name && text == board.GetString("Description")) continue;
+
+            var record = new FcsRecord { StringId = id, Flags = Renamed, Name = name, RecordType = FcsRecordType.Building };
+            if (text.Length > 0) record.Strings["Description"] = text;
+            records.Add(record);
+        }
+
+        return records;
+    }
+
+    /// <summary>
+    /// A record's flags that change a loaded record and give it a new name (MODIFIED, RENAMED; save counter 1).
+    /// </summary>
+    const uint Renamed = 0x13;
 }

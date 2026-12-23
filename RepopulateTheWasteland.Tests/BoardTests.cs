@@ -77,7 +77,7 @@ public sealed class BoardTests
     /// <summary>
     /// The repository root, found from the test's output folder.
     /// </summary>
-    static string Root()
+    internal static string Root()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland", "meitou.json"))) dir = dir.Parent;

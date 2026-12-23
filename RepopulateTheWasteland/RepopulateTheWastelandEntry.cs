@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using GutenStructure.WhatsNew;
 using Meitou.Modding;
 using Meitou.Simulation;
@@ -64,6 +65,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         foreach (var record in bed) context.Apply(record);
         var board = BoardRecords.Build(context.Data);
         foreach (var record in board) context.Apply(record);
+        foreach (var record in BoardRecords.Translated(context.Data)) context.Apply(record);
         foreach (var record in RaceRecords.RegisterVanilla(context.Data)) context.Apply(record);
         foreach (var record in CoupleClipRecords.Build()) context.Apply(record);
 
@@ -92,6 +94,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
 
     public void Initialize(ModContext context)
     {
+        ModText.Register(context);
         FamilySettings.Current = new FamilySettings();
         Belly.Register(context);
         var settings = context.AddSettings(FamilySettings.Current);
@@ -127,7 +130,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         context.AddUi(family);
 
         // Key actions register only during Initialize; an extension's Register runs later, so this one is added here.
-        context.AddKeyAction("families.window", "Family window", key => family.Toggle(key.Selected.FirstOrDefault()));
+        context.AddKeyAction("families.window", ModText.Mark("Family window"), key => family.Toggle(key.Selected.FirstOrDefault()));
         context.AddUi(new BoardUi(() => _latest, () => _bonds, context));
         var (arcs, chats, race) = _lines.Counts;
         context.Log($"bond talk: {arcs} arcs, {chats} small talks, {race} race exchanges");

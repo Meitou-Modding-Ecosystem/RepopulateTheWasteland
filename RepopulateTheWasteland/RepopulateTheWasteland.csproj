@@ -24,6 +24,8 @@
   <ItemGroup>
     <!-- The bond talk's lines (Bonds/BondLines.cs), named bonds/<folder>/<file>.json. -->
     <EmbeddedResource Include="Bonds/Data/**/*.json" LogicalName="bonds/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Their translations (Bonds/BondText.cs), named bonds-locale/<code>.json. -->
+    <EmbeddedResource Include="Bonds/Locale/*.json" LogicalName="bonds-locale/%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
 
 </Project>

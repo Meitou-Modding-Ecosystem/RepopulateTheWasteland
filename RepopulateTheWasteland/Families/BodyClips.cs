@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Simulation;
 using Meitou.Simulation.Movement;
 
@@ -23,5 +24,5 @@ public static class BodyClips
     /// Why a pair of clips can't play: the first partner whose body lacks its clip, by name; null when both can.
     /// </summary>
     public static string? Missing(IEnumerable<(string Name, string Clip, bool Plays)> partners) =>
-        partners.FirstOrDefault(p => !p.Plays) is { Name: not null } missing ? $"{missing.Name}'s body has no {missing.Clip} clip" : null;
+        partners.FirstOrDefault(p => !p.Plays) is { Name: not null } missing ? ModText.Format("{1}'s body has no {2} clip", missing.Name, missing.Clip) : null;
 }
