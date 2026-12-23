@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.28.1",
+    "lines": [
+      "Bond talk is now in Russian."
+    ]
+  },
+  {
     "version": "0.28.0",
     "lines": [
       "The menus, settings, notices and the board now show in every language Kenshi ships. Bond talk follows as its translations arrive."
