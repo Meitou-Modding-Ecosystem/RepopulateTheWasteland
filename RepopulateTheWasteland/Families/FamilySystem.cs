@@ -526,7 +526,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         double coin = Roll(world, couple, CoinSalt);
         var (refusal, carrier, other) = Conception.Check(Book, races, couple, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B), now,
             coin, settings.Conception);
-        if (refusal == Refusal.None && !HasRoom(world, a)) refusal = Refusal.Full;
+        if (refusal == Refusal.None && !HasRoom(world, carrier.Id == couple.A ? a : b)) refusal = Refusal.Full;
         Tell(world, couple, refusal);
         if (refusal != Refusal.None || Roll(world, couple, ChanceSalt) >= settings.ConceptionPercent / 100.0) return;
 
@@ -549,13 +549,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Whether the squad and faction have room for a child (the recruit's caps).
+    /// Whether the carrier's squad and faction have room for a child (<see cref="ChildRoom.Has"/>).
     /// </summary>
     bool HasRoom(World world, CharacterId parent)
     {
-        if (world.Characters.Cold(parent.Slot) is not { SquadId: var squadId } || world.Squads.Find(squadId) is not { } squad) return false;
-
-        return squad.Members.Count < data.Bodies.MaxSquadSize && SquadManagement.CappedHeads(world) < data.Bodies.MaxFactionSize;
+        return ChildRoom.Has(world, data.Bodies.MaxSquadSize, data.Bodies.MaxFactionSize, parent);
     }
 
     /// <summary>

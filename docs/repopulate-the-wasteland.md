@@ -158,7 +158,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Once a game day per couple, while both lie in the same double bed and are trying: the rules, room for a child, then the chance
   (setting, 10%). The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
 - Refused (logged once per couple and reason): not trying or conception off, a race not registered, nobody can birth for a siring partner,
-  a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the squad.
+  a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
 
 ## Pregnancy
 
@@ -175,7 +175,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Birth
 
-- Labor comes first (setting "Labor (seconds)", 60 game seconds; 0 skips it), once the squad and faction have room: the carrier lies on the
+- Labor comes first (setting "Labor (seconds)", 60 game seconds; 0 skips it), once the carrier's squad and faction have room (the engine's caps for a player
+  squad, server caps included; a squad a code mod keeps out of the faction count has only the squad cap): the carrier lies on the
   ground while
   "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With `rtw_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
   it until the labor ends; without it (or when her body can't play it), a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not

@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.28.10",
+    "lines": [
+      "A pregnancy no longer waits for room in a squad that does not count toward the faction size, and server squad caps are respected."
+    ]
+  },
+  {
     "version": "0.28.9",
     "lines": [
       "Bond talk is now in Italian."
