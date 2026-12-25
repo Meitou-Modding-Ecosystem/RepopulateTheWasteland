@@ -232,7 +232,6 @@
   "early stage": "초기",
   "There is no room in {1}'s squad for the child.": "{1}의 분대에는 아이가 들어갈 자리가 없다.",
   "{1} has no room to carry the baby.": "{1}에게는 아기를 데리고 다닐 자리가 없다.",
-  "A crib is gone. Its baby lies in a carrier where it stood.": "아기 침대가 사라졌다. 아기는 침대가 있던 자리에서 아기띠에 담겨 있다.",
   "The baby of {1} and {2} is ready for a crib.": "{1}와(과) {2}의 아기가 아기 침대로 갈 준비가 되었다.",
   "someone": "누군가",
   "Baby Carrier": "아기띠",
@@ -247,5 +246,8 @@
   "Baby of": "부모",
   "Ready for a crib": "아기 침대 준비",
   "Baby in the carrier (days)": "아기띠 기간 (일)",
-  "A newborn rides in a carrier this long before it is ready for a crib.": "신생아가 아기 침대로 갈 준비가 될 때까지 아기띠에서 지내는 기간."
+  "A newborn rides in a carrier this long before it is ready for a crib.": "신생아가 아기 침대로 갈 준비가 될 때까지 아기띠에서 지내는 기간.",
+  "A crib is gone. Its baby lies on the ground where it stood.": "아기 침대가 사라졌다. 아기는 침대가 있던 자리의 땅에 누워 있다.",
+  "Baby": "아기",
+  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "누군가 내려놓은 아기. 안아 올리면 다시 아기띠에 담긴다."
 }

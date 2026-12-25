@@ -232,7 +232,6 @@
   "early stage": "ранний срок",
   "There is no room in {1}'s squad for the child.": "В отряде {1} нет места для ребёнка.",
   "{1} has no room to carry the baby.": "{1} негде нести младенца.",
-  "A crib is gone. Its baby lies in a carrier where it stood.": "Кроватка исчезла. Младенец лежит в переноске там, где она стояла.",
   "The baby of {1} and {2} is ready for a crib.": "Младенца {1} и {2} уже можно положить в кроватку.",
   "someone": "неизвестный",
   "Baby Carrier": "Детская переноска",
@@ -247,5 +246,8 @@
   "Baby of": "Родители",
   "Ready for a crib": "Готов к кроватке",
   "Baby in the carrier (days)": "Младенец в переноске (дни)",
-  "A newborn rides in a carrier this long before it is ready for a crib.": "Столько новорождённый проводит в переноске, прежде чем его можно положить в кроватку."
+  "A newborn rides in a carrier this long before it is ready for a crib.": "Столько новорождённый проводит в переноске, прежде чем его можно положить в кроватку.",
+  "A crib is gone. Its baby lies on the ground where it stood.": "Кроватка исчезла. Младенец лежит на земле там, где она стояла.",
+  "Baby": "Младенец",
+  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "Младенец, которого кто то положил на землю. Если его поднять, он снова окажется в переноске."
 }

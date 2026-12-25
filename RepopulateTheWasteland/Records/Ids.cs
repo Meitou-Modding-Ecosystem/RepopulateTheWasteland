@@ -69,6 +69,21 @@ public static class Ids
     public const string Crib = "31-" + FileName;
 
     /// <summary>
+    /// A baby on the ground: what a Baby Carrier becomes when it is dropped, and becomes again when picked up.
+    /// </summary>
+    public const string Newborn = "32-" + FileName;
+
+    /// <summary>
+    /// The game's Bread, the look of a baby on the ground until it has its own.
+    /// </summary>
+    public const string Bread = "1946-gamedata.base";
+
+    /// <summary>
+    /// The Bread's name, to find it when a mod changed its id.
+    /// </summary>
+    public const string BreadName = "Bread";
+
+    /// <summary>
     /// The game's Scavenger's Basket (a backpack defined in rebirth.mod), the baby carrier's look until it has its own.
     /// </summary>
     public const string ScavengersBasket = "45554-changes_otto.mod";

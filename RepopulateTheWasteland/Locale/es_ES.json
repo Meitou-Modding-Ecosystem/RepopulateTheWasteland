@@ -232,7 +232,6 @@
   "early stage": "etapa inicial",
   "There is no room in {1}'s squad for the child.": "No hay sitio en el escuadrón de {1} para el niño.",
   "{1} has no room to carry the baby.": "{1} no tiene sitio para llevar al bebé.",
-  "A crib is gone. Its baby lies in a carrier where it stood.": "Una cuna ha desaparecido. Su bebé está en un portabebés donde estaba la cuna.",
   "The baby of {1} and {2} is ready for a crib.": "El bebé de {1} y {2} está listo para una cuna.",
   "someone": "alguien",
   "Baby Carrier": "Portabebés",
@@ -247,5 +246,8 @@
   "Baby of": "Bebé de",
   "Ready for a crib": "Listo para una cuna",
   "Baby in the carrier (days)": "Bebé en el portabebés (días)",
-  "A newborn rides in a carrier this long before it is ready for a crib.": "Un recién nacido va este tiempo en un portabebés antes de estar listo para una cuna."
+  "A newborn rides in a carrier this long before it is ready for a crib.": "Un recién nacido va este tiempo en un portabebés antes de estar listo para una cuna.",
+  "A crib is gone. Its baby lies on the ground where it stood.": "Una cuna ha desaparecido. Su bebé está en el suelo donde estaba la cuna.",
+  "Baby": "Bebé",
+  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "Un bebé que alguien ha dejado en el suelo. Si lo recoges, vuelve a un portabebés."
 }

@@ -68,6 +68,11 @@ public static class Babies
     public const long WalkTicks = 5 * 60 * 30;
 
     /// <summary>
+    /// Whether an item of <paramref name="record"/> holds a baby: a Baby Carrier, or a baby set down (the newborn).
+    /// </summary>
+    public static bool Holds(string record) => record is Records.Ids.BabyCarrier or Records.Ids.Newborn;
+
+    /// <summary>
     /// The mod tag of the carrier holding baby <paramref name="key"/>.
     /// </summary>
     public static string Tag(ulong key) => TagPrefix + key.ToString(CultureInfo.InvariantCulture);

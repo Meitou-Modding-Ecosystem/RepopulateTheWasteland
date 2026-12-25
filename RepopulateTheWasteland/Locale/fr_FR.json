@@ -232,7 +232,6 @@
   "early stage": "début",
   "There is no room in {1}'s squad for the child.": "Il n'y a pas de place dans l'escouade de {1} pour l'enfant.",
   "{1} has no room to carry the baby.": "{1} n'a pas de place pour porter le bébé.",
-  "A crib is gone. Its baby lies in a carrier where it stood.": "Un berceau a disparu. Son bébé est dans une écharpe de portage là où il se trouvait.",
   "The baby of {1} and {2} is ready for a crib.": "Le bébé de {1} et {2} est prêt pour un berceau.",
   "someone": "quelqu'un",
   "Baby Carrier": "Écharpe de portage",
@@ -247,5 +246,8 @@
   "Baby of": "Bébé de",
   "Ready for a crib": "Prêt pour un berceau",
   "Baby in the carrier (days)": "Bébé dans l'écharpe (jours)",
-  "A newborn rides in a carrier this long before it is ready for a crib.": "Un nouveau né passe ce temps dans une écharpe de portage avant d'être prêt pour un berceau."
+  "A newborn rides in a carrier this long before it is ready for a crib.": "Un nouveau né passe ce temps dans une écharpe de portage avant d'être prêt pour un berceau.",
+  "A crib is gone. Its baby lies on the ground where it stood.": "Un berceau a disparu. Son bébé est par terre là où il se trouvait.",
+  "Baby": "Bébé",
+  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "Un bébé que quelqu'un a posé. Ramassez le et il retourne dans une écharpe de portage."
 }

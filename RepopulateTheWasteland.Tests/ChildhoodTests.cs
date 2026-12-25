@@ -41,6 +41,18 @@ public sealed class ChildhoodTests
             basket.Ints["slot"] = 12;
             basket.References["material"] = [new FcsReference("12-test", 0, 0, 0)];
             file.Records.Add(basket);
+            var bread = Rec(Ids.Bread, FcsRecordType.Item, Ids.BreadName);
+            bread.Filenames["mesh"] = @".\data\items\misc\bread.mesh";
+            bread.Filenames["physics file"] = @".\data\items\misc\bread.XML";
+            bread.Ints["item function"] = 3;
+            bread.Ints["inventory footprint width"] = 3;
+            bread.Ints["value"] = 300;
+            bread.Floats["charges"] = 60;
+            bread.Floats["icon zoom"] = 0.87f;
+            bread.Floats["weight kg"] = 0.5f;
+            bread.References["material"] = [new FcsReference("13-test", 0, 0, 0)];
+            bread.References["ingredients"] = [new FcsReference("14-test", 0, 0, 0)];
+            file.Records.Add(bread);
         }
 
         var db = new GameDatabase();
@@ -72,6 +84,30 @@ public sealed class ChildhoodTests
     }
 
     [Fact]
+    public void ABabySetDownLooksLikeBreadButIsNoFood()
+    {
+        var baby = Built(Game()).Find(Ids.Newborn)!;
+
+        Assert.Equal((FcsRecordType.Item, "Baby"), (baby.Type, baby.Name));
+        Assert.Equal(@".\data\items\misc\bread.mesh", baby.Filenames["mesh"]);
+        Assert.Equal(@".\data\items\misc\bread.XML", baby.Filenames["physics file"]);
+        Assert.Equal("13-test", baby.GetReferences("material").Single().TargetStringId);
+        Assert.Equal((3, 0, 1), (baby.Ints["inventory footprint width"], baby.Ints["value"], baby.Ints["stackable"]));
+        Assert.Equal((0.87f, 0.5f), (baby.Floats["icon zoom"], baby.Floats["weight kg"]));
+        Assert.False(baby.Ints.ContainsKey("item function"));
+        Assert.False(baby.Floats.ContainsKey("charges"));
+        Assert.Empty(baby.GetReferences("ingredients"));
+    }
+
+    [Fact]
+    public void TheCarrierAndTheBabySetDownHoldABaby()
+    {
+        Assert.True(Babies.Holds(Ids.BabyCarrier));
+        Assert.True(Babies.Holds(Ids.Newborn));
+        Assert.False(Babies.Holds(Ids.ScavengersBasket));
+    }
+
+    [Fact]
     public void TheCribIsTheBedNobodySleepsInKnownFromTheStart()
     {
         var game = Built(Game());
@@ -90,7 +126,7 @@ public sealed class ChildhoodTests
     {
         var records = ChildhoodRecords.Build(Game(withBasket: false));
 
-        Assert.DoesNotContain(records, r => r.StringId == Ids.BabyCarrier);
+        Assert.DoesNotContain(records, r => r.StringId == Ids.BabyCarrier || r.StringId == Ids.Newborn);
         Assert.Contains(records, r => r.StringId == Ids.Crib);
     }
 
@@ -309,6 +345,27 @@ public sealed class ChildhoodTests
         });
         Assert.False(book.Babies.ContainsKey(1));
         Assert.True(Babies.InReach(at!.Value, crib.Position));
+    }
+
+    [Fact]
+    public void APickedUpBabyGoesIntoTheCribToo()
+    {
+        using var world = NewWorld();
+        var book = new FamilyBook();
+        var nursery = new Nursery(book, null, _ => { });
+        var crib = Crib(world, new Vector3(1000, 0, 1000));
+        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
+        book.Babies[1] = new Baby(1, default, default, 0, "race");
+        var newborn = new ItemInstance { Record = Ids.Newborn, ModTag = Babies.Tag(1) };
+        inventory.Items.Add(newborn);
+        world.RunTick();
+
+        nursery.Check(world, new FamilySettings { CarrierDays = 0 }, world.GameHours, NoAgeUp);
+        Assert.Equal(1UL, nursery.View.CarriedBy(parent).Single().Key);
+
+        nursery.Handle(world, new CribCommand(parent, crib.Id, CribAction.PutIn) { Tick = 0 }, new FamilySettings { CarrierDays = 0 }, NoAgeUp);
+        Assert.Equal(crib.Id, book.Babies[1].Crib);
+        Assert.DoesNotContain(newborn, inventory.All());
     }
 
     [Fact]

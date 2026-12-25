@@ -232,7 +232,6 @@
   "early stage": "frühe Phase",
   "There is no room in {1}'s squad for the child.": "In der Truppe von {1} ist kein Platz für das Kind.",
   "{1} has no room to carry the baby.": "{1} hat keinen Platz, um das Baby zu tragen.",
-  "A crib is gone. Its baby lies in a carrier where it stood.": "Ein Kinderbett ist fort. Sein Baby liegt in einer Babytrage dort, wo es stand.",
   "The baby of {1} and {2} is ready for a crib.": "Das Baby von {1} und {2} ist bereit fürs Kinderbett.",
   "someone": "jemand",
   "Baby Carrier": "Babytrage",
@@ -247,5 +246,8 @@
   "Baby of": "Baby von",
   "Ready for a crib": "Bereit fürs Kinderbett",
   "Baby in the carrier (days)": "Baby in der Trage (Tage)",
-  "A newborn rides in a carrier this long before it is ready for a crib.": "So lange wird ein Neugeborenes in einer Babytrage getragen, bevor es bereit fürs Kinderbett ist."
+  "A newborn rides in a carrier this long before it is ready for a crib.": "So lange wird ein Neugeborenes in einer Babytrage getragen, bevor es bereit fürs Kinderbett ist.",
+  "A crib is gone. Its baby lies on the ground where it stood.": "Ein Kinderbett ist fort. Sein Baby liegt dort auf dem Boden, wo es stand.",
+  "Baby": "Baby",
+  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "Ein Baby, das jemand abgelegt hat. Hebt man es auf, kommt es zurück in eine Babytrage."
 }

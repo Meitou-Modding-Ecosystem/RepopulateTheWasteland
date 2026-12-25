@@ -44,15 +44,15 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     public bool Carries => population?.Data.Items.Info(Ids.BabyCarrier) is not null;
 
     /// <summary>
-    /// Puts the new baby in a Baby Carrier: worn on the birth parent's back when it is free, else in their inventory, else on the ground at their
-    /// feet. False when the data has no carrier (the child is born as a character instead).
+    /// Puts the new baby in a Baby Carrier: worn on the birth parent's back when it is free, else in their inventory, else set down on the ground
+    /// at their feet. False when the data has no carrier (the child is born as a character instead).
     /// </summary>
     public bool Give(World world, CharacterId parent, Baby baby)
     {
         if (Carrier(baby.Key) is not { } carrier || world.Characters.Cold(parent.Slot) is not { } cold) return false;
 
         book.Babies[baby.Key] = baby;
-        if (!Hold(cold, carrier)) world.GroundItems.Drop(carrier, world.Characters.Next[parent.Slot].Position, 0);
+        if (!Hold(cold, carrier)) SetDown(world, baby.Key, world.Characters.Next[parent.Slot].Position, 0);
         log($"baby {baby.Key} born to {baby.BirthParent.Value} and {baby.OtherParent.Value}");
         return true;
     }
@@ -66,6 +66,25 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
 
         carrier.ModTag = Babies.Tag(key);
         return carrier;
+    }
+
+    /// <summary>
+    /// A new newborn item (the baby set down) tagged for baby <paramref name="key"/>; null without the record.
+    /// </summary>
+    ItemInstance? Newborn(ulong key)
+    {
+        if (population?.Data.Items.Create(Ids.Newborn) is not { } newborn) return null;
+
+        newborn.ModTag = Babies.Tag(key);
+        return newborn;
+    }
+
+    /// <summary>
+    /// Lays baby <paramref name="key"/> on the ground at <paramref name="at"/>: as the newborn, else (without its record) in a carrier.
+    /// </summary>
+    void SetDown(World world, ulong key, Vector3 at, float yaw)
+    {
+        if ((Newborn(key) ?? Carrier(key)) is { } item) world.GroundItems.Drop(item, at, yaw);
     }
 
     /// <summary>
@@ -146,7 +165,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         double now = world.GameHours;
         var found = inventory.All()
             .Select(item => (Item: item, Baby: Babies.Key(item.ModTag) is { } key ? book.Babies.GetValueOrDefault(key) : null))
-            .Where(c => c.Item.Record == Ids.BabyCarrier && c.Baby is { Crib: null } && (command.Baby == 0 || c.Baby.Key == command.Baby))
+            .Where(c => Babies.Holds(c.Item.Record) && c.Baby is { Crib: null } && (command.Baby == 0 || c.Baby.Key == command.Baby))
             .FirstOrDefault(c => Babies.Ready(c.Baby!.Born, now, settings.CarrierDays));
         if (found.Baby is not { } baby) return;
 
@@ -158,7 +177,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     }
 
     /// <summary>
-    /// Moves what a carrier taken off held into the character's inventory, or drops it at their feet.
+    /// Moves what a carrier taken off held into the character's inventory, or drops it at their feet (a newborn holds nothing).
     /// </summary>
     static void Unpack(World world, CharacterId who, Meitou.Simulation.CharacterCold cold, ItemInstance carrier)
     {
@@ -220,23 +239,65 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     public void Check(World world, FamilySettings settings, double now, AgeUp ageUp)
     {
         Walks(world, settings, ageUp);
+        SetDownCarriers(world);
+        PickedUp(world);
         Orphaned(world);
         Readied(world, settings, now);
         View = Views(world, settings, now);
     }
 
     /// <summary>
-    /// A baby whose crib is gone (destroyed or taken down) is left in a carrier on the ground where the crib stood, with a notice.
+    /// A Baby Carrier dropped on the ground becomes the baby set down (the newborn) where it lies; what else it held lies beside it.
+    /// </summary>
+    void SetDownCarriers(World world)
+    {
+        if (population?.Data.Items.Info(Ids.Newborn) is null) return;
+
+        foreach (var lying in world.GroundItems.All.Where(g => g.Item.Record == Ids.BabyCarrier && IsBaby(g.Item)).ToArray())
+        {
+            if (world.GroundItems.Take(lying.Id) is not { } taken) continue;
+
+            float yaw = 2 * MathF.Atan2(taken.Rotation.Y, taken.Rotation.W);
+            foreach (var item in taken.Item.Contents?.Items.ToArray() ?? []) world.GroundItems.Drop(item, taken.Position, yaw);
+            SetDown(world, Babies.Key(taken.Item.ModTag)!.Value, taken.Position, yaw);
+        }
+    }
+
+    /// <summary>
+    /// A baby set down that a player character picked up goes back in a Baby Carrier, worn when the back is free, else in the inventory; with no
+    /// room for the carrier it stays as it is (it counts as carried either way).
+    /// </summary>
+    void PickedUp(World world)
+    {
+        var table = world.Characters;
+        for (int s = 0; s < table.HighWater; s++)
+        {
+            if (!table.Next[s].Alive || table.Cold(s) is not { IsPlayer: true, Inventory: { } inventory } cold) continue;
+
+            foreach (var newborn in inventory.All().Where(i => i.Record == Ids.Newborn && IsBaby(i)).ToArray())
+            {
+                if (Carrier(Babies.Key(newborn.ModTag)!.Value) is { } carrier && Hold(cold, carrier)) inventory.Remove(newborn);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Whether <paramref name="item"/>'s tag names a baby in the book not lying in a crib.
+    /// </summary>
+    bool IsBaby(ItemInstance item) => Babies.Key(item.ModTag) is { } key && book.Babies.GetValueOrDefault(key) is { Crib: null };
+
+    /// <summary>
+    /// A baby whose crib is gone (destroyed or taken down) is set down on the ground where the crib stood, with a notice.
     /// </summary>
     void Orphaned(World world)
     {
         foreach (var baby in book.Babies.Values.Where(b => b.Crib is not null).OrderBy(b => b.Key).ToArray())
         {
-            if (Crib(world, baby.Crib!) is not null || Carrier(baby.Key) is not { } carrier) continue;
+            if (Crib(world, baby.Crib!) is not null || population is null) continue;
 
-            world.GroundItems.Drop(carrier, baby.CribAt, 0);
+            SetDown(world, baby.Key, baby.CribAt, 0);
             baby.Crib = null;
-            world.Post(ModText.Get("A crib is gone. Its baby lies in a carrier where it stood."));
+            world.Post(ModText.Get("A crib is gone. Its baby lies on the ground where it stood."));
             log($"baby {baby.Key}: crib gone, carrier dropped");
         }
     }
@@ -281,7 +342,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
 
             foreach (var item in inventory.All())
             {
-                if (item.Record != Ids.BabyCarrier || Babies.Key(item.ModTag) is not { } key || !all.TryGetValue(key, out var baby)) continue;
+                if (!Babies.Holds(item.Record) || Babies.Key(item.ModTag) is not { } key || !all.TryGetValue(key, out var baby)) continue;
 
                 var who = table.IdOf(s);
                 if (!carried.TryGetValue(who, out var list)) carried[who] = list = [];

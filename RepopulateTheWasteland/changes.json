@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.30.1",
+    "lines": [
+      "A baby carrier dropped on the ground now shows the baby lying there (a loaf of bread for now). Pick the baby up and they go back in a carrier."
+    ]
+  },
+  {
     "version": "0.30.0",
     "lines": [
       "A newborn now rides in a Baby Carrier on the parent's back. After 48 days (a setting) it is ready for a crib.",

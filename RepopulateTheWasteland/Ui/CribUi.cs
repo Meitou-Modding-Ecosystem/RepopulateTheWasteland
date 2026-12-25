@@ -40,11 +40,11 @@ public sealed class CribUi(Func<FamilySystem?> system) : IUiExtension
     }
 
     /// <summary>
-    /// A Baby Carrier's lines: whose baby it carries and when it is ready for a crib.
+    /// A Baby Carrier's or a set-down baby's lines: whose baby it is and when it is ready for a crib.
     /// </summary>
     IEnumerable<UiItemTooltipLine> Tooltip(UiItemTooltipContext item)
     {
-        if (item.Record != Ids.BabyCarrier || Babies.Key(item.ModTag) is not { } key || !View.All.TryGetValue(key, out var baby)) return [];
+        if (!Babies.Holds(item.Record) || Babies.Key(item.ModTag) is not { } key || !View.All.TryGetValue(key, out var baby)) return [];
 
         return CribRows.Tooltip(baby).Select(line => new UiItemTooltipLine(line.Label, line.Value));
     }
