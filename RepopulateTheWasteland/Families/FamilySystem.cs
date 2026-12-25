@@ -55,6 +55,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public FamilyBook Book { get; } = new();
 
     /// <summary>
+    /// The babies' first stage: carriers and cribs.
+    /// </summary>
+    public Nursery Nursery => _nursery ??= new Nursery(Book, population, log);
+
+    /// <summary>
+    /// <see cref="Nursery"/>'s value, made on first use.
+    /// </summary>
+    Nursery? _nursery;
+
+    /// <summary>
     /// The registered races.
     /// </summary>
     public RaceBook Races => races;
@@ -179,6 +189,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         Pregnancies(world, settings, now);
         Recovery(world, settings, now);
         Growth(world, settings, now);
+        Nursery.Check(world, settings, now, AgeUp);
         Publish(world, settings, now);
     }
 
@@ -204,6 +215,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             case CoupleAnimationCommand choice when Book.CoupleOf(Id(world, choice.Who)) is { } couple:
                 Toggle(choice.Swap ? couple.Swapped : couple.Off, choice.Animation);
                 break;
+            case CribCommand crib:
+                Nursery.Handle(world, crib, FamilySettings.Current, AgeUp);
+                break;
             case DebugCommand debug when Id(world, debug.Who) is { Value: > 0 } who:
                 world.Post(Debug(world, FamilySettings.Current, who, debug));
                 break;
@@ -227,6 +241,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             DebugAction.Grow => DebugGrow(who, name, debug.Days),
             DebugAction.EndWait => DebugEndWait(who, name),
             DebugAction.Belly => DebugBelly(world, who, name),
+            DebugAction.BabyReady => DebugBabyReady(settings, who, name, now),
             _ => DebugMove(settings, who, name, debug, now),
         };
     }
@@ -294,6 +309,18 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         line.Born -= days * 24.0;
         return $"{name} grew {days:0.#} days.";
+    }
+
+    /// <summary>
+    /// Makes the babies of <paramref name="who"/> ready for a crib now.
+    /// </summary>
+    string DebugBabyReady(FamilySettings settings, LastingId who, string name, double now)
+    {
+        var babies = Book.Babies.Values.Where(b => b.BirthParent == who || b.OtherParent == who).ToArray();
+        if (babies.Length == 0) return $"{name} has no baby in a carrier or crib.";
+
+        foreach (var baby in babies) baby.Born = Math.Min(baby.Born, now - Babies.ReadyAt(0, settings.CarrierDays));
+        return $"{name}'s babies are ready for a crib.";
     }
 
     /// <summary>
@@ -625,7 +652,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         if (!_labor.TryGetValue(p.Carrier, out long end))
         {
-            if (!HasRoom(world, carrier))
+            if (!Nursery.Carries && !HasRoom(world, carrier))
             {
                 if (_noRoom.Add(p.Carrier)) world.Post(ModText.Format("{1} is ready to give birth, but there is no room in the squad.", NameOf(world, carrier)));
                 return;
@@ -672,37 +699,69 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The birth: the child appears beside the carrier in its squad, takes its looks and skills from both parents, and both parents wait before
-    /// conceiving again. Without room or a place to stand it waits, telling the player once.
+    /// The birth: the baby rides in a Baby Carrier on the carrier's back (<see cref="Nursery"/>), or, without the carrier in the data, stands up
+    /// beside the carrier in its squad at once; both parents wait before conceiving again. A child that can't stand up for want of room waits,
+    /// telling the player once.
     /// </summary>
     bool Birth(World world, FamilySettings settings, Expecting p, CharacterId carrier, double now)
     {
         var cold = world.Characters.Cold(carrier.Slot)!;
-        var at = world.Characters.Next[carrier.Slot].Position;
-        string record = races.ChildRecordOf(cold.Race?.StringId ?? cold.Appearance?.Race.StringId ?? "");
-        var child = population?.SpawnIntoPlayerSquad(world, cold.SquadId, record, new Vector2(at.X + BirthOffset, at.Z)) ?? CharacterId.None;
-        if (child.IsNone)
+        var baby = new Baby(Book.NextBaby, p.Carrier, p.Other, now, cold.Race?.StringId ?? cold.Appearance?.Race.StringId ?? "");
+        bool born = Nursery.Carries
+            ? Nursery.Give(world, carrier, baby)
+            : Stand(world, baby, carrier, world.Characters.Next[carrier.Slot].Position + new Vector3(BirthOffset, 0, 0), now) is not null;
+        if (!born)
         {
             if (_noRoom.Add(p.Carrier)) world.Post(ModText.Format("{1} is ready to give birth, but there is no room in the squad.", cold.Name));
             return false;
         }
 
+        Book.NextBaby++;
         _noRoom.Remove(p.Carrier);
         Book.Pregnancies.Remove(p.Carrier);
         ClearStage(world, carrier);
-        var childId = world.LastingIds.GetOrGive(child);
-        var line = new Lineage(childId, p.Carrier, p.Other, now);
-        Book.Lineages[childId] = line;
         foreach (var parent in (LastingId[])[p.Carrier, p.Other]) Book.RestUntil[parent] = now + settings.WaitDays * 24.0;
 
-        var other = world.LastingIds.Find(p.Other);
-        InheritSkills(world, child, carrier, other);
-        InheritLooks(world, child, carrier, other, line);
         if (settings.PostpartumHours > 0) Postpartum.Effect.Apply(world, carrier, settings.PostpartumHours);
         world.Post(ModText.Format("{1} has given birth.", cold.Name));
-        Births.Enqueue(child);
-        log($"born: {childId.Value} to {p.Carrier.Value} and {p.Other.Value}");
         return true;
+    }
+
+    /// <summary>
+    /// Ages a baby up at a crib (<see cref="Nursery.AgeUp"/>): the child stands up at <paramref name="at"/> in <paramref name="who"/>'s squad, or
+    /// the player is told there is no room.
+    /// </summary>
+    bool AgeUp(World world, Baby baby, CharacterId who, Vector3 at)
+    {
+        if (Stand(world, baby, who, at, world.GameHours) is not null) return true;
+
+        world.Post(ModText.Format("There is no room in {1}'s squad for the child.", NameOf(world, who)));
+        return false;
+    }
+
+    /// <summary>
+    /// The child of <paramref name="baby"/> as a character at <paramref name="at"/> in <paramref name="squadOf"/>'s squad, as its race's child
+    /// record: its line starts growing up now, it takes its looks and skills from both parents and the naming pop-up is queued. Null without room
+    /// or a place to stand.
+    /// </summary>
+    CharacterId? Stand(World world, Baby baby, CharacterId squadOf, Vector3 at, double now)
+    {
+        if (world.Characters.Cold(squadOf.Slot) is not { } cold) return null;
+
+        string record = races.ChildRecordOf(baby.Race);
+        var child = population?.SpawnIntoPlayerSquad(world, cold.SquadId, record, new Vector2(at.X, at.Z)) ?? CharacterId.None;
+        if (child.IsNone) return null;
+
+        var childId = world.LastingIds.GetOrGive(child);
+        var line = new Lineage(childId, baby.BirthParent, baby.OtherParent, now) { Delivered = baby.Born };
+        Book.Lineages[childId] = line;
+        var birth = world.LastingIds.Find(baby.BirthParent);
+        var other = world.LastingIds.Find(baby.OtherParent);
+        InheritSkills(world, child, birth, other);
+        InheritLooks(world, child, birth, other, line);
+        Births.Enqueue(child);
+        log($"child {childId.Value} of {baby.BirthParent.Value} and {baby.OtherParent.Value} stands up");
+        return child;
     }
 
     /// <summary>
@@ -792,16 +851,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         if (!settings.BathsClearPostpartum)
         {
-            foreach (var (parent, left) in Postpartum.Recovering(Book.Lineages.Values, now, settings.PostpartumHours).Values)
+            foreach (var (parent, left) in Postpartum.Recovering(Book.Deliveries(), now, settings.PostpartumHours).Values)
             {
                 if (Resolve(world, parent) is { } who && Postpartum.Effect.On(world, who) is null) Postpartum.Effect.Apply(world, who, left);
             }
         }
 
         var recovering = new HashSet<CharacterId>();
-        foreach (var line in Book.Lineages.Values)
+        foreach (var birth in Book.Deliveries())
         {
-            if (Resolve(world, line.BirthParent) is { } who && world.Characters.Cold(who.Slot) is { } cold && Postpartum.On(cold))
+            if (Resolve(world, birth.BirthParent) is { } who && world.Characters.Cold(who.Slot) is { } cold && Postpartum.On(cold))
                 recovering.Add(who);
         }
 
@@ -1010,6 +1069,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         }
 
         _capped.Clear();
+        Nursery.Loaded();
         Recovery(world, settings, world.GameHours);
         Publish(world, settings, world.GameHours);
     }
@@ -1035,6 +1095,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         hasher.Add(Book.Pregnancies.Count);
         hasher.Add(Book.Lineages.Count);
+        hasher.Add(Book.Babies.Count);
+        foreach (var b in Book.Babies.Values.OrderBy(b => b.Key)) hasher.Add(b.Crib is null ? 0UL : Fnv(b.Crib));
     }
 
     #endregion

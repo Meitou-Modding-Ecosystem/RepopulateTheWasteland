@@ -57,7 +57,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     readonly BondLines _lines = BondLines.Embedded();
 
     /// <summary>
-    /// Adds the Double Bed, the board, the mod's own clips and registers the base game's playable races.
+    /// Adds the Double Bed, the board, the baby carrier and crib, the mod's own clips and registers the base game's playable races.
     /// </summary>
     public void EditData(ModDataContext context)
     {
@@ -66,11 +66,14 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         var board = BoardRecords.Build(context.Data);
         foreach (var record in board) context.Apply(record);
         foreach (var record in BoardRecords.Translated(context.Data)) context.Apply(record);
+        var childhood = ChildhoodRecords.Build(context.Data);
+        foreach (var record in childhood) context.Apply(record);
         foreach (var record in RaceRecords.RegisterVanilla(context.Data)) context.Apply(record);
         foreach (var record in CoupleClipRecords.Build()) context.Apply(record);
 
         context.Log(bed.Count > 0 ? "double bed added" : "double bed skipped: its model or the game Bed is missing");
         context.Log(board.Count > 0 ? "family planning board research added" : "family planning board skipped: its models are missing");
+        context.Log($"childhood records: {string.Join(", ", childhood.Where(r => r.Flags == 0x10).Select(r => r.Name))}");
     }
 
     /// <summary>
@@ -132,6 +135,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         // Key actions register only during Initialize; an extension's Register runs later, so this one is added here.
         context.AddKeyAction("families.window", ModText.Mark("Family window"), key => family.Toggle(key.Selected.FirstOrDefault()));
         context.AddUi(new BoardUi(() => _latest, () => _bonds, context));
+        context.AddUi(new CribUi(() => _latest));
         var (arcs, chats, race) = _lines.Counts;
         context.Log($"bond talk: {arcs} arcs, {chats} small talks, {race} race exchanges");
         foreach (string error in _lines.Errors) context.LogError($"bond talk file skipped: {error}");

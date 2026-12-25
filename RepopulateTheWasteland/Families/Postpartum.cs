@@ -53,12 +53,12 @@ public static class Postpartum
     /// The hours of postpartum left for <paramref name="parent"/> at <paramref name="now"/>: from their latest birth, 0 when it is over or they
     /// never gave birth.
     /// </summary>
-    public static double HoursLeft(IEnumerable<Lineage> lines, LastingId parent, double now, int hours)
+    public static double HoursLeft(IEnumerable<Delivery> births, LastingId parent, double now, int hours)
     {
         double latest = double.NegativeInfinity;
-        foreach (var line in lines)
+        foreach (var birth in births)
         {
-            if (line.BirthParent == parent) latest = Math.Max(latest, line.Born);
+            if (birth.BirthParent == parent) latest = Math.Max(latest, birth.At);
         }
 
         return Math.Max(0, latest + hours - now);
@@ -67,16 +67,16 @@ public static class Postpartum
     /// <summary>
     /// The birth parents still in their postpartum hours at <paramref name="now"/>, with the hours left, by lasting id.
     /// </summary>
-    public static SortedDictionary<ulong, (LastingId Parent, double Left)> Recovering(IEnumerable<Lineage> lines, double now, int hours)
+    public static SortedDictionary<ulong, (LastingId Parent, double Left)> Recovering(IEnumerable<Delivery> births, double now, int hours)
     {
         var recovering = new SortedDictionary<ulong, (LastingId, double)>();
-        foreach (var line in lines)
+        foreach (var birth in births)
         {
-            double left = line.Born + hours - now;
+            double left = birth.At + hours - now;
             if (left <= 0) continue;
-            if (recovering.TryGetValue(line.BirthParent.Value, out var known) && known.Item2 >= left) continue;
+            if (recovering.TryGetValue(birth.BirthParent.Value, out var known) && known.Item2 >= left) continue;
 
-            recovering[line.BirthParent.Value] = (line.BirthParent, left);
+            recovering[birth.BirthParent.Value] = (birth.BirthParent, left);
         }
 
         return recovering;

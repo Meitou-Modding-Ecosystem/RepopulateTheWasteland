@@ -175,27 +175,49 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Birth
 
-- Labor comes first (setting "Labor (seconds)", 60 game seconds; 0 skips it), once the carrier's squad and faction have room (the engine's caps for a player
-  squad, server caps included; a squad a code mod keeps out of the faction count has only the squad cap): the carrier lies on the
+- Labor comes first (setting "Labor (seconds)", 60 game seconds; 0 skips it): the carrier lies on the
   ground while
   "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With `rtw_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
   it until the labor ends; without it (or when her body can't play it), a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not
   saved: a labor cut by a load starts again.
-- The child spawns beside the carrier in the carrier's squad, of the carrier's race, from the race's child record. It waits, with one
-  notice, while the squad or faction is full.
+- The baby rides in a Baby Carrier (see Babies) worn on the carrier's back, else in their inventory, else on the ground at their feet. Only
+  when the data has no carrier is the child born as a character at once, as at an age up, waiting (with one notice) until the carrier's squad
+  and faction have room (the engine's caps for a player squad, server caps included; a squad a code mod keeps out of the faction count has
+  only the squad cap).
+- Both parents wait 6 days (setting) before another conception.
+
+## Babies
+
+- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`. Placeholder looks: the Baby Carrier
+  (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`, rebirth.mod) worth 0 cats; the Crib
+  (`31-RepopulateTheWasteland.mod`) is the game Bed without its bed functionality, so nobody sleeps in it, unlocked from the start.
+- A baby has no character until it is aged up: it is an entry in the family book (parents, birth time, the birth parent's race) and a carrier
+  whose mod tag is `rtw.baby:<key>`. The carrier's tooltip names the parents and the days until the baby is ready for a crib.
+- Ready after 48 game days in the carrier (setting "Baby in the carrier (days)"), with a notice.
+- A finished crib's right-click rows: empty, **Put the baby in the crib** for each baby the first selected character carries (greyed with the
+  days left until ready; what else the carrier held goes to their inventory or feet); with a baby in it, **Age up the baby** and **Take the baby
+  out** (into a carrier the character wears or holds). The character walks to the crib first (within 4 m) and the row is done on arrival;
+  a walk not finished in 5 game minutes is dropped. One baby per crib.
+- A crib that is gone leaves its baby in a carrier on the ground where it stood.
+- Age up: the child stands up beside the crib in the squad of the character who chose the row, of the baby's race, from the race's child
+  record; with no room it stays in the crib, with a notice. Then growing up starts.
+
+## Standing up
+
+- When a child stands up (at an age up, or at the birth without the carrier):
 - Skills: 20% of each parent's stored level (a parent gone counts 0).
 - Looks (`Families/Inheritance.cs`): the child favours one parent, rolled evenly. Half its sliders and colours (picked per child) sit 80% of
   the way toward that parent, the rest between 40% and 60%; the one parent's value where only one has it. Hair hue blends the short way round
   the colour wheel. Head, hair style and beard are the favoured parent's, else the other's, when the engine's look check keeps them for the
   child's race and sex (an unset one is passed over); else the child's own roll. Applied as the editor would, so the race's limits hold.
 - A pop-up names the child: **Name the child** opens the character editor on it.
-- Both parents wait 6 days (setting) before another conception. The newborn's body-part health starts at 50% of an adult's (setting) and rises
-  to full while it grows.
+- Its body-part health starts at 50% of an adult's (setting "Newborn health") and rises to full while it grows.
 
 ## Postpartum
 
 - The birth parent has the Postpartum effect (`rtw.postpartum`, Bad) for 24 game hours after the birth (setting "Postpartum (hours)"; 0: none),
-  counted from the child's birth time in the family book, so it needs no save data of its own (`Families/Postpartum.cs`).
+  counted from the birth in the family book (a baby's birth, or a child's delivery time, kept apart from its age up), so it needs no save
+  data of its own (`Families/Postpartum.cs`).
 - Speed: a fifth of the top speed. Out of a fight a speed cap (`SpeedCaps`, key `repopulate.the.wasteland.postpartum`) holds walks at 0.2 of the
   character's top speed, set again each check; in a fight the effect multiplies the race's combat move speed by 0.2.
 - Work: half speed at machines (production, crafting, research, farming), building, repairing doors and dismantling. The engine has no work
@@ -207,12 +229,12 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Growing up
 
-- 30 days (setting). The child starts at its race's least height and grows to its blended adult height in twentieths.
+- 30 days (setting) from standing up. The child starts at its race's least height and grows to its blended adult height in twentieths.
 - Until grown: +50% experience in every skill while a living parent stands within 400 m; it can't pair.
 
 ## Settings
 
-Conception, Skeletons and Hive can have children, pregnancy length, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
+Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
 baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing (`Families/FamilySettings.cs`).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
 `Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its
@@ -231,6 +253,7 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 | Families: make pregnant | starts a pregnancy for the selected character's couple now: no bed, chance, trying or wait after a birth; who carries follows the usual rules (roles, race, kin, children) |
 | Families: advance pregnancy (days) | moves the pregnancy of the selected character or their partner on by the field's days (empty: 1); due ones give birth at the next check |
 | Families: give birth now | makes that pregnancy due: labor starts at the next check, then the birth |
+| Families: baby ready for a crib | the selected character's babies (as either parent) are ready for a crib now |
 | Families: grow child (days) | moves a selected growing child on by the field's days (empty: 1) |
 | Families: end wait after birth | the selected character's couple can conceive again |
 | Families: show full belly (test) | shows a full-term belly on the selected character to check the engine draws it; a pregnancy sets its own size again at the next check |
@@ -259,9 +282,9 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 
 ## Saving
 
-Couples (with their animation choices), pregnancies, children, waits and overrides save with the game in the mod's own save data
-(`FamilyBook`, version 2; version 1 reads); bonds, what
-each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way and the talk's timers are not
+Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
+save data (`FamilyBook`, version 3; versions 1 and 2 read); bonds, what
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 
 ## What's new

@@ -86,6 +86,12 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     public double Born { get; set; } = born;
 
     /// <summary>
+    /// Game hours it was born, which the birth parent's postpartum counts from: <see cref="Born"/> unless it rode in a carrier first, when it is
+    /// the baby's birth and <see cref="Born"/> its age up.
+    /// </summary>
+    public double Delivered { get; set; } = born;
+
+    /// <summary>
     /// Whether it has grown up (no more growth, learning bonus or pairing ban).
     /// </summary>
     public bool Grown { get; set; }
@@ -112,20 +118,25 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
 }
 
 /// <summary>
+/// A birth: who gave it and the game hours it came (<see cref="FamilyBook.Deliveries"/>).
+/// </summary>
+public readonly record struct Delivery(LastingId BirthParent, double At);
+
+/// <summary>
 /// The player's override of a character's race roles, set in the character editor (null: the race's).
 /// </summary>
 public readonly record struct RoleOverride(bool? Sire, bool? Birth);
 
 /// <summary>
-/// Everything the mod keeps per game, keyed by lasting ids (docs/repopulate-the-wasteland.md "Saving"): couples, pregnancies, lineages, the wait
-/// after a birth and the editor's overrides. Read and changed in the system's serial step only.
+/// Everything the mod keeps per game, keyed by lasting ids (docs/repopulate-the-wasteland.md "Saving"): couples, pregnancies, babies, lineages,
+/// the wait after a birth and the editor's overrides. Read and changed in the system's serial step only.
 /// </summary>
 public sealed class FamilyBook
 {
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 2;
+    public const int SaveVersion = 3;
 
     /// <summary>
     /// The couples.
@@ -141,6 +152,16 @@ public sealed class FamilyBook
     /// Every child born, by child.
     /// </summary>
     public Dictionary<LastingId, Lineage> Lineages { get; } = [];
+
+    /// <summary>
+    /// The babies not yet aged up, by key (<see cref="Baby.Key"/>).
+    /// </summary>
+    public Dictionary<ulong, Baby> Babies { get; } = [];
+
+    /// <summary>
+    /// The key the next baby born gets.
+    /// </summary>
+    public ulong NextBaby { get; set; } = 1;
 
     /// <summary>
     /// Game hours until which a parent can't conceive (the wait after a birth).
@@ -181,6 +202,12 @@ public sealed class FamilyBook
     /// Ends the couple <paramref name="id"/> is in.
     /// </summary>
     public void Unpair(LastingId id) => Couples.RemoveAll(c => c.Has(id));
+
+    /// <summary>
+    /// Every birth: each child's (at its delivery) and each baby's not yet aged up.
+    /// </summary>
+    public IEnumerable<Delivery> Deliveries() =>
+        Lineages.Values.Select(l => new Delivery(l.BirthParent, l.Delivered)).Concat(Babies.Values.Select(b => new Delivery(b.BirthParent, b.Born)));
 
     /// <summary>
     /// Whether <paramref name="id"/> is a child not yet grown.
@@ -262,6 +289,58 @@ public sealed class FamilyBook
             w.Write(Tri(o.Sire));
             w.Write(Tri(o.Birth));
         }
+
+        WriteBabies(w);
+    }
+
+    /// <summary>
+    /// Writes the babies, the next baby's key and each child's delivery time (layout 3).
+    /// </summary>
+    void WriteBabies(BinaryWriter w)
+    {
+        w.Write(Lineages.Count);
+        foreach (var l in Lineages.Values)
+        {
+            w.Write(l.Child.Value);
+            w.Write(l.Delivered);
+        }
+
+        w.Write(NextBaby);
+        w.Write(Babies.Count);
+        foreach (var b in Babies.Values.OrderBy(b => b.Key))
+        {
+            w.Write(b.Key);
+            w.Write(b.BirthParent.Value);
+            w.Write(b.OtherParent.Value);
+            w.Write(b.Born);
+            w.Write(b.Race);
+            w.Write(b.Crib ?? "");
+            w.Write(b.CribAt.X);
+            w.Write(b.CribAt.Y);
+            w.Write(b.CribAt.Z);
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteBabies"/> wrote.
+    /// </summary>
+    void ReadBabies(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var child = new LastingId(r.ReadUInt64());
+            double delivered = r.ReadDouble();
+            if (Lineages.TryGetValue(child, out var line)) line.Delivered = delivered;
+        }
+
+        NextBaby = r.ReadUInt64();
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var baby = new Baby(r.ReadUInt64(), new(r.ReadUInt64()), new(r.ReadUInt64()), r.ReadDouble(), r.ReadString());
+            baby.Crib = r.ReadString() is { Length: > 0 } crib ? crib : null;
+            baby.CribAt = new System.Numerics.Vector3(r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
+            Babies[baby.Key] = baby;
+        }
     }
 
     /// <summary>
@@ -301,6 +380,7 @@ public sealed class FamilyBook
 
         for (int n = r.ReadInt32(); n > 0; n--) RestUntil[new(r.ReadUInt64())] = r.ReadDouble();
         for (int n = r.ReadInt32(); n > 0; n--) Overrides[new(r.ReadUInt64())] = new RoleOverride(Tri(r.ReadByte()), Tri(r.ReadByte()));
+        if (version >= 3) ReadBabies(r);
     }
 
     /// <summary>
@@ -313,6 +393,8 @@ public sealed class FamilyBook
         Lineages.Clear();
         RestUntil.Clear();
         Overrides.Clear();
+        Babies.Clear();
+        NextBaby = 1;
     }
 
     static byte Tri(bool? value) => value switch { null => 0, true => 1, false => 2 };

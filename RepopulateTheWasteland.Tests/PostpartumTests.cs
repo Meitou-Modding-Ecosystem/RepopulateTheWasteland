@@ -11,7 +11,7 @@ namespace RepopulateTheWasteland.Tests;
 /// </summary>
 public sealed class PostpartumTests
 {
-    static readonly LastingId Mum = new(1), Dad = new(2), Kid = new(3), Kid2 = new(4), Other = new(5);
+    static readonly LastingId Mum = new(1), Dad = new(2), Other = new(5);
 
     /// <summary>
     /// The decided numbers are the defaults: 24 hours, baths don't clear it, newborns at half health, 12 hours between chats.
@@ -45,7 +45,7 @@ public sealed class PostpartumTests
     [Fact]
     public void HoursCountFromTheLatestBirth()
     {
-        Lineage[] lines = [new(Kid, Mum, Dad, 100), new(Kid2, Mum, Dad, 200)];
+        Delivery[] lines = [new(Mum, 100), new(Mum, 200)];
 
         Assert.Equal(14, Postpartum.HoursLeft(lines, Mum, 210, 24));
         Assert.Equal(0, Postpartum.HoursLeft(lines, Mum, 230, 24));
@@ -59,7 +59,7 @@ public sealed class PostpartumTests
     [Fact]
     public void RecoveringListsBirthParentsInTheirHours()
     {
-        Lineage[] lines = [new(Kid, Mum, Dad, 100), new(Kid2, Mum, Dad, 200), new(new(6), Other, Dad, 150)];
+        Delivery[] lines = [new(Mum, 100), new(Mum, 200), new(Other, 150)];
 
         var recovering = Postpartum.Recovering(lines, 210, 24);
 

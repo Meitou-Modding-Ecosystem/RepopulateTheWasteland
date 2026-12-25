@@ -59,6 +59,26 @@ public static class Ids
         LittleSpoonNearAnimation = "26-" + FileName, LittleSpoonFarAnimation = "27-" + FileName;
 
     /// <summary>
+    /// The baby carrier: a newborn worn on the back until it is ready for a crib (docs/repopulate-the-wasteland.md "Babies").
+    /// </summary>
+    public const string BabyCarrier = "30-" + FileName;
+
+    /// <summary>
+    /// The crib, where a baby ready for it is put and aged up.
+    /// </summary>
+    public const string Crib = "31-" + FileName;
+
+    /// <summary>
+    /// The game's Scavenger's Basket (a backpack defined in rebirth.mod), the baby carrier's look until it has its own.
+    /// </summary>
+    public const string ScavengersBasket = "45554-changes_otto.mod";
+
+    /// <summary>
+    /// The Scavenger's Basket's name, to find it when a mod changed its id.
+    /// </summary>
+    public const string ScavengersBasketName = "Scavenger's Basket";
+
+    /// <summary>
     /// The game's science book, what research costs.
     /// </summary>
     public const string ScienceBook = "16855-nodes_otto1.mod";

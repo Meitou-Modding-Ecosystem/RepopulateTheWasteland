@@ -32,7 +32,14 @@ public sealed class FamilySettings
     public int PregnancyDays { get; set; } = 18;
 
     /// <summary>
-    /// Game days from birth to grown.
+    /// Game days a baby rides in its carrier before it is ready for a crib: "about two years old", on the pregnancy's scale of 18 days for nine
+    /// months (2 days a month; not yet confirmed).
+    /// </summary>
+    [Setting("Baby in the carrier (days)", Hint = "A newborn rides in a carrier this long before it is ready for a crib.", Min = 0, Max = 180, Step = 1)]
+    public int CarrierDays { get; set; } = 48;
+
+    /// <summary>
+    /// Game days from standing up (the age up at a crib, or the birth without the carrier) to grown.
     /// </summary>
     [Setting("Growing up (days)", Min = 1, Max = 180, Step = 1)]
     public int GrowthDays { get; set; } = 30;

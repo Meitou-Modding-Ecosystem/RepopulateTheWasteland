@@ -28,6 +28,33 @@ public sealed record RolesCommand(CharacterId Who, bool? Sire, bool? Birth) : Si
 public sealed record CoupleAnimationCommand(CharacterId Who, string Animation, bool Swap) : SimCommand;
 
 /// <summary>
+/// What a character does at a crib (docs/repopulate-the-wasteland.md "Babies").
+/// </summary>
+public enum CribAction
+{
+    /// <summary>
+    /// Puts a baby the character carries, ready for a crib, into the empty crib.
+    /// </summary>
+    PutIn,
+
+    /// <summary>
+    /// Takes the baby out of the crib into a carrier the character wears or holds.
+    /// </summary>
+    TakeOut,
+
+    /// <summary>
+    /// Ages the crib's baby up: the child stands up beside the crib in the character's squad.
+    /// </summary>
+    AgeUp,
+}
+
+/// <summary>
+/// A crib row's request: <paramref name="Who"/> walks to the crib <paramref name="Site"/> (a building site's id) and does
+/// <paramref name="Action"/> there; <paramref name="Baby"/> names the carried baby to put in (0: the first one ready).
+/// </summary>
+public sealed record CribCommand(CharacterId Who, string Site, CribAction Action, ulong Baby = 0) : SimCommand;
+
+/// <summary>
 /// What a debug row (F10) asks the family system to do (docs/repopulate-the-wasteland.md "Debug rows").
 /// </summary>
 public enum DebugAction
@@ -56,6 +83,11 @@ public enum DebugAction
     /// Ends the wait after a birth for the character and their partner.
     /// </summary>
     EndWait,
+
+    /// <summary>
+    /// Makes the character's babies ready for a crib now.
+    /// </summary>
+    BabyReady,
 
     /// <summary>
     /// Shows a full-term belly on the character, pregnant or not, to check the engine draws it (a pregnancy sets its own size again at the next

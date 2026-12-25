@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.30.0",
+    "lines": [
+      "A newborn now rides in a Baby Carrier on the parent's back. After 48 days (a setting) it is ready for a crib.",
+      "Build a Crib, put the baby in it and choose Age up the baby to have them stand up as a child in your squad. The carrier and crib use placeholder looks for now."
+    ]
+  },
+  {
     "version": "0.29.0",
     "lines": [
       "Children take after one parent more than the other: half their face and body lean strongly toward that parent, and they get that parent's head, hair and beard.",

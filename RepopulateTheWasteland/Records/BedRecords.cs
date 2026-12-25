@@ -37,7 +37,7 @@ public static class BedRecords
     {
         if (game.Find(Ids.DoubleBedLook) is not { Type: FcsRecordType.Building } look || GameBed(game) is not { } bed) return [];
 
-        return [DoubleBed(look, bed), Unlock()];
+        return [DoubleBed(look, bed), Unlock(Ids.DoubleBed)];
     }
 
     /// <summary>
@@ -59,7 +59,7 @@ public static class BedRecords
     /// <summary>
     /// The game Bed by id, else the first BUILDING named Bed with a use node; null without.
     /// </summary>
-    static GameRecord? GameBed(GameDatabase game) =>
+    internal static GameRecord? GameBed(GameDatabase game) =>
         game.Find(Ids.GameBed) is { Type: FcsRecordType.Building } byId
             ? byId
             : game.OfType(FcsRecordType.Building)
@@ -108,19 +108,20 @@ public static class BedRecords
     }
 
     /// <summary>
-    /// The change to <c>_Default Start</c> that lists the Double Bed in its <c>enable buildings</c>, so the bed is known from the start.
+    /// The change to <c>_Default Start</c> that lists <paramref name="building"/> in its <c>enable buildings</c>, so it is known from the start
+    /// (a data change adds its references to the record's, so each building's unlock stands on its own).
     /// </summary>
-    static FcsRecord Unlock()
+    internal static FcsRecord Unlock(string building)
     {
         var record = new FcsRecord { StringId = Ids.DefaultStart, Flags = 0x11, RecordType = FcsRecordType.Research };
-        record.References["enable buildings"] = [new FcsReference(Ids.DoubleBed, 0, 0, 0)];
+        record.References["enable buildings"] = [new FcsReference(building, 0, 0, 0)];
         return record;
     }
 
     /// <summary>
     /// A new record under <paramref name="id"/> with every field and link of <paramref name="model"/>.
     /// </summary>
-    static FcsRecord Copy(GameRecord model, string id, string name)
+    internal static FcsRecord Copy(GameRecord model, string id, string name)
     {
         var record = new FcsRecord { StringId = id, Flags = 0x10, Name = name, RecordType = model.Type };
         foreach (var (key, value) in model.Bools) record.Bools[key] = value;
@@ -137,6 +138,6 @@ public static class BedRecords
     /// <summary>
     /// Sets <paramref name="list"/> of <paramref name="record"/> to a copy of <paramref name="from"/>'s links in that list.
     /// </summary>
-    static void CopyLinks(GameRecord from, FcsRecord record, string list) =>
+    internal static void CopyLinks(GameRecord from, FcsRecord record, string list) =>
         record.References[list] = [.. from.GetReferences(list).Select(l => new FcsReference(l.TargetStringId, l.Values.Value0, l.Values.Value1, l.Values.Value2))];
 }
