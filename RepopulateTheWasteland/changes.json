@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.29.0",
+    "lines": [
+      "Children take after one parent more than the other: half their face and body lean strongly toward that parent, and they get that parent's head, hair and beard.",
+      "Hair colour blends sensibly: a red haired and a blue haired parent no longer have a green haired child."
+    ]
+  },
+  {
     "version": "0.28.10",
     "lines": [
       "A pregnancy no longer waits for room in a squad that does not count toward the faction size, and server squad caps are respected."

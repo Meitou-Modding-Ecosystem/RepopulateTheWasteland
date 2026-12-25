@@ -183,8 +183,11 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   saved: a labor cut by a load starts again.
 - The child spawns beside the carrier in the carrier's squad, of the carrier's race, from the race's child record. It waits, with one
   notice, while the squad or faction is full.
-- Skills: 20% of each parent's stored level (a parent gone counts 0). Looks: each slider and colour at a random point between the
-  parents' (the one parent's where only one has it), applied as the editor would, so the race's limits hold.
+- Skills: 20% of each parent's stored level (a parent gone counts 0).
+- Looks (`Families/Inheritance.cs`): the child favours one parent, rolled evenly. Half its sliders and colours (picked per child) sit 80% of
+  the way toward that parent, the rest between 40% and 60%; the one parent's value where only one has it. Hair hue blends the short way round
+  the colour wheel. Head, hair style and beard are the favoured parent's, else the other's, when the engine's look check keeps them for the
+  child's race and sex (an unset one is passed over); else the child's own roll. Applied as the editor would, so the race's limits hold.
 - A pop-up names the child: **Name the child** opens the character editor on it.
 - Both parents wait 6 days (setting) before another conception. The newborn's body-part health starts at 50% of an adult's (setting) and rises
   to full while it grows.

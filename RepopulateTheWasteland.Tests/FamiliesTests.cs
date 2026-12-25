@@ -297,6 +297,83 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
+    /// A leaning slider sits 80% toward the favoured parent; the others land between 40% and 60%.
+    /// </summary>
+    [Fact]
+    public void SlidersLeanTowardTheFavouredParent()
+    {
+        Assert.Equal(0.8f, Inheritance.Mix(Parent.Other, true, 0.9f), 4);
+        Assert.Equal(0.2f, Inheritance.Mix(Parent.Birth, true, 0.9f), 4);
+        Assert.Equal(0.4f, Inheritance.Mix(Parent.Birth, false, 0), 4);
+        Assert.Equal(0.5f, Inheritance.Mix(Parent.Other, false, 0.5f), 4);
+        Assert.InRange(Inheritance.Mix(Parent.Other, false, 0.999f), 0.4f, 0.6f);
+    }
+
+    /// <summary>
+    /// Exactly half the sliders lean (rounded), those with the lowest rolls.
+    /// </summary>
+    [Fact]
+    public void HalfTheSlidersLean()
+    {
+        float[] rolls = [0.9f, 0.1f, 0.5f, 0.3f, 0.7f, 0.2f];
+
+        Assert.Equal([1, 3, 5], Inheritance.Leaning(6, i => rolls[i]).Order());
+        Assert.Equal(3, Inheritance.Leaning(5, i => rolls[i]).Count);
+        Assert.Empty(Inheritance.Leaning(0, _ => 0));
+    }
+
+    /// <summary>
+    /// Head, hair and beard come from the favoured parent when they fit the child, else from the other, else stay the child's own; an unset pick
+    /// is passed over.
+    /// </summary>
+    [Fact]
+    public void PickersComeFromTheFavouredParent()
+    {
+        var child = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
+        child.Strings["head"] = "own head";
+        child.Strings["hair style"] = "own hair";
+        child.Strings["beard"] = "own beard";
+        var mum = new FcsRecord { StringId = "m", RecordType = FcsRecordType.Character };
+        mum.Strings["head"] = "mum head";
+        mum.Strings["hair style"] = "mum hair";
+        mum.Strings["beard"] = "";
+        var dad = new FcsRecord { StringId = "d", RecordType = FcsRecordType.Character };
+        dad.Strings["head"] = "dad head";
+        dad.Strings["hair style"] = "dad hair";
+        dad.Strings["beard"] = "dad beard";
+        bool Fits(FcsRecord look, string key, string id) => id != "mum head";
+
+        var toMum = Inheritance.Pick(child, mum, dad, Parent.Birth, Fits);
+        var toDad = Inheritance.Pick(child, mum, dad, Parent.Other, Fits);
+        var none = Inheritance.Pick(child, mum, dad, Parent.Birth, (_, _, _) => false);
+
+        Assert.Equal(["dad head", "mum hair", "dad beard"], Inheritance.PickedKeys.Select(k => toMum.Strings[k]));
+        Assert.Equal(["dad head", "dad hair", "dad beard"], Inheritance.PickedKeys.Select(k => toDad.Strings[k]));
+        Assert.Equal(["own head", "own hair", "own beard"], Inheritance.PickedKeys.Select(k => none.Strings[k]));
+    }
+
+    /// <summary>
+    /// Hair hue blends the short way round the wheel: red and blue never meet at green, and the result stays in 0..100.
+    /// </summary>
+    [Fact]
+    public void HairHueBlendsTheShortWay()
+    {
+        Assert.Equal(50, Inheritance.Hue(40, 60, 0.5f), 4);
+        Assert.Equal(1, Inheritance.Hue(90, 10, 0.55f), 4);
+        Assert.Equal(95, Inheritance.Hue(90, 10, 0.25f), 4);
+        Assert.Equal(83, Inheritance.Hue(0, 66, 0.5f), 4);
+
+        var child = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
+        child.Floats[Inheritance.HueSlider] = 30;
+        var mum = new FcsRecord { StringId = "m", RecordType = FcsRecordType.Character };
+        mum.Floats[Inheritance.HueSlider] = 0;
+        var dad = new FcsRecord { StringId = "d", RecordType = FcsRecordType.Character };
+        dad.Floats[Inheritance.HueSlider] = 66;
+
+        Assert.Equal(83, Inheritance.Blend(child, mum, dad, _ => 0.5f).Floats[Inheritance.HueSlider], 4);
+    }
+
+    /// <summary>
     /// Height grows from the start to the adult value and stops there.
     /// </summary>
     [Fact]

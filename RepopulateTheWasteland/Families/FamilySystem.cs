@@ -46,7 +46,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// <summary>
     /// Salts of the mod's rolls.
     /// </summary>
-    const ulong ChanceSalt = 0x5254_5743_4841_4E43, CoinSalt = 0x5254_5743_4F49_4E00, MixSalt = 0x5254_574D_4958_0000;
+    const ulong ChanceSalt = 0x5254_5743_4841_4E43, CoinSalt = 0x5254_5743_4F49_4E00, MixSalt = 0x5254_574D_4958_0000,
+        LeanSalt = 0x5254_574C_4541_4E00, FavourSalt = 0x5254_5746_4156_0000;
 
     /// <summary>
     /// Everything kept per game.
@@ -717,15 +718,20 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The child's look between its parents', then its starting height (the least its race allows), keeping both heights for growing up.
+    /// The child's look leaning toward the parent it favours, with that parent's head, hair and beard where they fit, then its starting height (the least its race allows),
+    /// keeping both heights for growing up.
     /// </summary>
     void InheritLooks(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent, Lineage line)
     {
         if (LookOf(world, child) is not { } own) return;
 
         ulong key = line.Child.Value;
-        var blended = Inheritance.Blend(own, LookOf(world, birthParent), LookOf(world, otherParent),
-            i => Rng.Float(Rng.Hash(world.Seed, key, purpose, MixSalt ^ (ulong)i)));
+        FcsRecord? a = LookOf(world, birthParent), b = LookOf(world, otherParent);
+        var lean = Favoured(world, key);
+        var leaning = Inheritance.Leaning(Inheritance.MixCount(own), i => Roll(world, key, LeanSalt, i));
+        var blended = Inheritance.Blend(own, a, b, i => Inheritance.Mix(lean, leaning.Contains(i), Roll(world, key, MixSalt, i)));
+        if (world.Characters.Cold(child.Slot)?.Appearance?.Race is { } race)
+            blended = Inheritance.Pick(blended, a, b, lean, (look, field, id) => Fits(look, field, id, race));
         Edit(world, child, blended);
         line.AdultHeight = HeightOf(world, child);
 
@@ -1098,6 +1104,27 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         !who.IsNone && world.Characters.TryResolveNext(who, out int s) && world.Characters.Cold(s)?.Appearance?.Body?.Record is { } look
             ? Meitou.Data.Characters.CharacterDraft.Copy(look)
             : null;
+
+    /// <summary>
+    /// The parent the child <paramref name="key"/> favours, rolled once per child.
+    /// </summary>
+    Parent Favoured(World world, ulong key) => Roll(world, key, FavourSalt, 0) < 0.5f ? Parent.Birth : Parent.Other;
+
+    /// <summary>
+    /// A roll in [0, 1) for the child <paramref name="key"/>, the salt and the index.
+    /// </summary>
+    float Roll(World world, ulong key, ulong salt, int i) => Rng.Float(Rng.Hash(world.Seed, key, purpose, salt ^ (ulong)i));
+
+    /// <summary>
+    /// Whether <paramref name="id"/> under <paramref name="key"/> survives the engine's look check for <paramref name="race"/> and the look's sex
+    /// (a head or hair the race doesn't offer would become its first head or none); false without the install's looks.
+    /// </summary>
+    bool Fits(FcsRecord look, string key, string id, GameRecord race)
+    {
+        var proposed = Meitou.Data.Characters.CharacterDraft.Copy(look);
+        proposed.Strings[key] = id;
+        return data.Appearances?.Sanitize(proposed, race)?.Strings.GetValueOrDefault(key) == id;
+    }
 
     static float HeightOf(World world, CharacterId who) =>
         LookOf(world, who)?.Floats.TryGetValue(Inheritance.HeightSlider, out float h) == true ? h : float.NaN;
