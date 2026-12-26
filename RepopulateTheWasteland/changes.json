@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.30.2",
+    "lines": [
+      "Repopulate The Wasteland's menus and messages now speak Ukrainian, the language Meitou adds to Kenshi's nine. The couples' talk follows."
+    ]
+  },
+  {
     "version": "0.30.1",
     "lines": [
       "A baby carrier dropped on the ground now shows the baby lying there (a loaf of bread for now). Pick the baby up and they go back in a carrier."
