@@ -12,7 +12,7 @@ public sealed class BondTextTests
     static readonly string LocaleFolder = Path.Combine(BoardTests.Root(), "RepopulateTheWasteland", "Bonds", "Locale");
 
     /// <summary>
-    /// Each file is named for one of the nine languages and translates only lines the mod still ships (the fill script prunes the rest).
+    /// Each file is named for one of the ten languages (Kenshi's nine and Ukrainian) and translates only lines the mod still ships (the fill script prunes the rest).
     /// </summary>
     [Fact]
     public void EveryTranslationIsOfAShippedLine()

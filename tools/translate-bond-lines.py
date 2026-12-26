@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fills RepopulateTheWasteland/Bonds/Locale/<code>.json with the bond talk in Kenshi's nine languages (docs/repopulate-the-wasteland.md
+"""Fills RepopulateTheWasteland/Bonds/Locale/<code>.json with the bond talk in Kenshi's nine languages and Ukrainian (docs/repopulate-the-wasteland.md
 "Languages"), through Claude's Message Batches API.
 
 Only lines without a translation are sent, so a rerun after new arcs translates just the new ones, and a translation of a line the mod no
@@ -10,7 +10,7 @@ ANTHROPIC_API_KEY set.
   python tools/translate-bond-lines.py run          sends the missing lines as one batch, waits for it and writes the files
   python tools/translate-bond-lines.py collect      writes the files from a batch already sent (after run was stopped while it waited)
 
-Options: --languages de_DE,ja_JP (default all nine), --chunk 120 (lines a request), --model, --effort.
+Options: --languages de_DE,ja_JP (default all ten), --chunk 120 (lines a request), --model, --effort.
 """
 
 import argparse
@@ -27,7 +27,7 @@ STATE = ROOT / ".bond-translate.json"
 
 LANGUAGES = {
     "de_DE": "German", "es_ES": "Spanish (Spain)", "fr_FR": "French", "it_IT": "Italian", "ja_JP": "Japanese",
-    "ko_KR": "Korean", "pt_BR": "Brazilian Portuguese", "ru_RU": "Russian", "zh_CN": "Simplified Chinese",
+    "ko_KR": "Korean", "pt_BR": "Brazilian Portuguese", "ru_RU": "Russian", "uk_UA": "Ukrainian", "zh_CN": "Simplified Chinese",
 }
 
 # The words the mod's menus already use, so the talk matches them.
@@ -40,6 +40,8 @@ GLOSSARY = {
     "ko_KR": "그린랜더, 스코치랜더, 셰크, 하이브, 스켈레톤. Hive speakers say '이 몸' for 'this one'.",
     "pt_BR": "Greenlander, Scorchlander, Shek, Hive, Esqueleto (Skeleton). Hive speakers say 'Este aqui' for 'this one'.",
     "ru_RU": "гринлендер, скорчлендер, шек, Улей (Hive), скелет. Hive speakers say 'Этот' for 'this one'.",
+    "uk_UA": "зеленоземець, мешканець Випалених земель, шек, вуликівець (Hive), скелет. Hive speakers say 'Цей' for 'this one'. "
+             "Apostrophe ', quotes \"\" (the fonts lack ʼ « »), no dashes: write 'X це Y'.",
     "zh_CN": "绿地人, 焦土人, 沙克人, 蜂巢人, 骷髅. Hive speakers say '此身' for 'this one'.",
 }
 
