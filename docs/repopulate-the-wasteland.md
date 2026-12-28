@@ -222,8 +222,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Skills: 20% of each parent's stored level (a parent gone counts 0).
 - Looks (`Families/Inheritance.cs`): the child favours one parent, rolled evenly. Half its sliders and colours (picked per child) sit 80% of
   the way toward that parent, the rest between 40% and 60%; the one parent's value where only one has it. Hair hue blends the short way round
-  the colour wheel. Head, hair style and beard are the favoured parent's, else the other's, when the engine's look check keeps them for the
-  child's race and sex (an unset one is passed over); else the child's own roll. Applied as the editor would, so the race's limits hold.
+  the colour wheel. Head and hair style are the favoured parent's, else the other's, when the engine's look check keeps them for the child's
+  race and sex (an unset one is passed over); else the child's own roll. A child has no beard while it grows (each growth step clears one);
+  grown, it may be given one in the editor. Applied as the editor would, so the race's limits hold.
 - A pop-up names the child: **Name the child** opens the character editor on it.
 - Its body-part health starts at 50% of an adult's (setting "Newborn health") and rises to full while it grows.
 

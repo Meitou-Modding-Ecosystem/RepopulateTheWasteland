@@ -21,7 +21,7 @@ public enum Parent
 
 /// <summary>
 /// What a child takes from its parents (docs/repopulate-the-wasteland.md "Birth"): looks leaning toward the parent it favours, that parent's head,
-/// hair and beard, and a share of their skills.
+/// hair (never a beard), and a share of their skills.
 /// </summary>
 public static class Inheritance
 {
@@ -82,9 +82,23 @@ public static class Inheritance
     public static int MixCount(FcsRecord look) => look.Floats.Count + look.Vector3S.Count;
 
     /// <summary>
-    /// The look's pickers a child takes whole from one parent: head, hair style and beard.
+    /// The look's pickers a child takes whole from one parent: head and hair style (a child has no beard, <see cref="Beardless"/>).
     /// </summary>
-    public static readonly string[] PickedKeys = ["head", "hair style", "beard"];
+    public static readonly string[] PickedKeys = ["head", "hair style"];
+
+    /// <summary>
+    /// The look's beard picker.
+    /// </summary>
+    public const string BeardKey = "beard";
+
+    /// <summary>
+    /// <paramref name="look"/> with no beard (an empty picker, as the game writes for none): a growing child has none.
+    /// </summary>
+    public static FcsRecord Beardless(FcsRecord look)
+    {
+        look.Strings[BeardKey] = "";
+        return look;
+    }
 
     /// <summary>
     /// The child's stat from its parents' stored levels.

@@ -799,7 +799,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The child's look leaning toward the parent it favours, with that parent's head, hair and beard where they fit, then its starting height (the least its race allows),
+    /// The child's look leaning toward the parent it favours, with that parent's head and hair where they fit and no beard, then its starting height (the least its race allows),
     /// keeping both heights for growing up.
     /// </summary>
     void InheritLooks(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent, Lineage line)
@@ -813,7 +813,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var blended = Inheritance.Blend(own, a, b, i => Inheritance.Mix(lean, leaning.Contains(i), Roll(world, key, MixSalt, i)));
         if (world.Characters.Cold(child.Slot)?.Appearance?.Race is { } race)
             blended = Inheritance.Pick(blended, a, b, lean, (look, field, id) => Fits(look, field, id, race));
-        Edit(world, child, blended);
+        Edit(world, child, Inheritance.Beardless(blended));
         line.AdultHeight = HeightOf(world, child);
 
         if (LookOf(world, child) is not { } adult) return;
@@ -857,7 +857,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (float.IsNaN(line.StartHeight) || float.IsNaN(line.AdultHeight) || LookOf(world, child) is not { } look) return;
 
         look.Floats[Inheritance.HeightSlider] = Inheritance.Height(line.StartHeight, line.AdultHeight, progress);
-        Edit(world, child, look);
+        Edit(world, child, progress < 1 ? Inheritance.Beardless(look) : look);
     }
 
     #endregion

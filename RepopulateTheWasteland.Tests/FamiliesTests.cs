@@ -343,8 +343,8 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
-    /// Head, hair and beard come from the favoured parent when they fit the child, else from the other, else stay the child's own; an unset pick
-    /// is passed over.
+    /// Head and hair come from the favoured parent when they fit the child, else from the other, else stay the child's own; an unset pick is
+    /// passed over. A parent's beard is never picked.
     /// </summary>
     [Fact]
     public void PickersComeFromTheFavouredParent()
@@ -367,9 +367,26 @@ public sealed class FamiliesTests
         var toDad = Inheritance.Pick(child, mum, dad, Parent.Other, Fits);
         var none = Inheritance.Pick(child, mum, dad, Parent.Birth, (_, _, _) => false);
 
-        Assert.Equal(["dad head", "mum hair", "dad beard"], Inheritance.PickedKeys.Select(k => toMum.Strings[k]));
-        Assert.Equal(["dad head", "dad hair", "dad beard"], Inheritance.PickedKeys.Select(k => toDad.Strings[k]));
-        Assert.Equal(["own head", "own hair", "own beard"], Inheritance.PickedKeys.Select(k => none.Strings[k]));
+        Assert.Equal(["dad head", "mum hair"], Inheritance.PickedKeys.Select(k => toMum.Strings[k]));
+        Assert.Equal(["dad head", "dad hair"], Inheritance.PickedKeys.Select(k => toDad.Strings[k]));
+        Assert.Equal(["own head", "own hair"], Inheritance.PickedKeys.Select(k => none.Strings[k]));
+        Assert.DoesNotContain(Inheritance.BeardKey, Inheritance.PickedKeys);
+    }
+
+    /// <summary>
+    /// A growing child's look has no beard, whatever it rolled or its parents wear.
+    /// </summary>
+    [Fact]
+    public void AChildHasNoBeard()
+    {
+        var look = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
+        look.Strings["beard"] = "own beard";
+        look.Strings["hair style"] = "own hair";
+
+        var child = Inheritance.Beardless(look);
+
+        Assert.Equal("", child.Strings["beard"]);
+        Assert.Equal("own hair", child.Strings["hair style"]);
     }
 
     /// <summary>
