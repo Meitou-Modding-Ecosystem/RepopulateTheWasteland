@@ -296,10 +296,24 @@ public sealed class ChildhoodTests
         var baby = new BabyView(1, "Ann", "Bo", 3, false) { Race = "Greenlander", DaysOld = 1, Grown = 0.25f };
 
         Assert.Equal(
-            [("Baby of Ann and Bo", 1f, ""), ("Race: Greenlander", 1f, ""), ("Age", 0.25f, "1 day"), ("Ready to age up", 0.25f, "3 days left")],
+            [("Baby of Ann and Bo", 1f, ""), ("Race: Greenlander", 1f, ""), ("Age: 1 day", 0.25f, ""), ("Ready to age up: 3 days left", 0.25f, "")],
             CribRows.Bars(baby));
-        Assert.Equal(["Baby of Ann and Bo", "Age", "Ready to age up"], CribRows.Bars(baby with { Race = "" }).Select(b => b.Name));
-        Assert.Equal(("4 days", "yes"), (CribRows.Bars(baby with { DaysOld = 4, Ready = true })[2].Value, CribRows.Bars(baby with { Ready = true })[3].Value));
+        Assert.Equal(["Baby of Ann and Bo", "Age: 1 day", "Ready to age up: 3 days left"], CribRows.Bars(baby with { Race = "" }).Select(b => b.Name));
+        Assert.Equal(("Age: 4 days", "Ready to age up: yes"), (CribRows.Bars(baby with { DaysOld = 4, Ready = true })[2].Name, CribRows.Bars(baby with { Ready = true })[3].Name));
+        Assert.All(CribRows.Bars(baby), bar => Assert.Equal("", bar.Value));
+    }
+
+    [Fact]
+    public void ABabyInACribUpstairsIsHiddenWhileALowerFloorIsShown()
+    {
+        var upstairs = new Meitou.Modding.ModInterior("house", 2, 0, 2, false, default, 5);
+        var shown = new Dictionary<string, int> { ["house"] = 1 };
+
+        Assert.True(CribDrawing.Hidden(upstairs, shown));
+        Assert.False(CribDrawing.Hidden(upstairs with { Floor = 1 }, shown));
+        Assert.False(CribDrawing.Hidden(upstairs, new Dictionary<string, int> { ["house"] = int.MaxValue }));
+        Assert.False(CribDrawing.Hidden(upstairs, new Dictionary<string, int>()));
+        Assert.False(CribDrawing.Hidden(null, shown));
     }
 
     [Theory]

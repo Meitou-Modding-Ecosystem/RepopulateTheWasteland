@@ -100,14 +100,14 @@ public static class CribRows
 
     /// <summary>
     /// A crib's bars about its baby (name, fill, value): whose baby it is, the race it will grow up as when known, its age, and whether it is
-    /// ready to age up, the last two filling as it gets ready.
+    /// ready to age up, the last two filling as it gets ready. Every text is in the name: the panel's value column is too narrow for words.
     /// </summary>
     public static IReadOnlyList<(string Name, float Fraction, string Value)> Bars(BabyView baby)
     {
         var bars = new List<(string, float, string)> { (ModText.Format("Baby of {1} and {2}", baby.BirthParent, baby.OtherParent), 1, "") };
         if (baby.Race.Length > 0) bars.Add((ModText.Format("Race: {1}", baby.Race), 1, ""));
-        bars.Add((ModText.Get("Age"), baby.Grown, Words.Days(baby.DaysOld)));
-        bars.Add((ModText.Get("Ready to age up"), baby.Grown, ReadyValue(baby)));
+        bars.Add((ModText.Format("Age: {1}", Words.Days(baby.DaysOld)), baby.Grown, ""));
+        bars.Add((ModText.Format("Ready to age up: {1}", ReadyValue(baby)), baby.Grown, ""));
         return bars;
     }
 

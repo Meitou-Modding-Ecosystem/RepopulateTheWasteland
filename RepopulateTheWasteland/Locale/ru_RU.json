@@ -261,7 +261,8 @@
   "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.": "Встав на ноги, ребёнок за это время разгоняется от 3 mph до своей обычной скорости.",
   "Baby of {1} and {2}": "Младенец {1} и {2}",
   "Race: {1}": "Раса: {1}",
-  "Age": "Возраст",
   "1 day": "1 день",
-  "{1} days": "{1} дн."
+  "{1} days": "{1} дн.",
+  "Age: {1}": "Возраст: {1}",
+  "Ready to age up: {1}": "Готов подрасти: {1}"
 }

@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.35.2",
+    "lines": [
+      "The crib's panel shows the baby's age and readiness in full.",
+      "A baby in an upstairs crib no longer shows through while you look at a lower floor."
+    ]
+  },
+  {
     "version": "0.35.1",
     "lines": [
       "Move a baby in and out of a crib through the crib's inventory. Its right-click menu now only offers Age up."

@@ -28,14 +28,31 @@ public sealed class CribDrawing(Func<FamilySystem?> system, string? mesh)
             : null;
 
     /// <summary>
-    /// Draws this frame's babies in their cribs; a crib emptied since the last frame is no longer drawn (a key not drawn in a frame is gone).
+    /// Draws this frame's babies in their cribs, but not in a crib on a floor above the one the interior view shows; a crib emptied or hidden
+    /// since the last frame is no longer drawn (a key not drawn in a frame is gone).
     /// </summary>
-    public void Draw(ModMeshes meshes)
+    public void Draw(ModFrame frame, ModMeshes meshes)
     {
         if (mesh is null || system()?.Nursery.View is not { } view) return;
 
-        foreach (var (site, crib) in view.Cribs) meshes.Draw("crib-baby/" + site, [new ModMesh(mesh, Transform(crib))]);
+        foreach (var (site, crib) in view.Cribs)
+        {
+            if (Hidden(frame.InteriorAt(crib.At + Lift), frame.ShownFloors)) continue;
+
+            meshes.Draw("crib-baby/" + site, [new ModMesh(mesh, Transform(crib))]);
+        }
     }
+
+    /// <summary>
+    /// How far above a crib's base its floor is looked up: a little over the floor, so the point lies inside the storey the crib stands on.
+    /// </summary>
+    static readonly Vector3 Lift = new(0, 1, 0);
+
+    /// <summary>
+    /// Whether a crib at <paramref name="inside"/> (null: outdoors) is hidden: its building is in the interior view showing a lower floor.
+    /// </summary>
+    public static bool Hidden(ModInterior? inside, IReadOnlyDictionary<string, int> shown) =>
+        inside is not null && shown.TryGetValue(inside.Building, out int floor) && inside.Floor > floor;
 
     /// <summary>
     /// The baby's world transform in <paramref name="crib"/>: turned with the crib and laid at <see cref="Rest"/>.

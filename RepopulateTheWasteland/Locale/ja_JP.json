@@ -261,7 +261,8 @@
   "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.": "立ち上がってからこの期間で、子どもの最高速度は3 mphからふだんの速度まで上がる。",
   "Baby of {1} and {2}": "{1}と{2}の赤ん坊",
   "Race: {1}": "種族: {1}",
-  "Age": "年齢",
   "1 day": "1日",
-  "{1} days": "{1}日"
+  "{1} days": "{1}日",
+  "Age: {1}": "年齢：{1}",
+  "Ready to age up: {1}": "成長できる：{1}"
 }

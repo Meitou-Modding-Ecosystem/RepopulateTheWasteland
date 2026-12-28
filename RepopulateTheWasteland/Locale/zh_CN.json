@@ -261,7 +261,8 @@
   "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.": "站起来之后的这段时间里，孩子的最高速度从 3 mph 升到平时的速度。",
   "Baby of {1} and {2}": "{1}和{2}的婴儿",
   "Race: {1}": "种族：{1}",
-  "Age": "年龄",
   "1 day": "1天",
-  "{1} days": "{1}天"
+  "{1} days": "{1}天",
+  "Age: {1}": "年龄：{1}",
+  "Ready to age up: {1}": "可以长大：{1}"
 }

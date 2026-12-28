@@ -214,7 +214,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   left until ready): the character walks to the crib first (within 4 m) and the row is done on arrival; a walk not finished in 5 game
   minutes is dropped.
 - A crib with a baby shows bars under its Condition: whose baby it is, the race it will grow up as, its age in days and whether it is ready
-  to age up (both filling as it gets ready). The baby is drawn lying on the crib's mattress (the Baby's own mesh, the Bread's for now).
+  to age up (both filling as it gets ready), each text in the bar's name. The baby is drawn lying on the crib's mattress (the Baby's own mesh,
+  the Bread's for now), except in a crib on a floor above the one the interior view shows.
 - A crib taken down drops its baby on the ground where it stood, as the game drops any building's storage.
 - Games saved before 0.35.0 kept a baby in a crib as the book's entry alone: at the next check it becomes a Baby item in that crib's
   inventory, or on the ground where the crib stood when it is gone, with a notice.

@@ -261,7 +261,8 @@
   "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.": "Nach dem Aufstehen steigt das Höchsttempo eines Kindes in dieser Zeit von 3 mph auf sein übliches Tempo.",
   "Baby of {1} and {2}": "Baby von {1} und {2}",
   "Race: {1}": "Volk: {1}",
-  "Age": "Alter",
   "1 day": "1 Tag",
-  "{1} days": "{1} Tage"
+  "{1} days": "{1} Tage",
+  "Age: {1}": "Alter: {1}",
+  "Ready to age up: {1}": "Bereit zum Aufwachsen: {1}"
 }

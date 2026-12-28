@@ -261,7 +261,8 @@
   "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.": "일어선 뒤 이 기간에 걸쳐 아이의 최고 속도는 3 mph에서 평소 속도까지 오른다.",
   "Baby of {1} and {2}": "{1}와(과) {2}의 아기",
   "Race: {1}": "종족: {1}",
-  "Age": "나이",
   "1 day": "1일",
-  "{1} days": "{1}일"
+  "{1} days": "{1}일",
+  "Age: {1}": "나이: {1}",
+  "Ready to age up: {1}": "자랄 준비: {1}"
 }
