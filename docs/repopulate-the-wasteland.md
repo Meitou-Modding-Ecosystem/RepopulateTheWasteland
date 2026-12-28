@@ -193,26 +193,32 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Babies
 
-- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`. The Baby
+- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`, `Ui/CribDrawing.cs`. The Baby
   (`32-RepopulateTheWasteland.mod`) is an item with only the game Bread's look (`1946-gamedata.base`: meshes, material, size, weight), no food,
   worth 0, one to a stack (placeholder look). The Baby Carrier (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`,
   rebirth.mod) worth 0 cats (placeholder look), its storage the Bread's footprint. The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
-  (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost and no functionality, so nobody sleeps in it,
-  unlocked from the start; without the look it is the game Bed.
+  (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost, unlocked from the start; without the look it is
+  the game Bed. Nobody sleeps in it: its work (`33-RepopulateTheWasteland.mod`, the game's General storage made a resource storage, function 2)
+  gives it an inventory whose `limit inventory` is the Baby, so it takes one baby and nothing else (the grid is the Baby's footprint).
 - The carrier is made at the Clothing Bench (`backpack crafts` of `2931-gamedata.base`) once Clothing Manufacture (`2932-gamedata.base`,
   `enable backpack`) is researched, from the bench's own fabric. It holds one baby and nothing else: the engine has no per-bag filter, so at
   each check anything else in a carrier a player character has goes to their main grid, else their feet, with a notice.
 - A baby has no character until it is aged up: it is an entry in the family book (parents, birth time, the birth parent's race) and a Baby
   item whose mod tag is `rtw.baby:<key>`, carried anywhere in a player character's inventory or lying on the ground. The tooltip names the
-  parents and the days until the baby is ready for a crib.
+  parents and the days until the baby is ready to age up. A baby in a crib is the Baby item in the crib's inventory.
 - Games saved before 0.31.0 have the carrier itself tagged as the baby: at the next check its tag is cleared and the baby becomes a Baby item,
   in the emptied carrier when it is worn (else as at a birth), or on the ground beside a carrier lying there.
-- Ready after 4 game days (setting "Baby in the carrier (days)"), with a notice.
-- A finished crib's right-click rows: empty, **Put the baby in the crib** for each baby the first selected character carries (greyed with the
-  days left until ready); with a baby in it, **Age up the baby** and **Take the baby out** (as at a birth, without the ground: with no room it
-  stays, with a notice). The character walks to the crib first (within 4 m) and the row is done on arrival; a walk not finished in 5 game
-  minutes is dropped. One baby per crib.
-- A crib that is gone leaves its baby on the ground where it stood.
+- Ready to age up after 4 game days (setting "Baby in the carrier (days)"), carried or in a crib, with a notice.
+- A finished crib's right-click rows: empty, **Put the baby in the crib** for each baby the first selected character carries, ready or not;
+  with a baby in it, **Age up the baby** (greyed with the days left until ready) and **Take the baby out** (as at a birth, without the
+  ground: with no room it stays, with a notice). The character walks to the crib first (within 4 m) and the row is done on arrival; a walk
+  not finished in 5 game minutes is dropped. The crib's inventory window also takes the Baby by hand, and the game's haulers may bring a baby
+  lying on the ground to a crib.
+- A crib with a baby shows bars under its Condition: whose baby it is, the race it will grow up as, its age in days and whether it is ready
+  to age up (both filling as it gets ready). The baby is drawn lying on the crib's mattress (the Baby's own mesh, the Bread's for now).
+- A crib taken down drops its baby on the ground where it stood, as the game drops any building's storage.
+- Games saved before 0.35.0 kept a baby in a crib as the book's entry alone: at the next check it becomes a Baby item in that crib's
+  inventory, or on the ground where the crib stood when it is gone, with a notice.
 - Age up: the child stands up beside the crib in the squad of the character who chose the row, of the baby's race, from the race's child
   record; with no room it stays in the crib, with a notice. Then growing up starts.
 
@@ -307,7 +313,7 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 ## Saving
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
-save data (`FamilyBook`, version 3; versions 1 and 2 read); bonds, what
+save data (`FamilyBook`, version 4 with whether a baby still needs its Baby item; versions 1 to 3 read); bonds, what
 each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 

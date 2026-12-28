@@ -10,10 +10,12 @@ namespace RepopulateTheWasteland.Families;
 
 /// <summary>
 /// A baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby item a newborn is, the Baby Carrier that holds one, the crib it
-/// is put in once it is ready, and the walk to the crib a crib row starts. Runs in the family system's serial step; the interface reads only <see cref="View"/>.
-/// The family system ages a baby up (<see cref="AgeUp"/>). <c>make</c> makes an item of a record in place of the population's item factory (tests).
+/// keeps one in its inventory, and the walk to the crib a crib row starts. Runs in the family system's serial step; the interface reads only
+/// <see cref="View"/>. The family system ages a baby up (<see cref="AgeUp"/>). <c>make</c> makes an item of a record in place of the population's
+/// item factory, and <c>storage</c> finds a crib's inventory in place of its machine's (tests).
 /// </summary>
-public sealed class Nursery(FamilyBook book, PopulationSystem? population, Action<string> log, Func<string, ItemInstance?>? make = null)
+public sealed class Nursery(FamilyBook book, PopulationSystem? population, Action<string> log, Func<string, ItemInstance?>? make = null,
+    Func<World, string, Inventory?>? storage = null)
 {
     /// <summary>
     /// What the family system does to age a baby up: <c>(world, baby, character, at)</c> stands the child up at <c>at</c> in the character's
@@ -139,34 +141,38 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         switch (command.Action)
         {
             case CribAction.PutIn:
-                PutIn(world, command, site, settings);
+                PutIn(world, command, site);
                 break;
             case CribAction.TakeOut:
                 TakeOut(world, command.Who, site);
                 break;
             case CribAction.AgeUp:
-                AgeUpAt(world, command.Who, site, ageUp);
+                AgeUpAt(world, command.Who, site, settings, ageUp);
                 break;
         }
     }
 
     /// <summary>
-    /// Puts a carried baby ready for a crib (in the inventory or a bag) into the empty crib.
+    /// Puts a carried baby (in the inventory or a bag) into the empty crib's inventory, whether or not it is ready to age up.
     /// </summary>
-    void PutIn(World world, CribCommand command, Meitou.Simulation.Construction.BuildSite site, FamilySettings settings)
+    void PutIn(World world, CribCommand command, Meitou.Simulation.Construction.BuildSite site)
     {
-        if (InCrib(site.Id) is not null || world.Characters.Cold(command.Who.Slot) is not { Inventory: { } inventory }) return;
+        if (StorageOf(world, site.Id) is not { } bed || InCrib(world, site.Id) is not null) return;
+        if (world.Characters.Cold(command.Who.Slot) is not { Inventory: { } inventory }) return;
 
-        double now = world.GameHours;
         var found = inventory.All()
             .Select(item => (Item: item, Baby: Babies.Key(item.ModTag) is { } key ? book.Babies.GetValueOrDefault(key) : null))
-            .Where(c => Babies.Holds(c.Item.Record) && c.Baby is { Crib: null } && (command.Baby == 0 || c.Baby.Key == command.Baby))
-            .FirstOrDefault(c => Babies.Ready(c.Baby!.Born, now, settings.CarrierDays));
-        if (found.Baby is not { } baby) return;
+            .FirstOrDefault(c => Babies.Holds(c.Item.Record) && c.Baby is not null && (command.Baby == 0 || c.Baby.Key == command.Baby));
+        if (found.Baby is not { } baby || !inventory.Remove(found.Item)) return;
 
-        inventory.Remove(found.Item);
-        baby.Crib = site.Id;
-        baby.CribAt = site.Position;
+        if (!bed.Add(found.Item))
+        {
+            if (!Hold(world.Characters.Cold(command.Who.Slot)!, found.Item)) world.GroundItems.Drop(found.Item, site.Position, 0);
+            return;
+        }
+
+        (baby.Crib, baby.CribAt) = (site.Id, site.Position);
+        world.Machines.Touch();
         log($"baby {baby.Key} put in crib {site.Id}");
     }
 
@@ -175,33 +181,59 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     /// </summary>
     void TakeOut(World world, CharacterId who, Meitou.Simulation.Construction.BuildSite site)
     {
-        if (InCrib(site.Id) is not { } baby || Newborn(baby.Key) is not { } newborn || world.Characters.Cold(who.Slot) is not { } cold) return;
+        if (InCrib(world, site.Id) is not { } hit || world.Characters.Cold(who.Slot) is not { } cold) return;
 
-        if (!Hold(cold, newborn))
+        var (baby, item, bed) = hit;
+        if (!bed.Remove(item)) return;
+
+        if (!Hold(cold, item))
         {
+            bed.Add(item);
             world.Post(ModText.Format("{1} has no room to carry the baby.", cold.Name));
             return;
         }
 
         baby.Crib = null;
+        world.Machines.Touch();
         log($"baby {baby.Key} taken from crib {site.Id}");
     }
 
     /// <summary>
-    /// Ages the crib's baby up beside the crib.
+    /// Ages the crib's baby up beside the crib once it is ready.
     /// </summary>
-    void AgeUpAt(World world, CharacterId who, Meitou.Simulation.Construction.BuildSite site, AgeUp ageUp)
+    void AgeUpAt(World world, CharacterId who, Meitou.Simulation.Construction.BuildSite site, FamilySettings settings, AgeUp ageUp)
     {
-        if (InCrib(site.Id) is not { } baby) return;
+        if (InCrib(world, site.Id) is not { } hit || !Babies.Ready(hit.Baby.Born, world.GameHours, settings.CarrierDays)) return;
+
+        var (baby, item, bed) = hit;
 
         var beside = site.Position + new Vector3(Babies.CribReach / 2, 0, 0);
-        if (ageUp(world, baby, who, beside)) book.Babies.Remove(baby.Key);
+        if (!ageUp(world, baby, who, beside)) return;
+
+        bed.Remove(item);
+        book.Babies.Remove(baby.Key);
+        world.Machines.Touch();
     }
 
     /// <summary>
-    /// The baby lying in crib <paramref name="site"/>, null for none.
+    /// The baby lying in crib <paramref name="site"/>, its Baby item and the crib's inventory; null for none.
     /// </summary>
-    Baby? InCrib(string site) => book.Babies.Values.Where(b => b.Crib == site).OrderBy(b => b.Key).FirstOrDefault();
+    (Baby Baby, ItemInstance Item, Inventory Bed)? InCrib(World world, string site)
+    {
+        if (StorageOf(world, site) is not { } bed) return null;
+
+        foreach (var item in bed.Items)
+        {
+            if (Babies.Holds(item.Record) && Babies.Key(item.ModTag) is { } key && book.Babies.TryGetValue(key, out var baby)) return (baby, item, bed);
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// The inventory of crib <paramref name="site"/>: its machine's storage in the game.
+    /// </summary>
+    Inventory? StorageOf(World world, string site) => storage is not null ? storage(world, site) : world.Machines.Find(site)?.Storage;
 
     /// <summary>
     /// The finished crib with site id <paramref name="id"/>, null when it is not one or is gone.
@@ -215,16 +247,33 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
 
     /// <summary>
     /// The nursery's part of the family check: walks to cribs, what else carriers hold (emptied first, so an old carrier's baby goes back into
-    /// it), babies in old carriers, babies whose crib is gone, "ready" notices and the published view.
+    /// it), babies an older save left in a crib with no item, which crib each baby lies in, babies in old carriers, "ready" notices and the
+    /// published view. A crib taken down drops its baby where it stood, as the game drops any building's storage.
     /// </summary>
     public void Check(World world, FamilySettings settings, double now, AgeUp ageUp)
     {
         Walks(world, settings, ageUp);
         CarriersHoldOnlyBabies(world);
+        OldCribs(world);
+        Locate(world);
         OldCarriers(world);
-        Orphaned(world);
         Readied(world, settings, now);
         View = Views(world, settings, now);
+    }
+
+    /// <summary>
+    /// Finds the crib each baby lies in: the finished crib whose inventory holds its Baby item.
+    /// </summary>
+    void Locate(World world)
+    {
+        foreach (var baby in book.Babies.Values.Where(b => !b.NeedsItem)) baby.Crib = null;
+
+        foreach (var site in world.Buildings.All)
+        {
+            if (site is not { Record: Ids.Crib, Complete: true, Destroyed: false } || InCrib(world, site.Id) is not { } hit) continue;
+
+            (hit.Baby.Crib, hit.Baby.CribAt) = (site.Id, site.Position);
+        }
     }
 
     /// <summary>
@@ -285,28 +334,37 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     }
 
     /// <summary>
-    /// Whether <paramref name="item"/>'s tag names a baby in the book not lying in a crib.
+    /// Whether <paramref name="item"/>'s tag names a baby in the book not lying in a crib (an old carrier's baby already given its item there).
     /// </summary>
     bool IsBaby(ItemInstance item) => Babies.Key(item.ModTag) is { } key && book.Babies.GetValueOrDefault(key) is { Crib: null };
 
     /// <summary>
-    /// A baby whose crib is gone (destroyed or taken down) is set down on the ground where the crib stood, with a notice.
+    /// A baby a game saved before cribs had an inventory left in its crib (<see cref="Baby.NeedsItem"/>) gets its Baby item back: in that crib's
+    /// inventory while it stands empty, else on the ground where the crib stood, with a notice.
     /// </summary>
-    void Orphaned(World world)
+    void OldCribs(World world)
     {
-        foreach (var baby in book.Babies.Values.Where(b => b.Crib is not null).OrderBy(b => b.Key).ToArray())
+        foreach (var baby in book.Babies.Values.Where(b => b.NeedsItem).OrderBy(b => b.Key).ToArray())
         {
-            if (Crib(world, baby.Crib!) is not null || population is null) continue;
+            if (Newborn(baby.Key) is not { } item) continue;
 
-            SetDown(world, baby.Key, baby.CribAt, 0);
-            baby.Crib = null;
+            baby.NeedsItem = false;
+            string id = baby.Crib ?? "";
+            if (Crib(world, id) is not null && InCrib(world, id) is null && StorageOf(world, id)?.Add(item) == true)
+            {
+                world.Machines.Touch();
+                log($"baby {baby.Key}: given its item in crib {id}");
+                continue;
+            }
+
+            world.GroundItems.Drop(item, baby.CribAt, 0);
             world.Post(ModText.Get("A crib is gone. Its baby lies on the ground where it stood."));
             log($"baby {baby.Key}: crib gone, set down");
         }
     }
 
     /// <summary>
-    /// Posts a notice for each baby that got ready for a crib since the last check.
+    /// Posts a notice for each baby that got ready to age up since the last check.
     /// </summary>
     void Readied(World world, FamilySettings settings, double now)
     {
@@ -317,7 +375,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         foreach (var baby in book.Babies.Values.OrderBy(b => b.Key))
         {
             double ready = Babies.ReadyAt(baby.Born, settings.CarrierDays);
-            if (ready > last && ready <= now) world.Post(ModText.Format("The baby of {1} and {2} is ready for a crib.", Name(world, baby.BirthParent),
+            if (ready > last && ready <= now) world.Post(ModText.Format("The baby of {1} and {2} is ready to age up in a crib.", Name(world, baby.BirthParent),
                 Name(world, baby.OtherParent)));
         }
     }
@@ -337,6 +395,12 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     NurseryView Views(World world, FamilySettings settings, double now)
     {
         var all = book.Babies.Values.ToDictionary(b => b.Key, b => ViewOf(world, b, settings, now));
+        var cribs = new Dictionary<string, CribView>();
+        foreach (var baby in book.Babies.Values.Where(b => b.Crib is not null).OrderBy(b => b.Key))
+        {
+            if (!cribs.ContainsKey(baby.Crib!) && Crib(world, baby.Crib!) is { } site) cribs[site.Id] = new CribView(all[baby.Key], site.Position, site.Rotation);
+        }
+
         var carried = new Dictionary<CharacterId, List<BabyView>>();
         var table = world.Characters;
         for (int s = 0; s < table.HighWater; s++)
@@ -355,19 +419,24 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
 
         return new NurseryView(
             carried.ToFrozenDictionary(c => c.Key, c => (IReadOnlyList<BabyView>)c.Value),
-            book.Babies.Values.Where(b => b.Crib is not null).GroupBy(b => b.Crib!).ToFrozenDictionary(g => g.Key, g => all[g.Min(b => b.Key)]),
+            cribs.ToFrozenDictionary(),
             all.ToFrozenDictionary());
     }
 
     /// <summary>
     /// One baby as the interface shows it.
     /// </summary>
-    static BabyView ViewOf(World world, Baby baby, FamilySettings settings, double now) => new(
+    BabyView ViewOf(World world, Baby baby, FamilySettings settings, double now) => new(
         baby.Key,
         Name(world, baby.BirthParent),
         Name(world, baby.OtherParent),
         Babies.DaysLeft(baby.Born, now, settings.CarrierDays),
-        Babies.Ready(baby.Born, now, settings.CarrierDays));
+        Babies.Ready(baby.Born, now, settings.CarrierDays))
+    {
+        Race = population?.Data.Db.Find(baby.Race)?.Name ?? "",
+        DaysOld = Babies.DaysOld(baby.Born, now),
+        Grown = Babies.Grown(baby.Born, now, settings.CarrierDays),
+    };
 
     /// <summary>
     /// The name of the character with <paramref name="id"/>, or "someone" when the world no longer knows them.
@@ -382,17 +451,38 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
 }
 
 /// <summary>
-/// A baby as the interface shows it: its key, its parents' names, the days until it is ready for a crib and whether it is.
+/// A baby as the interface shows it: its key, its parents' names, the days until it is ready to age up and whether it is.
 /// </summary>
-public sealed record BabyView(ulong Key, string BirthParent, string OtherParent, int DaysLeft, bool Ready);
+public sealed record BabyView(ulong Key, string BirthParent, string OtherParent, int DaysLeft, bool Ready)
+{
+    /// <summary>
+    /// The name of the race it will age up as (its birth parent's when it was born); empty when unknown.
+    /// </summary>
+    public string Race { get; init; } = "";
+
+    /// <summary>
+    /// Whole game days since its birth.
+    /// </summary>
+    public int DaysOld { get; init; }
+
+    /// <summary>
+    /// How far it is on its way to being ready to age up, 0 to 1.
+    /// </summary>
+    public float Grown { get; init; }
+}
 
 /// <summary>
-/// The babies as the interface reads them, replaced whole at each check: each player character's carried babies, each crib's baby (by site id)
-/// and every baby by key.
+/// A crib with a baby in it as the interface shows it: the baby, and where the crib stands and how it is turned (to draw the baby in it).
+/// </summary>
+public sealed record CribView(BabyView Baby, Vector3 At, Quaternion Turn);
+
+/// <summary>
+/// The babies as the interface reads them, replaced whole at each check: each player character's carried babies, each finished crib with a baby
+/// (by site id) and every baby by key.
 /// </summary>
 public sealed record NurseryView(
     FrozenDictionary<CharacterId, IReadOnlyList<BabyView>> Carried,
-    FrozenDictionary<string, BabyView> Cribs,
+    FrozenDictionary<string, CribView> Cribs,
     FrozenDictionary<ulong, BabyView> All)
 {
     /// <summary>
@@ -400,7 +490,7 @@ public sealed record NurseryView(
     /// </summary>
     public static readonly NurseryView Empty = new(
         FrozenDictionary<CharacterId, IReadOnlyList<BabyView>>.Empty,
-        FrozenDictionary<string, BabyView>.Empty,
+        FrozenDictionary<string, CribView>.Empty,
         FrozenDictionary<ulong, BabyView>.Empty);
 
     /// <summary>

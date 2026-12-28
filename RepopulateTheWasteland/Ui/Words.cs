@@ -14,6 +14,11 @@ public static class Words
     public static string DaysLeft(int days) => days == 1 ? ModText.Get("1 day left") : ModText.Format("{1} days left", days);
 
     /// <summary>
+    /// "1 day" or "N days".
+    /// </summary>
+    public static string Days(int days) => days == 1 ? ModText.Get("1 day") : ModText.Format("{1} days", days);
+
+    /// <summary>
     /// A pregnancy's stage as shown: "early stage", "middle stage" or "late stage".
     /// </summary>
     public static string StageName(Stage? stage) => stage switch

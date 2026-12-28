@@ -74,6 +74,16 @@ public static class Ids
     public const string CribLook = "900400-" + FileName;
 
     /// <summary>
+    /// The crib's work: a resource storage (function 2) whose only item is the Baby, so the crib holds one baby.
+    /// </summary>
+    public const string CribFunction = "33-" + FileName;
+
+    /// <summary>
+    /// The game's General storage functionality, which the crib's work copies its fields from.
+    /// </summary>
+    public const string GeneralStorage = "2950-gamedata.base";
+
+    /// <summary>
     /// The Baby item: a baby not yet ready for a crib, carried, held in a Baby Carrier or lying on the ground.
     /// </summary>
     public const string Newborn = "32-" + FileName;

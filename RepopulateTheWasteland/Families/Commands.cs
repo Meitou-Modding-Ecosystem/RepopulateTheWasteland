@@ -33,7 +33,7 @@ public sealed record CoupleAnimationCommand(CharacterId Who, string Animation, b
 public enum CribAction
 {
     /// <summary>
-    /// Puts a baby the character carries, ready for a crib, into the empty crib.
+    /// Puts a baby the character carries into the empty crib.
     /// </summary>
     PutIn,
 

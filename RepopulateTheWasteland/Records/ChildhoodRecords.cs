@@ -1,6 +1,7 @@
 using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Fcs;
+using Meitou.Data.Gameplay.Construction;
 
 namespace RepopulateTheWasteland.Records;
 
@@ -22,7 +23,7 @@ public static class ChildhoodRecords
         var bread = Named(game, Ids.Bread, FcsRecordType.Item, Ids.BreadName);
         if (bread is not null) records.Add(Newborn(bread));
         if (bread is not null && Basket(game) is { } basket) records.AddRange([Carrier(basket, bread), .. Crafted(game)]);
-        if (BedRecords.GameBed(game) is { } bed) records.AddRange([Crib(game, bed), BedRecords.Unlock(Ids.Crib)]);
+        if (BedRecords.GameBed(game) is { } bed) records.AddRange([Crib(game, bed), CribFunction(game), BedRecords.Unlock(Ids.Crib)]);
         return records;
     }
 
@@ -56,7 +57,7 @@ public static class ChildhoodRecords
         BedRecords.CopyLinks(bread, record, "material");
         record.Ints["value"] = 0;
         record.Ints["stackable"] = 1;
-        record.Strings["description"] = ModText.Get("A newborn. Carry them in a Baby Carrier until they are ready for a crib.");
+        record.Strings["description"] = ModText.Get("A newborn. Carry them in a Baby Carrier or lay them in a crib until they are ready to age up.");
         return record;
     }
 
@@ -69,7 +70,7 @@ public static class ChildhoodRecords
         record.Ints["value"] = 0;
         record.Ints["storage size width"] = bread.GetInt("inventory footprint width", 1);
         record.Ints["storage size height"] = bread.GetInt("inventory footprint height", 1);
-        record.Strings["description"] = ModText.Get("Holds one baby on a parent's back until the baby is ready for a crib.");
+        record.Strings["description"] = ModText.Get("Holds one baby on a parent's back.");
         return record;
     }
 
@@ -92,17 +93,37 @@ public static class ChildhoodRecords
     }
 
     /// The crib's look (<see cref="Ids.CribLook"/>) under the crib's id and name with the game Bed's build cost; the game Bed itself where the
-    /// data lacks the look (tests and tools that read the game without the deployed mod). Never the bed's work, so nobody lies down in it.
+    /// data lacks the look (tests and tools that read the game without the deployed mod). Never the bed's work, so nobody lies down in it: its
+    /// work is <see cref="CribFunction"/>, and its own inventory takes one Baby and nothing else (the grid is the Baby's footprint).
     /// </summary>
     static FcsRecord Crib(GameDatabase game, GameRecord bed)
     {
         var look = game.Find(Ids.CribLook) is { Type: FcsRecordType.Building } model ? model : bed;
         var record = BedRecords.Copy(look, Ids.Crib, ModText.Get("Crib"));
-        record.References.Remove("functionality");
+        record.References["functionality"] = [new FcsReference(Ids.CribFunction, 0, 0, 0)];
+        record.References["limit inventory"] = [new FcsReference(Ids.Newborn, 0, 0, 0)];
+        record.Bools["has inventory"] = true;
+        record.Bools["has lock"] = false;
+        record.Ints["itemtype limit"] = (int)FcsRecordType.Item;
+        // Nobody works it: putting the baby in and taking it out is the crib's own rows or its inventory window.
+        record.Ints["max operators"] = 0;
         BedRecords.CopyLinks(bed, record, "construction");
         if (bed.Ints.TryGetValue("build materials", out int bulk)) record.Ints["build materials"] = bulk;
         record.Strings["building category"] = look.GetString("building category") is { Length: > 0 } c ? c : "INTERIOR";
-        record.Strings["Description"] = ModText.Get("Put a baby who is ready for it in here, then help them up onto their feet.");
+        record.Strings["Description"] = ModText.Get("A safe bed for one baby. Once the baby is ready, help them up onto their feet here.");
+        return record;
+    }
+
+    /// <summary>
+    /// The crib's work: the game's General storage (its fields) as a resource storage, the kind of storage whose <c>limit inventory</c> the game
+    /// reads; a plain storage of that kind where the data lacks General storage.
+    /// </summary>
+    static FcsRecord CribFunction(GameDatabase game)
+    {
+        var record = game.Find(Ids.GeneralStorage) is { Type: FcsRecordType.BuildingFunctionality } general
+            ? BedRecords.Copy(general, Ids.CribFunction, ModText.Get("Crib"))
+            : new FcsRecord { StringId = Ids.CribFunction, Flags = 0x10, Name = ModText.Get("Crib"), RecordType = FcsRecordType.BuildingFunctionality };
+        record.Ints["function"] = MachineData.ResourceStorageFunction;
         return record;
     }
 }

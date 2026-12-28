@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.35.0",
+    "lines": [
+      "The crib has its own inventory with room for one baby, and the baby is shown lying in it.",
+      "Put a baby in a crib or take it out at any time. Only aging up waits until the baby is ready.",
+      "Select a crib to see its baby's parents, race, age and when it can age up."
+    ]
+  },
+  {
     "version": "0.34.1",
     "lines": [
       "Growing children never have a beard."

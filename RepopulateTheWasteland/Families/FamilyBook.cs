@@ -136,7 +136,7 @@ public sealed class FamilyBook
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 3;
+    public const int SaveVersion = 4;
 
     /// <summary>
     /// The couples.
@@ -294,7 +294,7 @@ public sealed class FamilyBook
     }
 
     /// <summary>
-    /// Writes the babies, the next baby's key and each child's delivery time (layout 3).
+    /// Writes the babies, the next baby's key and each child's delivery time (layout 3; layout 4 adds whether a baby still needs its item).
     /// </summary>
     void WriteBabies(BinaryWriter w)
     {
@@ -318,13 +318,14 @@ public sealed class FamilyBook
             w.Write(b.CribAt.X);
             w.Write(b.CribAt.Y);
             w.Write(b.CribAt.Z);
+            w.Write(b.NeedsItem);
         }
     }
 
     /// <summary>
     /// Reads what <see cref="WriteBabies"/> wrote.
     /// </summary>
-    void ReadBabies(BinaryReader r)
+    void ReadBabies(BinaryReader r, int version)
     {
         for (int n = r.ReadInt32(); n > 0; n--)
         {
@@ -339,6 +340,8 @@ public sealed class FamilyBook
             var baby = new Baby(r.ReadUInt64(), new(r.ReadUInt64()), new(r.ReadUInt64()), r.ReadDouble(), r.ReadString());
             baby.Crib = r.ReadString() is { Length: > 0 } crib ? crib : null;
             baby.CribAt = new System.Numerics.Vector3(r.ReadSingle(), r.ReadSingle(), r.ReadSingle());
+            // Layout 3 kept a baby in a crib as the book's entry alone: it needs its item back.
+            baby.NeedsItem = version >= 4 ? r.ReadBoolean() : baby.Crib is not null;
             Babies[baby.Key] = baby;
         }
     }
@@ -380,7 +383,7 @@ public sealed class FamilyBook
 
         for (int n = r.ReadInt32(); n > 0; n--) RestUntil[new(r.ReadUInt64())] = r.ReadDouble();
         for (int n = r.ReadInt32(); n > 0; n--) Overrides[new(r.ReadUInt64())] = new RoleOverride(Tri(r.ReadByte()), Tri(r.ReadByte()));
-        if (version >= 3) ReadBabies(r);
+        if (version >= 3) ReadBabies(r, version);
     }
 
     /// <summary>
