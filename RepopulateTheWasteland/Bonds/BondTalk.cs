@@ -380,6 +380,21 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
     #region Playing
 
     /// <summary>
+    /// Whom a speaker turns to face for its line: the other of the pair, unless it lies in a bed or is held in a seat, cage or the like, where
+    /// turning it would twist its body out of the pose it is held in (a couple's clip in a double bed).
+    /// </summary>
+    public static CharacterId Facing(Meitou.Simulation.Locks.HeldState held, CharacterId other) =>
+        held == Meitou.Simulation.Locks.HeldState.None ? other : CharacterId.None;
+
+    /// <summary>
+    /// What <paramref name="who"/> is held in (none when gone).
+    /// </summary>
+    static Meitou.Simulation.Locks.HeldState HeldIn(World world, CharacterId who) =>
+        world.Characters.TryResolveNext(who, out int slot) && world.Characters.Cold(slot) is { } cold
+            ? cold.InSomething
+            : Meitou.Simulation.Locks.HeldState.None;
+
+    /// <summary>
     /// Starts the chain of <paramref name="said"/>, each line by its speaker (<see cref="Speaker"/>), a Hive speaker's in its own words.
     /// </summary>
     static int? Play(World world, DialogueSystem speech, Pair pair, IReadOnlyList<BondLine> said, IReadOnlyList<string> names,
@@ -390,7 +405,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         {
             var who = Speaker(pair, line.Speaker, names, name);
             var other = who.Id == pair.Low.Id ? pair.High : pair.Low;
-            var options = new SpeechOptions { Logged = true, Facing = other.Id };
+            var options = new SpeechOptions { Logged = true, Facing = Facing(HeldIn(world, who.Id), other.Id) };
             turns.Add(new SpeechTurn(who.Id, BondText.Get(line.For(who.Kin == Kin.Hive))) { Options = options, PauseAfter = Pause });
         }
 

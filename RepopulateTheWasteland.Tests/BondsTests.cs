@@ -492,4 +492,17 @@ public sealed class BondsTests
         new(new CharacterId((int)id, 0), new(id), $"P{id}", default, true, false, false, false, false, false, CharacterId.None, temper, Kin.Greenlander);
 
     #endregion
+
+    /// <summary>
+    /// A speaker turns to its partner for a line only on its feet: lying in a bed (or held in a seat or cage) turning it would twist its body
+    /// out of the couple's pose.
+    /// </summary>
+    [Fact]
+    public void ASpeakerInABedDoesNotTurnToItsPartner()
+    {
+        var partner = new CharacterId(5, 1);
+
+        Assert.Equal(partner, BondTalk.Facing(Meitou.Simulation.Locks.HeldState.None, partner));
+        Assert.True(BondTalk.Facing(Meitou.Simulation.Locks.HeldState.Bed, partner).IsNone);
+    }
 }
