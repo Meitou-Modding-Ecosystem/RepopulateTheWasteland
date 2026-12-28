@@ -313,7 +313,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Makes the babies of <paramref name="who"/> ready for a crib now.
+    /// Makes the babies of <paramref name="who"/> old enough to stand up now.
     /// </summary>
     string DebugBabyReady(FamilySettings settings, LastingId who, string name, double now)
     {
@@ -321,7 +321,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (babies.Length == 0) return $"{name} has no baby in a carrier or crib.";
 
         foreach (var baby in babies) baby.Born = Math.Min(baby.Born, now - Babies.ReadyAt(0, settings.CarrierDays));
-        return $"{name}'s babies are ready for a crib.";
+        return $"{name}'s babies are old enough to stand up.";
     }
 
     /// <summary>

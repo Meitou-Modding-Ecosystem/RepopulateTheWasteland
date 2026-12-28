@@ -135,7 +135,9 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         // Key actions register only during Initialize; an extension's Register runs later, so this one is added here.
         context.AddKeyAction("families.window", ModText.Mark("Family window"), key => family.Toggle(key.Selected.FirstOrDefault()));
         context.AddUi(new BoardUi(() => _latest, () => _bonds, context));
-        context.AddUi(new CribUi(() => _latest));
+        var cribs = new CribUi(() => _latest) { BabyMesh = data.Find(Ids.Newborn)?.Filenames.GetValueOrDefault("mesh") is { Length: > 0 } mesh ? mesh : null };
+        context.AddUi(cribs);
+        context.AddFrame(frame => cribs.Draw(frame, context.Meshes));
         var (arcs, chats, race) = _lines.Counts;
         context.Log($"bond talk: {arcs} arcs, {chats} small talks, {race} race exchanges");
         foreach (string error in _lines.Errors) context.LogError($"bond talk file skipped: {error}");

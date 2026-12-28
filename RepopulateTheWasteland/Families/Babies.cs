@@ -6,7 +6,7 @@ namespace RepopulateTheWasteland.Families;
 
 /// <summary>
 /// A baby not yet aged up (docs/repopulate-the-wasteland.md "Babies"): it has no character yet, only this entry and a Baby item whose mod tag
-/// names <see cref="Key"/>, or a crib it lies in.
+/// names <see cref="Key"/>, carried, lying on the ground or in a crib's inventory.
 /// </summary>
 public sealed class Baby(ulong key, LastingId birthParent, LastingId otherParent, double born, string race)
 {
@@ -36,18 +36,23 @@ public sealed class Baby(ulong key, LastingId birthParent, LastingId otherParent
     public string Race { get; } = race;
 
     /// <summary>
-    /// The crib (a building site's id) it lies in; null while carried.
+    /// The crib (a building site's id) whose inventory its Baby item lay in at the last check; null when it lay in none.
     /// </summary>
     public string? Crib { get; set; }
 
     /// <summary>
-    /// Where that crib stood when it was put in, so the baby is set down there if the crib is gone.
+    /// Where that crib stood, so the baby is set down there if a game saved before cribs held the Baby item finds the crib gone.
     /// </summary>
     public Vector3 CribAt { get; set; }
+
+    /// <summary>
+    /// A game saved before 0.35.0 had it lying in <see cref="Crib"/> with no Baby item: the next check puts one in the crib's inventory (not saved).
+    /// </summary>
+    public bool NoItem { get; set; }
 }
 
 /// <summary>
-/// The rules of a baby's first stage: the Baby item's tag, when a baby is ready for a crib, and how near a crib a character must be to use it.
+/// The rules of a baby's first stage: the Baby item's tag, when a baby is old enough to stand up, and how near a crib a character must be to use it.
 /// </summary>
 public static class Babies
 {
@@ -87,19 +92,25 @@ public static class Babies
             : null;
 
     /// <summary>
-    /// Game hours at which a baby born at <paramref name="born"/> is ready for a crib.
+    /// Game hours at which a baby born at <paramref name="born"/> is old enough to stand up (be aged up in a crib).
     /// </summary>
     public static double ReadyAt(double born, int carrierDays) => born + Math.Max(0, carrierDays) * 24.0;
 
     /// <summary>
-    /// Whether a baby born at <paramref name="born"/> is ready for a crib at <paramref name="now"/>.
+    /// Whether a baby born at <paramref name="born"/> is old enough to stand up at <paramref name="now"/>.
     /// </summary>
     public static bool Ready(double born, double now, int carrierDays) => now >= ReadyAt(born, carrierDays);
 
     /// <summary>
-    /// Whole game days, rounded up, until a baby born at <paramref name="born"/> is ready for a crib (0 once it is).
+    /// Whole game days, rounded up, until a baby born at <paramref name="born"/> is old enough to stand up (0 once it is).
     /// </summary>
     public static int DaysLeft(double born, double now, int carrierDays) => (int)Math.Ceiling(Math.Max(0, ReadyAt(born, carrierDays) - now) / 24);
+
+    /// <summary>
+    /// How far a baby born at <paramref name="born"/> is toward standing up at <paramref name="now"/>, 0 at birth to 1 once it can.
+    /// </summary>
+    public static float Grown(double born, double now, int carrierDays) =>
+        carrierDays <= 0 ? 1 : (float)Math.Clamp((now - born) / (carrierDays * 24.0), 0, 1);
 
     /// <summary>
     /// Whether a character at <paramref name="at"/> can reach a crib at <paramref name="crib"/>, on the ground plane.

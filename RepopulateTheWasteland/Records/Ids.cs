@@ -64,9 +64,14 @@ public static class Ids
     public const string BabyCarrier = "30-" + FileName;
 
     /// <summary>
-    /// The crib, where a baby ready for it is put and aged up.
+    /// The crib: a storage with room for one baby, where a baby is aged up.
     /// </summary>
     public const string Crib = "31-" + FileName;
+
+    /// <summary>
+    /// The crib's work: a resource storage (function 2), so its inventory takes only what the crib lists, the Baby item.
+    /// </summary>
+    public const string CribStorage = "33-" + FileName;
 
     /// <summary>
     /// The building the structure import makes from <c>Structures/crib.glb</c> (block 4 in <c>Structures/ids.json</c>): the crib's look only.
@@ -74,7 +79,7 @@ public static class Ids
     public const string CribLook = "900400-" + FileName;
 
     /// <summary>
-    /// The Baby item: a baby not yet ready for a crib, carried, held in a Baby Carrier or lying on the ground.
+    /// The Baby item: a baby not yet aged up, carried, held in a Baby Carrier, lying in a crib or on the ground.
     /// </summary>
     public const string Newborn = "32-" + FileName;
 

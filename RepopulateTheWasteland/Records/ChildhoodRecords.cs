@@ -7,14 +7,15 @@ namespace RepopulateTheWasteland.Records;
 /// <summary>
 /// The records of a baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby item, with the game Bread's look; the Baby
 /// Carrier, a copy of the game's Scavenger's Basket worn on the back with room for one baby, made at the Clothing Bench once Clothing
-/// Manufacture is researched; and the Crib, the look the structure import made from <c>Structures/crib.glb</c> with the game Bed's build cost
-/// and nobody sleeping in it, unlocked from the start. The baby and the carrier keep the game's looks until they have their own.
+/// Manufacture is researched; and the Crib, the look the structure import made from <c>Structures/crib.glb</c> with the game Bed's build cost,
+/// nobody sleeping in it and an inventory with room for one baby, unlocked from the start. The baby and the carrier keep the game's looks until
+/// they have their own.
 /// </summary>
 public static class ChildhoodRecords
 {
     /// <summary>
-    /// The baby, the carrier with its craft and lesson, the crib and the crib's unlock; each is left out when the data lacks the game record it
-    /// copies (the carrier also needs the baby, whose size it takes).
+    /// The baby, the carrier with its craft and lesson, the crib with its storage and the crib's unlock; each is left out when the data lacks the
+    /// game record it copies (the carrier and the crib's inventory also need the baby, whose size they take).
     /// </summary>
     public static IReadOnlyList<FcsRecord> Build(GameDatabase game)
     {
@@ -22,7 +23,12 @@ public static class ChildhoodRecords
         var bread = Named(game, Ids.Bread, FcsRecordType.Item, Ids.BreadName);
         if (bread is not null) records.Add(Newborn(bread));
         if (bread is not null && Basket(game) is { } basket) records.AddRange([Carrier(basket, bread), .. Crafted(game)]);
-        if (BedRecords.GameBed(game) is { } bed) records.AddRange([Crib(game, bed), BedRecords.Unlock(Ids.Crib)]);
+        if (BedRecords.GameBed(game) is { } bed)
+        {
+            var crib = Crib(game, bed);
+            if (bread is not null) records.Add(Holds(crib, bread));
+            records.AddRange([crib, BedRecords.Unlock(Ids.Crib)]);
+        }
         return records;
     }
 
@@ -56,7 +62,7 @@ public static class ChildhoodRecords
         BedRecords.CopyLinks(bread, record, "material");
         record.Ints["value"] = 0;
         record.Ints["stackable"] = 1;
-        record.Strings["description"] = ModText.Get("A newborn. Carry them in a Baby Carrier until they are ready for a crib.");
+        record.Strings["description"] = ModText.Get("A newborn. Carry them in a Baby Carrier or lay them in a crib, where they stand up once they are old enough.");
         return record;
     }
 
@@ -69,7 +75,7 @@ public static class ChildhoodRecords
         record.Ints["value"] = 0;
         record.Ints["storage size width"] = bread.GetInt("inventory footprint width", 1);
         record.Ints["storage size height"] = bread.GetInt("inventory footprint height", 1);
-        record.Strings["description"] = ModText.Get("Holds one baby on a parent's back until the baby is ready for a crib.");
+        record.Strings["description"] = ModText.Get("Holds one baby on a parent's back.");
         return record;
     }
 
@@ -91,6 +97,7 @@ public static class ChildhoodRecords
         yield return lesson;
     }
 
+    /// <summary>
     /// The crib's look (<see cref="Ids.CribLook"/>) under the crib's id and name with the game Bed's build cost; the game Bed itself where the
     /// data lacks the look (tests and tools that read the game without the deployed mod). Never the bed's work, so nobody lies down in it.
     /// </summary>
@@ -102,7 +109,23 @@ public static class ChildhoodRecords
         BedRecords.CopyLinks(bed, record, "construction");
         if (bed.Ints.TryGetValue("build materials", out int bulk)) record.Ints["build materials"] = bulk;
         record.Strings["building category"] = look.GetString("building category") is { Length: > 0 } c ? c : "INTERIOR";
-        record.Strings["Description"] = ModText.Get("Put a baby who is ready for it in here, then help them up onto their feet.");
+        record.Strings["Description"] = ModText.Get("Holds one baby. Once the baby is old enough, help them up onto their feet here.");
         return record;
+    }
+
+    /// <summary>
+    /// Gives <paramref name="crib"/> its inventory, the Baby item's size and taking only the Baby item (a resource storage's <c>limit
+    /// inventory</c>), and returns that storage work (<see cref="Ids.CribStorage"/>).
+    /// </summary>
+    static FcsRecord Holds(FcsRecord crib, GameRecord bread)
+    {
+        var work = new FcsRecord { StringId = Ids.CribStorage, Flags = 0x10, Name = ModText.Get("Crib"), RecordType = FcsRecordType.BuildingFunctionality };
+        work.Ints["function"] = Meitou.Data.Gameplay.Construction.MachineData.ResourceStorageFunction;
+        crib.References["functionality"] = [new FcsReference(Ids.CribStorage, 0, 0, 0)];
+        crib.References["limit inventory"] = [new FcsReference(Ids.Newborn, 0, 0, 0)];
+        crib.Bools["has inventory"] = true;
+        crib.Ints["storage size width"] = bread.GetInt("inventory footprint width", 1);
+        crib.Ints["storage size height"] = bread.GetInt("inventory footprint height", 1);
+        return work;
     }
 }

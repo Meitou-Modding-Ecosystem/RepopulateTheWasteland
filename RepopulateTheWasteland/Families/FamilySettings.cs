@@ -32,9 +32,9 @@ public sealed class FamilySettings
     public int PregnancyDays { get; set; } = 18;
 
     /// <summary>
-    /// Game days a baby rides in its carrier before it is ready for a crib (4 by default: longer weighs on the game's balance).
+    /// Game days from birth before a baby can stand up from a crib (4 by default: longer weighs on the game's balance).
     /// </summary>
-    [Setting("Baby in the carrier (days)", Hint = "A newborn rides in a carrier this long before it is ready for a crib.", Min = 0, Max = 180, Step = 1)]
+    [Setting("Baby in the carrier (days)", Hint = "Days from birth before a baby can stand up from a crib.", Min = 0, Max = 180, Step = 1)]
     public int CarrierDays { get; set; } = 4;
 
     /// <summary>

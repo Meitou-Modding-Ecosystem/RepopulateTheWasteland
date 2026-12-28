@@ -33,7 +33,7 @@ public sealed record CoupleAnimationCommand(CharacterId Who, string Animation, b
 public enum CribAction
 {
     /// <summary>
-    /// Puts a baby the character carries, ready for a crib, into the empty crib.
+    /// Puts a baby the character carries into the empty crib, at any age.
     /// </summary>
     PutIn,
 
@@ -85,7 +85,7 @@ public enum DebugAction
     EndWait,
 
     /// <summary>
-    /// Makes the character's babies ready for a crib now.
+    /// Makes the character's babies old enough to stand up now.
     /// </summary>
     BabyReady,
 
