@@ -107,6 +107,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - The window holds one slot per partner (sire left, birth giver right) for each worn place: hat, shirt, body armour, pants, boots, belt,
   backpack, and the weapon on the back and on the hip. Each slot is as large as the largest item the game's data has for that place
   (`BedClothes.Sizes`; any weapon or crossbow for the weapon slots) and takes one item worn there.
+  Each slot's name is centred above it, as wide as its text measures (`Ui/BedClothesLayout.cs`); the slot is placed from its caption widget
+  (`UiItemSlot.Anchor`), because a slot's own coordinates count from the window's outer corner and a caption's from its inside.
   The bed is a mod container (`BedClothesSystem`, key `rtw.bedclothes:<site id>`, owned by the bed's clan): items move in and out by hand
   only with the selected character within the engine's trading range of the bed ("Out of trading range." otherwise).
 - Who wears which half follows the couple animation's roles (`Conception.BirthClipFirst`). Only couples of two grown partners change;

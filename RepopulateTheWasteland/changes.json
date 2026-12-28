@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.37.3",
+    "lines": [
+      "The Bed clothes window no longer covers its labels with the slots. Each label sits centred above its slot with room for all its words."
+    ]
+  },
+  {
     "version": "0.37.2",
     "lines": [
       "Bed clothes laid in a bed, or Underwear in bed switched, while a partner sleeps now apply at once instead of the next night."
