@@ -256,9 +256,11 @@
   "Toddler": "Bimbo",
   "Still a small child: works slowly while growing up.": "Ancora un bambino piccolo: lavora piano finché cresce.",
   "First steps": "Primi passi",
-  "Still learning to walk: no faster than a slow walk, and stumbles now and then.": "Sta ancora imparando a camminare: non va più veloce di un passo lento e ogni tanto inciampa.",
+  "Still learning to walk: slower than usual, and may stumble now and then.": "Sta ancora imparando a camminare: più lento del solito, e ogni tanto inciampa.",
   "Toddler work speed (%)": "Velocità di lavoro dei bimbi (%)",
   "While growing up, a child works at this share of the usual speed.": "Finché cresce, un bambino lavora a questa parte della velocità normale.",
   "First steps (days)": "Primi passi (giorni)",
-  "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.": "Dopo essersi alzato in piedi, un bambino non cammina più veloce di 3 mph e per questo tempo inciampa a intervalli da 10 a 30 secondi."
+  "After standing up, a child stumbles every 10 to 30 seconds for this long, or until its Athletics reaches 10.": "Dopo essersi alzato in piedi, per questo tempo un bambino inciampa a intervalli da 10 a 30 secondi, o finché la sua Atletica non arriva a 10.",
+  "Walking up to speed (days)": "Prendere velocità (giorni)",
+  "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.": "Dopo essersi alzato in piedi, la velocità massima di un bambino sale da 3 mph a quella solita in questo tempo."
 }

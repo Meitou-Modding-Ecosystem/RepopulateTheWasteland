@@ -256,9 +256,11 @@
   "Toddler": "Малыш",
   "Still a small child: works slowly while growing up.": "Ещё совсем маленький: пока растёт, работает медленно.",
   "First steps": "Первые шаги",
-  "Still learning to walk: no faster than a slow walk, and stumbles now and then.": "Ещё учится ходить: не быстрее медленного шага и время от времени спотыкается.",
+  "Still learning to walk: slower than usual, and may stumble now and then.": "Ещё учится ходить: медленнее обычного и порой спотыкается.",
   "Toddler work speed (%)": "Скорость работы малышей (%)",
   "While growing up, a child works at this share of the usual speed.": "Пока ребёнок растёт, он работает с этой долей обычной скорости.",
   "First steps (days)": "Первые шаги (дни)",
-  "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.": "Встав на ноги, ребёнок столько времени ходит не быстрее 3 mph и спотыкается каждые от 10 до 30 секунд."
+  "After standing up, a child stumbles every 10 to 30 seconds for this long, or until its Athletics reaches 10.": "Встав на ноги, ребёнок столько времени спотыкается каждые от 10 до 30 секунд, или пока его атлетика не дойдёт до 10.",
+  "Walking up to speed (days)": "Набор скорости (дни)",
+  "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.": "Встав на ноги, ребёнок за это время разгоняется от 3 mph до своей обычной скорости."
 }

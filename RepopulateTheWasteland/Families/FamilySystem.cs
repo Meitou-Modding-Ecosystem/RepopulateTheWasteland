@@ -885,25 +885,28 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     readonly Dictionary<CharacterId, long> _stumbleUntil = [];
 
     /// <summary>
-    /// Keeps the Toddler effect on each growing child and First steps on each in its first steps after standing up, then caps their speed and
-    /// trips them up (docs/repopulate-the-wasteland.md "Growing up").
+    /// Keeps the Toddler effect on each growing child and First steps on each still walking up to speed or stumbling after standing up, then
+    /// caps their speed and trips them up (docs/repopulate-the-wasteland.md "Growing up").
     /// </summary>
     void Toddlers(World world, FamilySettings settings, double now)
     {
-        var stepping = new SortedDictionary<int, (CharacterId Child, LastingId Id)>();
+        var stepping = new SortedDictionary<int, (CharacterId Child, LastingId Id, double Hours, bool Stumbles)>();
         foreach (var line in Book.Lineages.Values)
         {
             if (world.LastingIds.Find(line.Child) is not { IsNone: false } child || !world.Characters.IsAlive(child)) continue;
 
-            double first = line.Grown ? 0 : Toddler.FirstStepsLeft(line.Born, now, settings.FirstStepsDays);
+            float athletics = world.Characters.Cold(child.Slot)?.Stats?.Athletics ?? 0;
+            bool stumbles = !line.Grown && Toddler.Stumbles(line.Born, now, settings.FirstStepsDays, athletics);
+            double walkUp = line.Grown ? 0 : Toddler.WalkUpLeft(line.Born, now, settings.WalkUpDays);
+            double first = Math.Max(walkUp, stumbles ? Toddler.FirstStepsLeft(line.Born, now, settings.FirstStepsDays) : 0);
             Keep(world, child, Toddler.Effect, line.Grown ? 0 : Toddler.GrowingLeft(line.Born, now, settings.GrowthDays));
             Keep(world, child, Toddler.FirstSteps, first);
-            if (first > 0) stepping[child.Slot] = (child, line.Child);
+            if (first > 0) stepping[child.Slot] = (child, line.Child, now - line.Born, stumbles);
         }
 
         var steppingNow = stepping.Values.Select(s => s.Child).ToHashSet();
         foreach (var who in _firstSteps.Where(c => !steppingNow.Contains(c)).ToArray()) StopSteps(world, who);
-        foreach (var (child, id) in stepping.Values) Step(world, child, id);
+        foreach (var (child, id, hours, stumbles) in stepping.Values) Step(world, settings, child, id, hours, stumbles);
     }
 
     /// <summary>
@@ -917,9 +920,10 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// One check of a child's first steps: a stumble when one is due and it walks, and its speed cap (none at all while it stumbles).
+    /// One check of a child's first steps: a stumble when one is due, it still stumbles and it walks, and its speed cap (none at all while it
+    /// stumbles), <paramref name="hours"/> after it stood up.
     /// </summary>
-    void Step(World world, CharacterId who, LastingId id)
+    void Step(World world, FamilySettings settings, CharacterId who, LastingId id, double hours, bool stumbles)
     {
         var cold = world.Characters.Cold(who.Slot)!;
         long tick = world.Tick;
@@ -927,14 +931,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         bool stumbling = _stumbleUntil.TryGetValue(who, out long until) && tick <= until;
         if (!stumbling) _stumbleUntil.Remove(who);
-        if (!_nextStumble.TryGetValue(who, out long next)) _nextStumble[who] = next = NextStumble(world, id, tick);
-        if (!stumbling && tick >= next && Stumble(world, who, id, cold, tick))
+        if (!stumbles) _nextStumble.Remove(who);
+        else if (!_nextStumble.ContainsKey(who)) _nextStumble[who] = NextStumble(world, id, tick);
+        if (stumbles && !stumbling && tick >= _nextStumble[who] && Stumble(world, who, id, cold, tick))
         {
             stumbling = true;
             _nextStumble[who] = NextStumble(world, id, tick);
         }
 
-        cold.SpeedCaps.Set(Toddler.CapKey, stumbling ? 0 : Toddler.Cap(world.Characters.Next[who.Slot].MaxSpeed));
+        float cap = Toddler.Cap(world.Characters.Next[who.Slot].MaxSpeed, hours, settings.WalkUpDays);
+        cold.SpeedCaps.Set(Toddler.CapKey, stumbling ? 0 : cap);
     }
 
     /// <summary>

@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.34.0",
+    "lines": [
+      "A child that just stood up walks at 3 mph at most, rising to its usual speed over 5 days.",
+      "Children stop stumbling after 2 days, or sooner once their Athletics reaches 10."
+    ]
+  },
+  {
     "version": "0.33.0",
     "lines": [
       "A baby is ready for a crib after 4 days in the carrier, not 48.",

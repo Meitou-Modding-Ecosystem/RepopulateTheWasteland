@@ -256,9 +256,11 @@
   "Toddler": "幼児",
   "Still a small child: works slowly while growing up.": "まだ小さな子ども。育つ間はゆっくり働く。",
   "First steps": "はじめの一歩",
-  "Still learning to walk: no faster than a slow walk, and stumbles now and then.": "まだ歩くのを覚えている途中。ゆっくり歩くより速くは進めず、ときどきつまずく。",
+  "Still learning to walk: slower than usual, and may stumble now and then.": "まだ歩くのを覚えている途中。ふだんより遅く、ときどきつまずく。",
   "Toddler work speed (%)": "幼児の作業速度 (%)",
   "While growing up, a child works at this share of the usual speed.": "育つ間、子どもはふだんの速度のこの割合で働く。",
   "First steps (days)": "はじめの一歩 (日)",
-  "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.": "立ち上がってからこの期間、子どもは3 mphより速く歩けず、10秒から30秒ごとにつまずく。"
+  "After standing up, a child stumbles every 10 to 30 seconds for this long, or until its Athletics reaches 10.": "立ち上がってからこの期間、または運動能力が10になるまで、子どもは10秒から30秒ごとにつまずく。",
+  "Walking up to speed (days)": "足が速くなるまで (日)",
+  "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.": "立ち上がってからこの期間で、子どもの最高速度は3 mphからふだんの速度まで上がる。"
 }

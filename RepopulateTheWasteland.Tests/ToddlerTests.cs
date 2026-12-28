@@ -19,6 +19,7 @@ public sealed class ToddlerTests
         Assert.Equal(4, settings.CarrierDays);
         Assert.Equal(20, settings.ToddlerWorkPercent);
         Assert.Equal(2, settings.FirstStepsDays);
+        Assert.Equal(5, settings.WalkUpDays);
         Assert.Equal(30, settings.GrowthDays);
     }
 
@@ -38,15 +39,43 @@ public sealed class ToddlerTests
     }
 
     /// <summary>
-    /// First steps walk at no more than 3 of the game's mph, and never faster than the child could anyway.
+    /// A child that just stood up walks at no more than 3 of the game's mph, never faster than it could anyway.
     /// </summary>
     [Fact]
-    public void FirstStepsAreCappedAtThreeMph()
+    public void StandingUpStartsAtThreeMph()
     {
-        Assert.Equal(3f, Toddler.Cap(100) * Toddler.MphPerUnit, 3);
+        Assert.Equal(3f, Toddler.Cap(100, 0, 5) * Toddler.MphPerUnit, 3);
         Assert.Equal(13.41f, Toddler.FirstStepsSpeed, 1);
-        Assert.Equal(5f, Toddler.Cap(5));
-        Assert.Equal(0f, Toddler.Cap(-1));
+        Assert.Equal(5f, Toddler.Cap(5, 0, 5));
+        Assert.Equal(0f, Toddler.Cap(-1, 0, 5));
+    }
+
+    /// <summary>
+    /// The cap rises evenly to the child's own top speed over the walking up days, and is its own speed with none set.
+    /// </summary>
+    [Fact]
+    public void TheCapRisesToTheChildsOwnSpeedOverTheWalkingUpDays()
+    {
+        float start = Toddler.FirstStepsSpeed;
+
+        Assert.Equal(start + (40 - start) / 2, Toddler.Cap(40, 60, 5), 3);
+        Assert.Equal(40f, Toddler.Cap(40, 120, 5), 3);
+        Assert.Equal(40f, Toddler.Cap(40, 500, 5), 3);
+        Assert.Equal(40f, Toddler.Cap(40, 0, 0), 3);
+        Assert.True(Toddler.Cap(40, 30, 5) < Toddler.Cap(40, 31, 5));
+        Assert.Equal(24, Toddler.WalkUpLeft(100, 196, 5));
+    }
+
+    /// <summary>
+    /// A child stumbles inside its first steps days until its Athletics reaches 10, whichever ends first.
+    /// </summary>
+    [Fact]
+    public void StumblingEndsAfterTheDaysOrAtAthleticsTen()
+    {
+        Assert.True(Toddler.Stumbles(100, 120, 2, 3));
+        Assert.False(Toddler.Stumbles(100, 120, 2, 10));
+        Assert.False(Toddler.Stumbles(100, 150, 2, 3));
+        Assert.False(Toddler.Stumbles(100, 100, 0, 0));
     }
 
     /// <summary>

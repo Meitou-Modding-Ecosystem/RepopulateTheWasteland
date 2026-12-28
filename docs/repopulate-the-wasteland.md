@@ -247,15 +247,17 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Until grown: +50% experience in every skill while a living parent stands within 400 m; it can't pair.
 - Until grown it has the Toddler effect (`rtw.toddler`, plain) and works at 20% of the usual speed (setting "Toddler work speed (%)") at machines,
   building, repairing doors and dismantling, through the postpartum prefixes (`Families/PostpartumWork.cs`; with Postpartum too, both apply).
-- First steps (`Families/Toddler.cs`): for 2 game days after standing up (setting "First steps (days)"; 0: none) it has the First steps effect
-  (`rtw.first.steps`, plain), a speed cap of 3 of the game's mph (key `repopulate.the.wasteland.first.steps`, never above its own top speed), and
-  a stumble every 10 to 30 seconds while it walks on its own feet (not in a bed, cage or seat, carried or fighting): the engine's light hit
-  reaction from the front (`CombatSystem.StumbleChooser`, for a body part rolled per stumble), played as a mod clip for its length while the cap
-  stops it. A stumble due while it stands still waits until it walks. The stumble clock is not saved: a load rolls it again.
+- First steps (`Families/Toddler.cs`), counted from standing up, with the First steps effect (`rtw.first.steps`, plain) while either lasts:
+  - Speed: a speed cap (key `repopulate.the.wasteland.first.steps`) starting at 3 of the game's mph and rising evenly to the child's own top
+    speed over 5 game days (setting "Walking up to speed (days)"; 0: none); never above its own top speed.
+  - Stumbles: every 10 to 30 seconds while it walks on its own feet (not in a bed, cage or seat, carried or fighting), for 2 game days (setting
+    "First steps (days)"; 0: none) or until its Athletics reaches 10, whichever comes first. A stumble is the engine's light hit reaction from
+    the front (`CombatSystem.StumbleChooser`, for a body part rolled per stumble), played as a mod clip for its length while the cap stops it.
+    A stumble due while it stands still waits until it walks. The stumble clock is not saved: a load rolls it again.
 
 ## Settings
 
-Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, toddler work speed, first steps, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
+Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, toddler work speed, first steps, walking up to speed, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
 baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing (`Families/FamilySettings.cs`).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
 `Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its

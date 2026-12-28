@@ -50,11 +50,18 @@ public sealed class FamilySettings
     public int ToddlerWorkPercent { get; set; } = 20;
 
     /// <summary>
-    /// Game days after standing up that a child walks no faster than 3 mph and stumbles every 10 to 30 seconds (decided: about 2; 0: none).
+    /// Game days after standing up that a child stumbles every 10 to 30 seconds, unless its Athletics reaches 10 first (decided: 2; 0: none).
     /// </summary>
-    [Setting("First steps (days)", Hint = "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.",
+    [Setting("First steps (days)", Hint = "After standing up, a child stumbles every 10 to 30 seconds for this long, or until its Athletics reaches 10.",
         Min = 0, Max = 30, Step = 1)]
     public int FirstStepsDays { get; set; } = 2;
+
+    /// <summary>
+    /// Game days after standing up over which a child's top speed rises from 3 mph to its own (decided: 5; 0: its own at once).
+    /// </summary>
+    [Setting("Walking up to speed (days)", Hint = "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.",
+        Min = 0, Max = 30, Step = 1)]
+    public int WalkUpDays { get; set; } = 5;
 
     /// <summary>
     /// Chance, in percent, that a trying couple conceives on a night they share a double bed.

@@ -6,14 +6,15 @@ namespace RepopulateTheWasteland.Families;
 
 /// <summary>
 /// A growing child (docs/repopulate-the-wasteland.md "Growing up"): the Toddler effect while it grows, which slows its work
-/// (<see cref="PostpartumWork"/>), and for its first steps after standing up the First steps effect: no faster than
-/// <see cref="FirstStepsMph"/>, stumbling every <see cref="StumbleShortest"/> to <see cref="StumbleLongest"/> seconds. Both are worked out from the
-/// family book's times, so no state of their own is saved.
+/// (<see cref="PostpartumWork"/>), and for its first steps after standing up the First steps effect: a top speed rising from
+/// <see cref="FirstStepsMph"/> to its own over the walking up days, and a stumble every <see cref="StumbleShortest"/> to
+/// <see cref="StumbleLongest"/> seconds for the first steps days or until its Athletics reaches <see cref="SteadyAthletics"/>. All are worked out
+/// from the family book's times and the child's stats, so no state of their own is saved.
 /// </summary>
 public static class Toddler
 {
     /// <summary>
-    /// The top speed during the first steps, in the game's miles an hour (decided: 3).
+    /// The top speed on standing up, in the game's miles an hour (decided: 3).
     /// </summary>
     public const float FirstStepsMph = 3;
 
@@ -26,6 +27,11 @@ public static class Toddler
     /// The shortest and longest seconds between two stumbles during the first steps (decided: 10 to 30).
     /// </summary>
     public const int StumbleShortest = 10, StumbleLongest = 30;
+
+    /// <summary>
+    /// The Athletics level at which a child stops stumbling, even inside its first steps days (decided: 10).
+    /// </summary>
+    public const float SteadyAthletics = 10;
 
     /// <summary>
     /// The key of the mod's first steps speed cap (<c>CharacterCold.SpeedCaps</c>).
@@ -47,13 +53,13 @@ public static class Toddler
     /// </summary>
     public static readonly StatusEffect FirstSteps = new("rtw.first.steps", ModText.Get("First steps"))
     {
-        Description = ModText.Get("Still learning to walk: no faster than a slow walk, and stumbles now and then."),
+        Description = ModText.Get("Still learning to walk: slower than usual, and may stumble now and then."),
         Tone = StatusEffectTone.Neutral,
         Stacking = StatusEffectStacking.Refresh,
     };
 
     /// <summary>
-    /// The first steps' top speed in world units a second.
+    /// The top speed on standing up in world units a second.
     /// </summary>
     public static float FirstStepsSpeed => FirstStepsMph / MphPerUnit;
 
@@ -78,9 +84,28 @@ public static class Toddler
     public static double FirstStepsLeft(double born, double now, int days) => days <= 0 ? 0 : Math.Max(0, born + days * 24.0 - now);
 
     /// <summary>
-    /// The walking cap during the first steps for a character whose top speed is <paramref name="topSpeed"/> (units a second): never above it.
+    /// The game hours of walking up to speed left for a child that stood up at <paramref name="born"/>, 0 once over or with none set.
     /// </summary>
-    public static float Cap(float topSpeed) => Math.Min(Math.Max(0, topSpeed), FirstStepsSpeed);
+    public static double WalkUpLeft(double born, double now, int days) => FirstStepsLeft(born, now, days);
+
+    /// <summary>
+    /// Whether a child stumbles: inside its first steps days and under <see cref="SteadyAthletics"/>.
+    /// </summary>
+    public static bool Stumbles(double born, double now, int days, float athletics) =>
+        FirstStepsLeft(born, now, days) > 0 && athletics < SteadyAthletics;
+
+    /// <summary>
+    /// The walking cap for a character whose top speed is <paramref name="topSpeed"/> (units a second), <paramref name="hours"/> after standing
+    /// up: <see cref="FirstStepsSpeed"/> at first, rising evenly to its own top speed at the end of <paramref name="walkUpDays"/>; never above
+    /// its own.
+    /// </summary>
+    public static float Cap(float topSpeed, double hours, int walkUpDays)
+    {
+        float top = Math.Max(0, topSpeed);
+        float share = walkUpDays <= 0 ? 1 : (float)Math.Clamp(hours / (walkUpDays * 24.0), 0, 1);
+        float start = Math.Min(top, FirstStepsSpeed);
+        return start + (top - start) * share;
+    }
 
     /// <summary>
     /// The seconds to the next stumble for a roll in [0, 1): between <see cref="StumbleShortest"/> and <see cref="StumbleLongest"/>.

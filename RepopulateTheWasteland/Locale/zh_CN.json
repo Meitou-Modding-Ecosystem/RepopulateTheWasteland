@@ -256,9 +256,11 @@
   "Toddler": "幼儿",
   "Still a small child: works slowly while growing up.": "还是个小孩子：长大期间干活很慢。",
   "First steps": "蹒跚学步",
-  "Still learning to walk: no faster than a slow walk, and stumbles now and then.": "还在学走路：走得不比慢步快，时不时会绊一下。",
+  "Still learning to walk: slower than usual, and may stumble now and then.": "还在学走路：比平时慢，时不时会绊一下。",
   "Toddler work speed (%)": "幼儿干活速度 (%)",
   "While growing up, a child works at this share of the usual speed.": "长大期间，孩子以平时速度的这个比例干活。",
   "First steps (days)": "蹒跚学步 (天)",
-  "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.": "站起来之后的这段时间里，孩子走得不超过 3 mph，每 10 到 30 秒绊一下。"
+  "After standing up, a child stumbles every 10 to 30 seconds for this long, or until its Athletics reaches 10.": "站起来之后的这段时间里，或在运动达到 10 之前，孩子每 10 到 30 秒绊一下。",
+  "Walking up to speed (days)": "提速 (天)",
+  "After standing up, a child's top speed rises from 3 mph to its usual speed over this long.": "站起来之后的这段时间里，孩子的最高速度从 3 mph 升到平时的速度。"
 }
