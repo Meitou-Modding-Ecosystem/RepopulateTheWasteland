@@ -9,8 +9,8 @@ using RepopulateTheWasteland.Records;
 namespace RepopulateTheWasteland.Families;
 
 /// <summary>
-/// A baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby item a newborn is, the Baby Carrier that holds one, the crib it
-/// keeps one in its inventory, and the walk to the crib a crib row starts. Runs in the family system's serial step; the interface reads only
+/// A baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby item a newborn is, the Baby Carrier that holds one, the crib that
+/// keeps one in its inventory (moved in and out by hand, as with any storage), and the walk to the crib its Age up row starts. Runs in the family system's serial step; the interface reads only
 /// <see cref="View"/>. The family system ages a baby up (<see cref="AgeUp"/>). <c>make</c> makes an item of a record in place of the population's
 /// item factory, and <c>storage</c> finds a crib's inventory in place of its machine's (tests).
 /// </summary>
@@ -138,64 +138,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     void Do(World world, CribCommand command, FamilySettings settings, AgeUp ageUp)
     {
         var site = Crib(world, command.Site)!;
-        switch (command.Action)
-        {
-            case CribAction.PutIn:
-                PutIn(world, command, site);
-                break;
-            case CribAction.TakeOut:
-                TakeOut(world, command.Who, site);
-                break;
-            case CribAction.AgeUp:
-                AgeUpAt(world, command.Who, site, settings, ageUp);
-                break;
-        }
-    }
-
-    /// <summary>
-    /// Puts a carried baby (in the inventory or a bag) into the empty crib's inventory, whether or not it is ready to age up.
-    /// </summary>
-    void PutIn(World world, CribCommand command, Meitou.Simulation.Construction.BuildSite site)
-    {
-        if (StorageOf(world, site.Id) is not { } bed || InCrib(world, site.Id) is not null) return;
-        if (world.Characters.Cold(command.Who.Slot) is not { Inventory: { } inventory }) return;
-
-        var found = inventory.All()
-            .Select(item => (Item: item, Baby: Babies.Key(item.ModTag) is { } key ? book.Babies.GetValueOrDefault(key) : null))
-            .FirstOrDefault(c => Babies.Holds(c.Item.Record) && c.Baby is not null && (command.Baby == 0 || c.Baby.Key == command.Baby));
-        if (found.Baby is not { } baby || !inventory.Remove(found.Item)) return;
-
-        if (!bed.Add(found.Item))
-        {
-            if (!Hold(world.Characters.Cold(command.Who.Slot)!, found.Item)) world.GroundItems.Drop(found.Item, site.Position, 0);
-            return;
-        }
-
-        (baby.Crib, baby.CribAt) = (site.Id, site.Position);
-        world.Machines.Touch();
-        log($"baby {baby.Key} put in crib {site.Id}");
-    }
-
-    /// <summary>
-    /// Takes the crib's baby out to the character (<see cref="Hold"/>); with no room it stays, with a notice.
-    /// </summary>
-    void TakeOut(World world, CharacterId who, Meitou.Simulation.Construction.BuildSite site)
-    {
-        if (InCrib(world, site.Id) is not { } hit || world.Characters.Cold(who.Slot) is not { } cold) return;
-
-        var (baby, item, bed) = hit;
-        if (!bed.Remove(item)) return;
-
-        if (!Hold(cold, item))
-        {
-            bed.Add(item);
-            world.Post(ModText.Format("{1} has no room to carry the baby.", cold.Name));
-            return;
-        }
-
-        baby.Crib = null;
-        world.Machines.Touch();
-        log($"baby {baby.Key} taken from crib {site.Id}");
+        if (command.Action == CribAction.AgeUp) AgeUpAt(world, command.Who, site, settings, ageUp);
     }
 
     /// <summary>

@@ -33,16 +33,6 @@ public sealed record CoupleAnimationCommand(CharacterId Who, string Animation, b
 public enum CribAction
 {
     /// <summary>
-    /// Puts a baby the character carries into the empty crib.
-    /// </summary>
-    PutIn,
-
-    /// <summary>
-    /// Takes the baby out of the crib into a carrier the character wears or holds.
-    /// </summary>
-    TakeOut,
-
-    /// <summary>
     /// Ages the crib's baby up: the child stands up beside the crib in the character's squad.
     /// </summary>
     AgeUp,
@@ -50,7 +40,7 @@ public enum CribAction
 
 /// <summary>
 /// A crib row's request: <paramref name="Who"/> walks to the crib <paramref name="Site"/> (a building site's id) and does
-/// <paramref name="Action"/> there; <paramref name="Baby"/> names the carried baby to put in (0: the first one ready).
+/// <paramref name="Action"/> there; <paramref name="Baby"/> names the crib's baby (0: whichever it holds).
 /// </summary>
 public sealed record CribCommand(CharacterId Who, string Site, CribAction Action, ulong Baby = 0) : SimCommand;
 

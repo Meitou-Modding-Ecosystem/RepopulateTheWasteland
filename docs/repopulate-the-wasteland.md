@@ -209,11 +209,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Games saved before 0.31.0 have the carrier itself tagged as the baby: at the next check its tag is cleared and the baby becomes a Baby item,
   in the emptied carrier when it is worn (else as at a birth), or on the ground beside a carrier lying there.
 - Ready to age up after 4 game days (setting "Baby in the carrier (days)"), carried or in a crib, with a notice.
-- A finished crib's right-click rows: empty, **Put the baby in the crib** for each baby the first selected character carries, ready or not;
-  with a baby in it, **Age up the baby** (greyed with the days left until ready) and **Take the baby out** (as at a birth, without the
-  ground: with no room it stays, with a notice). The character walks to the crib first (within 4 m) and the row is done on arrival; a walk
-  not finished in 5 game minutes is dropped. The crib's inventory window also takes the Baby by hand, and the game's haulers may bring a baby
-  lying on the ground to a crib.
+- The baby goes in and out of a crib through the crib's inventory window, as with any storage, ready or not; the game's haulers may also
+  bring a baby lying on the ground to a crib. A finished crib with a baby has one right-click row, **Age up the baby** (greyed with the days
+  left until ready): the character walks to the crib first (within 4 m) and the row is done on arrival; a walk not finished in 5 game
+  minutes is dropped.
 - A crib with a baby shows bars under its Condition: whose baby it is, the race it will grow up as, its age in days and whether it is ready
   to age up (both filling as it gets ready). The baby is drawn lying on the crib's mattress (the Baby's own mesh, the Bread's for now).
 - A crib taken down drops its baby on the ground where it stood, as the game drops any building's storage.

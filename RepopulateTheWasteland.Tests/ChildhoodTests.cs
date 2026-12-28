@@ -263,37 +263,31 @@ public sealed class ChildhoodTests
         System.Collections.Frozen.FrozenDictionary<ulong, BabyView>.Empty);
 
     [Fact]
-    public void ACribWithABabyOffersAgeUpAndTakeOut()
+    public void ACribWithABabyOffersOnlyAgeUp()
     {
         var view = View(cribs: new() { ["site"] = new BabyView(7, "Ann", "Bo", 0, true) });
 
-        var rows = CribRows.For(view, "site", [First, Second]);
+        var row = CribRows.For(view, "site", [First, Second]).Single();
 
-        Assert.Equal([CribAction.AgeUp, CribAction.TakeOut], rows.Select(r => r.Action));
-        Assert.All(rows, r => Assert.Equal((First, 7UL, false), (r.Who, r.Baby, r.Unavailable)));
+        Assert.Equal((CribAction.AgeUp, First, 7UL, false, "Age up the baby"), (row.Action, row.Who, row.Baby, row.Unavailable, row.Caption));
     }
 
     [Fact]
-    public void ABabyNotYetReadyCanBeTakenOutButNotAgedUp()
+    public void ABabyNotYetReadyIsNotAgedUp()
     {
         var view = View(cribs: new() { ["site"] = new BabyView(7, "Ann", "Bo", 2, false) });
 
-        var rows = CribRows.For(view, "site", [First]);
+        var row = CribRows.For(view, "site", [First]).Single();
 
-        Assert.Equal(("Age up the baby (2 days left)", true), (rows[0].Caption, rows[0].Unavailable));
-        Assert.Equal(("Take the baby out", false), (rows[1].Caption, rows[1].Unavailable));
+        Assert.Equal(("Age up the baby (2 days left)", true), (row.Caption, row.Unavailable));
     }
 
     [Fact]
-    public void AnEmptyCribTakesABabyBeforeItIsReady()
+    public void AnEmptyCribHasNoRowsEvenForACarriedBaby()
     {
-        var view = View(carried: new() { [Second] = [new BabyView(3, "Ann", "Bo", 2, false)] });
+        var view = View(carried: new() { [Second] = [new BabyView(3, "Ann", "Bo", 0, true)] });
 
-        var row = CribRows.For(view, "site", [First, Second]).Single();
-
-        Assert.Equal((Second, CribAction.PutIn, 3UL, false), (row.Who, row.Action, row.Baby, row.Unavailable));
-        Assert.Equal("Put the baby in the crib", row.Caption);
-        Assert.Empty(CribRows.For(view, "site", [First]));
+        Assert.Empty(CribRows.For(view, "site", [First, Second]));
     }
 
     [Fact]
@@ -331,20 +325,6 @@ public sealed class ChildhoodTests
         var along = Vector3.TransformNormal(Vector3.UnitX, placed);
         Assert.Equal(Vector3.Transform(Vector3.UnitX, turn).X, along.X, 4);
         Assert.Equal(Vector3.Transform(Vector3.UnitX, turn).Z, along.Z, 4);
-    }
-
-    [Fact]
-    public void TwoCarriedBabiesAreNamedByTheirParents()
-    {
-        var view = View(carried: new()
-        {
-            [First] = [new BabyView(3, "Ann", "Bo", 0, true), new BabyView(4, "Cy", "Di", 0, true)],
-        });
-
-        var rows = CribRows.For(view, "site", [First]);
-
-        Assert.Equal(["Put the baby of Ann and Bo in the crib", "Put the baby of Cy and Di in the crib"], rows.Select(r => r.Caption));
-        Assert.All(rows, r => Assert.False(r.Unavailable));
     }
 
     [Fact]
@@ -464,80 +444,6 @@ public sealed class ChildhoodTests
     #endregion
 
     #region In a world
-
-    [Fact]
-    public void ABabyInACarrierGoesIntoTheCribsInventoryBeforeItIsReady()
-    {
-        using var world = NewWorld();
-        var (book, beds, nursery) = Nursery();
-        var settings = new FamilySettings { CarrierDays = 2 };
-        var crib = Crib(world, new Vector3(1000, 0, 1000), beds);
-        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
-        book.Babies[1] = new Baby(1, new LastingId(10), new LastingId(11), world.GameHours, "race");
-        var carrier = WornCarrier(inventory);
-        var baby = BabyItem(1);
-        Assert.True(carrier.Contents!.AddTo("backpack_content", baby));
-        world.RunTick();
-
-        nursery.Check(world, settings, world.GameHours, NoAgeUp);
-        Assert.Equal(1UL, nursery.View.CarriedBy(parent).Single().Key);
-
-        nursery.Handle(world, new CribCommand(parent, crib.Id, CribAction.PutIn) { Tick = 0 }, settings, NoAgeUp);
-        Assert.Equal((crib.Id, crib.Position), (book.Babies[1].Crib, book.Babies[1].CribAt));
-        Assert.Equal([baby], beds[crib.Id].Items);
-        Assert.DoesNotContain(baby, inventory.All());
-        Assert.Same(carrier, inventory.Backpack);
-
-        nursery.Check(world, settings, world.GameHours, NoAgeUp);
-        Assert.Empty(nursery.View.CarriedBy(parent));
-        Assert.Equal((1UL, false), (nursery.View.Cribs[crib.Id].Baby.Key, nursery.View.Cribs[crib.Id].Baby.Ready));
-        Assert.Equal(crib.Position, nursery.View.Cribs[crib.Id].At);
-    }
-
-    [Fact]
-    public void ABabyIsTakenOutOfTheCribBeforeItIsReady()
-    {
-        using var world = NewWorld();
-        var (book, beds, nursery) = Nursery();
-        var crib = Crib(world, new Vector3(1000, 0, 1000), beds);
-        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
-        book.Babies[1] = new Baby(1, default, default, world.GameHours, "race");
-        var baby = BabyItem(1);
-        Assert.True(beds[crib.Id].Add(baby));
-        world.RunTick();
-        nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
-        Assert.Equal(crib.Id, book.Babies[1].Crib);
-
-        nursery.Handle(world, new CribCommand(parent, crib.Id, CribAction.TakeOut) { Tick = 0 }, new FamilySettings(), NoAgeUp);
-
-        Assert.Empty(beds[crib.Id].Items);
-        Assert.Contains(baby, inventory.All());
-        Assert.Null(book.Babies[1].Crib);
-        nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
-        Assert.Empty(nursery.View.Cribs);
-        Assert.Equal(1UL, nursery.View.CarriedBy(parent).Single().Key);
-    }
-
-    [Fact]
-    public void AFullCribTakesNoSecondBaby()
-    {
-        using var world = NewWorld();
-        var (book, beds, nursery) = Nursery();
-        var crib = Crib(world, new Vector3(1000, 0, 1000), beds);
-        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
-        book.Babies[1] = new Baby(1, default, default, 0, "race");
-        book.Babies[2] = new Baby(2, default, default, 0, "race");
-        Assert.True(beds[crib.Id].Add(BabyItem(1)));
-        var second = BabyItem(2);
-        inventory.Items.Add(second);
-        world.RunTick();
-
-        nursery.Handle(world, new CribCommand(parent, crib.Id, CribAction.PutIn) { Tick = 0 }, new FamilySettings(), NoAgeUp);
-
-        Assert.Contains(second, inventory.All());
-        Assert.Single(beds[crib.Id].Items);
-        Assert.Null(book.Babies[2].Crib);
-    }
 
     [Fact]
     public void ABabyLaidInTheCribByHandIsFoundThere()
@@ -745,47 +651,20 @@ public sealed class ChildhoodTests
     }
 
     [Fact]
-    public void APickedUpBabyGoesIntoTheCribToo()
-    {
-        using var world = NewWorld();
-        var (book, beds, nursery) = Nursery();
-        var crib = Crib(world, new Vector3(1000, 0, 1000), beds);
-        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
-        book.Babies[1] = new Baby(1, default, default, 0, "race");
-        var newborn = new ItemInstance { Record = Ids.Newborn, ModTag = Babies.Tag(1) };
-        inventory.Items.Add(newborn);
-        world.RunTick();
-
-        nursery.Check(world, new FamilySettings { CarrierDays = 0 }, world.GameHours, NoAgeUp);
-        Assert.Equal(1UL, nursery.View.CarriedBy(parent).Single().Key);
-
-        nursery.Handle(world, new CribCommand(parent, crib.Id, CribAction.PutIn) { Tick = 0 }, new FamilySettings { CarrierDays = 0 }, NoAgeUp);
-        Assert.Equal(crib.Id, book.Babies[1].Crib);
-        Assert.DoesNotContain(newborn, inventory.All());
-        Assert.Equal([newborn], beds[crib.Id].Items);
-    }
-
-    [Fact]
-    public void AnUnfinishedCribTakesNoBaby()
+    public void ABabyInAnUnfinishedCribIsNotInACrib()
     {
         using var world = NewWorld();
         var (book, beds, nursery) = Nursery();
         var crib = Crib(world, new Vector3(1000, 0, 1000), beds, complete: false);
-        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
         book.Babies[1] = new Baby(1, default, default, 0, "race");
-        inventory.Items.Add(BabyItem(1));
-        world.RunTick();
+        Assert.True(beds[crib.Id].Add(BabyItem(1)));
 
-        nursery.Handle(world, new CribCommand(parent, crib.Id, CribAction.PutIn) { Tick = 0 }, new FamilySettings { CarrierDays = 0 }, NoAgeUp);
+        nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
 
         Assert.Null(book.Babies[1].Crib);
-        Assert.Empty(beds[crib.Id].Items);
+        Assert.Empty(nursery.View.Cribs);
     }
 
-    /// <summary>
-    /// A book, the cribs' inventories by site id (each crib the Baby's 3 x 1, as the records make it) and a nursery over both, making items with
-    /// <paramref name="make"/> (none: no Baby item can be made).
-    /// </summary>
     static (FamilyBook Book, Dictionary<string, Inventory> Beds, Nursery Nursery) Nursery(Func<string, ItemInstance?>? make = null)
     {
         var book = new FamilyBook();

@@ -6,8 +6,7 @@ using RepopulateTheWasteland.Records;
 namespace RepopulateTheWasteland.Ui;
 
 /// <summary>
-/// The babies' interface (docs/repopulate-the-wasteland.md "Babies"): a crib's right-click rows (put a carried baby in, take the baby out, age it
-/// up), the bars under a crib's Condition about the baby in it, and a Baby item's tooltip lines. Host thread; reads only the nursery's published
+/// The babies' interface (docs/repopulate-the-wasteland.md "Babies"): a crib's right-click row (age its baby up), the bars under a crib's Condition about the baby in it, and a Baby item's tooltip lines. Host thread; reads only the nursery's published
 /// <see cref="NurseryView"/>.
 /// </summary>
 public sealed class CribUi(Func<FamilySystem?> system) : IUiExtension
@@ -27,7 +26,7 @@ public sealed class CribUi(Func<FamilySystem?> system) : IUiExtension
     NurseryView View => system()?.Nursery.View ?? NurseryView.Empty;
 
     /// <summary>
-    /// A crib's rows: with a baby in it, age up and take out; empty, a row per baby the first selected character who carries one has.
+    /// A crib's row: with a baby in it, age up.
     /// </summary>
     IEnumerable<UiMenuVerb> Verbs(UiMenuTargetContext ctx)
     {
@@ -73,32 +72,16 @@ public sealed record CribRow(string Caption, Meitou.Simulation.CharacterId Who, 
 public static class CribRows
 {
     /// <summary>
-    /// The rows of crib <paramref name="site"/> for the selection: with a baby in it, age up (unavailable until the baby is ready) then take out,
-    /// both done by the first selected character; empty, a put-in row per baby the first selected character who carries one has.
+    /// The rows of crib <paramref name="site"/> for the selection: with a baby in it, Age up (unavailable until the baby is ready), done by the
+    /// first selected character; none while it is empty. The baby goes in and out through the crib's inventory window.
     /// </summary>
     public static IReadOnlyList<CribRow> For(NurseryView view, string site, IReadOnlyList<Meitou.Simulation.CharacterId> selected)
     {
-        if (view.Cribs.TryGetValue(site, out var crib))
-        {
-            var inCrib = crib.Baby;
-            return
-            [
-                new CribRow(UntilReady(ModText.Get("Age up the baby"), inCrib), selected[0], CribAction.AgeUp, inCrib.Key, !inCrib.Ready),
-                new CribRow(ModText.Get("Take the baby out"), selected[0], CribAction.TakeOut, inCrib.Key, false),
-            ];
-        }
+        if (!view.Cribs.TryGetValue(site, out var crib)) return [];
 
-        var who = selected.FirstOrDefault(s => view.CarriedBy(s).Count > 0);
-        var babies = view.CarriedBy(who);
-        return [.. babies.Select(b => new CribRow(PutInCaption(b, babies.Count > 1), who, CribAction.PutIn, b.Key, false))];
+        var baby = crib.Baby;
+        return [new CribRow(UntilReady(ModText.Get("Age up the baby"), baby), selected[0], CribAction.AgeUp, baby.Key, !baby.Ready)];
     }
-
-    /// <summary>
-    /// The put-in row's caption, naming the parents when the character carries more than one baby.
-    /// </summary>
-    static string PutInCaption(BabyView baby, bool named) => named
-        ? ModText.Format("Put the baby of {1} and {2} in the crib", baby.BirthParent, baby.OtherParent)
-        : ModText.Get("Put the baby in the crib");
 
     /// <summary>
     /// <paramref name="caption"/> with the days left while <paramref name="baby"/> is not ready to age up.

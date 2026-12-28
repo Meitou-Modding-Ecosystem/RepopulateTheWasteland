@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.35.1",
+    "lines": [
+      "Move a baby in and out of a crib through the crib's inventory. Its right-click menu now only offers Age up."
+    ]
+  },
+  {
     "version": "0.35.0",
     "lines": [
       "The crib has its own inventory with room for one baby, and the baby is shown lying in it.",
