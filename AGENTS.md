@@ -46,10 +46,13 @@ bite:
 
 ## CI and automation
 
-The only workflow is `release.yml`: on each push to `release` it builds the mod, tags `repopulate-the-wasteland-v<version>` from
-`meitou.json` and publishes `RepopulateTheWasteland-<version>.zip` (skips an existing tag). It is self-contained: GutenStructure's
-publisher refuses repos outside the org. Bump the version to release. The owner's Workshop watcher reads the release with a saved
-read-only token (`WorkshopWatcher.ps1 set-token`), as the repo is private.
+- `ci.yml`: builds, tests and Play deploy against the pin ("Development readiness"); release PRs add upstream compatibility and package
+  validation ("Release readiness"). `meitou-compat.yml`: daily RefCheck against new Meitou releases. Both skip their jobs on pushes, PRs and
+  the schedule until the repo is in Meitou-Modding-Ecosystem (public, so Actions minutes are free); a manual run always builds.
+- `release.yml`: on each push to `release` it builds the mod, tags `repopulate-the-wasteland-v<version>` from `meitou.json` and publishes
+  `RepopulateTheWasteland-<version>.zip` (skips an existing tag). Bump the version to release. The owner's Workshop watcher reads the
+  release with a saved read-only token (`WorkshopWatcher.ps1 set-token`) while the repo is private.
+- `.github/CODEOWNERS` on `release` is the org's marker for one approval on `main` and `release`.
 
 ## Docs
 
