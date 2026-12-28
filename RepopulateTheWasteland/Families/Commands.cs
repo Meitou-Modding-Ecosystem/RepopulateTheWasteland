@@ -60,6 +60,11 @@ public sealed record CribCommand(CharacterId Who, string Site, CribAction Action
 public enum DebugAction
 {
     /// <summary>
+    /// PREVIEW ONLY: toddler look <see cref="DebugCommand.Days"/> (1 to 5).
+    /// </summary>
+    ToddlerLook,
+
+    /// <summary>
     /// Starts a pregnancy for the character's couple now, skipping the bed, the nightly chance, trying and the wait after a birth.
     /// </summary>
     Conceive,

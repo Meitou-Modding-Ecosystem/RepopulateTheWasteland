@@ -25,6 +25,7 @@ public static class DebugRows
         context.AddDebugCommand("Families: baby ready for a crib", c => Send(c, DebugAction.BabyReady, 0));
         context.AddDebugCommand("Families: grow child (days)", c => Send(c, DebugAction.Grow, Days(c.Field)), hasField: true);
         context.AddDebugCommand("Families: end wait after birth", c => Send(c, DebugAction.EndWait, 0));
+        context.AddDebugCommand("Families: toddler look (1 to 5)", c => Send(c, DebugAction.ToddlerLook, Days(c.Field)), hasField: true);
         context.AddDebugCommand("Families: show full belly (test)", c => Send(c, DebugAction.Belly, 0));
     }
 

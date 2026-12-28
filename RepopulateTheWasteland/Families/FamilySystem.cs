@@ -243,6 +243,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             DebugAction.EndWait => DebugEndWait(who, name),
             DebugAction.Belly => DebugBelly(world, who, name),
             DebugAction.BabyReady => DebugBabyReady(settings, who, name, now),
+            DebugAction.ToddlerLook => Resolve(world, who) is { } t && world.Characters.Cold(t.Slot) is { } tc && LookOf(world, t) is { } tl
+                ? ToddlerLookPreview.Apply(data, tc, tl, (int)debug.Days)
+                : $"{name} is not in the world.",
             _ => DebugMove(settings, who, name, debug, now),
         };
     }
