@@ -29,7 +29,7 @@ public sealed class BedClothesTests
         var bed = new Inventory(0, 0);
         foreach (var (role, item) in items)
         {
-            item.Section = BedClothes.Section(role, BedClothes.SlotOf(item)!);
+            item.Section = BedClothes.Section(role, BedClothes.SlotOf(item) ?? "back");
             bed.Items.Add(item);
         }
 
@@ -48,9 +48,13 @@ public sealed class BedClothesTests
     }
 
     [Fact]
-    public void Weapons_have_no_bed_slot()
+    public void Weapons_go_in_either_weapon_slot()
     {
-        Assert.Null(BedClothes.SlotOf((int)AttachSlot.Weapon));
+        Assert.True(BedClothes.Takes("back", Worn("sword", AttachSlot.Weapon)));
+        Assert.True(BedClothes.Takes("hip", Worn("sword", AttachSlot.Weapon)));
+        Assert.False(BedClothes.Takes("hip", Worn("pants", AttachSlot.Legs)));
+        Assert.Null(BedClothes.Refusal(BedClothes.Section(BedRole.Birth, "hip"), Worn("sword", AttachSlot.Weapon)));
+        Assert.NotNull(BedClothes.Refusal(BedClothes.Section(BedRole.Birth, "back"), Worn("pants", AttachSlot.Legs)));
         Assert.Equal("armour", BedClothes.SlotOf((int)AttachSlot.Body));
         Assert.Equal("legs", BedClothes.SlotOf((int)AttachSlot.Legs));
         Assert.Equal("backpack_attach", BedClothes.SlotOf((int)AttachSlot.Backpack));
@@ -103,7 +107,7 @@ public sealed class BedClothesTests
     {
         var helmet = Worn("helmet", AttachSlot.Hat);
         var boots = Worn("boots", AttachSlot.Boots);
-        var sword = Worn("sword", AttachSlot.Weapon, 1, 4);
+        var sword = Worn("sword", AttachSlot.Weapon, 4, 1);
         var worn = Wearing(helmet, boots);
         sword.Section = "back";
         worn.Items.Add(sword);
@@ -114,16 +118,17 @@ public sealed class BedClothesTests
 
         var changed = BedClothes.Change(worn, bed, BedRole.Birth, underwear: true, wearer: null);
 
-        Assert.Equal(2, changed.Count);
+        Assert.Equal(3, changed.Count);
         Assert.All(changed, c => Assert.False(c.FromBed));
         Assert.Null(BedClothes.WornIn(worn, "head"));
         Assert.Null(BedClothes.WornIn(worn, "boots"));
-        Assert.Contains(sword, worn.Items);
+        Assert.Same(sword, BedClothes.In(bed, BedClothes.Section(BedRole.Birth, "back")));
         Assert.Same(helmet, BedClothes.In(bed, BedClothes.Section(BedRole.Birth, "head")));
 
         Assert.Empty(BedClothes.ChangeBack(worn, bed, BedRole.Birth, changed, wearer: null));
         Assert.Same(helmet, BedClothes.WornIn(worn, "head"));
         Assert.Same(boots, BedClothes.WornIn(worn, "boots"));
+        Assert.Same(sword, BedClothes.WornIn(worn, "back"));
         Assert.Empty(bed.Items);
     }
 

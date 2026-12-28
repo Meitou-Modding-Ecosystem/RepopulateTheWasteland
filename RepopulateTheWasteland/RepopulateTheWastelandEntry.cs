@@ -135,7 +135,8 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
         var sizes = BedClothes.Sizes(data);
-        context.AddSystem("bed-clothes", build => _clothes = new BedClothesSystem(build.Data, _latest!, sizes, context.Log), SystemAnchor.End);
+        context.AddSystem("bed-clothes", build => _clothes = new BedClothesSystem(build.Data, BedClothesWorld.Of(_latest!, build.Data), sizes, context.Log),
+            SystemAnchor.End);
         var clothesWindow = new BedClothesWindow(context, sizes);
         clothesWindow.Register();
         context.AddUi(new BedClothesUi(() => _clothes, _beds, clothesWindow));

@@ -45,6 +45,11 @@ public sealed class BedClothesWindow(ModContext context, IReadOnlyDictionary<str
     /// </summary>
     static readonly string[][] Columns = [["head", "shirt", "armour", "belt"], ["legs", "boots", "backpack_attach"]];
 
+    /// <summary>
+    /// The weapon places, each a row across the half under its two columns.
+    /// </summary>
+    static readonly string[] WeaponRows = ["back", "hip"];
+
     static readonly BedRole[] Roles = [BedRole.Sire, BedRole.Birth];
 
     /// <summary>
@@ -75,12 +80,17 @@ public sealed class BedClothesWindow(ModContext context, IReadOnlyDictionary<str
 
     (int Width, int Height) Size(string slot) => sizes.TryGetValue(slot, out var size) ? size : (2, 2);
 
-    float HalfWidth => ColumnWidth(Columns[0]) + Gap + ColumnWidth(Columns[1]);
+    float HalfWidth => Math.Max(ColumnWidth(Columns[0]) + Gap + ColumnWidth(Columns[1]), ColumnWidth(WeaponRows));
+
+    /// <summary>
+    /// The top of the weapon rows, under the taller column.
+    /// </summary>
+    float WeaponsTop => Top + Heading + Columns.Max(ColumnHeight);
 
     /// <summary>
     /// The window's inside in layout pixels.
     /// </summary>
-    Vector2 Inside => new(2 * Side + 2 * HalfWidth + 2 * Gap, Top + Heading + Columns.Max(ColumnHeight) + HelpHeight + Bottom);
+    Vector2 Inside => new(2 * Side + 2 * HalfWidth + 2 * Gap, WeaponsTop + ColumnHeight(WeaponRows) + HelpHeight + Bottom);
 
     #endregion
 
@@ -173,18 +183,27 @@ public sealed class BedClothesWindow(ModContext context, IReadOnlyDictionary<str
         float x = left;
         foreach (var column in Columns)
         {
-            float y = Top + Heading;
             float width = ColumnWidth(column);
-            foreach (string slot in column)
-            {
-                bind.Place(CaptionOf(role, slot), x, y, width, Caption);
-                bind.Bindings.Text[CaptionOf(role, slot)] = SlotName(slot);
-                var (w, h) = Size(slot);
-                bind.ItemSlot(new UiItemSlot(key, BedClothes.Section(role, slot), x + (width - w * Cell) / 2, y + Caption) { Cell = Cell });
-                y += Caption + h * Cell + Gap / 2;
-            }
-
+            BindSlots(bind, key, role, x, Top + Heading, width, column);
             x += width + Gap;
+        }
+
+        BindSlots(bind, key, role, left, WeaponsTop, HalfWidth, WeaponRows);
+    }
+
+    /// <summary>
+    /// The captioned slots of <paramref name="slots"/> one under another from <paramref name="x"/>, <paramref name="y"/>, centred in
+    /// <paramref name="width"/>.
+    /// </summary>
+    void BindSlots(UiWindowBind bind, string key, BedRole role, float x, float y, float width, string[] slots)
+    {
+        foreach (string slot in slots)
+        {
+            bind.Place(CaptionOf(role, slot), x, y, width, Caption);
+            bind.Bindings.Text[CaptionOf(role, slot)] = SlotName(slot);
+            var (w, h) = Size(slot);
+            bind.ItemSlot(new UiItemSlot(key, BedClothes.Section(role, slot), x + (width - w * Cell) / 2, y + Caption) { Cell = Cell });
+            y += Caption + h * Cell + Gap / 2;
         }
     }
 
@@ -199,6 +218,8 @@ public sealed class BedClothesWindow(ModContext context, IReadOnlyDictionary<str
         "legs" => ModText.Get("Pants"),
         "boots" => ModText.Get("Boots"),
         "belt" => ModText.Get("Belt"),
+        "back" => ModText.Get("Weapon on the back"),
+        "hip" => ModText.Get("Weapon on the hip"),
         _ => ModText.Get("Backpack"),
     };
 

@@ -291,5 +291,8 @@
   "Underwear in bed: off": "床上只穿内衣：关",
   "Underwear in bed: on": "床上只穿内衣：开",
   "What each partner changes into in this bed.": "每位伴侣在这张床上换上的衣服。",
-  "When on, partners take off everything the bed has no clothes for, down to their underwear.": "开启后，床上没有对应衣物的部位都会脱掉，只留内衣。"
+  "When on, partners take off everything the bed has no clothes for, down to their underwear.": "开启后，床上没有对应衣物的部位都会脱掉，只留内衣。",
+  "Only a weapon goes in this slot.": "这里只能放武器。",
+  "Weapon on the back": "背上的武器",
+  "Weapon on the hip": "腰间的武器"
 }

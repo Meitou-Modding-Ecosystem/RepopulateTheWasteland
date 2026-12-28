@@ -64,10 +64,19 @@ public sealed class Wardrobe
 public static class BedClothes
 {
     /// <summary>
-    /// The worn places a bed keeps clothes for, in the window's order: the engine's equipment sections. Weapons stay worn, so a sleeper woken by a
-    /// fight has them.
+    /// The worn places a bed keeps clothes for, in the window's order: the engine's equipment sections, the two weapon places last.
     /// </summary>
-    public static readonly IReadOnlyList<string> Slots = ["head", "shirt", "armour", "legs", "boots", "belt", "backpack_attach"];
+    public static readonly IReadOnlyList<string> Slots = ["head", "shirt", "armour", "legs", "boots", "belt", "backpack_attach", "back", "hip"];
+
+    /// <summary>
+    /// Whether <paramref name="slot"/> is one of the two weapon places, which take any weapon.
+    /// </summary>
+    public static bool IsWeapon(string slot) => slot is "back" or "hip";
+
+    /// <summary>
+    /// Whether <paramref name="item"/> is worn in <paramref name="slot"/>: a weapon in either weapon place, anything else in its own.
+    /// </summary>
+    public static bool Takes(string slot, ItemInstance item) => IsWeapon(slot) ? item.AttachSlot == (int)AttachSlot.Weapon : SlotOf(item) == slot;
 
     /// <summary>
     /// The section of the bed's inventory for <paramref name="role"/>'s <paramref name="slot"/>.
@@ -87,7 +96,7 @@ public static class BedClothes
     }
 
     /// <summary>
-    /// The worn place an item goes to (its record's <c>slot</c>), null when it is worn in none of <see cref="Slots"/>.
+    /// The worn place an item other than a weapon goes to (its record's <c>slot</c>), null when it is worn in none of <see cref="Slots"/>.
     /// </summary>
     public static string? SlotOf(ItemInstance item) => SlotOf(item.AttachSlot);
 
@@ -114,11 +123,12 @@ public static class BedClothes
     {
         var sizes = Slots.ToDictionary(s => s, s => (Width: 0, Height: 0), StringComparer.Ordinal);
         foreach (var record in Worn(db))
-        {
-            if (SlotOf(record.GetInt("slot", (int)AttachSlot.None)) is not { } slot) continue;
+            if (SlotOf(record.GetInt("slot", (int)AttachSlot.None)) is { } slot) Grow(sizes, slot, record);
 
-            var (w, h) = sizes[slot];
-            sizes[slot] = (Math.Max(w, record.GetInt("inventory footprint width", 1)), Math.Max(h, record.GetInt("inventory footprint height", 1)));
+        foreach (var record in Weapons(db))
+        {
+            Grow(sizes, "back", record);
+            Grow(sizes, "hip", record);
         }
 
         foreach (string slot in Slots)
@@ -126,6 +136,20 @@ public static class BedClothes
 
         return sizes;
     }
+
+    /// <summary>
+    /// Grows <paramref name="slot"/>'s size to take <paramref name="record"/>'s footprint.
+    /// </summary>
+    static void Grow(Dictionary<string, (int Width, int Height)> sizes, string slot, GameRecord record)
+    {
+        var (w, h) = sizes[slot];
+        sizes[slot] = (Math.Max(w, record.GetInt("inventory footprint width", 1)), Math.Max(h, record.GetInt("inventory footprint height", 1)));
+    }
+
+    /// <summary>
+    /// The weapons and crossbows.
+    /// </summary>
+    static IEnumerable<GameRecord> Weapons(GameDatabase? db) => db is null ? [] : db.OfType(FcsRecordType.Weapon).Concat(db.OfType(FcsRecordType.Crossbow));
 
     /// <summary>
     /// The records that can be worn: armour, bags and belt items.
@@ -140,7 +164,7 @@ public static class BedClothes
     public static string? Refusal(string section, ItemInstance item)
     {
         if (Of(section) is not var (_, slot)) return null;
-        if (SlotOf(item) != slot) return ModText.Get("Only clothes worn there go in this slot.");
+        if (!Takes(slot, item)) return IsWeapon(slot) ? ModText.Get("Only a weapon goes in this slot.") : ModText.Get("Only clothes worn there go in this slot.");
 
         return item.Quantity == 1 ? null : ModText.Get("Only one goes in this slot.");
     }
@@ -229,9 +253,34 @@ public static class BedClothes
     /// </summary>
     static bool Wear(Inventory worn, ItemInstance item, string slot, CharacterCold? wearer)
     {
+        if (IsWeapon(slot)) return WearWeapon(worn, item, slot, wearer);
+
         bool done = slot == "backpack_attach" ? InventoryCommands.TryWearBag(worn, item, wearer) : InventoryCommands.TryEquip(worn, item, wearer);
         if (done && item.Section == slot) return true;
         if (done) worn.Items.Remove(item);
+
+        return false;
+    }
+
+    /// <summary>
+    /// Wears weapon <paramref name="item"/> in weapon place <paramref name="slot"/> exactly (the engine's own equip picks the first free one) by the
+    /// engine's rules: the place open to the wearer, the wearer's race allowed, the weapon lying upright in its first free cells.
+    /// </summary>
+    static bool WearWeapon(Inventory worn, ItemInstance item, string slot, CharacterCold? wearer)
+    {
+        if (item.AttachSlot != (int)AttachSlot.Weapon || item.Quantity != 1) return false;
+        if (InventoryCommands.SectionClosedFor(wearer, slot, item) || !item.WearableBy(WearAsks.Of(wearer, item.Record, slot))) return false;
+
+        var (width, height) = InventoryCommands.SectionSize(slot);
+        for (int y = 0; y + item.Height <= height; y++)
+            for (int x = 0; x + item.Width <= width; x++)
+            {
+                if (!worn.IsFree(slot, x, y, item.Width, item.Height)) continue;
+
+                (item.Section, item.X, item.Y, item.Rotated) = (slot, x, y, false);
+                worn.Items.Add(item);
+                return true;
+            }
 
         return false;
     }
