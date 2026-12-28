@@ -191,6 +191,26 @@ public sealed class FamiliesTests
         Assert.Equal(2, Conception.Day(71));
     }
 
+    /// <summary>
+    /// With "Any bed in the same building", two beds count when they are the same bed or stand in one house; beds outside any building only
+    /// when shared.
+    /// </summary>
+    [Theory]
+    [InlineData("house@bed0", "house", "house@bed1", "house", true)]
+    [InlineData("bed1@bed0", "house", "bed2@bed0", "house", true)]
+    [InlineData("bed1@bed0", "house", "bed2@bed0", "shack", false)]
+    [InlineData("roll1@bed0", null, "roll2@bed0", null, false)]
+    [InlineData("roll1@bed0", null, "roll1@bed0", null, true)]
+    [InlineData("bed1@bed0", "house", "roll2@bed0", null, false)]
+    public void SameBuildingNeedsOneHouseOrOneBed(string bedA, string? houseA, string bedB, string? houseB, bool expected) =>
+        Assert.Equal(expected, Conception.SameBuilding(bedA, houseA, bedB, houseB));
+
+    /// <summary>
+    /// Conception needs a shared double bed unless the player turns on any bed in the same building.
+    /// </summary>
+    [Fact]
+    public void AnyBedInBuildingIsOffByDefault() => Assert.False(new FamilySettings().AnyBedInBuilding);
+
     #endregion
 
     #region Kinship

@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.32.0",
+    "lines": [
+      "New setting Any bed in the same building: a trying couple can conceive while both sleep in one building, in any beds. Off by default."
+    ]
+  },
+  {
     "version": "0.31.0",
     "lines": [
       "A newborn is now a Baby you carry, not a carrier. Make a Baby Carrier at the Clothing Bench after Clothing Manufacture. It holds one baby and nothing else.",

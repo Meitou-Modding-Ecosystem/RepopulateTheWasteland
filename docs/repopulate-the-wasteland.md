@@ -159,7 +159,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Conception
 
 - Once a game day per couple, while both lie in the same double bed and are trying: the rules, room for a child, then the chance
-  (setting, 10%). The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
+  (setting, 10%). With "Any bed in the same building" (off) any two beds of one building count too: beds whose fixture floor names the
+  same house (`Conception.SameBuilding`); beds outside any building count only when shared. Only a shared double bed plays the couple animation. The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
 - Refused (logged once per couple and reason): not trying or conception off, a race not registered, nobody can birth for a siring partner,
   a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
 
@@ -247,7 +248,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Settings
 
-Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, chance per night, wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
+Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
 baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing (`Families/FamilySettings.cs`).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
 `Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its

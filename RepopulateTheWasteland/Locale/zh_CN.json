@@ -60,6 +60,8 @@
   "Bond days to court": "交往所需羁绊天数",
   "Days with a shared fight, first aid, training or a bath before a pair can be paired on the board.": "两人在规划板上结成伴侣前，需要共同战斗、急救、训练或沐浴的天数。",
   "Pair at any bond level": "任何羁绊等级都可结成伴侣",
+  "Any bed in the same building": "同一建筑内的任意床",
+  "On: a trying couple can conceive while both sleep in the same building, in any beds.": "开启：想要孩子的伴侣只要两人睡在同一建筑内，无论哪张床都能怀孕。",
   "On: the board can pair any two people, even strangers. Off: only pairs who are courting.": "开启：规划板可让任意两人结成伴侣，即使是陌生人。关闭：只限交往中的两人。",
   "Daily bond chance (%)": "每日羁绊几率 (%)",
   "Each day a character bonds with this chance, once, on the first thing they share with someone. Bathing or a meal together always counts.": "角色每天以此几率结下一次羁绊，以当天与他人共同经历的第一件事为准。一起沐浴或用餐总会计入。",

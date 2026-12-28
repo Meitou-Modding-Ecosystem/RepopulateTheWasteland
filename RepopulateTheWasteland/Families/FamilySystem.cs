@@ -401,20 +401,25 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     #region Conception
 
     /// <summary>
-    /// Rolls each trying couple's night once a game day, while both lie in a bed that counts as a double bed.
+    /// Rolls each trying couple's night once a game day, while both lie in a bed that counts as a double bed, or with
+    /// <see cref="FamilySettings.AnyBedInBuilding"/> in any beds of one building. Only a shared double bed plays the couple's animation.
     /// </summary>
     void Nights(World world, FamilySettings settings, double now)
     {
         long day = Conception.Day(now);
         foreach (var couple in Book.Couples)
         {
-            if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b || !SharedDoubleBed(world, a, b))
+            if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b)
             {
                 _together.Remove((couple.A.Value, couple.B.Value));
                 continue;
             }
 
-            Cuddle(world, couple, a, b);
+            bool shared = SharedDoubleBed(world, a, b);
+            if (shared) Cuddle(world, couple, a, b);
+            else _together.Remove((couple.A.Value, couple.B.Value));
+
+            if (!shared && !(settings.AnyBedInBuilding && BedsInOneBuilding(world, a, b))) continue;
             if (couple.RolledDay == day || !couple.Trying) continue;
 
             couple.RolledDay = day;
@@ -575,6 +580,22 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         return Beds.Has(world.Fixtures.Find(bed)?.RecordId);
     }
+
+    /// <summary>
+    /// Whether both lie in beds of one building (<see cref="Conception.SameBuilding"/>): any beds, shared or not.
+    /// </summary>
+    bool BedsInOneBuilding(World world, CharacterId a, CharacterId b)
+    {
+        if (BedOf(world, a) is not { } bedA || BedOf(world, b) is not { } bedB) return false;
+
+        return Conception.SameBuilding(bedA.Id, bedA.Floor?.Building, bedB.Id, bedB.Floor?.Building);
+    }
+
+    /// <summary>
+    /// The bed a character lies in; null when they are not in one.
+    /// </summary>
+    static Fixture? BedOf(World world, CharacterId who) =>
+        world.Characters.Cold(who.Slot) is { InSomething: HeldState.Bed, InWhat: { } bed } ? world.Fixtures.Find(bed) : null;
 
     /// <summary>
     /// Whether the carrier's squad and faction have room for a child (<see cref="ChildRoom.Has"/>).

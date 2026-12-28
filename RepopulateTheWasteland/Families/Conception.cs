@@ -139,4 +139,11 @@ public static class Conception
     /// The game day of <paramref name="hours"/>: one roll per couple per day.
     /// </summary>
     public static long Day(double hours) => (long)Math.Floor(hours / 24);
+
+    /// <summary>
+    /// Whether two beds stand in one building: the same bed, or two beds whose building (the house numbering their floors, null outside any)
+    /// is the same.
+    /// </summary>
+    public static bool SameBuilding(string bedA, string? buildingA, string bedB, string? buildingB) =>
+        bedA == bedB || buildingA is not null && buildingA == buildingB;
 }

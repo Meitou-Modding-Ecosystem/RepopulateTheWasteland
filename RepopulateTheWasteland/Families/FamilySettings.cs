@@ -51,6 +51,13 @@ public sealed class FamilySettings
     public int ConceptionPercent { get; set; } = 10;
 
     /// <summary>
+    /// Whether a trying couple can conceive from any two beds or sleeping spots of one building, not only together in a double bed (off by
+    /// default). Only a shared double bed plays the couple's animation.
+    /// </summary>
+    [Setting("Any bed in the same building", Hint = "On: a trying couple can conceive while both sleep in the same building, in any beds.")]
+    public bool AnyBedInBuilding { get; set; }
+
+    /// <summary>
     /// Game days after a birth before either parent can conceive again.
     /// </summary>
     [Setting("Wait after a birth (days)", Min = 0, Max = 60, Step = 1)]
