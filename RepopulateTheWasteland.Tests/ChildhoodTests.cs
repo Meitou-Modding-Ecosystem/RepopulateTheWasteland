@@ -385,8 +385,9 @@ public sealed class ChildhoodTests
         using var stream = new MemoryStream();
         book.Write(stream);
 
-        // Layout 3 is layout 4 without each baby's last byte (whether it needs its item), and the one baby is written last.
-        byte[] bytes = stream.ToArray()[..^1];
+        // Layout 3 is layout 5 without its bodies (here only their count, 4 bytes) and each baby's last byte (whether it needs its item),
+        // the one baby written last.
+        byte[] bytes = stream.ToArray()[..^5];
         BitConverter.GetBytes(3).CopyTo(bytes, 0);
         var read = new FamilyBook();
         read.Read(new MemoryStream(bytes));
@@ -403,12 +404,31 @@ public sealed class ChildhoodTests
         using var stream = new MemoryStream();
         book.Write(stream);
 
-        byte[] bytes = stream.ToArray()[..^1];
+        byte[] bytes = stream.ToArray()[..^5];
         BitConverter.GetBytes(3).CopyTo(bytes, 0);
         var read = new FamilyBook();
         read.Read(new MemoryStream(bytes));
 
         Assert.False(read.Babies[3].NeedsItem);
+    }
+
+    [Fact]
+    public void ALayoutFourSaveHasNoBodiesToGrowInto()
+    {
+        var book = new FamilyBook();
+        book.Lineages[new LastingId(7)] = new Lineage(new LastingId(7), new LastingId(4), new LastingId(2), 900) { StartHeight = 80, AdultHeight = 104 };
+        using var stream = new MemoryStream();
+        book.Write(stream);
+
+        // Layout 4 is layout 5 without its bodies (here only their count, 4 bytes).
+        byte[] bytes = stream.ToArray()[..^4];
+        BitConverter.GetBytes(4).CopyTo(bytes, 0);
+        var read = new FamilyBook();
+        read.Read(new MemoryStream(bytes));
+
+        var line = read.Lineages[new LastingId(7)];
+        Assert.Equal((80f, 104f), (line.StartHeight, line.AdultHeight));
+        Assert.Empty(line.Body);
     }
 
     [Fact]

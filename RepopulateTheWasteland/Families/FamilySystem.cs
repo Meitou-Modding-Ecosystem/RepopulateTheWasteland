@@ -799,8 +799,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The child's look leaning toward the parent it favours, with that parent's head and hair where they fit and no beard, then its starting height (the least its race allows),
-    /// keeping both heights for growing up.
+    /// The child's look leaning toward the parent it favours, with that parent's head and hair where they fit and no beard. A child of a child
+    /// race (<see cref="ToddlerBody"/>) keeps that look, within its adult race's limits, as the body it grows into and stands up with the
+    /// toddler's body; another starts at the least height its race allows, keeping both heights for growing up.
     /// </summary>
     void InheritLooks(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent, Lineage line)
     {
@@ -811,8 +812,14 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var lean = Favoured(world, key);
         var leaning = Inheritance.Leaning(Inheritance.MixCount(own), i => Roll(world, key, LeanSalt, i));
         var blended = Inheritance.Blend(own, a, b, i => Inheritance.Mix(lean, leaning.Contains(i), Roll(world, key, MixSalt, i)));
-        if (world.Characters.Cold(child.Slot)?.Appearance?.Race is { } race)
-            blended = Inheritance.Pick(blended, a, b, lean, (look, field, id) => Fits(look, field, id, race));
+        var race = world.Characters.Cold(child.Slot)?.Appearance?.Race;
+        if (race is not null) blended = Inheritance.Pick(blended, a, b, lean, (look, field, id) => Fits(look, field, id, race));
+        if (race is not null && AdultRace(race) is { } adultRace)
+        {
+            StandSmall(world, child, Inheritance.Beardless(blended), race, adultRace, line);
+            return;
+        }
+
         Edit(world, child, Inheritance.Beardless(blended));
         line.AdultHeight = HeightOf(world, child);
 
@@ -827,21 +834,71 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     #region Growing up
 
     /// <summary>
-    /// Moves each child's height toward its adult height and marks it grown at the end.
+    /// The child stands up with the toddler's body: <paramref name="look"/> made valid for <paramref name="adultRace"/> is the body it grows into
+    /// (kept in <paramref name="line"/>), shaped to its start and applied as its child race.
+    /// </summary>
+    void StandSmall(World world, CharacterId child, FcsRecord look, GameRecord race, GameRecord adultRace, Lineage line)
+    {
+        var adult = data.Appearances?.Sanitize(look, adultRace) ?? look;
+        foreach (var (key, value) in ToddlerBody.AdultOf(adult)) line.Body[key] = value;
+
+        var small = ToddlerBody.Shape(Meitou.Data.Characters.CharacterDraft.Copy(adult), line.Body, 0);
+        Edit(world, child, ToddlerBody.OfRace(small, race.StringId));
+    }
+
+    /// <summary>
+    /// The adult race of a child race; null for any other race (or one missing from the data).
+    /// </summary>
+    GameRecord? AdultRace(GameRecord race) =>
+        ToddlerBody.AdultRaceOf(race) is { } id && data.Db.Find(id) is { Type: FcsRecordType.Race } adult ? adult : null;
+
+    /// <summary>
+    /// Moves each child's body (or height) toward its adult one and marks it grown at the end; a grown child still of a child race takes its
+    /// adult race back.
     /// </summary>
     void Growth(World world, FamilySettings settings, double now)
     {
         foreach (var line in Book.Lineages.Values)
         {
-            if (line.Grown || world.LastingIds.Find(line.Child) is not { IsNone: false } child || !world.Characters.IsAlive(child)) continue;
+            if (world.LastingIds.Find(line.Child) is not { IsNone: false } child || !world.Characters.IsAlive(child)) continue;
+            if (line.Grown)
+            {
+                if (line.Body.Count > 0) GrowUp(world, child, line);
+                continue;
+            }
 
             float progress = (float)Math.Clamp((now - line.Born) / (Math.Max(1, settings.GrowthDays) * 24.0), 0, 1);
             if (progress >= 1) line.Grown = true;
             if (!line.Grown && progress - line.Shown < GrowthStep) continue;
 
             line.Shown = progress;
-            SetHeight(world, child, line, progress);
+            if (line.Body.Count == 0) SetHeight(world, child, line, progress);
+            else if (!line.Grown) SetBody(world, child, line, progress);
+            else GrowUp(world, child, line);
         }
+    }
+
+    /// <summary>
+    /// Shapes the growing child's body for <paramref name="progress"/>, as its child race.
+    /// </summary>
+    void SetBody(World world, CharacterId child, Lineage line, float progress)
+    {
+        if (LookOf(world, child) is not { } look) return;
+
+        Edit(world, child, Inheritance.Beardless(ToddlerBody.Shape(look, line.Body, progress)));
+    }
+
+    /// <summary>
+    /// A grown child still of a child race takes its adult race back with its adult body: the engine's script edit, the one way a mod changes a
+    /// character's race (keeping its stats, wounds and limbs), applied at the next tick; asked again at each check until it has.
+    /// </summary>
+    void GrowUp(World world, CharacterId child, Lineage line)
+    {
+        if (world.Characters.Cold(child.Slot)?.Appearance?.Race is not { } race || AdultRace(race) is not { } adultRace) return;
+        if (LookOf(world, child) is not { } look) return;
+
+        var grown = ToddlerBody.OfRace(ToddlerBody.Shape(look, line.Body, 1), adultRace.StringId);
+        world.Commands.Enqueue(new Meitou.Simulation.Scripting.ScriptSetAppearance(child, grown) { Tick = world.Tick });
     }
 
     /// <summary>

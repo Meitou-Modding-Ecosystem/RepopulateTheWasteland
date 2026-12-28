@@ -66,6 +66,38 @@ public static class RaceRecords
     ];
 
     /// <summary>
+    /// One child RACE per registered race (<see cref="ToddlerBody"/>): the race copied whole, under its own name, without editor limits (a
+    /// growing child's body is the mod's to shape), without the mod's keys (a child can't have children), and naming the race it grows into.
+    /// </summary>
+    public static IReadOnlyList<FcsRecord> ChildRaces(GameDatabase game) =>
+    [
+        .. RaceBook.FromData(game).All
+            .Select(r => game.Find(r.Race))
+            .OfType<GameRecord>()
+            .Where(r => r.Type == FcsRecordType.Race)
+            .Select(ChildRace),
+    ];
+
+    /// <summary>
+    /// The child copy of <paramref name="race"/>.
+    /// </summary>
+    static FcsRecord ChildRace(GameRecord race)
+    {
+        var record = BedRecords.Copy(race, ToddlerBody.ChildRacePrefix + race.StringId, race.Name);
+        record.Strings.Remove(EditorLimits);
+        record.Filenames.Remove(EditorLimits);
+        foreach (string key in record.Bools.Keys.Where(k => k.StartsWith("rtw ", StringComparison.Ordinal)).ToArray()) record.Bools.Remove(key);
+        foreach (string key in record.Strings.Keys.Where(k => k.StartsWith("rtw ", StringComparison.Ordinal)).ToArray()) record.Strings.Remove(key);
+        record.Strings[ToddlerBody.GrowsInto] = race.StringId;
+        return record;
+    }
+
+    /// <summary>
+    /// The RACE field naming its character editor's slider limits.
+    /// </summary>
+    const string EditorLimits = "editor limits";
+
+    /// <summary>
     /// The change that registers <paramref name="race"/>.
     /// </summary>
     static FcsRecord Registered(GameRecord race, bool hive)
@@ -77,7 +109,7 @@ public static class RaceRecords
     }
 
     /// <summary>
-    /// The child CHARACTER of <paramref name="race"/>.
+    /// The child CHARACTER of <paramref name="race"/>: of its child race (<see cref="ChildRaces"/>, made in the same pass).
     /// </summary>
     static FcsRecord Child(GameRecord race)
     {
@@ -88,7 +120,7 @@ public static class RaceRecords
             Name = $"{race.Name} child",
             RecordType = FcsRecordType.Character,
         };
-        record.References["race"] = [new FcsReference(race.StringId, 1, 0, 0)];
+        record.References["race"] = [new FcsReference(ToddlerBody.ChildRacePrefix + race.StringId, 1, 0, 0)];
         record.Ints["female chance"] = 50;
         return record;
     }

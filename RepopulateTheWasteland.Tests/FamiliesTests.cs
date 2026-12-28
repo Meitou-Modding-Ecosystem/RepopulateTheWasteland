@@ -440,6 +440,8 @@ public sealed class FamiliesTests
         book.Pregnancies[Mum] = new Expecting(Mum, Dad, 12.5);
         book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 3) { StartHeight = 0.1f, AdultHeight = 0.9f, Shown = 0.4f };
         book.Lineages[Kid2] = new Lineage(Kid2, Mum, default, 4) { Grown = true };
+        book.Lineages[Kid2].Body["Height"] = 104;
+        book.Lineages[Kid2].Body["Stomach"] = float.NaN;
         book.RestUntil[Dad] = 99;
         book.Overrides[Stranger] = new RoleOverride(null, true);
 
@@ -457,6 +459,9 @@ public sealed class FamiliesTests
         var kid = loaded.Lineages[Kid];
         Assert.Equal((Mum, Dad, 3.0, false, 0.1f, 0.9f, 0.4f), (kid.BirthParent, kid.OtherParent, kid.Born, kid.Grown, kid.StartHeight, kid.AdultHeight, kid.Shown));
         Assert.True(loaded.Lineages[Kid2].Grown);
+        Assert.Empty(kid.Body);
+        Assert.Equal(104f, loaded.Lineages[Kid2].Body["Height"]);
+        Assert.True(float.IsNaN(loaded.Lineages[Kid2].Body["Stomach"]));
         Assert.True(loaded.Lineages[Kid2].OtherParent.IsNone);
         Assert.Equal(99, loaded.RestUntil[Dad]);
         Assert.Equal(new RoleOverride(null, true), loaded.Overrides[Stranger]);
@@ -474,6 +479,9 @@ public sealed class FamiliesTests
         var registered = new FcsRecord { StringId = "1-race", Flags = 0x10, Name = "Wolf", RecordType = FcsRecordType.Race };
         registered.Bools[OffspringKeys.Registered] = true;
         registered.Bools[OffspringKeys.FemaleSires] = true;
+        registered.Filenames["editor limits"] = "data/editor/wolf.xml";
+        registered.Floats["walk speed"] = 22;
+        registered.Strings["head"] = "wolf head";
         var plain = new FcsRecord { StringId = "2-race", Flags = 0x10, Name = "Plain", RecordType = FcsRecordType.Race };
         var robot = new FcsRecord { StringId = "3-race", Flags = 0x10, Name = "Robot", RecordType = FcsRecordType.Race };
         robot.Bools[OffspringKeys.Registered] = true;
@@ -550,7 +558,7 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
-    /// Each registered race gets a child record of that race, half girls.
+    /// Each registered race gets a child record of its child race, half girls.
     /// </summary>
     [Fact]
     public void ChildRecordPerRegisteredRace()
@@ -559,8 +567,33 @@ public sealed class FamiliesTests
 
         Assert.Equal(RaceBook.ChildPrefix + "1-race", child.StringId);
         Assert.Equal(FcsRecordType.Character, child.RecordType);
-        Assert.Equal("1-race", Assert.Single(child.References["race"]).TargetStringId);
+        Assert.Equal(ToddlerBody.ChildRacePrefix + "1-race", Assert.Single(child.References["race"]).TargetStringId);
         Assert.Equal(50, child.Ints["female chance"]);
+    }
+
+    /// <summary>
+    /// Each registered race gets a child race: the race whole under its own name, but with no editor limits (so the toddler's body is not
+    /// clamped to an adult's), no family keys (so it is never registered itself), and naming the race it grows into.
+    /// </summary>
+    [Fact]
+    public void ChildRacePerRegisteredRace()
+    {
+        var races = RaceRecords.ChildRaces(RaceData());
+
+        Assert.Equal([ToddlerBody.ChildRacePrefix + "1-race", ToddlerBody.ChildRacePrefix + "3-race"], races.Select(r => r.StringId));
+        var wolf = races[0];
+        Assert.Equal((FcsRecordType.Race, "Wolf", 22f, "wolf head"), (wolf.RecordType, wolf.Name, wolf.Floats["walk speed"], wolf.Strings["head"]));
+        Assert.False(wolf.Filenames.ContainsKey("editor limits"));
+        Assert.DoesNotContain(wolf.Bools.Keys, k => k.StartsWith("rtw ", StringComparison.Ordinal));
+        Assert.True(races[1].Bools[OffspringKeys.Robot]);
+
+        var file = new FcsFile();
+        file.Records.AddRange(races);
+        var db = RaceData();
+        db.Apply(file, "repopulate.mod");
+        Assert.Equal("1-race", ToddlerBody.AdultRaceOf(db.Find(wolf.StringId)!));
+        Assert.Null(ToddlerBody.AdultRaceOf(db.Find("1-race")!));
+        Assert.DoesNotContain(RaceBook.FromData(db).All, r => r.Race.StartsWith(ToddlerBody.ChildRacePrefix, StringComparison.Ordinal));
     }
 
     /// <summary>

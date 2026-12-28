@@ -112,6 +112,13 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     public float Shown { get; set; }
 
     /// <summary>
+    /// The adult's value of each body slider it grows into (<see cref="ToddlerBody.Start"/>; NaN where the adult leaves one unset), set at the
+    /// birth of a child that stands up as a child race; empty for one that grows in height only (games saved before 0.36.0, or a race without a
+    /// child race).
+    /// </summary>
+    public Dictionary<string, float> Body { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>
     /// Whether <paramref name="id"/> is one of its parents.
     /// </summary>
     public bool IsParent(LastingId id) => !id.IsNone && (BirthParent == id || OtherParent == id);
@@ -136,7 +143,7 @@ public sealed class FamilyBook
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 4;
+    public const int SaveVersion = 5;
 
     /// <summary>
     /// The couples.
@@ -291,6 +298,39 @@ public sealed class FamilyBook
         }
 
         WriteBabies(w);
+        WriteBodies(w);
+    }
+
+    /// <summary>
+    /// Writes each growing child's adult body sliders (layout 5).
+    /// </summary>
+    void WriteBodies(BinaryWriter w)
+    {
+        var bodies = Lineages.Values.Where(l => l.Body.Count > 0).ToArray();
+        w.Write(bodies.Length);
+        foreach (var l in bodies)
+        {
+            w.Write(l.Child.Value);
+            w.Write(l.Body.Count);
+            foreach (var (key, value) in l.Body.OrderBy(b => b.Key, StringComparer.Ordinal))
+            {
+                w.Write(key);
+                w.Write(value);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteBodies"/> wrote.
+    /// </summary>
+    void ReadBodies(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var child = new LastingId(r.ReadUInt64());
+            var body = Lineages.TryGetValue(child, out var line) ? line.Body : [];
+            for (int k = r.ReadInt32(); k > 0; k--) body[r.ReadString()] = r.ReadSingle();
+        }
     }
 
     /// <summary>
@@ -384,6 +424,7 @@ public sealed class FamilyBook
         for (int n = r.ReadInt32(); n > 0; n--) RestUntil[new(r.ReadUInt64())] = r.ReadDouble();
         for (int n = r.ReadInt32(); n > 0; n--) Overrides[new(r.ReadUInt64())] = new RoleOverride(Tri(r.ReadByte()), Tri(r.ReadByte()));
         if (version >= 3) ReadBabies(r, version);
+        if (version >= 5) ReadBodies(r);
     }
 
     /// <summary>

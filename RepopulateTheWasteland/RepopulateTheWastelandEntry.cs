@@ -89,8 +89,10 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         foreach (var record in held) context.Apply(record);
         var links = CoupleClipLinks.Build(context.Data, CoupleClipLinks.MeshSkeletons(context.Folder));
         foreach (var record in links) context.Apply(record);
+        var childRaces = RaceRecords.ChildRaces(context.Data);
+        foreach (var record in childRaces) context.Apply(record);
 
-        context.Log($"{children.Count} races can have children");
+        context.Log($"{children.Count} races can have children, {childRaces.Count} child races");
         context.Log($"{held.Count} technique clips can be held");
         context.Log($"{links.Count(r => r.RecordType == Meitou.Data.Fcs.FcsRecordType.Race)} races linked to couple animation files");
     }

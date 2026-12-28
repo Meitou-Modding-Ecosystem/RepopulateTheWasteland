@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.36.0",
+    "lines": [
+      "Children now stand up small and chubby with their own head size, then grow into the body they inherited over the 30 days.",
+      "Needs Meitou 0.38.0 or newer."
+    ]
+  },
+  {
     "version": "0.35.2",
     "lines": [
       "The crib's panel shows the baby's age and readiness in full.",

@@ -23,6 +23,15 @@ families.RegisterRace(new RaceOffspring("my-race-id", Male: OffspringRole.Sire, 
 A race registered in code has no child record of the mod's own: pass `ChildRecord`, a CHARACTER of that race. A later registration of the same
 race replaces an earlier one, the data's included.
 
+## Growing children
+
+A growing child is of a child race, `rtw.child.race.<race id>`, a copy of its race without editor limits, and takes its race back when grown.
+Code that looks up something by race id (a tail, a hat, a rule) should follow the child race's string `rtw grows into` to the adult race:
+
+```csharp
+string raceId = race.GetString("rtw grows into") is { Length: > 0 } adult ? adult : race.StringId;
+```
+
 ## Couple animations
 
 A couple lying together in a double bed (below) plays a pair of clips that fit together: one for the partner who sires, one for the partner

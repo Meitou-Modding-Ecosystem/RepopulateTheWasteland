@@ -153,4 +153,50 @@ public sealed class ToddlerTests
 
         Assert.Equal(["rtw.toddler", "rtw.first.steps"], new[] { Toddler.Effect.Id, Toddler.FirstSteps.Id });
     }
+
+    /// <summary>
+    /// The toddler's body is the chosen third look: short and chubby, its head left alone (no head slider), its bust flat.
+    /// </summary>
+    [Fact]
+    public void AToddlerStandsUpShortAndChubbyWithItsOwnHead()
+    {
+        var look = ToddlerBody.Shape(new Meitou.Data.Fcs.FcsRecord(), ToddlerBody.AdultOf(new Meitou.Data.Fcs.FcsRecord()), 0);
+
+        Assert.Equal((55f, 88f, 120f, 135f, 0f), (look.Floats["Height"], look.Floats["Leg length"], look.Floats["Arm bulk"], look.Floats["Stomach"],
+            look.Floats["Breast size"]));
+        Assert.DoesNotContain(look.Floats.Keys, k => k.StartsWith("Head", StringComparison.Ordinal));
+    }
+
+    /// <summary>
+    /// Growing up eases every body slider from the toddler's to the adult's, ending exactly on the adult's; one the adult look leaves unset
+    /// grows toward the neutral 100 and is unset again once grown. Other sliders are never touched.
+    /// </summary>
+    [Fact]
+    public void ABodyGrowsFromTheToddlersToTheAdults()
+    {
+        var adultLook = new Meitou.Data.Fcs.FcsRecord();
+        foreach (string key in ToddlerBody.Start.Keys.Where(k => k != "Stomach")) adultLook.Floats[key] = 104;
+        var adult = ToddlerBody.AdultOf(adultLook);
+        var look = new Meitou.Data.Fcs.FcsRecord();
+        look.Floats["Jaw"] = 42;
+
+        ToddlerBody.Shape(look, adult, 0.5f);
+        Assert.Equal((79.5f, 117.5f, 42f), (look.Floats["Height"], look.Floats["Stomach"], look.Floats["Jaw"]));
+
+        ToddlerBody.Shape(look, adult, 1);
+        Assert.All(ToddlerBody.Start.Keys.Where(k => k != "Stomach"), k => Assert.Equal(104f, look.Floats[k]));
+        Assert.False(look.Floats.ContainsKey("Stomach"));
+        Assert.Equal(42f, look.Floats["Jaw"]);
+    }
+
+    /// <summary>
+    /// A look names the race it is given: the child race while it grows, the adult race once grown.
+    /// </summary>
+    [Fact]
+    public void ALookNamesTheRaceItIsGiven()
+    {
+        var look = ToddlerBody.OfRace(new Meitou.Data.Fcs.FcsRecord(), ToddlerBody.ChildRacePrefix + "17-gamedata.base");
+
+        Assert.Equal(ToddlerBody.ChildRacePrefix + "17-gamedata.base", Assert.Single(look.References["race"]).TargetStringId);
+    }
 }
