@@ -99,10 +99,6 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     public FamilyView View { get; private set; } = FamilyView.Empty;
 
-    /// <summary>
-    /// The last refusal logged per couple, so a night refused for the same reason logs once.
-    /// </summary>
-    readonly Dictionary<(ulong, ulong), Refusal> _told = [];
 
     /// <summary>
     /// Births waiting for room, so the "no room" notice is posted once.
@@ -561,8 +557,12 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var (refusal, carrier, other) = Conception.Check(Book, races, couple, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B), now,
             coin, settings.Conception);
         if (refusal == Refusal.None && !HasRoom(world, carrier.Id == couple.A ? a : b)) refusal = Refusal.Full;
-        Tell(world, couple, refusal);
-        if (refusal != Refusal.None || Roll(world, couple, ChanceSalt) >= settings.ConceptionPercent / 100.0) return;
+        bool missed = refusal == Refusal.None && Roll(world, couple, ChanceSalt) >= settings.ConceptionPercent / 100.0;
+        if (refusal != Refusal.None || missed)
+        {
+            Tell(world, couple, a, b, refusal);
+            return;
+        }
 
         Book.Pregnancies[carrier.Id] = new Expecting(carrier.Id, other.Id, now);
         var carrierId = world.LastingIds.Find(carrier.Id);
@@ -607,15 +607,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Logs a refusal the first time a couple gets it.
+    /// Tells the player why a couple's night brought no child (<see cref="Conception.NoChild"/>, <see cref="Refusal.None"/> when the chance
+    /// missed) and logs it: every night, so a night skipped ahead with the debug tools is told too.
     /// </summary>
-    void Tell(World world, Couple couple, Refusal refusal)
+    void Tell(World world, Couple couple, CharacterId a, CharacterId b, Refusal refusal)
     {
-        var key = (couple.A.Value, couple.B.Value);
-        if (_told.GetValueOrDefault(key) == refusal) return;
-
-        _told[key] = refusal;
-        if (refusal != Refusal.None) log($"no child tonight for {couple.A.Value} and {couple.B.Value}: {refusal}");
+        world.Post(ModText.Format(Conception.NoChild(refusal), NameOf(world, a), NameOf(world, b)));
+        log($"no child tonight for {couple.A.Value} and {couple.B.Value}: {(refusal == Refusal.None ? "chance" : refusal)}");
     }
 
     /// <summary>

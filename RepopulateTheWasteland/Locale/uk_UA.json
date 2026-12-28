@@ -264,5 +264,14 @@
   "1 day": "1 день",
   "{1} days": "Днів: {1}",
   "Age: {1}": "Вік: {1}",
-  "Ready to age up: {1}": "Готове підрости: {1}"
+  "Ready to age up: {1}": "Готове підрости: {1}",
+  "No child tonight for {1} and {2}. They aren't trying, or conception is off in the settings.": "Сьогодні вночі в {1} і {2} дитини не буде. Вони не намагаються, або зачаття вимкнене в налаштуваннях.",
+  "No child tonight for {1} and {2}. One of their races can't have children.": "Сьогодні вночі в {1} і {2} дитини не буде. Одна з їхніх рас не може мати дітей.",
+  "No child tonight for {1} and {2}. Neither of them can carry a child for the other.": "Сьогодні вночі в {1} і {2} дитини не буде. Жоден із них не може виносити дитину іншого.",
+  "No child tonight for {1} and {2}. One of them is still a child.": "Сьогодні вночі в {1} і {2} дитини не буде. Один із них ще дитина.",
+  "No child tonight for {1} and {2}. They are close kin.": "Сьогодні вночі в {1} і {2} дитини не буде. Вони близькі родичі.",
+  "No child tonight for {1} and {2}. One of them is already expecting.": "Сьогодні вночі в {1} і {2} дитини не буде. Один із них уже чекає дитину.",
+  "No child tonight for {1} and {2}. One of them is still recovering from a birth.": "Сьогодні вночі в {1} і {2} дитини не буде. Один із них ще не оговтався після пологів.",
+  "No child tonight for {1} and {2}. There is no room in the squad for a child.": "Сьогодні вночі в {1} і {2} дитини не буде. У загоні немає місця для дитини.",
+  "No child tonight for {1} and {2}. Maybe next time.": "Сьогодні вночі в {1} і {2} дитини не буде. Може, наступного разу."
 }

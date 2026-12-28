@@ -264,5 +264,14 @@
   "1 day": "1 giorno",
   "{1} days": "{1} giorni",
   "Age: {1}": "Età: {1}",
-  "Ready to age up: {1}": "Pronto per crescere: {1}"
+  "Ready to age up: {1}": "Pronto per crescere: {1}",
+  "No child tonight for {1} and {2}. They aren't trying, or conception is off in the settings.": "Niente figli stanotte per {1} e {2}. Non ci stanno provando, oppure il concepimento è disattivato nelle impostazioni.",
+  "No child tonight for {1} and {2}. One of their races can't have children.": "Niente figli stanotte per {1} e {2}. Una delle loro razze non può avere figli.",
+  "No child tonight for {1} and {2}. Neither of them can carry a child for the other.": "Niente figli stanotte per {1} e {2}. Nessuno dei due può portare in grembo un figlio dell'altro.",
+  "No child tonight for {1} and {2}. One of them is still a child.": "Niente figli stanotte per {1} e {2}. Uno dei due è ancora un bambino.",
+  "No child tonight for {1} and {2}. They are close kin.": "Niente figli stanotte per {1} e {2}. Sono parenti stretti.",
+  "No child tonight for {1} and {2}. One of them is already expecting.": "Niente figli stanotte per {1} e {2}. Uno dei due aspetta già un figlio.",
+  "No child tonight for {1} and {2}. One of them is still recovering from a birth.": "Niente figli stanotte per {1} e {2}. Uno dei due si sta ancora riprendendo da un parto.",
+  "No child tonight for {1} and {2}. There is no room in the squad for a child.": "Niente figli stanotte per {1} e {2}. Non c'è posto nella squadra per un bambino.",
+  "No child tonight for {1} and {2}. Maybe next time.": "Niente figli stanotte per {1} e {2}. Magari la prossima volta."
 }

@@ -161,8 +161,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Once a game day per couple, while both lie in the same double bed and are trying: the rules, room for a child, then the chance
   (setting, 10%). With "Any bed in the same building" (off) any two beds of one building count too: beds whose fixture floor names the
   same house (`Conception.SameBuilding`); beds outside any building count only when shared. Only a shared double bed plays the couple animation. The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
-- Refused (logged once per couple and reason): not trying or conception off, a race not registered, nobody can birth for a siring partner,
-  a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
+- Refused (a notice in game and a line in the log every night, also when the chance misses): not trying or conception off, a race not
+  registered, nobody can birth for a siring partner, a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
 
 ## Pregnancy
 

@@ -264,5 +264,14 @@
   "1 day": "1日",
   "{1} days": "{1}日",
   "Age: {1}": "年齢：{1}",
-  "Ready to age up: {1}": "成長できる：{1}"
+  "Ready to age up: {1}": "成長できる：{1}",
+  "No child tonight for {1} and {2}. They aren't trying, or conception is off in the settings.": "今夜、{1}と{2}に子どもはできなかった。子づくりをしていないか、設定で受胎がオフになっている。",
+  "No child tonight for {1} and {2}. One of their races can't have children.": "今夜、{1}と{2}に子どもはできなかった。どちらかの種族は子どもを持てない。",
+  "No child tonight for {1} and {2}. Neither of them can carry a child for the other.": "今夜、{1}と{2}に子どもはできなかった。どちらも相手の子を身ごもれない。",
+  "No child tonight for {1} and {2}. One of them is still a child.": "今夜、{1}と{2}に子どもはできなかった。どちらかがまだ子どもだ。",
+  "No child tonight for {1} and {2}. They are close kin.": "今夜、{1}と{2}に子どもはできなかった。二人は近い血縁だ。",
+  "No child tonight for {1} and {2}. One of them is already expecting.": "今夜、{1}と{2}に子どもはできなかった。どちらかがすでに身ごもっている。",
+  "No child tonight for {1} and {2}. One of them is still recovering from a birth.": "今夜、{1}と{2}に子どもはできなかった。どちらかがまだ出産から回復していない。",
+  "No child tonight for {1} and {2}. There is no room in the squad for a child.": "今夜、{1}と{2}に子どもはできなかった。部隊に子どもの空きがない。",
+  "No child tonight for {1} and {2}. Maybe next time.": "今夜、{1}と{2}に子どもはできなかった。また次の機会に。"
 }

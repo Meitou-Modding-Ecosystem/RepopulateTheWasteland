@@ -264,5 +264,14 @@
   "1 day": "1일",
   "{1} days": "{1}일",
   "Age: {1}": "나이: {1}",
-  "Ready to age up: {1}": "자랄 준비: {1}"
+  "Ready to age up: {1}": "자랄 준비: {1}",
+  "No child tonight for {1} and {2}. They aren't trying, or conception is off in the settings.": "오늘 밤 {1}와 {2}에게 아이는 생기지 않았다. 아이를 가지려 하지 않거나 설정에서 임신이 꺼져 있다.",
+  "No child tonight for {1} and {2}. One of their races can't have children.": "오늘 밤 {1}와 {2}에게 아이는 생기지 않았다. 둘 중 한 종족은 아이를 가질 수 없다.",
+  "No child tonight for {1} and {2}. Neither of them can carry a child for the other.": "오늘 밤 {1}와 {2}에게 아이는 생기지 않았다. 둘 다 상대의 아이를 품을 수 없다.",
+  "No child tonight for {1} and {2}. One of them is still a child.": "오늘 밤 {1}와 {2}에게 아이는 생기지 않았다. 둘 중 하나는 아직 아이다.",
+  "No child tonight for {1} and {2}. They are close kin.": "오늘 밤 {1}와 {2}에게 아이는 생기지 않았다. 둘은 가까운 혈육이다.",
+  "No child tonight for {1} and {2}. One of them is already expecting.": "오늘 밤 {1}와 {2}에게 아이는 생기지 않았다. 둘 중 하나는 이미 아이를 가졌다.",
+  "No child tonight for {1} and {2}. One of them is still recovering from a birth.": "오늘 밤 {1}와 {2}에게 아이는 생기지 않았다. 둘 중 하나는 아직 출산에서 회복 중이다.",
+  "No child tonight for {1} and {2}. There is no room in the squad for a child.": "오늘 밤 {1}와 {2}에게 아이는 생기지 않았다. 분대에 아이를 위한 자리가 없다.",
+  "No child tonight for {1} and {2}. Maybe next time.": "오늘 밤 {1}와 {2}에게 아이는 생기지 않았다. 다음 기회에."
 }

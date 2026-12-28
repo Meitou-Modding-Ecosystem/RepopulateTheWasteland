@@ -81,6 +81,22 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
+    /// Every way a night brings no child has a notice of its own naming both partners, the chance missing included, in player text without
+    /// dashes or semicolons.
+    /// </summary>
+    [Fact]
+    public void EachNightWithoutAChildSaysWhy()
+    {
+        var texts = Enum.GetValues<Refusal>().Select(Conception.NoChild).ToList();
+
+        Assert.Equal(texts.Count, texts.Distinct().Count());
+        Assert.All(texts, t => Assert.Contains("{1}", t));
+        Assert.All(texts, t => Assert.Contains("{2}", t));
+        Assert.All(texts, t => Assert.DoesNotContain(";", t));
+        Assert.All(texts, t => Assert.DoesNotContain(" - ", t));
+    }
+
+    /// <summary>
     /// Two men of a race where men only sire share the bed but have no child.
     /// </summary>
     [Fact]

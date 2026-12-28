@@ -264,5 +264,14 @@
   "1 day": "1 Tag",
   "{1} days": "{1} Tage",
   "Age: {1}": "Alter: {1}",
-  "Ready to age up: {1}": "Bereit zum Aufwachsen: {1}"
+  "Ready to age up: {1}": "Bereit zum Aufwachsen: {1}",
+  "No child tonight for {1} and {2}. They aren't trying, or conception is off in the settings.": "Heute Nacht kein Kind für {1} und {2}. Sie versuchen es nicht, oder die Empfängnis ist in den Einstellungen aus.",
+  "No child tonight for {1} and {2}. One of their races can't have children.": "Heute Nacht kein Kind für {1} und {2}. Eines ihrer Völker kann keine Kinder bekommen.",
+  "No child tonight for {1} and {2}. Neither of them can carry a child for the other.": "Heute Nacht kein Kind für {1} und {2}. Keiner von beiden kann für den anderen ein Kind austragen.",
+  "No child tonight for {1} and {2}. One of them is still a child.": "Heute Nacht kein Kind für {1} und {2}. Einer von ihnen ist noch ein Kind.",
+  "No child tonight for {1} and {2}. They are close kin.": "Heute Nacht kein Kind für {1} und {2}. Sie sind eng verwandt.",
+  "No child tonight for {1} and {2}. One of them is already expecting.": "Heute Nacht kein Kind für {1} und {2}. Einer von ihnen erwartet schon ein Kind.",
+  "No child tonight for {1} and {2}. One of them is still recovering from a birth.": "Heute Nacht kein Kind für {1} und {2}. Einer von ihnen erholt sich noch von einer Geburt.",
+  "No child tonight for {1} and {2}. There is no room in the squad for a child.": "Heute Nacht kein Kind für {1} und {2}. Im Trupp ist kein Platz für ein Kind.",
+  "No child tonight for {1} and {2}. Maybe next time.": "Heute Nacht kein Kind für {1} und {2}. Vielleicht beim nächsten Mal."
 }

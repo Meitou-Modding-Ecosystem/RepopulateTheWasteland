@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using Meitou.Simulation;
 
 namespace RepopulateTheWasteland.Families;
@@ -129,6 +130,23 @@ public static class Conception
 
         return who;
     }
+
+    /// <summary>
+    /// The notice for a night that brought no child, with the partners' names as {1} and {2}: why, or for <see cref="Refusal.None"/> that the
+    /// chance missed.
+    /// </summary>
+    public static string NoChild(Refusal refusal) => refusal switch
+    {
+        Refusal.NotTrying => ModText.Mark("No child tonight for {1} and {2}. They aren't trying, or conception is off in the settings."),
+        Refusal.Race => ModText.Mark("No child tonight for {1} and {2}. One of their races can't have children."),
+        Refusal.Roles => ModText.Mark("No child tonight for {1} and {2}. Neither of them can carry a child for the other."),
+        Refusal.Child => ModText.Mark("No child tonight for {1} and {2}. One of them is still a child."),
+        Refusal.Kin => ModText.Mark("No child tonight for {1} and {2}. They are close kin."),
+        Refusal.Pregnant => ModText.Mark("No child tonight for {1} and {2}. One of them is already expecting."),
+        Refusal.Resting => ModText.Mark("No child tonight for {1} and {2}. One of them is still recovering from a birth."),
+        Refusal.Full => ModText.Mark("No child tonight for {1} and {2}. There is no room in the squad for a child."),
+        _ => ModText.Mark("No child tonight for {1} and {2}. Maybe next time."),
+    };
 
     /// <summary>
     /// Whether <paramref name="id"/> is in the wait after a birth at <paramref name="now"/> (game hours).
