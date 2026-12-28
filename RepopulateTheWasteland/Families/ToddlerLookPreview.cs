@@ -17,32 +17,42 @@ public static class ToddlerLookPreview
     /// </summary>
     public static readonly Dictionary<string, float>[] Looks =
     [
-        // 1 Small adult
-        new() { ["Height"] = 55 },
-        // 2 Classic toddler
+        // 1 Even: everything shorter and slighter, adult proportions below the neck
         new()
         {
-            ["Height"] = 55, ["Head size"] = 150, ["Leg length"] = 70, ["Hands"] = 80, ["Feet"] = 85, ["Neck"] = 80, ["Neck length"] = 80,
-            ["Shoulders"] = 85, ["Frame"] = 90,
+            ["Height"] = 55, ["Leg length"] = 100, ["Frame"] = 65, ["Shoulders"] = 70, ["Arm bulk"] = 80, ["Legs bulk"] = 80, ["Hands"] = 65,
+            ["Feet"] = 65, ["Neck length"] = 80,
         },
-        // 3 Chubby
+        // 2 Short legs: a toddler's longer body and shorter legs
         new()
         {
-            ["Height"] = 55, ["Head size"] = 145, ["Leg length"] = 70, ["Hands"] = 85, ["Feet"] = 85, ["Neck"] = 80, ["Neck length"] = 75,
-            ["Shoulders"] = 85, ["Frame"] = 110, ["Arm bulk"] = 130, ["Legs bulk"] = 130, ["Stomach"] = 140, ["Waist"] = 120,
+            ["Height"] = 55, ["Leg length"] = 88, ["Frame"] = 70, ["Shoulders"] = 70, ["Arm bulk"] = 85, ["Legs bulk"] = 85, ["Hands"] = 65,
+            ["Feet"] = 70, ["Neck"] = 85, ["Neck length"] = 75,
         },
-        // 4 Lanky kid
+        // 3 Chubby: short legs, round belly, soft limbs
         new()
         {
-            ["Height"] = 65, ["Head size"] = 125, ["Leg length"] = 95, ["Frame"] = 80, ["Arm bulk"] = 75, ["Legs bulk"] = 80, ["Shoulders"] = 85,
+            ["Height"] = 55, ["Leg length"] = 88, ["Frame"] = 80, ["Shoulders"] = 75, ["Arm bulk"] = 120, ["Legs bulk"] = 120, ["Stomach"] = 135,
+            ["Waist"] = 115, ["Hands"] = 70, ["Feet"] = 70, ["Neck length"] = 70,
         },
-        // 5 Storybook
+        // 4 Lanky: taller and thin
         new()
         {
-            ["Height"] = 50, ["Head size"] = 175, ["Leg length"] = 60, ["Hands"] = 70, ["Feet"] = 80, ["Neck"] = 70, ["Neck length"] = 70,
-            ["Shoulders"] = 80, ["Stomach"] = 115,
+            ["Height"] = 65, ["Leg length"] = 100, ["Frame"] = 60, ["Shoulders"] = 65, ["Arm bulk"] = 65, ["Legs bulk"] = 65, ["Hands"] = 70,
+            ["Feet"] = 75,
+        },
+        // 5 Tiny: the smallest body, short legs
+        new()
+        {
+            ["Height"] = 50, ["Leg length"] = 85, ["Frame"] = 60, ["Shoulders"] = 60, ["Arm bulk"] = 80, ["Legs bulk"] = 80, ["Hands"] = 60,
+            ["Feet"] = 65, ["Neck length"] = 65, ["Stomach"] = 110,
         },
     ];
+
+    /// <summary>
+    /// Every slider a look sets, put back to 100 before a look so looks applied one after another don't mix; the head stays the character's own.
+    /// </summary>
+    static readonly string[] Reset = Looks.SelectMany(l => l.Keys).Distinct().ToArray();
 
     static readonly MethodInfo? ApplyLook = typeof(CharacterCold).Assembly.GetType("Meitou.Simulation.Bodies.CharacterAssembly")?.GetMethod("ApplyLook", BindingFlags.NonPublic | BindingFlags.Static);
 
@@ -54,6 +64,7 @@ public static class ToddlerLookPreview
         if (number < 1 || number > Looks.Length) return "Type a look number from 1 to 5 in the field.";
         if (ApplyLook is null) return "This Meitou has no ApplyLook.";
 
+        foreach (var slider in Reset) look.Floats[slider] = 100;
         foreach (var (slider, value) in Looks[number - 1]) look.Floats[slider] = value;
         look.Floats["Breast size"] = 0;
         bool ok = (bool)ApplyLook.Invoke(null, [data, cold, look, null])!;
