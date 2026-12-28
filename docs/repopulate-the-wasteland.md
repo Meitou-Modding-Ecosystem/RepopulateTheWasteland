@@ -102,17 +102,20 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Bed clothes
 
-- Every double bed the player owns has two buttons: Bed clothes opens its window and Underwear in bed switches the bed's setting
+- Every double bed a player's clan owns has two buttons: Bed clothes opens its window and Underwear in bed switches the bed's setting
   (`Ui/BedClothesUi.cs`, `Ui/BedClothesWindow.cs`).
 - The window holds one slot per partner (sire left, birth giver right) for each worn place: hat, shirt, body armour, pants, boots, belt,
   backpack, and the weapon on the back and on the hip. Each slot is as large as the largest item the game's data has for that place
   (`BedClothes.Sizes`; any weapon or crossbow for the weapon slots) and takes one item worn there.
-  The bed is a mod container (`BedClothesSystem`, key `rtw.bedclothes:<site id>`): items move in and out by hand within reach of the bed.
+  The bed is a mod container (`BedClothesSystem`, key `rtw.bedclothes:<site id>`, owned by the bed's clan): items move in and out by hand
+  only with the selected character within the engine's trading range of the bed ("Out of trading range." otherwise).
 - Who wears which half follows the couple animation's roles (`Conception.BirthClipFirst`). Only couples of two grown partners change;
   growing children and toddlers never do.
 - A partner lying in the double bed swaps each worn place the bed has clothes for: their own item goes into the bed's slot and the bed's item
   is worn. With Underwear in bed on, they also take off what the bed has no clothes for (weapons too), into its empty slot. Items locked on
-  (shackles) never move. A weapon goes back to the place it was taken from (`BedClothes.WearWeapon`), not the first free one.
+  (shackles) never move. Clothes laid in the bed or the switch changed while they sleep apply at the next check (`Refit`): new clothes and
+  the switch turned on change the places not changed yet, the switch turned off puts back on what only came off for it. A weapon goes back to the place it was taken
+  from (`BedClothes.WearWeapon`), not the first free one.
 - Once out of the bed (up, knocked out, carried, dead, in another bed) they change back at the next check; their own gear that can't go back
   on goes into their inventory, else on the ground at their feet. A sleeper no longer in the world leaves their gear in the bed.
 - A bed taken down or destroyed first changes its sleepers back, then drops what is left on the ground where it stood.
@@ -306,6 +309,7 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 | Row | Does |
 | --- | --- |
 | Families: couples and pregnancies | lists couples, pregnancies and growing children |
+| Families: bed clothes | lists each bed's clothes and switch and who is changed into which bed, as of the last check |
 | Families: make pregnant | starts a pregnancy for the selected character's couple now: no bed, chance, trying or wait after a birth; who carries follows the usual rules (roles, race, kin, children) |
 | Families: new night now | gives the selected character's couple today's chance again: they roll at the next check in bed (the engine's time of day row only sets the hour, never a new day) |
 | Families: advance pregnancy (days) | moves the pregnancy of the selected character or their partner on by the field's days (empty: 1); due ones give birth at the next check |

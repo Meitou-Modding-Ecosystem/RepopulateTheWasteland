@@ -169,7 +169,7 @@ public sealed class BedClothesWindow(ModContext context, IReadOnlyDictionary<str
 
         float helpTop = Inside.Y - Bottom - HelpHeight;
         bind.Place(Help, Side, helpTop, Inside.X - 2 * Side, HelpHeight);
-        b.Text[Help] = ModText.Get("A partner lying in this bed changes into their side's clothes, and back once they get up.");
+        b.Text[Help] = ModText.Get("A partner lying in this bed changes into their side's clothes, and back once they get up. Someone has to stand by the bed to change what is in it.");
     }
 
     /// <summary>

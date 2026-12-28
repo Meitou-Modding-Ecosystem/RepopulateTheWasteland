@@ -177,11 +177,21 @@ public static class BedClothes
     /// empty slot. Nothing locked on (shackles) moves, and a bed item the sleeper may not wear stays in the bed. Returns the places changed, which
     /// <see cref="ChangeBack"/> undoes.
     /// </summary>
-    public static List<ChangedSlot> Change(Inventory worn, Inventory bed, BedRole role, bool underwear, CharacterCold? wearer)
+    public static List<ChangedSlot> Change(Inventory worn, Inventory bed, BedRole role, bool underwear, CharacterCold? wearer) =>
+        Change(worn, bed, role, underwear, wearer, []);
+
+    /// <summary>
+    /// <see cref="Change(Inventory, Inventory, BedRole, bool, CharacterCold?)"/> for a sleeper already changed in <paramref name="done"/>: only
+    /// the other places change (clothes laid in the bed, or the underwear switch turned on, while they sleep).
+    /// </summary>
+    public static List<ChangedSlot> Change(Inventory worn, Inventory bed, BedRole role, bool underwear, CharacterCold? wearer,
+        IReadOnlyList<ChangedSlot> done)
     {
         var changed = new List<ChangedSlot>();
         foreach (string slot in Slots)
         {
+            if (done.Any(d => d.Slot == slot)) continue;
+
             string section = Section(role, slot);
             var mine = WornIn(worn, slot);
             if (mine is { LockedOn: true }) continue;

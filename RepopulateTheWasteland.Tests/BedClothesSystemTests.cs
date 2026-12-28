@@ -31,7 +31,7 @@ public sealed class BedClothesSystemTests
         public readonly BedClothesSystem Clothes;
         public readonly CharacterId Sleeper;
         public readonly LastingId Id;
-        public readonly Dictionary<string, BedSpot> Beds = new() { [Bed] = new(new Vector3(500, 0, 500), true), [OtherBed] = new(new Vector3(600, 0, 600), true) };
+        public readonly Dictionary<string, BedSpot> Beds = new() { [Bed] = new(new Vector3(500, 0, 500), 0, true), [OtherBed] = new(new Vector3(600, 0, 600), 0, true) };
         public string? LyingIn;
         public bool Paired = true;
 
@@ -384,5 +384,78 @@ public sealed class BedClothesSystemTests
 
         Assert.False(night.Clothes.Changed(night.Id));
         HasOwnGear(night);
+    }
+
+    [Fact]
+    public void Underwear_turned_on_while_they_sleep_takes_the_rest_off_and_off_again_puts_it_back()
+    {
+        using var night = Armed();
+        night.Stock(Bed, BedRole.Sire, "armour", night.Item(Pyjamas));
+        night.Lie(Bed);
+        Assert.Equal(Katana, BedClothes.WornIn(night.Worn, "back")?.Record);
+        var before = night.Records();
+
+        night.Underwear(Bed, true);
+        night.Clothes.Check(night.World);
+
+        Assert.Equal(Pyjamas, BedClothes.WornIn(night.Worn, "armour")?.Record);
+        Assert.Null(BedClothes.WornIn(night.Worn, "back"));
+        Assert.Null(BedClothes.WornIn(night.Worn, "hip"));
+        Assert.Equal(before, night.Records());
+
+        night.Underwear(Bed, false);
+        night.Clothes.Check(night.World);
+
+        Assert.Equal(Pyjamas, BedClothes.WornIn(night.Worn, "armour")?.Record);
+        Assert.Equal(Katana, BedClothes.WornIn(night.Worn, "back")?.Record);
+        Assert.Equal(Knife, BedClothes.WornIn(night.Worn, "hip")?.Record);
+        Assert.Equal(before, night.Records());
+
+        night.Lie(null);
+        HasOwnGear(night);
+        Assert.Equal(before, night.Records());
+    }
+
+    [Fact]
+    public void Clothes_laid_in_the_bed_while_they_sleep_are_put_on_then_taken_off_in_the_morning()
+    {
+        using var night = Armed();
+        night.Stock(Bed, BedRole.Sire, "armour", night.Item(Pyjamas));
+        night.Lie(Bed);
+
+        night.Stock(Bed, BedRole.Sire, "hip", night.Item(Club));
+        night.Clothes.Check(night.World);
+
+        Assert.Equal(Club, BedClothes.WornIn(night.Worn, "hip")?.Record);
+        Assert.Equal(Knife, BedClothes.In(night.BedOf(Bed), BedClothes.Section(BedRole.Sire, "hip"))?.Record);
+
+        night.Lie(null);
+        HasOwnGear(night);
+        Assert.Equal(Club, BedClothes.In(night.BedOf(Bed), BedClothes.Section(BedRole.Sire, "hip"))?.Record);
+    }
+
+    [Fact]
+    public void A_bed_of_another_players_clan_opens_as_theirs()
+    {
+        using var night = Armed();
+        night.Beds[Bed] = new(new Vector3(500, 0, 500), 7, true);
+
+        Assert.Equal(7, night.Clothes.Container(night.World, BedClothesSystem.KeyOf(Bed))!.Owner);
+
+        night.Beds[Bed] = new(new Vector3(500, 0, 500), 9, false);
+        Assert.Null(night.Clothes.Container(night.World, BedClothesSystem.KeyOf(Bed)));
+    }
+
+    [Fact]
+    public void The_debug_text_names_the_bed_and_who_is_changed()
+    {
+        using var night = Armed();
+        night.Stock(Bed, BedRole.Sire, "armour", night.Item(Pyjamas));
+        night.Lie(Bed);
+
+        string text = night.Clothes.Describe();
+        Assert.Contains($"bed {Bed}", text);
+        Assert.Contains("Sleeper in bed", text);
+        Assert.Contains("armour", text);
     }
 }

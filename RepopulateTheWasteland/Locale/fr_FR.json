@@ -274,7 +274,7 @@
   "No child tonight for {1} and {2}. One of them is still recovering from a birth.": "Pas d'enfant cette nuit pour {1} et {2}. L'un d'eux se remet encore d'une naissance.",
   "No child tonight for {1} and {2}. There is no room in the squad for a child.": "Pas d'enfant cette nuit pour {1} et {2}. Il n'y a pas de place dans l'escouade pour un enfant.",
   "No child tonight for {1} and {2}. Maybe next time.": "Pas d'enfant cette nuit pour {1} et {2}. Peut-être la prochaine fois.",
-  "A partner lying in this bed changes into their side's clothes, and back once they get up.": "Qui s'allonge dans ce lit enfile les vêtements de son côté, puis les retire en se levant.",
+  "A partner lying in this bed changes into their side's clothes, and back once they get up. Someone has to stand by the bed to change what is in it.": "Qui s'allonge dans ce lit enfile les vêtements de son côté, puis les retire en se levant. Pour changer ce qu'il contient, quelqu'un doit se tenir près du lit.",
   "Backpack": "Sac à dos",
   "Bed clothes": "Vêtements de nuit",
   "Belt": "Ceinture",

@@ -29,7 +29,7 @@ public sealed record BedClothesView(FrozenSet<string> Underwear)
 /// <summary>
 /// A double bed as bed clothes see it: where it stands and whether the player owns it.
 /// </summary>
-public readonly record struct BedSpot(System.Numerics.Vector3 Position, bool Owned);
+public readonly record struct BedSpot(System.Numerics.Vector3 Position, int Owner, bool Owned);
 
 /// <summary>
 /// What bed clothes ask of the world (<see cref="BedClothesSystem"/>): kept apart so tests can stand in for the families and the beds.
@@ -65,7 +65,7 @@ public sealed class BedClothesWorld
         LyingIn = (world, who) => world.Characters.Cold(who.Slot) is { InSomething: HeldState.Bed, InWhat: { } bed }
             && world.Fixtures.Find(bed) is { } fixture && family.Beds.Has(fixture.RecordId) ? fixture.Building : null,
         Bed = (world, site) => world.Buildings.Find(site) is { Complete: true, Destroyed: false } bed && family.Beds.Has(bed.Record)
-            ? new BedSpot(bed.Position, bed.Owner == world.Player.Faction) : null,
+            ? new BedSpot(bed.Position, bed.Owner, world.Players.Of(bed.Owner) is not null) : null,
         Refresh = cold => CharacterRefresh.Refresh(data, cold, CharacterRefreshKind.Equipment),
     };
 }
@@ -120,6 +120,35 @@ public sealed class BedClothesSystem(PopulationData data, BedClothesWorld beds, 
     readonly IReadOnlyList<ContainerSection> _sections = SectionsOf(sizes);
 
     /// <summary>
+    /// The beds' clothes and who is changed into them as of the last check, for the debug command (read on the interface's thread).
+    /// </summary>
+    public string Describe() => _described;
+
+    /// <summary>
+    /// What <see cref="Describe"/> returns, written at each check.
+    /// </summary>
+    string _described = "no check yet";
+
+    string Described(World world)
+    {
+        var lines = new List<string> { $"{_beds.Count} beds with clothes, {_changed.Count} sleepers changed" };
+        foreach (var (site, wardrobe) in _beds.OrderBy(b => b.Key, StringComparer.Ordinal))
+        {
+            string items = string.Join(", ", wardrobe.Clothes.Items.OrderBy(i => i.Section, StringComparer.Ordinal).Select(i => $"{i.Section[4..]} {i.Name}"));
+            lines.Add($"bed {site}{(beds.Bed(world, site) is null ? " (gone)" : "")}: underwear {(wardrobe.Underwear ? "on" : "off")}; {items}");
+        }
+
+        foreach (var (id, (site, role, slots)) in _changed.OrderBy(c => c.Key.Value))
+        {
+            var who = world.LastingIds.Find(id);
+            string name = who.IsNone ? $"#{id.Value} (not in the world)" : world.Characters.Cold(who.Slot)?.Name ?? $"#{id.Value}";
+            lines.Add($"{name} in bed {site} as {role}: {string.Join(", ", slots.Select(s => s.FromBed ? s.Slot : s.Slot + " off"))}");
+        }
+
+        return string.Join('\n', lines);
+    }
+
+    /// <summary>
     /// Bed <paramref name="site"/>'s clothes; null when it has none yet.
     /// </summary>
     public Wardrobe? ClothesOf(string site) => _beds.GetValueOrDefault(site);
@@ -149,8 +178,10 @@ public sealed class BedClothesSystem(PopulationData data, BedClothesWorld beds, 
     {
         Spill(world);
         Redress(world);
+        Refit(world);
         Undress(world);
         Publish();
+        _described = Described(world);
     }
 
     /// <summary>
@@ -167,6 +198,30 @@ public sealed class BedClothesSystem(PopulationData data, BedClothesWorld beds, 
             if (slots.Count == 0) continue;
 
             _changed[id] = (site, role, slots);
+            beds.Refresh(cold);
+        }
+    }
+
+    /// <summary>
+    /// Keeps each changed sleeper still in their bed in step with it: clothes laid in the bed or the underwear switch turned on while they sleep
+    /// change the places not changed yet, and the switch turned off puts back on what only came off for it.
+    /// </summary>
+    void Refit(World world)
+    {
+        foreach (var (id, (site, role, slots)) in _changed.ToArray())
+        {
+            var who = world.LastingIds.Find(id);
+            if (who.IsNone || beds.LyingIn(world, who) != site || !_beds.TryGetValue(site, out var wardrobe)) continue;
+            if (world.Characters.Cold(who.Slot) is not { Inventory: { } worn } cold) continue;
+
+            var stripped = wardrobe.Underwear ? [] : slots.Where(s => !s.FromBed).ToList();
+            var added = BedClothes.Change(worn, wardrobe.Clothes, role, wardrobe.Underwear, cold, slots);
+            if (stripped.Count == 0 && added.Count == 0) continue;
+
+            foreach (var item in BedClothes.ChangeBack(worn, wardrobe.Clothes, role, stripped, cold)) Give(world, who, worn, item);
+            slots.RemoveAll(stripped.Contains);
+            slots.AddRange(added);
+            if (slots.Count == 0) _changed.Remove(id);
             beds.Refresh(cold);
         }
     }
@@ -270,7 +325,7 @@ public sealed class BedClothesSystem(PopulationData data, BedClothesWorld beds, 
             Id = site,
             Building = site,
             Kind = FixtureKind.Container,
-            Owner = world.Player.Faction,
+            Owner = bed.Owner,
             Position = bed.Position,
             Contents = WardrobeOf(bedSite, bed).Clothes,
         };
