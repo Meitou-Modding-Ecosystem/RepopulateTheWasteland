@@ -1,23 +1,22 @@
 #!/bin/sh
-# Writes RepopulateTheWasteland/items/animations/rtw_couple_{male,female}.skeleton from Kenshi Animations (KenshiRaces repo, branch beta,
-# KenshiAnimations/items/animations): docs/repopulate-the-wasteland.md "Couple animations".
+# Writes RepopulateTheWasteland/items/animations/rtw_couple_{male,female}.skeleton: docs/repopulate-the-wasteland.md "Couple animations".
 # Usage: sh tools/make-couple-clips.sh <KenshiRaces clone>
 #
-# The Double Bed's use nodes lie on the floor beside it (RTW Records/BedRecords.cs), 7.95 and 16.35 units (0.1 m) from the mattress middle
-# toward a lying body's front (+X of the model). The Double Bed variants lift each clip onto the mattress top (+5.3), 1.5 toward the pillows
-# (-Z) and across to its spot: the big spoon 1.75 behind the mattress middle, the little spoon 1.75 in front, from the near node (7.95) or
-# the far one (16.35). Families/OwnClips.cs picks the variant by which node each partner lies at. The little spoon is turned 10 degrees
-# counterclockwise seen from above and rolled 15 degrees onto her side (clockwise seen from the foot of the bed), about her chest, which
-# swings her pelvis 0.5 forward: her offsets take it back.
+# The labor clip comes from Kenshi Animations (KenshiRaces repo, branch beta, KenshiAnimations/items/animations). The spoons hold the pose in
+# tools/spooning-pose.json (read from a Blender scene of the Double Bed) and breathe, half a breath apart (tools/pose-clips.py).
+# The pose's frame is the Double Bed's mattress middle on the floor. Its use nodes lie on the floor beside it (RTW Records/BedRecords.cs),
+# 7.95 and 16.35 units (0.1 m) from the mattress middle toward a lying body's front (+X), so each spoon has a variant per node moved back by
+# that much; Families/OwnClips.cs picks them by which node each partner lies at. The plain spoons, for other double beds, lie where Kenshi
+# Animations' spoons lay at their nodes: off the mattress top (5.3), 1.5 toward the pillows (-Z) and 1.75 behind (big) or in front (little)
+# of the node, less the 0.5 the little spoon's roll swung her pelvis.
 set -e
 from="$1/KenshiAnimations/items/animations"
-to="$(dirname "$0")/../RepopulateTheWasteland/items/animations"
-lift=5.3
-pillows=-1.5
-side=10,-15
+tools="$(dirname "$0")"
+to="$tools/../RepopulateTheWasteland/items/animations"
 for body in male female; do
-  python3 -I "$(dirname "$0")/copy-clips.py" "$from/kenshiraces_anims_$body.skeleton" "$to/rtw_couple_$body.skeleton" \
-    kr_big_spoon=rtw_big_spoon "kr_little_spoon=rtw_little_spoon^$side" kr_labor=rtw_labor \
-    "kr_big_spoon=rtw_big_spoon_near@-9.7,$lift,$pillows" "kr_big_spoon=rtw_big_spoon_far@-18.1,$lift,$pillows" \
-    "kr_little_spoon=rtw_little_spoon_near@-6.7,$lift,$pillows^$side" "kr_little_spoon=rtw_little_spoon_far@-15.1,$lift,$pillows^$side"
+  python3 -I "$tools/copy-clips.py" "$from/kenshiraces_anims_$body.skeleton" "$to/rtw_couple_$body.skeleton" kr_labor=rtw_labor
+  python3 -I "$tools/pose-clips.py" "$tools/spooning-pose.json" "$to/rtw_couple_$body.skeleton" "$to/rtw_couple_$body.skeleton" \
+    big=rtw_big_spoon@1.75,-5.3,1.5 little=rtw_little_spoon@-1.25,-5.3,1.5~2 \
+    big=rtw_big_spoon_near@-7.95,0,0 big=rtw_big_spoon_far@-16.35,0,0 \
+    little=rtw_little_spoon_near@-7.95,0,0~2 little=rtw_little_spoon_far@-16.35,0,0~2
 done

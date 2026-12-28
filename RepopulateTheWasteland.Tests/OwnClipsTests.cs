@@ -171,8 +171,8 @@ public sealed class OwnClipsTests
     }
 
     /// <summary>
-    /// Played from their nodes, the Double Bed variants put the big spoon just behind the mattress middle and the little spoon just in front of
-    /// it, both lifted onto the mattress (top about 6 units up) and a little toward the pillows, from either node.
+    /// Played from their nodes, the Double Bed variants put the big spoon behind the mattress middle and the little spoon in front of it, both
+    /// on the mattress (its top 5.3 units up), from either node; the plain spoons lie 5.3 lower and 1.5 nearer the feet.
     /// </summary>
     [Theory]
     [InlineData("rtw_couple_male.skeleton")]
@@ -184,14 +184,16 @@ public sealed class OwnClipsTests
 
         var plainBig = Root(skeleton, OwnClips.BigSpoon);
         var plainLittle = Root(skeleton, OwnClips.LittleSpoon);
-        foreach (var (clip, node, plain, across) in (ReadOnlySpan<(string, float, Vector3, float)>)
+        foreach (var (clip, node, plain, side) in (ReadOnlySpan<(string, float, Vector3, float)>)
         [
-            (OwnClips.BigSpoonNear, NearNode, plainBig, -1.75f), (OwnClips.BigSpoonFar, FarNode, plainBig, -1.75f),
-            (OwnClips.LittleSpoonNear, NearNode, plainLittle, 1.75f), (OwnClips.LittleSpoonFar, FarNode, plainLittle, 1.75f),
+            (OwnClips.BigSpoonNear, NearNode, plainBig, -1), (OwnClips.BigSpoonFar, FarNode, plainBig, -1),
+            (OwnClips.LittleSpoonNear, NearNode, plainLittle, 1), (OwnClips.LittleSpoonFar, FarNode, plainLittle, 1),
         ])
         {
+            var onBed = Root(skeleton, clip) + new Vector3(node, 0, 0);
+            Assert.InRange(onBed.X * side, 0.5f, 3f);
+            Assert.InRange(onBed.Y, 5.3f, 9f);
             var moved = Root(skeleton, clip) - plain;
-            Assert.Equal(across, node + plain.X + moved.X, 0.2f);
             Assert.Equal(5.3f, moved.Y, 0.01f);
             Assert.Equal(-1.5f, moved.Z, 0.01f);
         }
@@ -210,7 +212,7 @@ public sealed class OwnClipsTests
     /// <summary>
     /// The repository's root folder.
     /// </summary>
-    static string RepoRoot()
+    internal static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland.slnx"))) dir = dir.Parent;

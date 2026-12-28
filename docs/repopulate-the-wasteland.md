@@ -109,11 +109,14 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Each night (noon to noon) a couple lies together with one of their animations that are on, picked by the couple and the night
   (`AnimationBook.Tonight`); with none on they sleep as the game has them. The button shows tonight's, or the last.
 - The mod ships **Spooning** (`rtw_big_spoon` for the one who sires, `rtw_little_spoon` for the one who births) and the labor clip
-  `rtw_labor`: Kenshi Animations' Inkol clips, copied under RTW names into `items/animations/rtw_couple_male.skeleton` and `_female`, both
-  roles on each skeleton (`tools/copy-clips.py`; `Families/OwnClips.cs`, `Records/CoupleClipRecords.cs`). Its file is marked like an
+  `rtw_labor`, in `items/animations/rtw_couple_male.skeleton` and `_female`, both roles on each skeleton (`tools/make-couple-clips.sh`;
+  `Families/OwnClips.cs`, `Records/CoupleClipRecords.cs`). Labor is Kenshi Animations' Inkol clip copied under its RTW name
+  (`tools/copy-clips.py`). The spoons hold a pose set by hand on the Double Bed (`tools/spooning-pose.json`, read from a Blender scene posed
+  on the female skeleton) and breathe: one 4 second breath, looped, moving only the spine, collarbones and neck, the little spoon half a breath
+  behind the big one (`tools/pose-clips.py`). Each skeleton keeps its own bone lengths. Its file is marked like an
   extension's (below), so every race on the human skeletons plays it without Kenshi Animations. Spooning keeps the id `rtw.spooning`. On the
-  Double Bed it plays copies moved from the use nodes (on the floor beside the bed) onto the mattress, one per role and node, picked by which
-  node each partner lies at (`OwnClips.Place`); on other double beds the spoons play at the nodes.
+  Double Bed it plays one variant per role and node, moved from that use node (on the floor beside the bed) to the pose's place on the
+  mattress, picked by which node each partner lies at (`OwnClips.Place`); on other double beds the spoons play at the nodes.
 - An ANIMATION_FILE marked `rtw couple clips` is linked to every race on the game's human skeletons in the late data phase, each body
   getting the file of the skeleton its mesh uses, so its clips play on every such race whatever the load order (`Records/CoupleClipLinks.cs`;
   docs/depending-on-repopulate-the-wasteland.md "Animation files").
