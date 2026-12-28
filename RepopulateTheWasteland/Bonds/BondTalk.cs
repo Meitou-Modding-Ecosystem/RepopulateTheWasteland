@@ -1,6 +1,7 @@
 using System.Numerics;
 using Meitou.Simulation;
 using Meitou.Simulation.Dialogue;
+using Meitou.Simulation.Locks;
 using RepopulateTheWasteland.Families;
 
 namespace RepopulateTheWasteland.Bonds;
@@ -390,13 +391,19 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         {
             var who = Speaker(pair, line.Speaker, names, name);
             var other = who.Id == pair.Low.Id ? pair.High : pair.Low;
-            var options = new SpeechOptions { Logged = true, Facing = other.Id };
+            var options = new SpeechOptions { Logged = true, Facing = Facing(world.Characters.Cold(who.Id.Slot)?.InSomething ?? HeldState.None, other.Id) };
             turns.Add(new SpeechTurn(who.Id, BondText.Get(line.For(who.Kin == Kin.Hive))) { Options = options, PauseAfter = Pause });
         }
 
         int chain = speech.StartChain(world, turns);
         return chain == 0 ? null : chain;
     }
+
+    /// <summary>
+    /// Whom a speaker turns to as it says its line: the other of the pair, unless it lies in a bed or is held (turning it would break its pose,
+    /// such as a couple's animation in bed).
+    /// </summary>
+    public static CharacterId Facing(HeldState held, CharacterId other) => held == HeldState.None ? other : CharacterId.None;
 
     /// <summary>
     /// Who speaks <paramref name="side"/> ("A": the first of the file's <paramref name="names"/>, "B": the second). When both are alike, the

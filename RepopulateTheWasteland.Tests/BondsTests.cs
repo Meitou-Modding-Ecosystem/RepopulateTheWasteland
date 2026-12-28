@@ -469,6 +469,18 @@ public sealed class BondsTests
     #region Speakers
 
     /// <summary>
+    /// A speaker turns to the other as it talks, but not while it lies in a bed or is held: turning it would break a couple's pose in bed.
+    /// </summary>
+    [Fact]
+    public void ASpeakerInBedDoesNotTurnToTheOther()
+    {
+        var other = new CharacterId(4, 1);
+        Assert.Equal(other, BondTalk.Facing(Meitou.Simulation.Locks.HeldState.None, other));
+        Assert.True(BondTalk.Facing(Meitou.Simulation.Locks.HeldState.Bed, other).IsNone);
+        Assert.True(BondTalk.Facing(Meitou.Simulation.Locks.HeldState.Imprisoned, other).IsNone);
+    }
+
+    /// <summary>
     /// A is the first of the file's pair; for two alike, the side rolled for the pair.
     /// </summary>
     [Fact]

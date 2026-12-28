@@ -79,7 +79,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   have played. Before a pair is a couple only Close or Courting pairs talk, one chat a day each (race exchange on odd days, small talk on
   even ones), and the squad has at most the setting's chats a day before pairing (3; 0 = none), so most lines wait for couples. A couple has
   two small talks a day; race exchanges daily for a race pair the matrix marks (liked or distrusted either way), every third day otherwise.
-- Lines play as speech chains in the dialogue log, each speaker facing the other; one chain at a time per character.
+- Lines play as speech chains in the dialogue log, each speaker turning to face the other, except one lying in a bed or
+  held (turning it would break a couple's animation in bed); one chain at a time per character.
 
 ## Encouragement
 
