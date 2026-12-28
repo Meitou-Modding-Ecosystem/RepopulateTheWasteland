@@ -97,7 +97,8 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     public bool Grown { get; set; }
 
     /// <summary>
-    /// The <c>Height</c> slider it starts at (its race's least); NaN until set at the birth.
+    /// The <c>Height</c> slider it starts at (the toddler's, <see cref="ToddlerBody.Start"/>; its race's least before 0.36.0); NaN until set at
+    /// the birth.
     /// </summary>
     public float StartHeight { get; set; } = float.NaN;
 
@@ -110,6 +111,12 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     /// The last growth step's progress (0 to 1), so a look is edited only when it moved.
     /// </summary>
     public float Shown { get; set; }
+
+    /// <summary>
+    /// The other sliders it grows, by name: the toddler value it started at and its adult look's (<see cref="ToddlerBody"/>); empty for a child
+    /// that stood up before 0.36.0, which grows only in height.
+    /// </summary>
+    public Dictionary<string, (float Start, float Adult)> Body { get; } = [];
 
     /// <summary>
     /// Whether <paramref name="id"/> is one of its parents.
@@ -136,7 +143,7 @@ public sealed class FamilyBook
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 4;
+    public const int SaveVersion = 5;
 
     /// <summary>
     /// The couples.
@@ -291,6 +298,40 @@ public sealed class FamilyBook
         }
 
         WriteBabies(w);
+        WriteBodies(w);
+    }
+
+    /// <summary>
+    /// Writes each growing child's body sliders (layout 5).
+    /// </summary>
+    void WriteBodies(BinaryWriter w)
+    {
+        var growing = Lineages.Values.Where(l => l.Body.Count > 0).ToList();
+        w.Write(growing.Count);
+        foreach (var l in growing)
+        {
+            w.Write(l.Child.Value);
+            w.Write(l.Body.Count);
+            foreach (var (slider, (start, adult)) in l.Body.OrderBy(b => b.Key, StringComparer.Ordinal))
+            {
+                w.Write(slider);
+                w.Write(start);
+                w.Write(adult);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteBodies"/> wrote.
+    /// </summary>
+    void ReadBodies(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var child = new LastingId(r.ReadUInt64());
+            var body = Lineages.TryGetValue(child, out var line) ? line.Body : [];
+            for (int m = r.ReadInt32(); m > 0; m--) body[r.ReadString()] = (r.ReadSingle(), r.ReadSingle());
+        }
     }
 
     /// <summary>
@@ -384,6 +425,7 @@ public sealed class FamilyBook
         for (int n = r.ReadInt32(); n > 0; n--) RestUntil[new(r.ReadUInt64())] = r.ReadDouble();
         for (int n = r.ReadInt32(); n > 0; n--) Overrides[new(r.ReadUInt64())] = new RoleOverride(Tri(r.ReadByte()), Tri(r.ReadByte()));
         if (version >= 3) ReadBabies(r, version);
+        if (version >= 5) ReadBodies(r);
     }
 
     /// <summary>

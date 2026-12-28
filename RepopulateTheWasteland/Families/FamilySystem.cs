@@ -799,8 +799,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The child's look leaning toward the parent it favours, with that parent's head and hair where they fit and no beard, then its starting height (the least its race allows),
-    /// keeping both heights for growing up.
+    /// The child's look leaning toward the parent it favours, with that parent's head and hair where they fit and no beard, then the toddler's
+    /// body (<see cref="ToddlerBody"/>), keeping where each slider starts and ends for growing up.
     /// </summary>
     void InheritLooks(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent, Lineage line)
     {
@@ -817,9 +817,27 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         line.AdultHeight = HeightOf(world, child);
 
         if (LookOf(world, child) is not { } adult) return;
-        adult.Floats[Inheritance.HeightSlider] = float.MinValue / 2;
-        Edit(world, child, adult);
+        var grown = new Dictionary<string, float>(adult.Floats);
+        var toddler = Meitou.Data.Characters.CharacterDraft.Copy(adult);
+        foreach (var (slider, value) in ToddlerBody.Start)
+            if (slider == Inheritance.HeightSlider || adult.Floats.ContainsKey(slider)) toddler.Floats[slider] = value;
+        Give(world, child, toddler);
         line.StartHeight = HeightOf(world, child);
+
+        if (LookOf(world, child) is not { } start) return;
+        foreach (var slider in ToddlerBody.Start.Keys)
+            if (slider != Inheritance.HeightSlider && grown.TryGetValue(slider, out float end) && start.Floats.TryGetValue(slider, out float from))
+                line.Body[slider] = (from, end);
+    }
+
+    /// <summary>
+    /// Gives a growing child <paramref name="look"/> past the editor's limits where the engine can (a toddler is smaller than any grown body),
+    /// else as an edit, within them.
+    /// </summary>
+    void Give(World world, CharacterId child, FcsRecord look)
+    {
+        if (world.Characters.Cold(child.Slot) is { } cold && ToddlerBody.Apply(data, cold, look)) return;
+        Edit(world, child, look);
     }
 
     #endregion
@@ -850,14 +868,17 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     const float GrowthStep = 0.05f;
 
     /// <summary>
-    /// Sets the child's height for <paramref name="progress"/>.
+    /// Sets the child's height and body for <paramref name="progress"/>: past the editor's limits while it grows, as an edit once grown.
     /// </summary>
     void SetHeight(World world, CharacterId child, Lineage line, float progress)
     {
         if (float.IsNaN(line.StartHeight) || float.IsNaN(line.AdultHeight) || LookOf(world, child) is not { } look) return;
 
         look.Floats[Inheritance.HeightSlider] = Inheritance.Height(line.StartHeight, line.AdultHeight, progress);
-        Edit(world, child, progress < 1 ? Inheritance.Beardless(look) : look);
+        foreach (var (slider, (start, adult)) in line.Body) look.Floats[slider] = ToddlerBody.At(start, adult, progress);
+        if (progress >= 1) Edit(world, child, look);
+        else if (line.Body.Count > 0) Give(world, child, Inheritance.Beardless(look));
+        else Edit(world, child, Inheritance.Beardless(look));
     }
 
     #endregion

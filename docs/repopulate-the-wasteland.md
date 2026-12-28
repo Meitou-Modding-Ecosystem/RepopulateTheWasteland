@@ -250,7 +250,13 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Growing up
 
-- 30 days (setting) from standing up. The child starts at its race's least height and grows to its blended adult height in twentieths.
+- 30 days (setting) from standing up. The child stands up with a toddler's body (`Families/ToddlerBody.cs`; decided: look 3, "Chubby", of
+  the toddler pictures) and grows each of its sliders evenly to its blended adult look in twentieths: Height 55, Leg length 88, Frame 80,
+  Shoulders 75, Arm bulk 120, Legs bulk 120, Stomach 135, Waist 115, Hands 70, Feet 70, Neck length 70, Breast size 0 (100 neutral). Head,
+  face, hair and colours are the adult look's from the start. Several are below the races' editor limits, so while it grows the look is
+  built past them through the engine's internal look builder (`CharacterAssembly.ApplyLook`, found by reflection); on an engine without it,
+  or once grown, it is an edit within the limits. A look confirmed in the character editor while it grows is held to the limits until the
+  next growth step. A child that stood up before 0.36.0 keeps growing only in height, from its race's least.
 - Until grown: +50% experience in every skill while a living parent stands within 400 m; it can't pair.
 - Until grown it has the Toddler effect (`rtw.toddler`, plain) and works at 20% of the usual speed (setting "Toddler work speed (%)") at machines,
   building, repairing doors and dismantling, through the postpartum prefixes (`Families/PostpartumWork.cs`; with Postpartum too, both apply).
@@ -313,7 +319,7 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 ## Saving
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
-save data (`FamilyBook`, version 4 with whether a baby still needs its Baby item; versions 1 to 3 read); bonds, what
+save data (`FamilyBook`, version 5 with each growing child's toddler sliders; versions 1 to 4 read); bonds, what
 each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 
