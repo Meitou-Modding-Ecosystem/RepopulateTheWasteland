@@ -411,6 +411,64 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
+    /// A version 4 book (before the toddler body) reads, its children growing only in height.
+    /// </summary>
+    [Fact]
+    public void AnOlderBookReadsWithNoToddlerBody()
+    {
+        var book = new FamilyBook();
+        book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 3) { StartHeight = 80, AdultHeight = 100 };
+        book.Lineages[Kid].Body["Stomach"] = (135, 95);
+        using var stream = new MemoryStream();
+        book.Write(stream);
+        var bytes = stream.ToArray();
+        BitConverter.GetBytes(4).CopyTo(bytes, 0);
+
+        var loaded = new FamilyBook();
+        loaded.Read(new MemoryStream(bytes));
+
+        Assert.Equal(80, loaded.Lineages[Kid].StartHeight);
+        Assert.Empty(loaded.Lineages[Kid].Body);
+    }
+
+    /// <summary>
+    /// A child stands up with the chosen toddler body (look 3, "Chubby"): short and short-legged, round-bellied, soft-limbed, flat-chested.
+    /// </summary>
+    [Fact]
+    public void AChildStandsUpWithTheToddlerBody()
+    {
+        Assert.Equal(new Dictionary<string, float>
+        {
+            ["Height"] = 55, ["Leg length"] = 88, ["Frame"] = 80, ["Shoulders"] = 75, ["Arm bulk"] = 120, ["Legs bulk"] = 120, ["Stomach"] = 135,
+            ["Waist"] = 115, ["Hands"] = 70, ["Feet"] = 70, ["Neck length"] = 70, ["Breast size"] = 0,
+        }, ToddlerBody.Start.OrderBy(s => s.Key).ToDictionary());
+
+        var look = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
+        look.Floats["Stomach"] = 90;
+        look.Floats["Head size"] = 104;
+        var toddler = ToddlerBody.Toddler(look);
+        Assert.Equal(135, toddler.Floats["Stomach"]);
+        Assert.Equal(104, toddler.Floats["Head size"]);
+    }
+
+    /// <summary>
+    /// Each toddler slider grows evenly to the adult's and stops there.
+    /// </summary>
+    [Fact]
+    public void TheToddlerBodyGrowsIntoTheAdults()
+    {
+        Assert.Equal(135, ToddlerBody.At(135, 95, 0));
+        Assert.Equal(115, ToddlerBody.At(135, 95, 0.5f), 4);
+        Assert.Equal(95, ToddlerBody.At(135, 95, 1.5f));
+    }
+
+    /// <summary>
+    /// The pinned engine has the look builder that goes past the editor's limits (a toddler is smaller than they allow).
+    /// </summary>
+    [Fact]
+    public void TheEngineCanBuildALookPastTheEditorsLimits() => Assert.True(ToddlerBody.PastLimits);
+
+    /// <summary>
     /// Height grows from the start to the adult value and stops there.
     /// </summary>
     [Fact]
@@ -439,6 +497,8 @@ public sealed class FamiliesTests
         couple.Swapped.UnionWith(["cuddle", "spoon"]);
         book.Pregnancies[Mum] = new Expecting(Mum, Dad, 12.5);
         book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 3) { StartHeight = 0.1f, AdultHeight = 0.9f, Shown = 0.4f };
+        book.Lineages[Kid].Body["Leg length"] = (88, 104);
+        book.Lineages[Kid].Body["Stomach"] = (135, 95);
         book.Lineages[Kid2] = new Lineage(Kid2, Mum, default, 4) { Grown = true };
         book.RestUntil[Dad] = 99;
         book.Overrides[Stranger] = new RoleOverride(null, true);
@@ -456,6 +516,8 @@ public sealed class FamiliesTests
         Assert.Equal(book.Pregnancies[Mum], loaded.Pregnancies[Mum]);
         var kid = loaded.Lineages[Kid];
         Assert.Equal((Mum, Dad, 3.0, false, 0.1f, 0.9f, 0.4f), (kid.BirthParent, kid.OtherParent, kid.Born, kid.Grown, kid.StartHeight, kid.AdultHeight, kid.Shown));
+        Assert.Equal([("Leg length", (88f, 104f)), ("Stomach", (135f, 95f))], kid.Body.OrderBy(b => b.Key).Select(b => (b.Key, b.Value)));
+        Assert.Empty(loaded.Lineages[Kid2].Body);
         Assert.True(loaded.Lineages[Kid2].Grown);
         Assert.True(loaded.Lineages[Kid2].OtherParent.IsNone);
         Assert.Equal(99, loaded.RestUntil[Dad]);

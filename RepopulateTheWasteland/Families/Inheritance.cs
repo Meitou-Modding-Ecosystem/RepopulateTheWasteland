@@ -31,7 +31,7 @@ public static class Inheritance
     public const float SkillShare = 0.2f;
 
     /// <summary>
-    /// The slider growing up moves; the rest of the look is the adult's from birth.
+    /// The height slider, which growing up moves with the toddler body's (<see cref="ToddlerBody"/>).
     /// </summary>
     public const string HeightSlider = "Height";
 
