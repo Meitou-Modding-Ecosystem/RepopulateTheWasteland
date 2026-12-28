@@ -21,7 +21,7 @@ Repopulate The Wasteland is a Meitou code mod and does not run on the original K
 [*]A trying couple sharing a double bed may conceive, with a 10% chance a night.
 [*]Pregnancy lasts 18 days. The belly grows as it goes, and athletics and strength drop in the later stages.
 [*]Labor puts the mother down for a minute with a notice on screen. After the birth she recovers for a day, slowed down.[/list]
-[h2]Babies and children[/h2][list][*]A newborn rides in a Baby Carrier on a parent's back. Set the baby down and pick them up again as you need.
+[h2]Babies and children[/h2][list][*]A newborn is born into the birth parent's arms. Make a Baby Carrier at the Clothing Bench to carry them on your back.
 [*]When the baby is ready, put them in a Crib and help them up onto their feet. A naming window opens the character editor on your new child.
 [*]Children take after one parent more than the other, with that parent's head and hair, and a share of both parents' skills.
 [*]Children start small and grow to their adult height over 30 days. They learn half again as fast while a parent is near.

@@ -235,7 +235,7 @@
   "The baby of {1} and {2} is ready for a crib.": "Il bebè di {1} e {2} è pronto per una culla.",
   "someone": "qualcuno",
   "Baby Carrier": "Marsupio",
-  "A newborn rides in it on a parent's back until the baby is ready for a crib.": "Un neonato viaggia qui dentro sulla schiena di un genitore finché non è pronto per una culla.",
+  "Holds one baby on a parent's back until the baby is ready for a crib.": "Porta un bebè sulla schiena di un genitore finché non è pronto per una culla.",
   "Crib": "Culla",
   "Put a baby who is ready for it in here, then help them up onto their feet.": "Metti qui un bebè che è pronto, poi aiutalo a mettersi in piedi.",
   "Age up the baby": "Far crescere il bebè",
@@ -249,5 +249,6 @@
   "A newborn rides in a carrier this long before it is ready for a crib.": "Un neonato resta nel marsupio per questo tempo prima di essere pronto per una culla.",
   "A crib is gone. Its baby lies on the ground where it stood.": "Una culla è sparita. Il suo bebè è a terra dove si trovava la culla.",
   "Baby": "Bebè",
-  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "Un bebè che qualcuno ha posato. Raccoglilo e tornerà in un marsupio."
+  "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "Un neonato. Portalo in un marsupio finché non è pronto per una culla.",
+  "A Baby Carrier holds only a baby.": "In un marsupio ci sta solo un bebè."
 }

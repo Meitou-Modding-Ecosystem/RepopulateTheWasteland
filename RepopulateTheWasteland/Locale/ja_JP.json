@@ -235,7 +235,7 @@
   "The baby of {1} and {2} is ready for a crib.": "{1}と{2}の赤ん坊はベビーベッドに移れる。",
   "someone": "誰か",
   "Baby Carrier": "ベビーキャリア",
-  "A newborn rides in it on a parent's back until the baby is ready for a crib.": "ベビーベッドに移れるまで、新生児はこれに入って親の背中で過ごす。",
+  "Holds one baby on a parent's back until the baby is ready for a crib.": "ベビーベッドに移れるまで、赤ん坊を一人入れて親の背中で運ぶ。",
   "Crib": "ベビーベッド",
   "Put a baby who is ready for it in here, then help them up onto their feet.": "準備のできた赤ん坊をここに寝かせ、立ち上がるのを手伝おう。",
   "Age up the baby": "赤ん坊を成長させる",
@@ -249,5 +249,6 @@
   "A newborn rides in a carrier this long before it is ready for a crib.": "新生児がベビーベッドに移れるまでベビーキャリアで過ごす日数。",
   "A crib is gone. Its baby lies on the ground where it stood.": "ベビーベッドがなくなった。赤ん坊はベッドのあった場所の地面にいる。",
   "Baby": "赤ん坊",
-  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "誰かが地面に降ろした赤ん坊。拾い上げるとベビーキャリアに戻る。"
+  "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "生まれたばかりの赤ん坊。ベビーベッドに移れるまでベビーキャリアに入れて運ぼう。",
+  "A Baby Carrier holds only a baby.": "ベビーキャリアには赤ん坊しか入らない。"
 }

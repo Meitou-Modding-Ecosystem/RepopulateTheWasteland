@@ -183,31 +183,35 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With `rtw_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
   it until the labor ends; without it (or when her body can't play it), a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not
   saved: a labor cut by a load starts again.
-- The baby rides in a Baby Carrier (see Babies) worn on the carrier's back, else in their inventory, else set down at their feet. Only
-  when the data has no carrier is the child born as a character at once, as at an age up, waiting (with one notice) until the carrier's squad
+- The baby is a Baby item (see Babies): into an empty Baby Carrier worn on the carrier's back, else their inventory (the main grid, then a
+  worn bag), else on the ground at their feet. A birth gives no carrier. Only when the data has no Baby item is the child born as a character
+  at once, as at an age up, waiting (with one notice) until the carrier's squad
   and faction have room (the engine's caps for a player squad, server caps included; a squad a code mod keeps out of the faction count has
   only the squad cap).
 - Both parents wait 6 days (setting) before another conception.
 
 ## Babies
 
-- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`. The Baby Carrier
-  (`30-RepopulateTheWasteland.mod`, placeholder look) is the game's Scavenger's Basket (`45554-changes_otto.mod`, rebirth.mod) worth 0 cats.
-  The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb` (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall)
-  with the game Bed's build cost and no functionality, so nobody sleeps in it, unlocked from the start; without the look it is the game Bed. A baby set
-  down (`32-RepopulateTheWasteland.mod`, "Baby") is an item with only the game Bread's look (`1946-gamedata.base`: meshes, material, size,
-  weight), no food, worth 0.
-- A carrier on the ground becomes the baby set down where it lies (what else it held lies beside it); a player character who picks it up
-  wears it again in a carrier, or holds it in one, at the next check (with no room for the carrier it stays as it is and still counts as
-  carried).
-- A baby has no character until it is aged up: it is an entry in the family book (parents, birth time, the birth parent's race) and a carrier
-  (or a baby set down) whose mod tag is `rtw.baby:<key>`. The tooltip names the parents and the days until the baby is ready for a crib.
-- Ready after 48 game days in the carrier (setting "Baby in the carrier (days)"), with a notice.
+- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`. The Baby
+  (`32-RepopulateTheWasteland.mod`) is an item with only the game Bread's look (`1946-gamedata.base`: meshes, material, size, weight), no food,
+  worth 0, one to a stack (placeholder look). The Baby Carrier (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`,
+  rebirth.mod) worth 0 cats (placeholder look), its storage the Bread's footprint. The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
+  (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost and no functionality, so nobody sleeps in it,
+  unlocked from the start; without the look it is the game Bed.
+- The carrier is made at the Clothing Bench (`backpack crafts` of `2931-gamedata.base`) once Clothing Manufacture (`2932-gamedata.base`,
+  `enable backpack`) is researched, from the bench's own fabric. It holds one baby and nothing else: the engine has no per-bag filter, so at
+  each check anything else in a carrier a player character has goes to their main grid, else their feet, with a notice.
+- A baby has no character until it is aged up: it is an entry in the family book (parents, birth time, the birth parent's race) and a Baby
+  item whose mod tag is `rtw.baby:<key>`, carried anywhere in a player character's inventory or lying on the ground. The tooltip names the
+  parents and the days until the baby is ready for a crib.
+- Games saved before 0.31.0 have the carrier itself tagged as the baby: at the next check its tag is cleared and the baby becomes a Baby item,
+  in the emptied carrier when it is worn (else as at a birth), or on the ground beside a carrier lying there.
+- Ready after 48 game days (setting "Baby in the carrier (days)"), with a notice.
 - A finished crib's right-click rows: empty, **Put the baby in the crib** for each baby the first selected character carries (greyed with the
-  days left until ready; what else the carrier held goes to their inventory or feet); with a baby in it, **Age up the baby** and **Take the baby
-  out** (into a carrier the character wears or holds). The character walks to the crib first (within 4 m) and the row is done on arrival;
-  a walk not finished in 5 game minutes is dropped. One baby per crib.
-- A crib that is gone leaves its baby set down where it stood.
+  days left until ready); with a baby in it, **Age up the baby** and **Take the baby out** (as at a birth, without the ground: with no room it
+  stays, with a notice). The character walks to the crib first (within 4 m) and the row is done on arrival; a walk not finished in 5 game
+  minutes is dropped. One baby per crib.
+- A crib that is gone leaves its baby on the ground where it stood.
 - Age up: the child stands up beside the crib in the squad of the character who chose the row, of the baby's race, from the race's child
   record; with no room it stays in the crib, with a notice. Then growing up starts.
 

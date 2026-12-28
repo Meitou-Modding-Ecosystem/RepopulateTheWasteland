@@ -5,13 +5,13 @@ using Meitou.Simulation;
 namespace RepopulateTheWasteland.Families;
 
 /// <summary>
-/// A baby not yet aged up (docs/repopulate-the-wasteland.md "Babies"): it has no character yet, only this entry and a Baby Carrier whose mod tag
+/// A baby not yet aged up (docs/repopulate-the-wasteland.md "Babies"): it has no character yet, only this entry and a Baby item whose mod tag
 /// names <see cref="Key"/>, or a crib it lies in.
 /// </summary>
 public sealed class Baby(ulong key, LastingId birthParent, LastingId otherParent, double born, string race)
 {
     /// <summary>
-    /// The baby's own number in the book (<see cref="FamilyBook.NextBaby"/>), which its carrier's tag holds.
+    /// The baby's own number in the book (<see cref="FamilyBook.NextBaby"/>), which its Baby item's tag holds.
     /// </summary>
     public ulong Key { get; } = key;
 
@@ -41,18 +41,18 @@ public sealed class Baby(ulong key, LastingId birthParent, LastingId otherParent
     public string? Crib { get; set; }
 
     /// <summary>
-    /// Where that crib stood when it was put in, so a carrier is left there if the crib is gone.
+    /// Where that crib stood when it was put in, so the baby is set down there if the crib is gone.
     /// </summary>
     public Vector3 CribAt { get; set; }
 }
 
 /// <summary>
-/// The rules of a baby's first stage: the carrier's tag, when a baby is ready for a crib, and how near a crib a character must be to use it.
+/// The rules of a baby's first stage: the Baby item's tag, when a baby is ready for a crib, and how near a crib a character must be to use it.
 /// </summary>
 public static class Babies
 {
     /// <summary>
-    /// The start of a Baby Carrier's mod tag; the baby's key follows.
+    /// The start of a Baby item's mod tag (a Baby Carrier's in a game saved before 0.31.0); the baby's key follows.
     /// </summary>
     public const string TagPrefix = "rtw.baby:";
 
@@ -68,17 +68,17 @@ public static class Babies
     public const long WalkTicks = 5 * 60 * 30;
 
     /// <summary>
-    /// Whether an item of <paramref name="record"/> holds a baby: a Baby Carrier, or a baby set down (the newborn).
+    /// Whether an item of <paramref name="record"/> is a baby (the Baby item).
     /// </summary>
-    public static bool Holds(string record) => record is Records.Ids.BabyCarrier or Records.Ids.Newborn;
+    public static bool Holds(string record) => record is Records.Ids.Newborn;
 
     /// <summary>
-    /// The mod tag of the carrier holding baby <paramref name="key"/>.
+    /// The mod tag of the Baby item that is baby <paramref name="key"/>.
     /// </summary>
     public static string Tag(ulong key) => TagPrefix + key.ToString(CultureInfo.InvariantCulture);
 
     /// <summary>
-    /// The baby a carrier's mod tag names; null for any other tag.
+    /// The baby a Baby item's mod tag names; null for any other tag.
     /// </summary>
     public static ulong? Key(string? tag) =>
         tag is not null && tag.StartsWith(TagPrefix, StringComparison.Ordinal)

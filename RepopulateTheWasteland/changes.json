@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.31.0",
+    "lines": [
+      "A newborn is now a Baby you carry, not a carrier. Make a Baby Carrier at the Clothing Bench after Clothing Manufacture. It holds one baby and nothing else.",
+      "A baby in a carrier from an older save comes out as a Baby and goes back into the carrier."
+    ]
+  },
+  {
     "version": "0.30.5",
     "lines": [
       "The Crib has its own model, a wooden cot with a cloth canopy, in place of the base game's bed."

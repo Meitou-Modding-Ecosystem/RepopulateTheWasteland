@@ -5,21 +5,23 @@ using Meitou.Data.Fcs;
 namespace RepopulateTheWasteland.Records;
 
 /// <summary>
-/// The records of a baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby Carrier, a copy of the game's Scavenger's Basket
-/// worn on the back; the Newborn, the baby on the ground, with the game Bread's look; and the Crib, the look the structure import made from
-/// <c>Structures/crib.glb</c> with the game Bed's build cost and nobody sleeping in it, unlocked from the start. The carrier and the newborn
-/// keep the game's looks until they have their own.
+/// The records of a baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby item, with the game Bread's look; the Baby
+/// Carrier, a copy of the game's Scavenger's Basket worn on the back with room for one baby, made at the Clothing Bench once Clothing
+/// Manufacture is researched; and the Crib, the look the structure import made from <c>Structures/crib.glb</c> with the game Bed's build cost
+/// and nobody sleeping in it, unlocked from the start. The baby and the carrier keep the game's looks until they have their own.
 /// </summary>
 public static class ChildhoodRecords
 {
     /// <summary>
-    /// The carrier, the newborn, the crib and the crib's unlock; each is left out when the data lacks the game record it copies.
+    /// The baby, the carrier with its craft and lesson, the crib and the crib's unlock; each is left out when the data lacks the game record it
+    /// copies (the carrier also needs the baby, whose size it takes).
     /// </summary>
     public static IReadOnlyList<FcsRecord> Build(GameDatabase game)
     {
         var records = new List<FcsRecord>();
-        if (Basket(game) is { } basket) records.Add(Carrier(basket));
-        if (Named(game, Ids.Bread, FcsRecordType.Item, Ids.BreadName) is { } bread) records.Add(Newborn(bread));
+        var bread = Named(game, Ids.Bread, FcsRecordType.Item, Ids.BreadName);
+        if (bread is not null) records.Add(Newborn(bread));
+        if (bread is not null && Basket(game) is { } basket) records.AddRange([Carrier(basket, bread), .. Crafted(game)]);
         if (BedRecords.GameBed(game) is { } bed) records.AddRange([Crib(game, bed), BedRecords.Unlock(Ids.Crib)]);
         return records;
     }
@@ -54,22 +56,41 @@ public static class ChildhoodRecords
         BedRecords.CopyLinks(bread, record, "material");
         record.Ints["value"] = 0;
         record.Ints["stackable"] = 1;
-        record.Strings["description"] = ModText.Get("A baby someone set down. Pick them up and they go back in a Baby Carrier.");
+        record.Strings["description"] = ModText.Get("A newborn. Carry them in a Baby Carrier until they are ready for a crib.");
         return record;
     }
 
     /// <summary>
-    /// The basket under the carrier's id and name, worth nothing to a trader.
+    /// The basket under the carrier's id and name, worth nothing to a trader, with room for one baby (its storage the size of the Bread).
     /// </summary>
-    static FcsRecord Carrier(GameRecord basket)
+    static FcsRecord Carrier(GameRecord basket, GameRecord bread)
     {
         var record = BedRecords.Copy(basket, Ids.BabyCarrier, ModText.Get("Baby Carrier"));
         record.Ints["value"] = 0;
-        record.Strings["description"] = ModText.Get("A newborn rides in it on a parent's back until the baby is ready for a crib.");
+        record.Ints["storage size width"] = bread.GetInt("inventory footprint width", 1);
+        record.Ints["storage size height"] = bread.GetInt("inventory footprint height", 1);
+        record.Strings["description"] = ModText.Get("Holds one baby on a parent's back until the baby is ready for a crib.");
         return record;
     }
 
     /// <summary>
+    /// Changes to the game's Clothing Bench (makes the carrier, from its own fabric) and Clothing Manufacture research (teaches it); left out
+    /// when the data lacks either.
+    /// </summary>
+    static IEnumerable<FcsRecord> Crafted(GameDatabase game)
+    {
+        if (game.Find(Ids.ClothingBenchFunction) is not { Type: FcsRecordType.BuildingFunctionality }) yield break;
+        if (game.Find(Ids.ClothingManufacture) is not { Type: FcsRecordType.Research }) yield break;
+
+        var bench = new FcsRecord { StringId = Ids.ClothingBenchFunction, Flags = 0x11, RecordType = FcsRecordType.BuildingFunctionality };
+        bench.References["backpack crafts"] = [new FcsReference(Ids.BabyCarrier, 0, 0, 0)];
+        yield return bench;
+
+        var lesson = new FcsRecord { StringId = Ids.ClothingManufacture, Flags = 0x11, RecordType = FcsRecordType.Research };
+        lesson.References["enable backpack"] = [new FcsReference(Ids.BabyCarrier, 0, 0, 0)];
+        yield return lesson;
+    }
+
     /// The crib's look (<see cref="Ids.CribLook"/>) under the crib's id and name with the game Bed's build cost; the game Bed itself where the
     /// data lacks the look (tests and tools that read the game without the deployed mod). Never the bed's work, so nobody lies down in it.
     /// </summary>

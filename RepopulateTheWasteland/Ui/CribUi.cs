@@ -7,7 +7,7 @@ namespace RepopulateTheWasteland.Ui;
 
 /// <summary>
 /// The babies' interface (docs/repopulate-the-wasteland.md "Babies"): a crib's right-click rows (put a carried baby in, take the baby out, age it
-/// up) and a Baby Carrier's tooltip lines. Host thread; reads only the nursery's published <see cref="NurseryView"/>.
+/// up) and a Baby item's tooltip lines. Host thread; reads only the nursery's published <see cref="NurseryView"/>.
 /// </summary>
 public sealed class CribUi(Func<FamilySystem?> system) : IUiExtension
 {
@@ -40,7 +40,7 @@ public sealed class CribUi(Func<FamilySystem?> system) : IUiExtension
     }
 
     /// <summary>
-    /// A Baby Carrier's or a set-down baby's lines: whose baby it is and when it is ready for a crib.
+    /// A Baby item's lines: whose baby it is and when it is ready for a crib.
     /// </summary>
     IEnumerable<UiItemTooltipLine> Tooltip(UiItemTooltipContext item)
     {
@@ -56,7 +56,7 @@ public sealed class CribUi(Func<FamilySystem?> system) : IUiExtension
 public sealed record CribRow(string Caption, Meitou.Simulation.CharacterId Who, CribAction Action, ulong Baby, bool Unavailable);
 
 /// <summary>
-/// What the crib's rows and the carrier's tooltip say, from the published view alone (so tests can check them without the interface).
+/// What the crib's rows and the Baby item's tooltip say, from the published view alone (so tests can check them without the interface).
 /// </summary>
 public static class CribRows
 {
@@ -92,7 +92,7 @@ public static class CribRows
     }
 
     /// <summary>
-    /// The carrier's tooltip lines (label, value): the parents, and ready or the days left.
+    /// The Baby item's tooltip lines (label, value): the parents, and ready or the days left.
     /// </summary>
     public static IReadOnlyList<(string Label, string Value)> Tooltip(BabyView baby) =>
     [

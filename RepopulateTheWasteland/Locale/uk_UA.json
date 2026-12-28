@@ -235,7 +235,7 @@
   "The baby of {1} and {2} is ready for a crib.": "Немовля {1} і {2} готове до колиски.",
   "someone": "хтось",
   "Baby Carrier": "Ноші для немовляти",
-  "A newborn rides in it on a parent's back until the baby is ready for a crib.": "Новонароджений їде в них на спині батька чи матері, доки не буде готовий до колиски.",
+  "Holds one baby on a parent's back until the baby is ready for a crib.": "Тримають одне немовля на спині батька чи матері, доки воно не буде готове до колиски.",
   "Crib": "Колиска",
   "Put a baby who is ready for it in here, then help them up onto their feet.": "Покладіть сюди немовля, яке вже готове, а тоді допоможіть йому стати на ноги.",
   "Age up the baby": "Виростити немовля",
@@ -249,5 +249,6 @@
   "A newborn rides in a carrier this long before it is ready for a crib.": "Стільки часу новонароджений їде в ношах, перш ніж буде готовий до колиски.",
   "A crib is gone. Its baby lies on the ground where it stood.": "Колиски більше немає. Її немовля лежить на землі там, де вона стояла.",
   "Baby": "Немовля",
-  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "Немовля, яке хтось поклав. Візьміть його, і воно повернеться в ноші для немовляти."
+  "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "Новонароджений. Носіть його в ношах для немовляти, доки він не буде готовий до колиски.",
+  "A Baby Carrier holds only a baby.": "У ноші для немовляти вміщується тільки немовля."
 }

@@ -15,17 +15,19 @@ using RepopulateTheWasteland.Ui;
 namespace RepopulateTheWasteland.Tests;
 
 /// <summary>
-/// A baby's first stage: the carrier and crib records, the carrier's tag, readiness, the crib's rows, saving babies, and putting a carried baby in
-/// a crib in a world.
+/// A baby's first stage: the Baby item, carrier and crib records, the baby's tag, readiness, the crib's rows, saving babies, and in a world: the
+/// birth, carriers holding only a baby, games saved when the carrier was the baby, and putting a carried baby in a crib.
 /// </summary>
 public sealed class ChildhoodTests
 {
     #region Records
 
     /// <summary>
-    /// A database with the Scavenger's Basket (unless <paramref name="withBasket"/> is false), a bed functionality and the game Bed.
+    /// A database with the Scavenger's Basket and the Bread (unless <paramref name="withBasket"/> is false), the Clothing Bench's function and
+    /// Clothing Manufacture (unless <paramref name="withBench"/> is false), a bed functionality, the game Bed and, with
+    /// <paramref name="withCribLook"/>, the crib's imported look.
     /// </summary>
-    static GameDatabase Game(bool withBasket = true, bool withCribLook = false)
+    static GameDatabase Game(bool withBasket = true, bool withBench = true, bool withCribLook = false)
     {
         static FcsRecord Rec(string id, FcsRecordType type, string name) => new() { StringId = id, Flags = 0x10, Name = name, RecordType = type };
         var bed = Rec(Ids.GameBed, FcsRecordType.Building, Ids.GameBedName);
@@ -63,6 +65,15 @@ public sealed class ChildhoodTests
             file.Records.Add(bread);
         }
 
+        if (withBench)
+        {
+            var bench = Rec(Ids.ClothingBenchFunction, FcsRecordType.BuildingFunctionality, "Clothing Bench");
+            bench.References["backpack crafts"] = [new FcsReference("15-test", 0, 0, 0)];
+            var lesson = Rec(Ids.ClothingManufacture, FcsRecordType.Research, "Clothing Manufacture");
+            lesson.References["enable backpack"] = [new FcsReference("15-test", 0, 0, 0)];
+            file.Records.AddRange([bench, lesson]);
+        }
+
         var db = new GameDatabase();
         db.Apply(file, "test.mod");
         return db;
@@ -92,6 +103,32 @@ public sealed class ChildhoodTests
     }
 
     [Fact]
+    public void TheCarrierHasRoomForOneBabyOnly()
+    {
+        var carrier = Built(Game()).Find(Ids.BabyCarrier)!;
+
+        Assert.Equal((3, 1), (carrier.Ints["storage size width"], carrier.Ints["storage size height"]));
+    }
+
+    [Fact]
+    public void TheClothingBenchMakesTheCarrierOnceClothingManufactureIsDone()
+    {
+        var game = Built(Game());
+
+        Assert.Equal(["15-test", Ids.BabyCarrier], game.Find(Ids.ClothingBenchFunction)!.GetReferences("backpack crafts").Select(r => r.TargetStringId));
+        Assert.Equal(["15-test", Ids.BabyCarrier], game.Find(Ids.ClothingManufacture)!.GetReferences("enable backpack").Select(r => r.TargetStringId));
+    }
+
+    [Fact]
+    public void WithoutTheBenchTheCarrierIsNotMade()
+    {
+        var records = ChildhoodRecords.Build(Game(withBench: false));
+
+        Assert.Contains(records, r => r.StringId == Ids.BabyCarrier);
+        Assert.DoesNotContain(records, r => r.StringId is Ids.ClothingBenchFunction or Ids.ClothingManufacture);
+    }
+
+    [Fact]
     public void ABabySetDownLooksLikeBreadButIsNoFood()
     {
         var baby = Built(Game()).Find(Ids.Newborn)!;
@@ -108,10 +145,10 @@ public sealed class ChildhoodTests
     }
 
     [Fact]
-    public void TheCarrierAndTheBabySetDownHoldABaby()
+    public void OnlyTheBabyItemIsABaby()
     {
-        Assert.True(Babies.Holds(Ids.BabyCarrier));
         Assert.True(Babies.Holds(Ids.Newborn));
+        Assert.False(Babies.Holds(Ids.BabyCarrier));
         Assert.False(Babies.Holds(Ids.ScavengersBasket));
     }
 
@@ -157,7 +194,7 @@ public sealed class ChildhoodTests
     {
         var records = ChildhoodRecords.Build(Game(withBasket: false));
 
-        Assert.DoesNotContain(records, r => r.StringId == Ids.BabyCarrier || r.StringId == Ids.Newborn);
+        Assert.DoesNotContain(records, r => r.StringId is Ids.BabyCarrier or Ids.Newborn or Ids.ClothingBenchFunction or Ids.ClothingManufacture);
         Assert.Contains(records, r => r.StringId == Ids.Crib);
     }
 
@@ -321,7 +358,7 @@ public sealed class ChildhoodTests
     #region In a world
 
     [Fact]
-    public void ACarriedBabyIsPublishedAndGoesIntoTheCribWhenReady()
+    public void ABabyInACarrierIsPublishedAndGoesIntoTheCribWhenReady()
     {
         using var world = NewWorld();
         var book = new FamilyBook();
@@ -330,10 +367,9 @@ public sealed class ChildhoodTests
         var crib = Crib(world, new Vector3(1000, 0, 1000));
         var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
         book.Babies[1] = new Baby(1, new LastingId(10), new LastingId(11), world.GameHours, "race");
-        var carrier = new ItemInstance { Record = Ids.BabyCarrier, ModTag = Babies.Tag(1), Contents = new Inventory() };
-        var kept = new ItemInstance { Record = "rock" };
-        carrier.Contents.Items.Add(kept);
-        inventory.Items.Add(carrier);
+        var carrier = WornCarrier(inventory);
+        var baby = BabyItem(1);
+        Assert.True(carrier.Contents!.AddTo("backpack_content", baby));
         world.RunTick();
 
         nursery.Check(world, settings, world.GameHours, NoAgeUp);
@@ -345,12 +381,125 @@ public sealed class ChildhoodTests
         world.GameHours += 2 * 24;
         nursery.Handle(world, new CribCommand(parent, crib.Id, CribAction.PutIn) { Tick = 0 }, settings, NoAgeUp);
         Assert.Equal((crib.Id, crib.Position), (book.Babies[1].Crib, book.Babies[1].CribAt));
-        Assert.DoesNotContain(carrier, inventory.All());
-        Assert.Contains(kept, inventory.All());
+        Assert.DoesNotContain(baby, inventory.All());
+        Assert.Same(carrier, inventory.Backpack);
 
         nursery.Check(world, settings, world.GameHours, NoAgeUp);
         Assert.Empty(nursery.View.CarriedBy(parent));
         Assert.Equal(1UL, nursery.View.Cribs[crib.Id].Key);
+    }
+
+    [Fact]
+    public void ABirthPutsTheBabyItemInTheEmptyWornCarrier()
+    {
+        using var world = NewWorld();
+        var book = new FamilyBook();
+        var nursery = new Nursery(book, null, _ => { }, Make);
+        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
+        var carrier = WornCarrier(inventory);
+        world.RunTick();
+
+        Assert.True(nursery.Give(world, parent, new Baby(1, default, default, 0, "race")));
+
+        var baby = Assert.Single(carrier.Contents!.Items);
+        Assert.Equal((Ids.Newborn, (ulong?)1), (baby.Record, Babies.Key(baby.ModTag)));
+        Assert.Single(inventory.All(), i => i.Record == Ids.BabyCarrier);
+    }
+
+    [Fact]
+    public void ABirthWithoutACarrierGivesOnlyTheBabyItem()
+    {
+        using var world = NewWorld();
+        var book = new FamilyBook();
+        var nursery = new Nursery(book, null, _ => { }, Make);
+        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
+        world.RunTick();
+
+        Assert.True(nursery.Give(world, parent, new Baby(1, default, default, 0, "race")));
+
+        var baby = Assert.Single(inventory.All());
+        Assert.Equal((Ids.Newborn, "main"), (baby.Record, baby.Section));
+        Assert.True(book.Babies.ContainsKey(1));
+    }
+
+    [Fact]
+    public void ABirthWithAFullInventoryLaysTheBabyOnTheGround()
+    {
+        using var world = NewWorld();
+        var book = new FamilyBook();
+        var nursery = new Nursery(book, null, _ => { }, Make);
+        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
+        Assert.True(inventory.AddTo("main", new ItemInstance { Record = "rock", Width = Inventory.MainWidth, Height = Inventory.MainHeight }));
+        world.RunTick();
+
+        Assert.True(nursery.Give(world, parent, new Baby(1, default, default, 0, "race")));
+
+        Assert.DoesNotContain(inventory.All(), i => i.Record == Ids.Newborn);
+        Assert.Contains(world.GroundItems.All, g => g.Item.Record == Ids.Newborn && Babies.Key(g.Item.ModTag) == 1);
+    }
+
+    [Fact]
+    public void ACarrierGivesBackAnythingButABaby()
+    {
+        using var world = NewWorld();
+        var book = new FamilyBook();
+        var nursery = new Nursery(book, null, _ => { }, Make);
+        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
+        book.Babies[1] = new Baby(1, default, default, world.GameHours, "race");
+        var carrier = WornCarrier(inventory, width: 4);
+        var baby = BabyItem(1);
+        var rock = new ItemInstance { Record = "rock" };
+        Assert.True(carrier.Contents!.AddTo("backpack_content", baby));
+        Assert.True(carrier.Contents.AddTo("backpack_content", rock));
+        world.RunTick();
+
+        nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
+
+        Assert.Equal([baby], carrier.Contents.Items);
+        Assert.Equal("main", rock.Section);
+        Assert.Contains(rock, inventory.Items);
+    }
+
+    [Fact]
+    public void ACarrierThatWasTheBabyGivesItUpAndKeepsItInTheCarrier()
+    {
+        using var world = NewWorld();
+        var book = new FamilyBook();
+        var nursery = new Nursery(book, null, _ => { }, Make);
+        var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
+        book.Babies[1] = new Baby(1, default, default, world.GameHours, "race");
+        var carrier = WornCarrier(inventory);
+        carrier.ModTag = Babies.Tag(1);
+        var rock = new ItemInstance { Record = "rock" };
+        Assert.True(carrier.Contents!.AddTo("backpack_content", rock));
+        world.RunTick();
+
+        nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
+
+        Assert.Equal("", carrier.ModTag);
+        var baby = Assert.Single(carrier.Contents.Items);
+        Assert.Equal((Ids.Newborn, (ulong?)1), (baby.Record, Babies.Key(baby.ModTag)));
+        Assert.Contains(rock, inventory.Items);
+        Assert.Equal(1UL, nursery.View.CarriedBy(parent).Single().Key);
+    }
+
+    [Fact]
+    public void ACarrierThatWasTheBabyOnTheGroundLaysTheBabyBesideIt()
+    {
+        using var world = NewWorld();
+        var book = new FamilyBook();
+        var nursery = new Nursery(book, null, _ => { }, Make);
+        book.Babies[1] = new Baby(1, default, default, world.GameHours, "race");
+        var carrier = Carrier();
+        carrier.ModTag = Babies.Tag(1);
+        world.GroundItems.Drop(carrier, new Vector3(1000, 0, 1000), 0);
+        world.RunTick();
+
+        nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
+        nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
+
+        Assert.Equal("", carrier.ModTag);
+        Assert.Single(world.GroundItems.All, g => g.Item.Record == Ids.Newborn && Babies.Key(g.Item.ModTag) == 1);
     }
 
     [Fact]
@@ -408,7 +557,7 @@ public sealed class ChildhoodTests
         var crib = Crib(world, new Vector3(1000, 0, 1000), complete: false);
         var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
         book.Babies[1] = new Baby(1, default, default, 0, "race");
-        inventory.Items.Add(new ItemInstance { Record = Ids.BabyCarrier, ModTag = Babies.Tag(1) });
+        inventory.Items.Add(BabyItem(1));
         world.RunTick();
 
         nursery.Handle(world, new CribCommand(parent, crib.Id, CribAction.PutIn) { Tick = 0 }, new FamilySettings { CarrierDays = 0 }, NoAgeUp);
@@ -417,6 +566,30 @@ public sealed class ChildhoodTests
     }
 
     static bool NoAgeUp(World world, Baby baby, CharacterId who, Vector3 at) => false;
+
+    /// <summary>
+    /// The tests' item factory: the Baby item and the carrier as the records make them (the Bread's 3 x 1 footprint), anything else 1 x 1.
+    /// </summary>
+    static ItemInstance? Make(string record) => record switch
+    {
+        Ids.Newborn => new ItemInstance { Record = Ids.Newborn, Width = 3 },
+        Ids.BabyCarrier => Carrier(),
+        _ => new ItemInstance { Record = record },
+    };
+
+    static ItemInstance BabyItem(ulong key) => new() { Record = Ids.Newborn, Width = 3, ModTag = Babies.Tag(key) };
+
+    static ItemInstance Carrier(int width = 3) => new() { Record = Ids.BabyCarrier, Width = 2, Height = 2, Contents = new Inventory(width, 1) };
+
+    /// <summary>
+    /// An empty Baby Carrier worn on the back of the character with <paramref name="inventory"/>.
+    /// </summary>
+    static ItemInstance WornCarrier(Inventory inventory, int width = 3)
+    {
+        var carrier = Carrier(width);
+        Assert.True(inventory.AddTo("backpack_attach", carrier));
+        return carrier;
+    }
 
     static World NewWorld()
     {

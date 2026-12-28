@@ -235,7 +235,7 @@
   "The baby of {1} and {2} is ready for a crib.": "Младенца {1} и {2} уже можно положить в кроватку.",
   "someone": "неизвестный",
   "Baby Carrier": "Детская переноска",
-  "A newborn rides in it on a parent's back until the baby is ready for a crib.": "В ней новорождённого носят на спине одного из родителей, пока его не пора положить в кроватку.",
+  "Holds one baby on a parent's back until the baby is ready for a crib.": "В ней носят одного младенца на спине родителя, пока его не пора положить в кроватку.",
   "Crib": "Детская кроватка",
   "Put a baby who is ready for it in here, then help them up onto their feet.": "Положите сюда младенца, который уже готов, а потом помогите ему встать на ноги.",
   "Age up the baby": "Вырастить младенца",
@@ -249,5 +249,6 @@
   "A newborn rides in a carrier this long before it is ready for a crib.": "Столько новорождённый проводит в переноске, прежде чем его можно положить в кроватку.",
   "A crib is gone. Its baby lies on the ground where it stood.": "Кроватка исчезла. Младенец лежит на земле там, где она стояла.",
   "Baby": "Младенец",
-  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "Младенец, которого кто то положил на землю. Если его поднять, он снова окажется в переноске."
+  "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "Новорождённый. Носите его в детской переноске, пока его не пора положить в кроватку.",
+  "A Baby Carrier holds only a baby.": "В детскую переноску помещается только младенец."
 }

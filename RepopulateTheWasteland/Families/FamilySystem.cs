@@ -699,7 +699,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The birth: the baby rides in a Baby Carrier on the carrier's back (<see cref="Nursery"/>), or, without the carrier in the data, stands up
+    /// The birth: the baby is a Baby item the carrier holds (<see cref="Nursery"/>), or, without the Baby item in the data, stands up
     /// beside the carrier in its squad at once; both parents wait before conceiving again. A child that can't stand up for want of room waits,
     /// telling the player once.
     /// </summary>

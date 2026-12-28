@@ -235,7 +235,7 @@
   "The baby of {1} and {2} is ready for a crib.": "{1}와(과) {2}의 아기가 아기 침대로 갈 준비가 되었다.",
   "someone": "누군가",
   "Baby Carrier": "아기띠",
-  "A newborn rides in it on a parent's back until the baby is ready for a crib.": "아기 침대로 갈 준비가 될 때까지 신생아는 이 안에 담겨 부모의 등에 업혀 지낸다.",
+  "Holds one baby on a parent's back until the baby is ready for a crib.": "아기 침대로 갈 준비가 될 때까지 아기 하나를 담아 부모의 등에 업는다.",
   "Crib": "아기 침대",
   "Put a baby who is ready for it in here, then help them up onto their feet.": "준비가 된 아기를 여기에 눕힌 뒤 일어서도록 도와주자.",
   "Age up the baby": "아기 키우기",
@@ -249,5 +249,6 @@
   "A newborn rides in a carrier this long before it is ready for a crib.": "신생아가 아기 침대로 갈 준비가 될 때까지 아기띠에서 지내는 기간.",
   "A crib is gone. Its baby lies on the ground where it stood.": "아기 침대가 사라졌다. 아기는 침대가 있던 자리의 땅에 누워 있다.",
   "Baby": "아기",
-  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "누군가 내려놓은 아기. 안아 올리면 다시 아기띠에 담긴다."
+  "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "갓 태어난 아기. 아기 침대로 갈 준비가 될 때까지 아기띠에 담아 데리고 다니자.",
+  "A Baby Carrier holds only a baby.": "아기띠에는 아기만 담을 수 있다."
 }

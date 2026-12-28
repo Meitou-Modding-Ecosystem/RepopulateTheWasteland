@@ -235,7 +235,7 @@
   "The baby of {1} and {2} is ready for a crib.": "Das Baby von {1} und {2} ist bereit fürs Kinderbett.",
   "someone": "jemand",
   "Baby Carrier": "Babytrage",
-  "A newborn rides in it on a parent's back until the baby is ready for a crib.": "Darin wird ein Neugeborenes auf dem Rücken eines Elternteils getragen, bis es bereit fürs Kinderbett ist.",
+  "Holds one baby on a parent's back until the baby is ready for a crib.": "Trägt ein Baby auf dem Rücken eines Elternteils, bis es bereit fürs Kinderbett ist.",
   "Crib": "Kinderbett",
   "Put a baby who is ready for it in here, then help them up onto their feet.": "Leg ein Baby hinein, das so weit ist, und hilf ihm dann auf die Beine.",
   "Age up the baby": "Das Baby aufwachsen lassen",
@@ -249,5 +249,6 @@
   "A newborn rides in a carrier this long before it is ready for a crib.": "So lange wird ein Neugeborenes in einer Babytrage getragen, bevor es bereit fürs Kinderbett ist.",
   "A crib is gone. Its baby lies on the ground where it stood.": "Ein Kinderbett ist fort. Sein Baby liegt dort auf dem Boden, wo es stand.",
   "Baby": "Baby",
-  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "Ein Baby, das jemand abgelegt hat. Hebt man es auf, kommt es zurück in eine Babytrage."
+  "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "Ein Neugeborenes. Trag es in einer Babytrage, bis es bereit fürs Kinderbett ist.",
+  "A Baby Carrier holds only a baby.": "In eine Babytrage passt nur ein Baby."
 }

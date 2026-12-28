@@ -235,7 +235,7 @@
   "The baby of {1} and {2} is ready for a crib.": "{1}和{2}的婴儿可以放进婴儿床了。",
   "someone": "某人",
   "Baby Carrier": "婴儿背带",
-  "A newborn rides in it on a parent's back until the baby is ready for a crib.": "新生儿待在里面，由父母背在背上，直到可以放进婴儿床。",
+  "Holds one baby on a parent's back until the baby is ready for a crib.": "背着一个婴儿，由父母背在背上，直到可以放进婴儿床。",
   "Crib": "婴儿床",
   "Put a baby who is ready for it in here, then help them up onto their feet.": "把准备好的婴儿放进来，然后扶这个孩子站起来。",
   "Age up the baby": "让婴儿长大",
@@ -249,5 +249,6 @@
   "A newborn rides in a carrier this long before it is ready for a crib.": "新生儿在婴儿背带中待这么久之后才可放进婴儿床。",
   "A crib is gone. Its baby lies on the ground where it stood.": "一张婴儿床不见了。它的婴儿躺在原处的地上。",
   "Baby": "婴儿",
-  "A baby someone set down. Pick them up and they go back in a Baby Carrier.": "有人放在地上的婴儿。抱起来后会回到婴儿背带里。"
+  "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "刚出生的婴儿。放进婴儿背带里带着，直到可以放进婴儿床。",
+  "A Baby Carrier holds only a baby.": "婴儿背带只能装婴儿。"
 }

@@ -59,7 +59,7 @@ public static class Ids
         LittleSpoonNearAnimation = "26-" + FileName, LittleSpoonFarAnimation = "27-" + FileName;
 
     /// <summary>
-    /// The baby carrier: a newborn worn on the back until it is ready for a crib (docs/repopulate-the-wasteland.md "Babies").
+    /// The baby carrier: a bag worn on the back that holds one baby (docs/repopulate-the-wasteland.md "Babies").
     /// </summary>
     public const string BabyCarrier = "30-" + FileName;
 
@@ -74,7 +74,7 @@ public static class Ids
     public const string CribLook = "900400-" + FileName;
 
     /// <summary>
-    /// A baby on the ground: what a Baby Carrier becomes when it is dropped, and becomes again when picked up.
+    /// The Baby item: a baby not yet ready for a crib, carried, held in a Baby Carrier or lying on the ground.
     /// </summary>
     public const string Newborn = "32-" + FileName;
 
@@ -97,6 +97,16 @@ public static class Ids
     /// The Scavenger's Basket's name, to find it when a mod changed its id.
     /// </summary>
     public const string ScavengersBasketName = "Scavenger's Basket";
+
+    /// <summary>
+    /// The game Clothing Bench's crafting function, where Baby Carriers are made.
+    /// </summary>
+    public const string ClothingBenchFunction = "2931-gamedata.base";
+
+    /// <summary>
+    /// The game's Clothing Manufacture research, which builds the Clothing Bench and teaches the Baby Carrier.
+    /// </summary>
+    public const string ClothingManufacture = "2932-gamedata.base";
 
     /// <summary>
     /// The game's science book, what research costs.
