@@ -37,6 +37,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     BedBook _beds = new();
 
     /// <summary>
+    /// The latest world's bed clothes.
+    /// </summary>
+    BedClothesSystem? _clothes;
+
+    /// <summary>
     /// The registered mattress frames: the Double Bed's, then code mods'.
     /// </summary>
     readonly BedFrameBook _frames = new();
@@ -129,6 +134,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             ClipExists = name => clips.GetOrAdd(name, n => OwnClips.Has(data, n)),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
+        var sizes = BedClothes.Sizes(data);
+        context.AddSystem("bed-clothes", build => _clothes = new BedClothesSystem(build.Data, _latest!, sizes, context.Log), SystemAnchor.End);
+        var clothesWindow = new BedClothesWindow(context, sizes);
+        clothesWindow.Register();
+        context.AddUi(new BedClothesUi(() => _clothes, _beds, clothesWindow));
         var family = new FamilyUi(() => _latest, context);
         context.AddUi(family);
 

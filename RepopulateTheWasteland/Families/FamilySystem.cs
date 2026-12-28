@@ -1198,7 +1198,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// <summary>
     /// A text's FNV-1a hash (the same on every machine, unlike <see cref="string.GetHashCode()"/>).
     /// </summary>
-    static ulong Fnv(string text)
+    internal static ulong Fnv(string text)
     {
         ulong h = 0xcbf29ce484222325;
         foreach (char ch in text) h = (h ^ ch) * 0x100000001b3;
@@ -1269,6 +1269,27 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         hasher.Add(Book.Lineages.Count);
         hasher.Add(Book.Babies.Count);
         foreach (var b in Book.Babies.Values.OrderBy(b => b.Key)) hasher.Add(b.Crib is null ? 0UL : Fnv(b.Crib));
+    }
+
+    #endregion
+
+    #region Bed clothes
+
+    /// <summary>
+    /// Each couple of two grown partners living in the world, with who sires and who births (<see cref="Conception.BirthClipFirst"/>, as their
+    /// couple animation places them): the partners bed clothes are for (<see cref="BedClothesSystem"/>). A growing child is never one.
+    /// </summary>
+    public IEnumerable<(LastingId Id, CharacterId Who, BedRole Role)> BedPartners(World world)
+    {
+        foreach (var couple in Book.Couples)
+        {
+            if (Book.IsChild(couple.A) || Book.IsChild(couple.B)) continue;
+            if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b) continue;
+
+            bool aBirths = Conception.BirthClipFirst(Book, races, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B));
+            yield return (couple.A, a, aBirths ? BedRole.Birth : BedRole.Sire);
+            yield return (couple.B, b, aBirths ? BedRole.Sire : BedRole.Birth);
+        }
     }
 
     #endregion

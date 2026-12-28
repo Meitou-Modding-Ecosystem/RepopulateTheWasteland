@@ -100,6 +100,21 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - A bed counts as a double bed when its BUILDING sets `rtw double bed` (the mod's own Double Bed does) or a code mod adds it
   (`IRepopulateApi.AddDoubleBed`); how: docs/depending-on-repopulate-the-wasteland.md "Beds" (`Families/CoupleAnimations.cs` `BedBook`).
 
+## Bed clothes
+
+- Every double bed the player owns has two buttons: Bed clothes opens its window and Underwear in bed switches the bed's setting
+  (`Ui/BedClothesUi.cs`, `Ui/BedClothesWindow.cs`).
+- The window holds one slot per partner (sire left, birth giver right) for each worn place: hat, shirt, body armour, pants, boots, belt,
+  backpack. Each slot is as large as the largest item the game's data has for that place (`BedClothes.Sizes`) and takes one item worn there.
+  The bed is a mod container (`BedClothesSystem`, key `rtw.bedclothes:<site id>`): items move in and out by hand within reach of the bed.
+- Who wears which half follows the couple animation's roles (`Conception.BirthClipFirst`). Only couples of two grown partners change;
+  growing children and toddlers never do.
+- A partner lying in the double bed swaps each worn place the bed has clothes for: their own item goes into the bed's slot and the bed's item
+  is worn. With Underwear in bed on, they also take off what the bed has no clothes for, into its empty slot. Weapons stay worn and items
+  locked on (shackles) never move. Once out of the bed they change back; what no longer fits goes into their inventory, else on the ground.
+- A bed taken down or destroyed drops its clothes on the ground where it stood.
+- Saved in the mod's own save data (`BedClothesSystem`, layout 1): each bed's clothes and switch, and who is changed into which bed.
+
 ## Couple animations
 
 - Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`); the player can turn each off or swap its parts for everyone (Settings

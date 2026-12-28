@@ -1,7 +1,7 @@
 {
   "id": "repopulate.the.wasteland",
-  "version": "0.36.2",
-  "apiVersion": 4,
+  "version": "0.37.0",
+  "apiVersion": 8,
   "gameVersion": ">=0.36.0",
   "assemblies": [
     "RepopulateTheWasteland.dll"
