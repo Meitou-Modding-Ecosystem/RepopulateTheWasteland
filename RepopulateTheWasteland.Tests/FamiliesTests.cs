@@ -81,6 +81,33 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
+    /// The debug row's new night gives either partner's couple today's chance again, and does nothing for someone with no couple.
+    /// </summary>
+    [Fact]
+    public void ANewNightGivesTodaysChanceBack()
+    {
+        var book = new FamilyBook();
+        var couple = Trying(book, Mum, Dad);
+        couple.RolledDay = Conception.Day(22 * 24 + 3.2);
+
+        Assert.True(FamilySystem.NewNight(book, Dad));
+        Assert.NotEqual(Conception.Day(22 * 24 + 3.2), couple.RolledDay);
+        Assert.False(FamilySystem.NewNight(book, Stranger));
+    }
+
+    /// <summary>
+    /// The notice for a day already rolled names both partners and says when the next chance comes, without dashes or semicolons.
+    /// </summary>
+    [Fact]
+    public void ADayAlreadyRolledSaysWhenTheNextChanceComes()
+    {
+        Assert.Contains("{1}", FamilySystem.TriedToday);
+        Assert.Contains("{2}", FamilySystem.TriedToday);
+        Assert.Contains("midnight", FamilySystem.TriedToday);
+        Assert.DoesNotContain(";", FamilySystem.TriedToday);
+    }
+
+    /// <summary>
     /// Every way a night brings no child has a notice of its own naming both partners, the chance missing included, in player text without
     /// dashes or semicolons.
     /// </summary>

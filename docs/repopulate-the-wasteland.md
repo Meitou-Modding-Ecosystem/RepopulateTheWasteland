@@ -182,6 +182,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   same house (`Conception.SameBuilding`); beds outside any building count only when shared. Only a shared double bed plays the couple animation. The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
 - Refused (a notice in game and a line in the log every night, also when the chance misses): not trying or conception off, a race not
   registered, nobody can birth for a siring partner, a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
+- A couple lying together on a day already rolled is told once per lying down that the next chance comes after midnight.
 
 ## Pregnancy
 
@@ -306,6 +307,7 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 | --- | --- |
 | Families: couples and pregnancies | lists couples, pregnancies and growing children |
 | Families: make pregnant | starts a pregnancy for the selected character's couple now: no bed, chance, trying or wait after a birth; who carries follows the usual rules (roles, race, kin, children) |
+| Families: new night now | gives the selected character's couple today's chance again: they roll at the next check in bed (the engine's time of day row only sets the hour, never a new day) |
 | Families: advance pregnancy (days) | moves the pregnancy of the selected character or their partner on by the field's days (empty: 1); due ones give birth at the next check |
 | Families: give birth now | makes that pregnancy due: labor starts at the next check, then the birth |
 | Families: baby ready for a crib | the selected character's babies (as either parent) are ready for a crib now |

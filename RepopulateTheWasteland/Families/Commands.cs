@@ -75,6 +75,11 @@ public enum DebugAction
     EndWait,
 
     /// <summary>
+    /// Gives the character's couple a new night now: today's chance is theirs again, so they roll at the next check in bed (the debug clock
+    /// only sets the hour within a day, so it never brings one).
+    /// </summary>
+    NewNight,
+    /// <summary>
     /// Makes the character's babies ready for a crib now.
     /// </summary>
     BabyReady,

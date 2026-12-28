@@ -237,6 +237,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             DebugAction.Conceive => DebugConceive(world, who, name, now),
             DebugAction.Grow => DebugGrow(who, name, debug.Days),
             DebugAction.EndWait => DebugEndWait(who, name),
+            DebugAction.NewNight => NewNight(Book, who) ? $"{name}'s couple gets a new night: they roll at the next check in bed." : $"{name} has no couple.",
             DebugAction.Belly => DebugBelly(world, who, name),
             DebugAction.BabyReady => DebugBabyReady(settings, who, name, now),
             _ => DebugMove(settings, who, name, debug, now),
@@ -335,6 +336,17 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
+    /// Gives <paramref name="who"/>'s couple today's chance again (<see cref="DebugAction.NewNight"/>); false when they have no couple.
+    /// </summary>
+    public static bool NewNight(FamilyBook book, LastingId who)
+    {
+        if (book.CoupleOf(who) is not { } couple) return false;
+
+        couple.RolledDay = -1;
+        return true;
+    }
+
+    /// <summary>
     /// Ends the wait after a birth for <paramref name="who"/> and their partner.
     /// </summary>
     string DebugEndWait(LastingId who, string name)
@@ -416,13 +428,36 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             if (shared) Cuddle(world, couple, a, b);
             else _together.Remove((couple.A.Value, couple.B.Value));
 
-            if (!shared && !(settings.AnyBedInBuilding && BedsInOneBuilding(world, a, b))) continue;
-            if (couple.RolledDay == day || !couple.Trying) continue;
+            var key = (couple.A.Value, couple.B.Value);
+            if (!shared && !(settings.AnyBedInBuilding && BedsInOneBuilding(world, a, b)))
+            {
+                _triedToday.Remove(key);
+                continue;
+            }
+
+            if (!couple.Trying) continue;
+            if (couple.RolledDay == day)
+            {
+                if (_triedToday.Add(key)) world.Post(ModText.Format(TriedToday, NameOf(world, a), NameOf(world, b)));
+                continue;
+            }
+
+            _triedToday.Remove(key);
 
             couple.RolledDay = day;
             Night(world, settings, couple, a, b, now);
         }
     }
+
+    /// <summary>
+    /// Couples told while they lie together that today's chance is spent (<see cref="TriedToday"/>), so it is told once each time they lie down.
+    /// </summary>
+    readonly HashSet<(ulong, ulong)> _triedToday = [];
+
+    /// <summary>
+    /// The notice for a couple lying down on a day already rolled: the next chance comes after midnight.
+    /// </summary>
+    public static readonly string TriedToday = ModText.Mark("{1} and {2} already had their chance today. The next one comes after midnight.");
 
     /// <summary>
     /// The salt of <see cref="NightRoll"/>.
