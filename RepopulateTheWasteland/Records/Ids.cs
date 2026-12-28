@@ -69,6 +69,11 @@ public static class Ids
     public const string Crib = "31-" + FileName;
 
     /// <summary>
+    /// The building the structure import makes from <c>Structures/crib.glb</c> (block 4 in <c>Structures/ids.json</c>): the crib's look only.
+    /// </summary>
+    public const string CribLook = "900400-" + FileName;
+
+    /// <summary>
     /// A baby on the ground: what a Baby Carrier becomes when it is dropped, and becomes again when picked up.
     /// </summary>
     public const string Newborn = "32-" + FileName;

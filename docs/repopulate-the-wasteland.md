@@ -191,9 +191,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Babies
 
-- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`. Placeholder looks: the Baby Carrier
-  (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`, rebirth.mod) worth 0 cats; the Crib
-  (`31-RepopulateTheWasteland.mod`) is the game Bed without its bed functionality, so nobody sleeps in it, unlocked from the start. A baby set
+- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`. The Baby Carrier
+  (`30-RepopulateTheWasteland.mod`, placeholder look) is the game's Scavenger's Basket (`45554-changes_otto.mod`, rebirth.mod) worth 0 cats.
+  The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb` (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall)
+  with the game Bed's build cost and no functionality, so nobody sleeps in it, unlocked from the start; without the look it is the game Bed. A baby set
   down (`32-RepopulateTheWasteland.mod`, "Baby") is an item with only the game Bread's look (`1946-gamedata.base`: meshes, material, size,
   weight), no food, worth 0.
 - A carrier on the ground becomes the baby set down where it lies (what else it held lies beside it); a player character who picks it up

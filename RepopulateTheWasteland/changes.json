@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.30.5",
+    "lines": [
+      "The Crib has its own model, a wooden cot with a cloth canopy, in place of the base game's bed."
+    ]
+  },
+  {
     "version": "0.30.4",
     "lines": [
       "Spooning in the Double Bed now holds a pose set by hand, and both partners breathe slowly, out of step with each other."

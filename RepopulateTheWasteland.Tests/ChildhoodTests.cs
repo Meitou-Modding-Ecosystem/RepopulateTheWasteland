@@ -25,7 +25,7 @@ public sealed class ChildhoodTests
     /// <summary>
     /// A database with the Scavenger's Basket (unless <paramref name="withBasket"/> is false), a bed functionality and the game Bed.
     /// </summary>
-    static GameDatabase Game(bool withBasket = true)
+    static GameDatabase Game(bool withBasket = true, bool withCribLook = false)
     {
         static FcsRecord Rec(string id, FcsRecordType type, string name) => new() { StringId = id, Flags = 0x10, Name = name, RecordType = type };
         var bed = Rec(Ids.GameBed, FcsRecordType.Building, Ids.GameBedName);
@@ -34,6 +34,14 @@ public sealed class ChildhoodTests
         bed.Ints["build materials"] = 4;
         var file = new FcsFile();
         file.Records.AddRange([Rec("10-test", FcsRecordType.BuildingFunctionality, "Bed"), bed]);
+        if (withCribLook)
+        {
+            var look = Rec(Ids.CribLook, FcsRecordType.Building, "Crib model");
+            look.References["parts"] = [new FcsReference("900401-" + Ids.FileName, 0, 100, 0)];
+            look.Ints["build materials"] = 5;
+            file.Records.Add(look);
+        }
+
         if (withBasket)
         {
             var basket = Rec(Ids.ScavengersBasket, FcsRecordType.Container, Ids.ScavengersBasketName);
@@ -119,6 +127,29 @@ public sealed class ChildhoodTests
         Assert.Equal(4, crib.Ints["build materials"]);
         Assert.Contains(ChildhoodRecords.Build(game), r => r.StringId == Ids.DefaultStart
             && r.References["enable buildings"].Single().TargetStringId == Ids.Crib);
+    }
+
+    [Fact]
+    public void TheCribTakesItsOwnLookWithTheBedsCost()
+    {
+        var crib = Built(Game(withCribLook: true)).Find(Ids.Crib)!;
+
+        Assert.Equal(("Crib", FcsRecordType.Building), (crib.Name, crib.Type));
+        Assert.Equal("900401-" + Ids.FileName, crib.GetReferences("parts").Single().TargetStringId);
+        Assert.Empty(crib.GetReferences("functionality"));
+        Assert.Equal(4, crib.Ints["build materials"]);
+        Assert.Equal("INTERIOR", crib.GetString("building category"));
+    }
+
+    [Fact]
+    public void TheCribModelIsCommittedWithItsBlock()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland.slnx"))) dir = dir.Parent;
+        string structures = Path.Combine(dir!.FullName, "RepopulateTheWasteland", "Structures");
+
+        Assert.True(File.Exists(Path.Combine(structures, "crib.glb")));
+        Assert.Contains("\"crib\": 4", File.ReadAllText(Path.Combine(structures, "ids.json")));
     }
 
     [Fact]

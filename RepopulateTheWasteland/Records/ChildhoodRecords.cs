@@ -6,8 +6,9 @@ namespace RepopulateTheWasteland.Records;
 
 /// <summary>
 /// The records of a baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby Carrier, a copy of the game's Scavenger's Basket
-/// worn on the back; the Newborn, the baby on the ground, with the game Bread's look; and the Crib, a copy of the game Bed nobody sleeps in,
-/// unlocked from the start. All keep the game's looks until they have their own.
+/// worn on the back; the Newborn, the baby on the ground, with the game Bread's look; and the Crib, the look the structure import made from
+/// <c>Structures/crib.glb</c> with the game Bed's build cost and nobody sleeping in it, unlocked from the start. The carrier and the newborn
+/// keep the game's looks until they have their own.
 /// </summary>
 public static class ChildhoodRecords
 {
@@ -19,7 +20,7 @@ public static class ChildhoodRecords
         var records = new List<FcsRecord>();
         if (Basket(game) is { } basket) records.Add(Carrier(basket));
         if (Named(game, Ids.Bread, FcsRecordType.Item, Ids.BreadName) is { } bread) records.Add(Newborn(bread));
-        if (BedRecords.GameBed(game) is { } bed) records.AddRange([Crib(bed), BedRecords.Unlock(Ids.Crib)]);
+        if (BedRecords.GameBed(game) is { } bed) records.AddRange([Crib(game, bed), BedRecords.Unlock(Ids.Crib)]);
         return records;
     }
 
@@ -69,12 +70,17 @@ public static class ChildhoodRecords
     }
 
     /// <summary>
-    /// The game Bed under the crib's id and name, without the bed's work, so nobody lies down in it.
+    /// The crib's look (<see cref="Ids.CribLook"/>) under the crib's id and name with the game Bed's build cost; the game Bed itself where the
+    /// data lacks the look (tests and tools that read the game without the deployed mod). Never the bed's work, so nobody lies down in it.
     /// </summary>
-    static FcsRecord Crib(GameRecord bed)
+    static FcsRecord Crib(GameDatabase game, GameRecord bed)
     {
-        var record = BedRecords.Copy(bed, Ids.Crib, ModText.Get("Crib"));
+        var look = game.Find(Ids.CribLook) is { Type: FcsRecordType.Building } model ? model : bed;
+        var record = BedRecords.Copy(look, Ids.Crib, ModText.Get("Crib"));
         record.References.Remove("functionality");
+        BedRecords.CopyLinks(bed, record, "construction");
+        if (bed.Ints.TryGetValue("build materials", out int bulk)) record.Ints["build materials"] = bulk;
+        record.Strings["building category"] = look.GetString("building category") is { Length: > 0 } c ? c : "INTERIOR";
         record.Strings["Description"] = ModText.Get("Put a baby who is ready for it in here, then help them up onto their feet.");
         return record;
     }
