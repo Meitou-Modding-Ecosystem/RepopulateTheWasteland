@@ -189,6 +189,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         Pregnancies(world, settings, now);
         Recovery(world, settings, now);
         Growth(world, settings, now);
+        Toddlers(world, settings, now);
         Nursery.Check(world, settings, now, AgeUp);
         Publish(world, settings, now);
     }
@@ -861,6 +862,128 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
     #endregion
 
+    #region Toddlers
+
+    /// <summary>
+    /// The salt of a first steps stumble's rolls.
+    /// </summary>
+    const ulong StumbleSalt = 0x5254_5753_5455_4D42;
+
+    /// <summary>
+    /// The children the first steps speed cap is on (not saved: the engine does not save caps, and the next check sets them again).
+    /// </summary>
+    readonly HashSet<CharacterId> _firstSteps = [];
+
+    /// <summary>
+    /// The tick each child in its first steps stumbles next, once walking (not saved: a load rolls it again).
+    /// </summary>
+    readonly Dictionary<CharacterId, long> _nextStumble = [];
+
+    /// <summary>
+    /// The tick each stumbling child's stumble clip ends.
+    /// </summary>
+    readonly Dictionary<CharacterId, long> _stumbleUntil = [];
+
+    /// <summary>
+    /// Keeps the Toddler effect on each growing child and First steps on each in its first steps after standing up, then caps their speed and
+    /// trips them up (docs/repopulate-the-wasteland.md "Growing up").
+    /// </summary>
+    void Toddlers(World world, FamilySettings settings, double now)
+    {
+        var stepping = new SortedDictionary<int, (CharacterId Child, LastingId Id)>();
+        foreach (var line in Book.Lineages.Values)
+        {
+            if (world.LastingIds.Find(line.Child) is not { IsNone: false } child || !world.Characters.IsAlive(child)) continue;
+
+            double first = line.Grown ? 0 : Toddler.FirstStepsLeft(line.Born, now, settings.FirstStepsDays);
+            Keep(world, child, Toddler.Effect, line.Grown ? 0 : Toddler.GrowingLeft(line.Born, now, settings.GrowthDays));
+            Keep(world, child, Toddler.FirstSteps, first);
+            if (first > 0) stepping[child.Slot] = (child, line.Child);
+        }
+
+        var steppingNow = stepping.Values.Select(s => s.Child).ToHashSet();
+        foreach (var who in _firstSteps.Where(c => !steppingNow.Contains(c)).ToArray()) StopSteps(world, who);
+        foreach (var (child, id) in stepping.Values) Step(world, child, id);
+    }
+
+    /// <summary>
+    /// Puts <paramref name="effect"/> on for the hours left, or takes it off with none left.
+    /// </summary>
+    static void Keep(World world, CharacterId who, StatusEffect effect, double hours)
+    {
+        bool on = effect.On(world, who) is not null;
+        if (hours > 0 && !on) effect.Apply(world, who, hours);
+        else if (hours <= 0 && on) effect.Remove(world, who);
+    }
+
+    /// <summary>
+    /// One check of a child's first steps: a stumble when one is due and it walks, and its speed cap (none at all while it stumbles).
+    /// </summary>
+    void Step(World world, CharacterId who, LastingId id)
+    {
+        var cold = world.Characters.Cold(who.Slot)!;
+        long tick = world.Tick;
+        _firstSteps.Add(who);
+
+        bool stumbling = _stumbleUntil.TryGetValue(who, out long until) && tick <= until;
+        if (!stumbling) _stumbleUntil.Remove(who);
+        if (!_nextStumble.TryGetValue(who, out long next)) _nextStumble[who] = next = NextStumble(world, id, tick);
+        if (!stumbling && tick >= next && Stumble(world, who, id, cold, tick))
+        {
+            stumbling = true;
+            _nextStumble[who] = NextStumble(world, id, tick);
+        }
+
+        cold.SpeedCaps.Set(Toddler.CapKey, stumbling ? 0 : Toddler.Cap(world.Characters.Next[who.Slot].MaxSpeed));
+    }
+
+    /// <summary>
+    /// The tick of the stumble after <paramref name="tick"/>: 10 to 30 seconds on, rolled from the child and the tick.
+    /// </summary>
+    long NextStumble(World world, LastingId id, long tick)
+    {
+        float seconds = Toddler.SecondsToStumble(Roll(world, id.Value, StumbleSalt, (int)(tick & int.MaxValue)));
+        return tick + Math.Max(1, (long)MathF.Ceiling(seconds / world.TickSeconds));
+    }
+
+    /// <summary>
+    /// Trips the child up when it may stumble: the engine's light hit reaction from the front, played as a mod clip for its length while the
+    /// speed cap stops it. False when it may not, or no clip fits.
+    /// </summary>
+    bool Stumble(World world, CharacterId who, LastingId id, CharacterCold cold, long tick)
+    {
+        float speed = world.Characters.Next[who.Slot].Velocity.Length();
+        bool standing = cold.Medical is { Standing: true };
+        if (!Toddler.MayStumble(standing, cold.InSomething != HeldState.None, !cold.CarriedBy.IsNone, cold.InCombat, speed)) return false;
+        if (cold.ModClip is { } playing && playing.Until >= tick) return false;
+        if (world.SystemOf<CombatSystem>()?.StumbleChooser is not { } choose || world.SystemOf<Meitou.Simulation.Movement.AnimationSystem>()?.Library is not { } library)
+            return false;
+
+        var parts = cold.Medical!.Parts.Select(p => p.Template.StringId).ToArray();
+        if (parts.Length == 0) return false;
+        int start = (int)(Roll(world, id.Value, StumbleSalt + 1, (int)(tick & int.MaxValue)) * parts.Length) % parts.Length;
+        float roll = Roll(world, id.Value, StumbleSalt + 2, (int)(tick & int.MaxValue));
+        if (Toddler.Stumble(parts, start, part => choose(cold, part, false, 0, roll)) is not { } clip) return false;
+
+        long end = tick + Math.Max(1, (long)MathF.Ceiling(clip.Seconds / world.TickSeconds));
+        cold.ModClip = new Meitou.Simulation.Carriers.ModClip(library.Definitions[clip.Clip].Name, end);
+        _stumbleUntil[who] = end;
+        return true;
+    }
+
+    /// <summary>
+    /// Ends a child's first steps: its speed cap and stumble clock go.
+    /// </summary>
+    void StopSteps(World world, CharacterId who)
+    {
+        _firstSteps.Remove(who);
+        _nextStumble.Remove(who);
+        _stumbleUntil.Remove(who);
+        if (world.Characters.TryResolveNext(who, out int slot)) world.Characters.Cold(slot)?.SpeedCaps.Remove(Toddler.CapKey);
+    }
+
+    #endregion
+
     #region Postpartum
 
     /// <summary>
@@ -1090,6 +1213,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         }
 
         _capped.Clear();
+        _firstSteps.Clear();
+        _nextStumble.Clear();
+        _stumbleUntil.Clear();
         Nursery.Loaded();
         Recovery(world, settings, world.GameHours);
         Publish(world, settings, world.GameHours);

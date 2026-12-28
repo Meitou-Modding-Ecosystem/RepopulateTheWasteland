@@ -252,5 +252,13 @@
   "A crib is gone. Its baby lies on the ground where it stood.": "ベビーベッドがなくなった。赤ん坊はベッドのあった場所の地面にいる。",
   "Baby": "赤ん坊",
   "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "生まれたばかりの赤ん坊。ベビーベッドに移れるまでベビーキャリアに入れて運ぼう。",
-  "A Baby Carrier holds only a baby.": "ベビーキャリアには赤ん坊しか入らない。"
+  "A Baby Carrier holds only a baby.": "ベビーキャリアには赤ん坊しか入らない。",
+  "Toddler": "幼児",
+  "Still a small child: works slowly while growing up.": "まだ小さな子ども。育つ間はゆっくり働く。",
+  "First steps": "はじめの一歩",
+  "Still learning to walk: no faster than a slow walk, and stumbles now and then.": "まだ歩くのを覚えている途中。ゆっくり歩くより速くは進めず、ときどきつまずく。",
+  "Toddler work speed (%)": "幼児の作業速度 (%)",
+  "While growing up, a child works at this share of the usual speed.": "育つ間、子どもはふだんの速度のこの割合で働く。",
+  "First steps (days)": "はじめの一歩 (日)",
+  "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.": "立ち上がってからこの期間、子どもは3 mphより速く歩けず、10秒から30秒ごとにつまずく。"
 }

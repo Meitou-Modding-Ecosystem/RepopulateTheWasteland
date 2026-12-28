@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.33.0",
+    "lines": [
+      "A baby is ready for a crib after 4 days in the carrier, not 48.",
+      "Growing children work at a fifth of the usual speed (setting).",
+      "For their first 2 days on their feet, children walk no faster than 3 mph and stumble every 10 to 30 seconds."
+    ]
+  },
+  {
     "version": "0.32.0",
     "lines": [
       "New setting Any bed in the same building: a trying couple can conceive while both sleep in one building, in any beds. Off by default."

@@ -32,17 +32,29 @@ public sealed class FamilySettings
     public int PregnancyDays { get; set; } = 18;
 
     /// <summary>
-    /// Game days a baby rides in its carrier before it is ready for a crib: "about two years old", on the pregnancy's scale of 18 days for nine
-    /// months (2 days a month; not yet confirmed).
+    /// Game days a baby rides in its carrier before it is ready for a crib (4 by default: longer weighs on the game's balance).
     /// </summary>
     [Setting("Baby in the carrier (days)", Hint = "A newborn rides in a carrier this long before it is ready for a crib.", Min = 0, Max = 180, Step = 1)]
-    public int CarrierDays { get; set; } = 48;
+    public int CarrierDays { get; set; } = 4;
 
     /// <summary>
     /// Game days from standing up (the age up at a crib, or the birth without the carrier) to grown.
     /// </summary>
     [Setting("Growing up (days)", Min = 1, Max = 180, Step = 1)]
     public int GrowthDays { get; set; } = 30;
+
+    /// <summary>
+    /// What a growing child keeps of the usual work speed, per cent (decided: 20).
+    /// </summary>
+    [Setting("Toddler work speed (%)", Hint = "While growing up, a child works at this share of the usual speed.", Min = 0, Max = 100, Step = 5)]
+    public int ToddlerWorkPercent { get; set; } = 20;
+
+    /// <summary>
+    /// Game days after standing up that a child walks no faster than 3 mph and stumbles every 10 to 30 seconds (decided: about 2; 0: none).
+    /// </summary>
+    [Setting("First steps (days)", Hint = "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.",
+        Min = 0, Max = 30, Step = 1)]
+    public int FirstStepsDays { get; set; } = 2;
 
     /// <summary>
     /// Chance, in percent, that a trying couple conceives on a night they share a double bed.

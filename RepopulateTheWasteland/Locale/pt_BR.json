@@ -252,5 +252,13 @@
   "A crib is gone. Its baby lies on the ground where it stood.": "Um berço sumiu. O bebê está no chão onde o berço ficava.",
   "Baby": "Bebê",
   "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "Um recém nascido. Leve o bebê num carregador de bebê até ele estar pronto para um berço.",
-  "A Baby Carrier holds only a baby.": "Um carregador de bebê só leva um bebê."
+  "A Baby Carrier holds only a baby.": "Um carregador de bebê só leva um bebê.",
+  "Toddler": "Criança pequena",
+  "Still a small child: works slowly while growing up.": "Ainda é uma criança pequena: trabalha devagar enquanto cresce.",
+  "First steps": "Primeiros passos",
+  "Still learning to walk: no faster than a slow walk, and stumbles now and then.": "Ainda está aprendendo a andar: não vai mais rápido que um passo lento e tropeça de vez em quando.",
+  "Toddler work speed (%)": "Velocidade de trabalho das crianças pequenas (%)",
+  "While growing up, a child works at this share of the usual speed.": "Enquanto cresce, uma criança trabalha a esta parte da velocidade normal.",
+  "First steps (days)": "Primeiros passos (dias)",
+  "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.": "Depois de ficar de pé, uma criança não anda a mais de 3 mph e tropeça a cada 10 a 30 segundos durante esse tempo."
 }

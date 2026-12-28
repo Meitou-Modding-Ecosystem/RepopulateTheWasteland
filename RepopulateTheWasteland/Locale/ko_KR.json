@@ -252,5 +252,13 @@
   "A crib is gone. Its baby lies on the ground where it stood.": "아기 침대가 사라졌다. 아기는 침대가 있던 자리의 땅에 누워 있다.",
   "Baby": "아기",
   "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "갓 태어난 아기. 아기 침대로 갈 준비가 될 때까지 아기띠에 담아 데리고 다니자.",
-  "A Baby Carrier holds only a baby.": "아기띠에는 아기만 담을 수 있다."
+  "A Baby Carrier holds only a baby.": "아기띠에는 아기만 담을 수 있다.",
+  "Toddler": "아기",
+  "Still a small child: works slowly while growing up.": "아직 어린아이다. 자라는 동안 천천히 일한다.",
+  "First steps": "첫걸음",
+  "Still learning to walk: no faster than a slow walk, and stumbles now and then.": "아직 걸음마를 배우는 중이다. 느린 걸음보다 빠르게 걷지 못하고 이따금 비틀거린다.",
+  "Toddler work speed (%)": "아기 작업 속도 (%)",
+  "While growing up, a child works at this share of the usual speed.": "자라는 동안 아이는 평소 속도의 이 비율로 일한다.",
+  "First steps (days)": "첫걸음 (일)",
+  "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.": "일어선 뒤 이 기간 동안 아이는 3 mph보다 빠르게 걷지 못하고 10초에서 30초마다 비틀거린다."
 }

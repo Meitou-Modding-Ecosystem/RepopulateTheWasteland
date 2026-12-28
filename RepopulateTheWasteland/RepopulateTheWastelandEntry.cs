@@ -117,7 +117,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         var clips = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
         string? laborClip = OwnAnimations(context);
         foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate,
-            Postpartum.Effect])
+            Postpartum.Effect, Toddler.Effect, Toddler.FirstSteps])
             context.AddStatusEffect(effect);
         PostpartumWork.Register(context);
 

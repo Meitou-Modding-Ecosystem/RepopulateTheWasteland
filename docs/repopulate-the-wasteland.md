@@ -207,7 +207,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   parents and the days until the baby is ready for a crib.
 - Games saved before 0.31.0 have the carrier itself tagged as the baby: at the next check its tag is cleared and the baby becomes a Baby item,
   in the emptied carrier when it is worn (else as at a birth), or on the ground beside a carrier lying there.
-- Ready after 48 game days (setting "Baby in the carrier (days)"), with a notice.
+- Ready after 4 game days (setting "Baby in the carrier (days)"), with a notice.
 - A finished crib's right-click rows: empty, **Put the baby in the crib** for each baby the first selected character carries (greyed with the
   days left until ready); with a baby in it, **Age up the baby** and **Take the baby out** (as at a birth, without the ground: with no room it
   stays, with a notice). The character walks to the crib first (within 4 m) and the row is done on arrival; a walk not finished in 5 game
@@ -245,10 +245,17 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 - 30 days (setting) from standing up. The child starts at its race's least height and grows to its blended adult height in twentieths.
 - Until grown: +50% experience in every skill while a living parent stands within 400 m; it can't pair.
+- Until grown it has the Toddler effect (`rtw.toddler`, plain) and works at 20% of the usual speed (setting "Toddler work speed (%)") at machines,
+  building, repairing doors and dismantling, through the postpartum prefixes (`Families/PostpartumWork.cs`; with Postpartum too, both apply).
+- First steps (`Families/Toddler.cs`): for 2 game days after standing up (setting "First steps (days)"; 0: none) it has the First steps effect
+  (`rtw.first.steps`, plain), a speed cap of 3 of the game's mph (key `repopulate.the.wasteland.first.steps`, never above its own top speed), and
+  a stumble every 10 to 30 seconds while it walks on its own feet (not in a bed, cage or seat, carried or fighting): the engine's light hit
+  reaction from the front (`CombatSystem.StumbleChooser`, for a body part rolled per stumble), played as a mod clip for its length while the cap
+  stops it. A stumble due while it stands still waits until it walks. The stumble clock is not saved: a load rolls it again.
 
 ## Settings
 
-Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
+Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, toddler work speed, first steps, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
 baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing (`Families/FamilySettings.cs`).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
 `Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its

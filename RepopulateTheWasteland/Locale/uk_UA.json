@@ -252,5 +252,13 @@
   "A crib is gone. Its baby lies on the ground where it stood.": "Колиски більше немає. Її немовля лежить на землі там, де вона стояла.",
   "Baby": "Немовля",
   "A newborn. Carry them in a Baby Carrier until they are ready for a crib.": "Новонароджений. Носіть його в ношах для немовляти, доки він не буде готовий до колиски.",
-  "A Baby Carrier holds only a baby.": "У ноші для немовляти вміщується тільки немовля."
+  "A Baby Carrier holds only a baby.": "У ноші для немовляти вміщується тільки немовля.",
+  "Toddler": "Малюк",
+  "Still a small child: works slowly while growing up.": "Ще зовсім маленький: поки росте, працює повільно.",
+  "First steps": "Перші кроки",
+  "Still learning to walk: no faster than a slow walk, and stumbles now and then.": "Ще вчиться ходити: не швидше за повільний крок і час від часу спотикається.",
+  "Toddler work speed (%)": "Швидкість роботи малюків (%)",
+  "While growing up, a child works at this share of the usual speed.": "Поки дитина росте, вона працює з цією часткою звичайної швидкості.",
+  "First steps (days)": "Перші кроки (дні)",
+  "After standing up, a child walks no faster than 3 mph and stumbles every 10 to 30 seconds for this long.": "Ставши на ноги, дитина стільки часу ходить не швидше за 3 mph і спотикається кожні від 10 до 30 секунд."
 }

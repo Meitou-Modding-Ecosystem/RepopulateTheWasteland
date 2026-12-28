@@ -8,7 +8,8 @@ using Meitou.Simulation.Production;
 namespace RepopulateTheWasteland.Families;
 
 /// <summary>
-/// Halves the work speed of a character with <see cref="Postpartum.Effect"/> (docs/repopulate-the-wasteland.md "Postpartum"). The engine has no
+/// Halves the work speed of a character with <see cref="Postpartum.Effect"/> (docs/repopulate-the-wasteland.md "Postpartum"), and slows a growing
+/// child's with <see cref="Toddler.Effect"/> to the setting's share ("Growing up"). The engine has no
 /// work speed for mods to change, so a Harmony prefix on each step that turns a frame of work into progress halves the frame it is handed: the
 /// machine step (production, crafting, research and farming) and the building, door repair and dismantling steps. Each is far over the JIT's
 /// inlining size, so the prefix always runs.
@@ -53,11 +54,19 @@ public static class PostpartumWork
     /// </summary>
     public static float Frame(float dt, bool postpartum) => postpartum ? dt * Postpartum.WorkFactor : dt;
 
+    /// <summary>
+    /// The frame a step works with: <see cref="Frame(float, bool)"/>, then times <paramref name="toddlerFactor"/> while the worker is a growing
+    /// child.
+    /// </summary>
+    public static float Frame(float dt, bool postpartum, bool toddler, float toddlerFactor) =>
+        toddler ? Frame(dt, postpartum) * toddlerFactor : Frame(dt, postpartum);
+
     static bool HasParameter(MethodInfo method, string name, Type type) =>
         method.GetParameters().Any(p => p.Name == name && p.ParameterType == type);
 
     /// <summary>
     /// The prefix: Harmony binds <paramref name="cold"/> and <paramref name="dt"/> by the step's own parameter names.
     /// </summary>
-    static void Prefix(CharacterCold cold, ref float dt) => dt = Frame(dt, Postpartum.On(cold));
+    static void Prefix(CharacterCold cold, ref float dt) =>
+        dt = Frame(dt, Postpartum.On(cold), Toddler.On(cold), Toddler.WorkFactor(FamilySettings.Current.ToddlerWorkPercent));
 }
