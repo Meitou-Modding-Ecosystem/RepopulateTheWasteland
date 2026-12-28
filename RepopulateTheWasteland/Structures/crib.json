@@ -1,0 +1,3 @@
+// The crib's look only: the mod's data phase makes the buildable Crib from it with the game Bed's build cost and no functionality
+// (RepopulateTheWasteland/Records/ChildhoodRecords.cs). Its long side lies along X, as the model comes.
+{ "name": "Crib model", "height": 1.1, "placement": "both", "createsTown": false, "research": "none", "category": "INTERIOR" }

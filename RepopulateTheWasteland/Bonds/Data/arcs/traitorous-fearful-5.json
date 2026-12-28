@@ -1,0 +1,362 @@
+{
+ "pair": [
+  "Traitorous",
+  "Fearful"
+ ],
+ "arc": "the-escape-plan",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you have an escape plan? For if everything goes wrong?"
+    },
+    {
+     "s": "A",
+     "t": "I've got six.",
+     "hive": "This one has got six."
+    },
+    {
+     "s": "B",
+     "t": "Six?"
+    },
+    {
+     "s": "A",
+     "t": "One for each direction. And two for emergencies."
+    },
+    {
+     "s": "B",
+     "t": "I've only got one.",
+     "hive": "This one has only got one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What's your one plan?"
+    },
+    {
+     "s": "B",
+     "t": "Run north. Find a cave. Wait."
+    },
+    {
+     "s": "A",
+     "t": "That's not a plan. That's a hope."
+    },
+    {
+     "s": "B",
+     "t": "It's worked so far.",
+     "hive": "It has worked so far."
+    },
+    {
+     "s": "A",
+     "t": "Let me help you make it a plan.",
+     "hive": "Let this one help you make it a plan."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Step one: know the roads. Step two: know who'll hide you. Step three: always have water."
+    },
+    {
+     "s": "B",
+     "t": "That's a lot of steps."
+    },
+    {
+     "s": "A",
+     "t": "It's three."
+    },
+    {
+     "s": "B",
+     "t": "Three is a lot when you're running.",
+     "hive": "Three is a lot when you are running."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We should have run. That fight was too big."
+    },
+    {
+     "s": "A",
+     "t": "We didn't need to. We won."
+    },
+    {
+     "s": "B",
+     "t": "We nearly didn't."
+    },
+    {
+     "s": "A",
+     "t": "Nearly is the space where plans live."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When a fight gets bad, which of your six plans do we use?"
+     },
+     {
+      "s": "A",
+      "t": "Plan four. The one with the river."
+     },
+     {
+      "s": "B",
+      "t": "Why the river?"
+     },
+     {
+      "s": "A",
+      "t": "Nobody follows you into a river. They're scared of what's in it."
+     },
+     {
+      "s": "B",
+      "t": "I'm scared of what's in it.",
+      "hive": "This one is scared of what is in it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've written our plan down. In code. In case we're separated.",
+     "hive": "This one has written our plan down. In code. In case we are separated."
+    },
+    {
+     "s": "B",
+     "t": "Our plan? Not yours?"
+    },
+    {
+     "s": "A",
+     "t": "Our plan. Seven plans now. One's just for you."
+    },
+    {
+     "s": "B",
+     "t": "What's mine?"
+    },
+    {
+     "s": "A",
+     "t": "Find me. Whatever happens. Find me first.",
+     "hive": "Find this one. Whatever happens. Find it first."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If we ever get separated, I want you to come find me.",
+      "hive": "If we ever get separated, this one wants you to come find it."
+     },
+     {
+      "s": "B",
+      "t": "How?"
+     },
+     {
+      "s": "A",
+      "t": "I'll leave marks. Little crosses on rocks. Only you'll know them.",
+      "hive": "This one will leave marks. Little crosses on rocks. Only you will know them."
+     },
+     {
+      "s": "B",
+      "t": "That's clever.",
+      "hive": "That is clever."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been running my whole life. From my family. From slavers. From fights.",
+     "hive": "This one has been running its whole life. From its family. From slavers. From fights."
+    },
+    {
+     "s": "A",
+     "t": "So have I.",
+     "hive": "So has this one."
+    },
+    {
+     "s": "B",
+     "t": "Do you ever want to stop?"
+    },
+    {
+     "s": "A",
+     "t": "Every day. I just never knew where.",
+     "hive": "Every day. This one just never knew where."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I didn't run. I stayed with you.",
+     "hive": "You are awake. This one did not run. It stayed with you."
+    },
+    {
+     "s": "A",
+     "t": "You had six plans."
+    },
+    {
+     "s": "B",
+     "t": "I had one. You. I used it.",
+     "hive": "This one had one. You. It used it."
+    },
+    {
+     "s": "A",
+     "t": "That's the best plan I've ever heard.",
+     "hive": "That is the best plan this one has ever heard."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever hurt, use plan four. The river.",
+      "hive": "If this one is ever hurt, use plan four. The river."
+     },
+     {
+      "s": "B",
+      "t": "Without you?"
+     },
+     {
+      "s": "A",
+      "t": "Without me.",
+      "hive": "Without this one."
+     },
+     {
+      "s": "B",
+      "t": "No. I'll make a new plan. It has you in it.",
+      "hive": "No. This one will make a new plan. It has you in it."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've made a new plan. Just one. For us.",
+     "hive": "This one has made a new plan. Just one. For us."
+    },
+    {
+     "s": "A",
+     "t": "What is it?"
+    },
+    {
+     "s": "B",
+     "t": "Stay. Stop running. Together."
+    },
+    {
+     "s": "A",
+     "t": "That's terrifying."
+    },
+    {
+     "s": "B",
+     "t": "I know. That's why we'll do it together.",
+     "hive": "This one knows. That is why we will do it together."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I burned my plans. All seven.",
+     "hive": "This one burned its plans. All seven."
+    },
+    {
+     "s": "B",
+     "t": "All of them?"
+    },
+    {
+     "s": "A",
+     "t": "Except yours. I kept yours.",
+     "hive": "Except yours. This one kept yours."
+    },
+    {
+     "s": "B",
+     "t": "The one where we stay?"
+    },
+    {
+     "s": "A",
+     "t": "That one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I don't want to run any more.",
+     "hive": "This one does not want to run any more."
+    },
+    {
+     "s": "A",
+     "t": "Then don't. I'll stay too.",
+     "hive": "Then do not. This one will stay too."
+    },
+    {
+     "s": "B",
+     "t": "Even if it's scary?",
+     "hive": "Even if it is scary?"
+    },
+    {
+     "s": "A",
+     "t": "Especially then. It's the only plan I've ever wanted to see through.",
+     "hive": "Especially then. It is the only plan this one has ever wanted to see through."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

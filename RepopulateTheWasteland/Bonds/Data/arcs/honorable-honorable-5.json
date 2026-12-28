@@ -1,0 +1,375 @@
+{
+ "pair": [
+  "Honorable",
+  "Honorable"
+ ],
+ "arc": "the-last-watch",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You take the last watch every night. Before dawn. Always you."
+    },
+    {
+     "s": "B",
+     "t": "Somebody should. It's the hour raiders like.",
+     "hive": "Somebody should. It is the hour raiders like."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll take it with you.",
+     "hive": "Then this one will take it with you."
+    },
+    {
+     "s": "B",
+     "t": "Two pairs of eyes. I won't argue.",
+     "hive": "Two pairs of eyes. This one will not argue."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can't sleep?"
+    },
+    {
+     "s": "A",
+     "t": "I keep thinking about the watch. Who's on it right now."
+    },
+    {
+     "s": "B",
+     "t": "The new one. He'll be fine."
+    },
+    {
+     "s": "A",
+     "t": "You trust him?"
+    },
+    {
+     "s": "B",
+     "t": "No. But I trust you to wake me if he isn't.",
+     "hive": "No. But this one trusts you to wake it if he is not."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you see that ridge? Something moved."
+    },
+    {
+     "s": "B",
+     "t": "Goat. Or a bonedog."
+    },
+    {
+     "s": "A",
+     "t": "Or a scout lying flat."
+    },
+    {
+     "s": "B",
+     "t": "You've got good eyes."
+    },
+    {
+     "s": "A",
+     "t": "I've got bad dreams. Same thing, out here.",
+     "hive": "This one has bad dreams. Same thing, out here."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We saw them coming. Because we were both up."
+    },
+    {
+     "s": "A",
+     "t": "Ten minutes' warning. That's what saved the camp."
+    },
+    {
+     "s": "B",
+     "t": "Ten minutes and a lot of shouting."
+    },
+    {
+     "s": "A",
+     "t": "Mostly yours."
+    },
+    {
+     "s": "B",
+     "t": "I'm loud when I'm right.",
+     "hive": "This one is loud when it is right."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If the camp's ever hit at dawn, I want you on the west side.",
+      "hive": "If the camp is ever hit at dawn, this one wants you on the west side."
+     },
+     {
+      "s": "B",
+      "t": "Why west?"
+     },
+     {
+      "s": "A",
+      "t": "Because that's where I'd attack from. And I'd want you waiting there.",
+      "hive": "Because that is where this one would attack from. And it would want you waiting there."
+     },
+     {
+      "s": "B",
+      "t": "You've thought about this."
+     },
+     {
+      "s": "A",
+      "t": "Every night on watch."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Town guards. They don't even look at the walls."
+    },
+    {
+     "s": "A",
+     "t": "They look at the gate. That's where the money comes in."
+    },
+    {
+     "s": "B",
+     "t": "If I ran this place, every guard would know every stone.",
+     "hive": "If this one ran this place, every guard would know every stone."
+    },
+    {
+     "s": "A",
+     "t": "And the merchants would hate you."
+    },
+    {
+     "s": "B",
+     "t": "Good. Safe and hated. I can live with that.",
+     "hive": "Good. Safe and hated. This one can live with that."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Do you ever want to stop? Find a town and just sleep through the night?"
+     },
+     {
+      "s": "B",
+      "t": "Some days. Then I remember who'd keep the watch.",
+      "hive": "Some days. Then this one remembers who would keep the watch."
+     },
+     {
+      "s": "A",
+      "t": "Someone else."
+     },
+     {
+      "s": "B",
+      "t": "Someone else isn't me. Or you.",
+      "hive": "Someone else is not this one. Or you."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My father kept watch over a village his whole life. Died at his post.",
+     "hive": "This one's father kept watch over a village his whole life. Died at his post."
+    },
+    {
+     "s": "A",
+     "t": "Old age?"
+    },
+    {
+     "s": "B",
+     "t": "Hungry bandits. He saw them coming and rang the bell. The bell saved everyone but him."
+    },
+    {
+     "s": "A",
+     "t": "That's a good death."
+    },
+    {
+     "s": "B",
+     "t": "It is. I just wish it had come later.",
+     "hive": "It is. This one just wishes it had come later."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You stayed between them and the sleeping ones. Even after the first cut."
+    },
+    {
+     "s": "A",
+     "t": "That's the watch. You don't leave it.",
+     "hive": "That is the watch. You do not leave it."
+    },
+    {
+     "s": "B",
+     "t": "My father would have liked you.",
+     "hive": "This one's father would have liked you."
+    },
+    {
+     "s": "A",
+     "t": "I'd have liked to stand a watch with him.",
+     "hive": "This one would have liked to stand a watch with him."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I fall on watch, finish it for me. Don't stop to mourn till dawn.",
+      "hive": "If this one falls on watch, finish it. Do not stop to mourn till dawn."
+     },
+     {
+      "s": "B",
+      "t": "Till dawn. Then I'll mourn properly.",
+      "hive": "Till dawn. Then this one will mourn properly."
+     },
+     {
+      "s": "A",
+      "t": "Properly means loudly?"
+     },
+     {
+      "s": "B",
+      "t": "Properly means however I like.",
+      "hive": "Properly means however this one likes."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made you something. Out of a bit of the old copper.",
+     "hive": "This one made you something. Out of a bit of the old copper."
+    },
+    {
+     "s": "B",
+     "t": "A bell?"
+    },
+    {
+     "s": "A",
+     "t": "A little one. For the watch. Ring it and I'll come running.",
+     "hive": "A little one. For the watch. Ring it and this one will come running."
+    },
+    {
+     "s": "B",
+     "t": "Like my father's."
+    },
+    {
+     "s": "A",
+     "t": "Smaller. I hope it never has to work as hard.",
+     "hive": "Smaller. This one hopes it never has to work as hard."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Look at them. The whole squad asleep. They have no idea how close we came last week."
+    },
+    {
+     "s": "A",
+     "t": "That's the point. They shouldn't have to know."
+    },
+    {
+     "s": "B",
+     "t": "Does it ever bother you? Nobody thanks the watch."
+    },
+    {
+     "s": "A",
+     "t": "You do. Every morning, when you hand me the tea.",
+     "hive": "You do. Every morning, when you hand this one the tea."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Last watch tonight. You and me.",
+     "hive": "Last watch tonight. You and this one."
+    },
+    {
+     "s": "A",
+     "t": "Every night. That's how it is now."
+    },
+    {
+     "s": "B",
+     "t": "I want it to be how it is for good. Not just here. Wherever we end up.",
+     "hive": "This one wants it to be how it is for good. Not just here. Wherever we end up."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll keep the watch with you. Wherever we end up.",
+     "hive": "Then this one will keep the watch with you. Wherever we end up."
+    },
+    {
+     "s": "B",
+     "t": "Ring the bell if you ever need me.",
+     "hive": "Ring the bell if you ever need this one."
+    },
+    {
+     "s": "A",
+     "t": "I'll never put it down.",
+     "hive": "This one will never put it down."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

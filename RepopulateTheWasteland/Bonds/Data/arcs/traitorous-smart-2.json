@@ -1,0 +1,332 @@
+{
+ "pair": [
+  "Traitorous",
+  "Smart"
+ ],
+ "arc": "the-forger",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That travel paper you showed the guard. It was a fake."
+    },
+    {
+     "s": "A",
+     "t": "It was a very good fake."
+    },
+    {
+     "s": "B",
+     "t": "The ink was wrong. Holy Nation papers use a brown ink made from gall nuts. Yours was black."
+    },
+    {
+     "s": "A",
+     "t": "You noticed that?"
+    },
+    {
+     "s": "B",
+     "t": "I notice everything. It's a curse.",
+     "hive": "This one notices everything. It is a curse."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Brown ink. Made from what again?"
+    },
+    {
+     "s": "B",
+     "t": "Gall nuts. You crush them, soak them in vinegar and add rust."
+    },
+    {
+     "s": "A",
+     "t": "You know how to make forger's ink."
+    },
+    {
+     "s": "B",
+     "t": "I know how to make every ink. I used to copy books in a library.",
+     "hive": "This one knows how to make every ink. It used to copy books in a library."
+    },
+    {
+     "s": "A",
+     "t": "Copy books? You were a forger and didn't know it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If you made the ink, I could make the papers. Nobody would ever stop us."
+    },
+    {
+     "s": "B",
+     "t": "That's a crime."
+    },
+    {
+     "s": "A",
+     "t": "It's a very clever crime. You like clever things."
+    },
+    {
+     "s": "B",
+     "t": "I do like clever things.",
+     "hive": "This one does like clever things."
+    },
+    {
+     "s": "A",
+     "t": "There. You're halfway to a life of crime already."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I bought gall nuts at the market. And vinegar. For research.",
+     "hive": "This one bought gall nuts at the market. And vinegar. For research."
+    },
+    {
+     "s": "A",
+     "t": "Research."
+    },
+    {
+     "s": "B",
+     "t": "Purely academic."
+    },
+    {
+     "s": "A",
+     "t": "You're smiling."
+    },
+    {
+     "s": "B",
+     "t": "I'm academically smiling.",
+     "hive": "This one is academically smiling."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I made the ink, what would you forge first?",
+      "hive": "If this one made the ink, what would you forge first?"
+     },
+     {
+      "s": "A",
+      "t": "A pass into the library at the Hub. The big one. You've always wanted in."
+     },
+     {
+      "s": "B",
+      "t": "How did you know that?"
+     },
+     {
+      "s": "A",
+      "t": "You talk about it in your sleep."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Look at it. A pass. Brown ink. Even the seal is right."
+    },
+    {
+     "s": "B",
+     "t": "The seal was the hardest part. I carved it from a bone.",
+     "hive": "The seal was the hardest part. This one carved it from a bone."
+    },
+    {
+     "s": "A",
+     "t": "You're terrifying."
+    },
+    {
+     "s": "B",
+     "t": "I'm thorough. There's a difference.",
+     "hive": "This one is thorough. There is a difference."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've never broken a law before. Not a real one.",
+     "hive": "This one has never broken a law before. Not a real one."
+    },
+    {
+     "s": "A",
+     "t": "How does it feel?"
+    },
+    {
+     "s": "B",
+     "t": "Like I've been reading about the world my whole life and finally stepped into it.",
+     "hive": "Like this one has been reading about the world its whole life and finally stepped into it."
+    },
+    {
+     "s": "A",
+     "t": "Welcome to the world. It's full of liars."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The guard saw through it. We had to fight our way out."
+    },
+    {
+     "s": "B",
+     "t": "He didn't see through it. He knew you. You'd stolen from him before."
+    },
+    {
+     "s": "A",
+     "t": "That's a detail I forgot to mention."
+    },
+    {
+     "s": "B",
+     "t": "It's the only detail that mattered!",
+     "hive": "It is the only detail that mattered!"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if someone recognises you? Even with perfect papers?"
+     },
+     {
+      "s": "A",
+      "t": "Then we run. Papers are paper. Faces stick."
+     },
+     {
+      "s": "B",
+      "t": "Then I should forge you a new face.",
+      "hive": "Then this one should forge you a new face."
+     },
+     {
+      "s": "A",
+      "t": "Can you do that?"
+     },
+     {
+      "s": "B",
+      "t": "Give me a year."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want you to keep the seal. Not me."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because if I had it, I'd use it for everything. You'll only use it when it matters."
+    },
+    {
+     "s": "B",
+     "t": "That's very wise of you."
+    },
+    {
+     "s": "A",
+     "t": "I have my moments."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used the seal. To get that freed slave a pass to the Hub.",
+     "hive": "This one used the seal. To get that freed slave a pass to the Hub."
+    },
+    {
+     "s": "A",
+     "t": "You did? Without me?"
+    },
+    {
+     "s": "B",
+     "t": "You'd have done it too. I just did it faster.",
+     "hive": "You would have done it too. This one just did it faster."
+    },
+    {
+     "s": "A",
+     "t": "You're turning into a better criminal than me."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I forged something. For you. No seal needed."
+    },
+    {
+     "s": "B",
+     "t": "What is it?"
+    },
+    {
+     "s": "A",
+     "t": "A paper that says we belong together. It's not real. Nobody would honour it."
+    },
+    {
+     "s": "B",
+     "t": "I'll honour it.",
+     "hive": "This one will honour it."
+    },
+    {
+     "s": "A",
+     "t": "Then it's the only real paper I've ever made."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

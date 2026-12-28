@@ -1,0 +1,316 @@
+{
+ "pair": [
+  "Honorable",
+  "Fearful"
+ ],
+ "arc": "the-quiet-place",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Everywhere is so loud. Fights, shouting, the wind."
+    },
+    {
+     "s": "A",
+     "t": "The Wastes are loud."
+    },
+    {
+     "s": "B",
+     "t": "I wish there was somewhere quiet. Just once.",
+     "hive": "This one wishes there was somewhere quiet. Just once."
+    },
+    {
+     "s": "A",
+     "t": "I know a place. Not far. I'll show you sometime.",
+     "hive": "This one knows a place. Not far. It will show you sometime."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Tell me about the quiet place.",
+     "hive": "Tell this one about the quiet place."
+    },
+    {
+     "s": "A",
+     "t": "It's a cave behind a waterfall. In the green hills. You can't hear anything but the water."
+    },
+    {
+     "s": "B",
+     "t": "That sounds perfect."
+    },
+    {
+     "s": "A",
+     "t": "It is. I've never shown anyone.",
+     "hive": "It is. This one has never shown anyone."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why have you never shown anyone?"
+    },
+    {
+     "s": "A",
+     "t": "Because once you show someone a quiet place, it isn't only yours anymore."
+    },
+    {
+     "s": "B",
+     "t": "Then why show me?",
+     "hive": "Then why show this one?"
+    },
+    {
+     "s": "A",
+     "t": "Because I want it to be ours.",
+     "hive": "Because this one wants it to be ours."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My ears are still ringing.",
+     "hive": "This one's ears are still ringing."
+    },
+    {
+     "s": "A",
+     "t": "Mine too. Here. Sit. Close your eyes."
+    },
+    {
+     "s": "B",
+     "t": "What are you doing?"
+    },
+    {
+     "s": "A",
+     "t": "Humming. The waterfall sounds like this. Listen."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When a fight gets loud I go somewhere in my head. Somewhere quiet.",
+      "hive": "When a fight gets loud this one goes somewhere in its head. Somewhere quiet."
+     },
+     {
+      "s": "A",
+      "t": "Where?"
+     },
+     {
+      "s": "B",
+      "t": "I'm starting to think it's the cave behind your waterfall. And I haven't even seen it.",
+      "hive": "This one is starting to think it is the cave behind your waterfall. And it has not even seen it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We're two days from the quiet place."
+    },
+    {
+     "s": "B",
+     "t": "Are we going?"
+    },
+    {
+     "s": "A",
+     "t": "If you want. I'll ask the squad for a rest day.",
+     "hive": "If you want. This one will ask the squad for a rest day."
+    },
+    {
+     "s": "B",
+     "t": "They'll say no."
+    },
+    {
+     "s": "A",
+     "t": "They'll say yes. I've been very good this month."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "It's quieter than you said. I can hear you breathe.",
+     "hive": "It is quieter than you said. This one can hear you breathe."
+    },
+    {
+     "s": "A",
+     "t": "Is that alright?"
+    },
+    {
+     "s": "B",
+     "t": "It's the best sound in the world.",
+     "hive": "It is the best sound in the world."
+    },
+    {
+     "s": "A",
+     "t": "Then stay as long as you like. The squad can wait."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You were hurt and the whole camp was shouting. I made them all go quiet.",
+     "hive": "You were hurt and the whole camp was shouting. This one made them all go quiet."
+    },
+    {
+     "s": "A",
+     "t": "You did?"
+    },
+    {
+     "s": "B",
+     "t": "I told them you needed the waterfall. They didn't understand, but they hushed.",
+     "hive": "This one told them you needed the waterfall. They did not understand, but they hushed."
+    },
+    {
+     "s": "A",
+     "t": "I heard it. Somewhere. I heard the water.",
+     "hive": "This one heard it. Somewhere. It heard the water."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever badly hurt, take me to the waterfall. If you can.",
+      "hive": "If this one is ever badly hurt, take it to the waterfall. If you can."
+     },
+     {
+      "s": "B",
+      "t": "I'll carry you there myself.",
+      "hive": "This one will carry you there itself."
+     },
+     {
+      "s": "A",
+      "t": "It's a long way."
+     },
+     {
+      "s": "B",
+      "t": "Then I'll hum the whole way, so you can hear it.",
+      "hive": "Then this one will hum the whole way, so you can hear it."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm not as scared as I was. I think it's because I know there's a quiet place.",
+     "hive": "This one is not as scared as it was. It thinks it is because it knows there is a quiet place."
+    },
+    {
+     "s": "A",
+     "t": "It's always there. Even when we're not."
+    },
+    {
+     "s": "B",
+     "t": "Even when we're far away?"
+    },
+    {
+     "s": "A",
+     "t": "Especially then. That's what it's for."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking. When this is over, the fighting, the wandering. We could live there.",
+     "hive": "This one has been thinking. When this is over, the fighting, the wandering. We could live there."
+    },
+    {
+     "s": "B",
+     "t": "Behind the waterfall?"
+    },
+    {
+     "s": "A",
+     "t": "Near it. A little house. Quiet."
+    },
+    {
+     "s": "B",
+     "t": "Would you be bored?"
+    },
+    {
+     "s": "A",
+     "t": "Never. Not with you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Promise me something. When it's all done, we go home to the quiet place.",
+     "hive": "Promise this one something. When it is all done, we go home to the quiet place."
+    },
+    {
+     "s": "A",
+     "t": "I promise.",
+     "hive": "This one promises."
+    },
+    {
+     "s": "B",
+     "t": "You never break a promise."
+    },
+    {
+     "s": "A",
+     "t": "Never. Especially not that one."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

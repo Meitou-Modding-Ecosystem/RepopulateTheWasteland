@@ -1,0 +1,385 @@
+{
+ "pair": [
+  "Traitorous",
+  "Dumb"
+ ],
+ "arc": "easy-mark",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We're working together now! I hoped we would. You've got a clever face.",
+     "hive": "We work together now! This one hoped we would. You have a clever face."
+    },
+    {
+     "s": "A",
+     "t": "Have I? Nobody's ever said that kindly before."
+    },
+    {
+     "s": "B",
+     "t": "I mean it. Clever faces always know where the good food is.",
+     "hive": "This one means it. Clever faces always know where the good food is."
+    },
+    {
+     "s": "A",
+     "t": "Stick with me, friend. I'll show you all sorts of things.",
+     "hive": "Stay close to this one, friend. It will show you all sorts of things."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here. Hold my cats for me.",
+     "hive": "Here. Hold this one's cats."
+    },
+    {
+     "s": "A",
+     "t": "All of them? You don't even know me."
+    },
+    {
+     "s": "B",
+     "t": "I lose things. I lost a whole bag in Squin once. You won't lose them.",
+     "hive": "This one loses things. It lost a whole bag in Squin once. You will not lose them."
+    },
+    {
+     "s": "A",
+     "t": "No. I won't lose them. That much I can promise.",
+     "hive": "No. This one will not lose them. That much it can promise."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Did I ever tell you I sold a bonedog to a Shek war chief as a rare hunting hound?",
+     "hive": "Did this one ever tell you it sold a bonedog to a Shek war chief as a rare hunting hound?"
+    },
+    {
+     "s": "B",
+     "t": "Was it rare?"
+    },
+    {
+     "s": "A",
+     "t": "It had three legs. That made it very rare."
+    },
+    {
+     "s": "B",
+     "t": "I'd have bought it too. I like dogs with character.",
+     "hive": "This one would have bought it too. It likes dogs with character."
+    },
+    {
+     "s": "A",
+     "t": "I know you would. That's what worries me.",
+     "hive": "This one knows. That is what worries it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That was the best game! I fell over and that man helped me up and everyone laughed.",
+     "hive": "That was the best game! This one fell over and that man helped it up and everyone laughed."
+    },
+    {
+     "s": "A",
+     "t": "You were wonderful. A natural."
+    },
+    {
+     "s": "B",
+     "t": "Why did you stand so close to his purse while he helped me?",
+     "hive": "Why did you stand so close to his purse while he helped this one?"
+    },
+    {
+     "s": "A",
+     "t": "To keep it safe, of course. This town is full of thieves."
+    },
+    {
+     "s": "B",
+     "t": "Good thing you were there, then."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Next time we're in a town, I want to try a little game. You fall over, very loudly, somewhere busy.",
+      "hive": "Next time we are in a town, this one wants to try a little game. You fall over, very loudly, somewhere busy."
+     },
+     {
+      "s": "B",
+      "t": "I can do that! I fall over all the time without trying.",
+      "hive": "This one can do that! It falls over all the time without trying."
+     },
+     {
+      "s": "A",
+      "t": "And while everyone looks at you, I'll be looking at other things.",
+      "hive": "And while everyone looks at you, this one will be looking at other things."
+     },
+     {
+      "s": "B",
+      "t": "What things?"
+     },
+     {
+      "s": "A",
+      "t": "Opportunities."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why did you jump in front of me back there? That bandit nearly took your arm off.",
+     "hive": "Why did you jump in front of this one back there? That bandit nearly took your arm off."
+    },
+    {
+     "s": "B",
+     "t": "He was going to hit you."
+    },
+    {
+     "s": "A",
+     "t": "People are always going to hit me. Usually I deserve it.",
+     "hive": "People are always going to hit this one. Usually it deserves it."
+    },
+    {
+     "s": "B",
+     "t": "Not when I'm there.",
+     "hive": "Not when this one is there."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If a fight goes bad, the trick is to get behind someone bigger. Remember that."
+     },
+     {
+      "s": "B",
+      "t": "I'd get in front of you instead.",
+      "hive": "This one would get in front of you instead."
+     },
+     {
+      "s": "A",
+      "t": "That's the opposite of the trick."
+     },
+     {
+      "s": "B",
+      "t": "I know. I like my trick better.",
+      "hive": "This one knows. It likes its own trick better."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why don't the others like you much?"
+    },
+    {
+     "s": "A",
+     "t": "They're jealous. I'm far too charming for one squad.",
+     "hive": "They are jealous. This one is far too charming for one squad."
+    },
+    {
+     "s": "B",
+     "t": "That's not it. I can tell.",
+     "hive": "That is not it. This one can tell."
+    },
+    {
+     "s": "A",
+     "t": "Fine. I owe a few people money in Stack. And in Shark. And a little in Admag.",
+     "hive": "Fine. This one owes a few people money in Stack. And in Shark. And a little in Admag."
+    },
+    {
+     "s": "B",
+     "t": "I don't mind. You can owe me money too.",
+     "hive": "This one does not mind. You can owe it money too."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That trader in the last town sold you water and called it rum, didn't he?"
+    },
+    {
+     "s": "B",
+     "t": "It tasted fine. A bit like water."
+    },
+    {
+     "s": "A",
+     "t": "Next time we pass through, he gives back every cat and says sorry, and he means it."
+    },
+    {
+     "s": "B",
+     "t": "You look angrier than me.",
+     "hive": "You look angrier than this one."
+    },
+    {
+     "s": "A",
+     "t": "Nobody cheats you. I won't have it.",
+     "hive": "Nobody cheats you. This one will not have it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Come on, up you get. I've got your back, for once.",
+     "hive": "Come on, up you get. This one has your back, for once."
+    },
+    {
+     "s": "B",
+     "t": "You're still here. Everyone's running."
+    },
+    {
+     "s": "A",
+     "t": "I'm always the first to run. Funny thing. My legs won't go.",
+     "hive": "This one is always the first to run. Funny thing. Its legs will not go."
+    },
+    {
+     "s": "B",
+     "t": "Good legs."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Here. Your cats. All of them, and a few more."
+     },
+     {
+      "s": "B",
+      "t": "That's more than I gave you.",
+      "hive": "That is more than this one gave you."
+     },
+     {
+      "s": "A",
+      "t": "It's called interest. Clever people do it."
+     },
+     {
+      "s": "B",
+      "t": "I like interest.",
+      "hive": "This one likes interest."
+     },
+     {
+      "s": "A",
+      "t": "Of course you do. Don't ever hand your purse to anyone else, you hear me?",
+      "hive": "Of course you do. Never hand your purse to anyone else, do you hear this one?"
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I have to tell you something. The falling over game. The rum man. The bonedog. All of it was me cheating someone.",
+     "hive": "This one has to tell you something. The falling over game. The rum man. The bonedog. All of it was this one cheating someone."
+    },
+    {
+     "s": "B",
+     "t": "I know.",
+     "hive": "This one knows."
+    },
+    {
+     "s": "A",
+     "t": "You know?"
+    },
+    {
+     "s": "B",
+     "t": "I'm not clever, but I'm not blind. You never cheated me, though.",
+     "hive": "This one is not clever, but it is not blind. You never cheated it, though."
+    },
+    {
+     "s": "A",
+     "t": "No. I never did. I don't know why.",
+     "hive": "No. This one never did. It does not know why."
+    },
+    {
+     "s": "B",
+     "t": "I do. You like me.",
+     "hive": "This one does. You like it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've lied to nobles, slavers and a whole patrol of paladins.",
+     "hive": "This one has lied to nobles, slavers and a whole patrol of paladins."
+    },
+    {
+     "s": "B",
+     "t": "Was it fun?"
+    },
+    {
+     "s": "A",
+     "t": "Every time. But I don't lie to you. You're the only one.",
+     "hive": "Every time. But this one does not lie to you. You are the only one."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll be the only one forever.",
+     "hive": "Then this one will be the only one forever."
+    },
+    {
+     "s": "A",
+     "t": "Deal. And that's one deal I'll never wriggle out of.",
+     "hive": "Deal. And that is one deal this one will never wriggle out of."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

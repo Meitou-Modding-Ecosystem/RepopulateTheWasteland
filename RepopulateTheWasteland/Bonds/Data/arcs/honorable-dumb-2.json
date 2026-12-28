@@ -1,0 +1,361 @@
+{
+ "pair": [
+  "Honorable",
+  "Dumb"
+ ],
+ "arc": "the-bonedog",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a bonedog following us. A little one."
+    },
+    {
+     "s": "A",
+     "t": "It wants our food."
+    },
+    {
+     "s": "B",
+     "t": "It wants a friend. I can tell. It's got friend eyes.",
+     "hive": "It wants a friend. This one can tell. It has friend eyes."
+    },
+    {
+     "s": "A",
+     "t": "Bonedogs bite."
+    },
+    {
+     "s": "B",
+     "t": "So do I, if you take my dried meat.",
+     "hive": "So does this one, if you take its dried meat."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I gave it a name. Biscuit.",
+     "hive": "This one gave it a name. Biscuit."
+    },
+    {
+     "s": "A",
+     "t": "You named the bonedog."
+    },
+    {
+     "s": "B",
+     "t": "It's sleeping by the fire. It looked sad without a name."
+    },
+    {
+     "s": "A",
+     "t": "It looks the same with one."
+    },
+    {
+     "s": "B",
+     "t": "No it doesn't. It looks like a Biscuit now."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Biscuit bit the cook."
+    },
+    {
+     "s": "B",
+     "t": "The cook kicked him first. I saw.",
+     "hive": "The cook kicked him first. This one saw."
+    },
+    {
+     "s": "A",
+     "t": "Then Biscuit was in the right. I'll speak to the cook.",
+     "hive": "Then Biscuit was in the right. This one will speak to the cook."
+    },
+    {
+     "s": "B",
+     "t": "You'll stand up for a bonedog?"
+    },
+    {
+     "s": "A",
+     "t": "I'll stand up for whoever was wronged. Today that's a bonedog.",
+     "hive": "This one stands up for whoever was wronged. Today that is a bonedog."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you see Biscuit? He bit a bandit right on the ankle!"
+    },
+    {
+     "s": "A",
+     "t": "I saw. Brave little thing."
+    },
+    {
+     "s": "B",
+     "t": "Braver than me. I tripped over him twice.",
+     "hive": "Braver than this one. It tripped over him twice."
+    },
+    {
+     "s": "A",
+     "t": "You both did well. Next time trip over the bandits."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we get in a fight, who looks after Biscuit?"
+     },
+     {
+      "s": "A",
+      "t": "Biscuit looks after Biscuit. You look after you. I'll look after both.",
+      "hive": "Biscuit looks after Biscuit. You look after you. This one looks after both."
+     },
+     {
+      "s": "B",
+      "t": "That's a lot of looking."
+     },
+     {
+      "s": "A",
+      "t": "I've got good eyes.",
+      "hive": "This one has good eyes."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The man at the gate says no animals in town."
+    },
+    {
+     "s": "A",
+     "t": "Then Biscuit waits outside with me. You go in.",
+     "hive": "Then Biscuit waits outside with this one. You go in."
+    },
+    {
+     "s": "B",
+     "t": "You'd wait outside? For a bonedog?"
+    },
+    {
+     "s": "A",
+     "t": "For your bonedog. Buy me some bread on the way out.",
+     "hive": "For your bonedog. Buy this one some bread on the way out."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we go to a town, does Biscuit get to come?"
+     },
+     {
+      "s": "A",
+      "t": "If they let him. If they don't, one of us stays with him."
+     },
+     {
+      "s": "B",
+      "t": "You'd do that?"
+     },
+     {
+      "s": "A",
+      "t": "A promise to a bonedog is still a promise."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I had a dog when I was small. A real one. Not a bonedog.",
+     "hive": "This one had a dog when it was small. A real one. Not a bonedog."
+    },
+    {
+     "s": "A",
+     "t": "What happened to it?"
+    },
+    {
+     "s": "B",
+     "t": "Slavers took it with the rest of us. I never saw him again.",
+     "hive": "Slavers took it with the rest of us. This one never saw him again."
+    },
+    {
+     "s": "A",
+     "t": "I'm sorry.",
+     "hive": "This one is sorry."
+    },
+    {
+     "s": "B",
+     "t": "That's why Biscuit gets the good meat."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. Biscuit didn't leave your side the whole time."
+    },
+    {
+     "s": "B",
+     "t": "Not once?"
+    },
+    {
+     "s": "A",
+     "t": "Growled at the medic. I had to hold him.",
+     "hive": "Growled at the medic. This one had to hold him."
+    },
+    {
+     "s": "B",
+     "t": "Good boy. You too. Good boy."
+    },
+    {
+     "s": "A",
+     "t": "I'm not a boy.",
+     "hive": "This one is not a boy."
+    },
+    {
+     "s": "B",
+     "t": "You're good though."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I get hurt, Biscuit will cry. He cries when I stub my toe.",
+      "hive": "If this one gets hurt, Biscuit will cry. He cries when this one stubs its toe."
+     },
+     {
+      "s": "A",
+      "t": "Then don't get hurt. For Biscuit."
+     },
+     {
+      "s": "B",
+      "t": "For Biscuit. And for you?"
+     },
+     {
+      "s": "A",
+      "t": "Mostly for me. Don't tell Biscuit.",
+      "hive": "Mostly for this one. Do not tell Biscuit."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made Biscuit a collar. Leather. With his name scratched in.",
+     "hive": "This one made Biscuit a collar. Leather. With his name scratched in."
+    },
+    {
+     "s": "B",
+     "t": "You can write his name?"
+    },
+    {
+     "s": "A",
+     "t": "B, I, S. The rest is a picture of a biscuit."
+    },
+    {
+     "s": "B",
+     "t": "That's the best collar in the whole world."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I think Biscuit is your dog too now.",
+     "hive": "This one thinks Biscuit is your dog too now."
+    },
+    {
+     "s": "A",
+     "t": "He sleeps on my feet.",
+     "hive": "He sleeps on this one's feet."
+    },
+    {
+     "s": "B",
+     "t": "That's how you know. They pick you. You don't pick them."
+    },
+    {
+     "s": "A",
+     "t": "Then he picked well. Both times."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Biscuit and me talked. We want you to stay with us. Always.",
+     "hive": "Biscuit and this one talked. We want you to stay with us. Always."
+    },
+    {
+     "s": "A",
+     "t": "Biscuit said that?"
+    },
+    {
+     "s": "B",
+     "t": "He wagged. That's yes."
+    },
+    {
+     "s": "A",
+     "t": "Then tell him yes. From me. As long as I live.",
+     "hive": "Then tell him yes. From this one. As long as it lives."
+    },
+    {
+     "s": "B",
+     "t": "He heard. Look at him wag."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

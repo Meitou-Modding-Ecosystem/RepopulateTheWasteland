@@ -1,0 +1,362 @@
+{
+ "pair": [
+  "Traitorous",
+  "Fearful"
+ ],
+ "arc": "the-stash",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You've got money hidden. Under the floorboard by the door.",
+     "hive": "You have got money hidden. Under the floorboard by the door."
+    },
+    {
+     "s": "A",
+     "t": "How do you know that?"
+    },
+    {
+     "s": "B",
+     "t": "I check every room for hiding places. In case I need one.",
+     "hive": "This one checks every room for hiding places. In case it needs one."
+    },
+    {
+     "s": "A",
+     "t": "You'd make a good thief."
+    },
+    {
+     "s": "B",
+     "t": "I'd make a scared thief.",
+     "hive": "This one would make a scared thief."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Don't tell the others about the stash."
+    },
+    {
+     "s": "B",
+     "t": "I won't. Is it a lot?",
+     "hive": "This one will not. Is it a lot?"
+    },
+    {
+     "s": "A",
+     "t": "Enough to run. If I have to.",
+     "hive": "Enough to run. If this one has to."
+    },
+    {
+     "s": "B",
+     "t": "I've got one too. Smaller. In my pack lining.",
+     "hive": "This one has got one too. Smaller. In its pack lining."
+    },
+    {
+     "s": "A",
+     "t": "Of course you have."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "How much is in yours?"
+    },
+    {
+     "s": "B",
+     "t": "Forty cats. And dried meat. And a spare knife."
+    },
+    {
+     "s": "A",
+     "t": "That's a running pack."
+    },
+    {
+     "s": "B",
+     "t": "I've always had one. Since I was small.",
+     "hive": "This one has always had one. Since it was small."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I nearly ran. In the fight. I had my hand on my pack.",
+     "hive": "This one nearly ran. In the fight. It had its hand on its pack."
+    },
+    {
+     "s": "A",
+     "t": "So did I.",
+     "hive": "So did this one."
+    },
+    {
+     "s": "B",
+     "t": "Why didn't you?"
+    },
+    {
+     "s": "A",
+     "t": "Because you didn't. I didn't want to be the first.",
+     "hive": "Because you did not. This one did not want to be the first."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If a fight goes badly, do you run for your stash?"
+     },
+     {
+      "s": "A",
+      "t": "Usually. First thing."
+     },
+     {
+      "s": "B",
+      "t": "Would you run without me?"
+     },
+     {
+      "s": "A",
+      "t": "I'd run with you. I'd grab both stashes.",
+      "hive": "This one would run with you. It would grab both stashes."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm moving my stash. Somewhere new. Want to see?",
+     "hive": "This one is moving its stash. Somewhere new. Want to see?"
+    },
+    {
+     "s": "B",
+     "t": "You'd show me?",
+     "hive": "You would show this one?"
+    },
+    {
+     "s": "A",
+     "t": "You found the last one anyway."
+    },
+    {
+     "s": "B",
+     "t": "Where are we putting it?"
+    },
+    {
+     "s": "A",
+     "t": "Inside a statue. In the square. Nobody looks inside statues."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I want to show you a better hiding place. When we get to a town.",
+      "hive": "This one wants to show you a better hiding place. When we get to a town."
+     },
+     {
+      "s": "B",
+      "t": "Better than the floorboard?"
+     },
+     {
+      "s": "A",
+      "t": "Much better. Nobody ever looks up."
+     },
+     {
+      "s": "B",
+      "t": "I always look up.",
+      "hive": "This one always looks up."
+     },
+     {
+      "s": "A",
+      "t": "You're not nobody."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you have a running stash?"
+    },
+    {
+     "s": "A",
+     "t": "Because everyone I trusted sold me eventually. I always needed a way out.",
+     "hive": "Because everyone this one trusted sold it eventually. It always needed a way out."
+    },
+    {
+     "s": "B",
+     "t": "Do you need one now?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know. Ask me again in a month.",
+     "hive": "This one does not know. Ask it again in a month."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I brought your pack. Your stash is in it.",
+     "hive": "You are awake. This one brought your pack. Your stash is in it."
+    },
+    {
+     "s": "B",
+     "t": "You didn't take any?"
+    },
+    {
+     "s": "A",
+     "t": "I put some in.",
+     "hive": "This one put some in."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because I wanted your way out to be a good one.",
+     "hive": "Because this one wanted your way out to be a good one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm ever hurt and can't run, will you take my stash?",
+      "hive": "If this one is ever hurt and cannot run, will you take its stash?"
+     },
+     {
+      "s": "A",
+      "t": "Probably."
+     },
+     {
+      "s": "B",
+      "t": "Oh."
+     },
+     {
+      "s": "A",
+      "t": "And then I'd carry you out with it. Both stashes. And you.",
+      "hive": "And then this one would carry you out with it. Both stashes. And you."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Ask me again. About needing a way out.",
+     "hive": "Ask this one again. About needing a way out."
+    },
+    {
+     "s": "B",
+     "t": "Do you need one?"
+    },
+    {
+     "s": "A",
+     "t": "Not from you. I don't need a way out from you.",
+     "hive": "Not from you. This one does not need a way out from you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been thinking. We could put our stashes together.",
+     "hive": "This one has been thinking. We could put our stashes together."
+    },
+    {
+     "s": "A",
+     "t": "One stash?"
+    },
+    {
+     "s": "B",
+     "t": "One stash. One way out. For two."
+    },
+    {
+     "s": "A",
+     "t": "That's either very romantic or very poor planning."
+    },
+    {
+     "s": "B",
+     "t": "Both, probably."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I put everything in the statue. Mine and yours.",
+     "hive": "This one put everything in the statue. Its own and yours."
+    },
+    {
+     "s": "B",
+     "t": "Everything?"
+    },
+    {
+     "s": "A",
+     "t": "If we ever run, we run together. And if we never run, it can stay there forever."
+    },
+    {
+     "s": "B",
+     "t": "I hope it stays forever.",
+     "hive": "This one hopes it stays forever."
+    },
+    {
+     "s": "A",
+     "t": "So do I.",
+     "hive": "So does this one."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

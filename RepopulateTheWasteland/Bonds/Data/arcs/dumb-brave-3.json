@@ -1,0 +1,352 @@
+{
+ "pair": [
+  "Dumb",
+  "Brave"
+ ],
+ "arc": "the-mistake",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm sorry. I opened the wrong gate. The beak things got in.",
+     "hive": "This one is sorry. It opened the wrong gate. The beak things got in."
+    },
+    {
+     "s": "B",
+     "t": "You opened the wrong gate?"
+    },
+    {
+     "s": "A",
+     "t": "There were two. I picked the wrong one.",
+     "hive": "There were two. This one picked the wrong one."
+    },
+    {
+     "s": "B",
+     "t": "We killed them all. It's fine.",
+     "hive": "We killed them all. It is fine."
+    },
+    {
+     "s": "A",
+     "t": "You killed them all. I opened the gate.",
+     "hive": "You killed them all. This one opened the gate."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I make a lot of mistakes.",
+     "hive": "This one makes a lot of mistakes."
+    },
+    {
+     "s": "B",
+     "t": "Everyone does."
+    },
+    {
+     "s": "A",
+     "t": "Not like me. My mistakes are big.",
+     "hive": "Not like this one. Its mistakes are big."
+    },
+    {
+     "s": "B",
+     "t": "So are my fights. Big is fine.",
+     "hive": "So are this one's fights. Big is fine."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made a mistake today. I charged the wrong bandit. The leader got away.",
+     "hive": "This one made a mistake today. It charged the wrong bandit. The leader got away."
+    },
+    {
+     "s": "A",
+     "t": "You made a mistake?"
+    },
+    {
+     "s": "B",
+     "t": "All the time. I just don't talk about them.",
+     "hive": "All the time. This one just does not talk about them."
+    },
+    {
+     "s": "A",
+     "t": "Why not?"
+    },
+    {
+     "s": "B",
+     "t": "Because brave people aren't supposed to."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I didn't open any wrong gates. I stood where you told me.",
+     "hive": "This one did not open any wrong gates. It stood where you told it."
+    },
+    {
+     "s": "B",
+     "t": "You did. And you held them."
+    },
+    {
+     "s": "A",
+     "t": "Was that right?"
+    },
+    {
+     "s": "B",
+     "t": "It was perfect."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Tell me where to stand. In the next fight. So I don't make a mistake.",
+      "hive": "Tell this one where to stand. In the next fight. So it does not make a mistake."
+     },
+     {
+      "s": "B",
+      "t": "Stand next to me.",
+      "hive": "Stand next to this one."
+     },
+     {
+      "s": "A",
+      "t": "That's easy.",
+      "hive": "That is easy."
+     },
+     {
+      "s": "B",
+      "t": "That's the idea.",
+      "hive": "That is the idea."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here. I got you a little bell. Ring it if you're about to make a mistake.",
+     "hive": "Here. This one got you a little bell. Ring it if you are about to make a mistake."
+    },
+    {
+     "s": "A",
+     "t": "How will I know?",
+     "hive": "How will this one know?"
+    },
+    {
+     "s": "B",
+     "t": "You'll feel it. Your face goes funny."
+    },
+    {
+     "s": "A",
+     "t": "My face goes funny?",
+     "hive": "This one's face goes funny?"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "You've got a face. When you're about to do something wrong.",
+      "hive": "You have got a face. When you are about to do something wrong."
+     },
+     {
+      "s": "A",
+      "t": "What kind of face?"
+     },
+     {
+      "s": "B",
+      "t": "Like a puzzled lizard."
+     },
+     {
+      "s": "A",
+      "t": "That's not nice.",
+      "hive": "That is not nice."
+     },
+     {
+      "s": "B",
+      "t": "It's very nice. I love that face.",
+      "hive": "It is very nice. This one loves that face."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My village sent me away. Because of my mistakes.",
+     "hive": "This one's village sent it away. Because of its mistakes."
+    },
+    {
+     "s": "B",
+     "t": "What did you do?"
+    },
+    {
+     "s": "A",
+     "t": "I let the goats out. All of them. They ate the crops.",
+     "hive": "This one let the goats out. All of them. They ate the crops."
+    },
+    {
+     "s": "B",
+     "t": "That's not a reason to send someone away."
+    },
+    {
+     "s": "A",
+     "t": "It was the third time."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I didn't make a mistake. I carried you to the right place.",
+     "hive": "You are awake. This one did not make a mistake. It carried you to the right place."
+    },
+    {
+     "s": "B",
+     "t": "Did you?"
+    },
+    {
+     "s": "A",
+     "t": "The medic. Not the cook. I checked twice.",
+     "hive": "The medic. Not the cook. This one checked twice."
+    },
+    {
+     "s": "B",
+     "t": "You're getting good at this."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you're ever hurt, I'll take you to the medic. Not the cook.",
+      "hive": "If you are ever hurt, this one will take you to the medic. Not the cook."
+     },
+     {
+      "s": "B",
+      "t": "Why would you take me to the cook?",
+      "hive": "Why would you take this one to the cook?"
+     },
+     {
+      "s": "A",
+      "t": "I did it once. With someone else. He was alright. The soup wasn't.",
+      "hive": "This one did it once. With someone else. He was alright. The soup was not."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I told the squad about my mistakes. All of them.",
+     "hive": "This one told the squad about its mistakes. All of them."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "Because you're brave about yours. I wanted to be brave about mine.",
+     "hive": "Because you are brave about yours. This one wanted to be brave about its own."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I haven't rung the bell in ten days.",
+     "hive": "This one has not rung the bell in ten days."
+    },
+    {
+     "s": "B",
+     "t": "Ten days without a mistake?"
+    },
+    {
+     "s": "A",
+     "t": "Ten days without ringing. I made some. They were small."
+    },
+    {
+     "s": "B",
+     "t": "Small mistakes are fine."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're the best mistake I never made.",
+     "hive": "You are the best mistake this one never made."
+    },
+    {
+     "s": "B",
+     "t": "That doesn't make sense.",
+     "hive": "That does not make sense."
+    },
+    {
+     "s": "A",
+     "t": "I know. But you know what I mean.",
+     "hive": "This one knows. But you know what it means."
+    },
+    {
+     "s": "B",
+     "t": "I do. You're the best thing I've ever charged at.",
+     "hive": "This one does. You are the best thing it has ever charged at."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

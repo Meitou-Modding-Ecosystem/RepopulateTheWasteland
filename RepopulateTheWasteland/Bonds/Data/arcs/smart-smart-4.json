@@ -1,0 +1,312 @@
+{
+ "pair": [
+  "Smart",
+  "Smart"
+ ],
+ "arc": "the-machine",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found something in the ruin. A box with gears. It ticks.",
+     "hive": "This one found something in the ruin. A box with gears. It ticks."
+    },
+    {
+     "s": "A",
+     "t": "Let me see."
+    },
+    {
+     "s": "B",
+     "t": "Careful. It might be a bomb."
+    },
+    {
+     "s": "A",
+     "t": "Bombs don't usually tick in the Wastes. They just explode."
+    },
+    {
+     "s": "B",
+     "t": "That's not reassuring.",
+     "hive": "That is not reassuring."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been listening to it. The ticking. It's counting.",
+     "hive": "This one has been listening to it. The ticking. It is counting."
+    },
+    {
+     "s": "B",
+     "t": "Counting what?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know. But it's slowing down.",
+     "hive": "This one does not know. But it is slowing down."
+    },
+    {
+     "s": "B",
+     "t": "That's worse.",
+     "hive": "That is worse."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I opened it. Just a little. There's a map inside. Etched in the metal.",
+     "hive": "This one opened it. Just a little. There is a map inside. Etched in the metal."
+    },
+    {
+     "s": "A",
+     "t": "A map to what?"
+    },
+    {
+     "s": "B",
+     "t": "To another box, I think. Someone was leaving a trail."
+    },
+    {
+     "s": "A",
+     "t": "For who?"
+    },
+    {
+     "s": "B",
+     "t": "For anyone clever enough to open it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The mechanic here says it's First Empire. Very rare."
+    },
+    {
+     "s": "B",
+     "t": "Did he try to buy it?"
+    },
+    {
+     "s": "A",
+     "t": "Three thousand cats."
+    },
+    {
+     "s": "B",
+     "t": "Did you sell it?"
+    },
+    {
+     "s": "A",
+     "t": "Of course not. It's ours.",
+     "hive": "Of course not. It is ours."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If anyone offers to buy the box, we say no."
+     },
+     {
+      "s": "B",
+      "t": "Even for a fortune?"
+     },
+     {
+      "s": "A",
+      "t": "Even for two. I want to know where the map goes.",
+      "hive": "Even for two. This one wants to know where the map goes."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I followed the map. The second box is in the canyon, under a dead tree.",
+     "hive": "This one followed the map. The second box is in the canyon, under a dead tree."
+    },
+    {
+     "s": "A",
+     "t": "Without me?"
+    },
+    {
+     "s": "B",
+     "t": "I only looked. I didn't dig. I wanted us to dig together.",
+     "hive": "This one only looked. It did not dig. It wanted us to dig together."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why wait for me?"
+    },
+    {
+     "s": "B",
+     "t": "Because finding things alone is lonely. I've done it my whole life.",
+     "hive": "Because finding things alone is lonely. This one has done it its whole life."
+    },
+    {
+     "s": "A",
+     "t": "So have I.",
+     "hive": "So has this one."
+    },
+    {
+     "s": "B",
+     "t": "I don't want to any more.",
+     "hive": "This one does not want to any more."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The canyon was full of bandits. Did they know about the box?"
+    },
+    {
+     "s": "B",
+     "t": "No. They just live there. Bad luck."
+    },
+    {
+     "s": "A",
+     "t": "We dug it up anyway. With them shouting at us."
+    },
+    {
+     "s": "B",
+     "t": "You dug while I fought. That's teamwork."
+    },
+    {
+     "s": "A",
+     "t": "That's madness. But yes."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we dig up the second box, one of us should keep watch."
+     },
+     {
+      "s": "A",
+      "t": "You keep watch. I'm better at digging.",
+      "hive": "You keep watch. This one is better at digging."
+     },
+     {
+      "s": "B",
+      "t": "You're better at complaining about digging."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The second box. It doesn't have a map. It has a note."
+    },
+    {
+     "s": "B",
+     "t": "What does it say?"
+    },
+    {
+     "s": "A",
+     "t": "To whoever finds this. You were never alone. Someone always went before you."
+    },
+    {
+     "s": "B",
+     "t": "That's beautiful.",
+     "hive": "That is beautiful."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been thinking about the note. Someone wanted the finder to know they weren't alone.",
+     "hive": "This one has been thinking about the note. Someone wanted the finder to know they were not alone."
+    },
+    {
+     "s": "A",
+     "t": "And we found it together."
+    },
+    {
+     "s": "B",
+     "t": "So neither of us was alone. Not even before we opened it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made a box. With gears. It ticks.",
+     "hive": "This one made a box. With gears. It ticks."
+    },
+    {
+     "s": "B",
+     "t": "What's inside?"
+    },
+    {
+     "s": "A",
+     "t": "A note. For you. Open it."
+    },
+    {
+     "s": "B",
+     "t": "It says you'll never be alone.",
+     "hive": "It says you will never be alone."
+    },
+    {
+     "s": "A",
+     "t": "I wanted to make it true in metal. So it lasts.",
+     "hive": "This one wanted to make it true in metal. So it lasts."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

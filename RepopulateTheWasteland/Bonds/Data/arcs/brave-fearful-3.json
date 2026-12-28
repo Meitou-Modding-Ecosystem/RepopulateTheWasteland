@@ -1,0 +1,337 @@
+{
+ "pair": [
+  "Brave",
+  "Fearful"
+ ],
+ "arc": "the-run",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I ran. In the fight. I'm sorry.",
+     "hive": "This one ran. In the fight. It is sorry."
+    },
+    {
+     "s": "A",
+     "t": "Where did you go?"
+    },
+    {
+     "s": "B",
+     "t": "Behind the cart. I watched you fight alone.",
+     "hive": "Behind the cart. This one watched you fight alone."
+    },
+    {
+     "s": "A",
+     "t": "I wasn't alone. I knew you were watching.",
+     "hive": "This one was not alone. It knew you were watching."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why aren't you angry?",
+     "hive": "Why are you not angry?"
+    },
+    {
+     "s": "A",
+     "t": "Because you came back. After. To bandage me."
+    },
+    {
+     "s": "B",
+     "t": "That's not enough.",
+     "hive": "That is not enough."
+    },
+    {
+     "s": "A",
+     "t": "It's plenty. Running and coming back is more than most do."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Let's make a deal. If you need to run, run to me. Not away.",
+     "hive": "Let's make a deal. If you need to run, run to this one. Not away."
+    },
+    {
+     "s": "B",
+     "t": "To you?"
+    },
+    {
+     "s": "A",
+     "t": "Behind me. I'm very wide. You'll be safe back there.",
+     "hive": "Behind this one. It is very wide. You will be safe back there."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I ran! But I ran to you!",
+     "hive": "This one ran! But it ran to you!"
+    },
+    {
+     "s": "A",
+     "t": "You did! You were right behind me!"
+    },
+    {
+     "s": "B",
+     "t": "And I stabbed the one trying to get your back.",
+     "hive": "And this one stabbed the one trying to get your back."
+    },
+    {
+     "s": "A",
+     "t": "You did. Running to me saved me.",
+     "hive": "You did. Running to this one saved it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if I run the wrong way? Away?",
+      "hive": "What if this one runs the wrong way? Away?"
+     },
+     {
+      "s": "A",
+      "t": "Then I'll shout. And you'll turn."
+     },
+     {
+      "s": "B",
+      "t": "Will I hear you?"
+     },
+     {
+      "s": "A",
+      "t": "Everyone hears me. I'm very loud.",
+      "hive": "Everyone hears this one. It is very loud."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a runner's race here. Prize money."
+    },
+    {
+     "s": "B",
+     "t": "I'm fast. Very fast.",
+     "hive": "This one is fast. Very fast."
+    },
+    {
+     "s": "A",
+     "t": "I know. I've seen you run away."
+    },
+    {
+     "s": "B",
+     "t": "That's mean.",
+     "hive": "That is mean."
+    },
+    {
+     "s": "A",
+     "t": "That's a compliment. Go win the race."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "You're the fastest one in the squad. Do you know that?"
+     },
+     {
+      "s": "B",
+      "t": "Because I always run away.",
+      "hive": "Because this one always runs away."
+     },
+     {
+      "s": "A",
+      "t": "Because you can. That's a skill. We just need to aim it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When I was small, my father made me fight other boys. For money. I ran every time.",
+     "hive": "When this one was small, its father made it fight other boys. For money. It ran every time."
+    },
+    {
+     "s": "A",
+     "t": "Good."
+    },
+    {
+     "s": "B",
+     "t": "Good?"
+    },
+    {
+     "s": "A",
+     "t": "You were a child. Running from that was the smart thing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. You ran. Straight at the man aiming at me.",
+     "hive": "You are awake. You ran. Straight at the man aiming at this one."
+    },
+    {
+     "s": "B",
+     "t": "Did I?",
+     "hive": "Did this one?"
+    },
+    {
+     "s": "A",
+     "t": "You knocked him flat. Then he knocked you flat."
+    },
+    {
+     "s": "B",
+     "t": "I don't remember.",
+     "hive": "This one does not remember."
+    },
+    {
+     "s": "A",
+     "t": "I'll remember for you.",
+     "hive": "This one will remember for you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you ever run at someone, aim low. At their legs."
+     },
+     {
+      "s": "B",
+      "t": "Why?"
+     },
+     {
+      "s": "A",
+      "t": "They fall. You don't. Low is safer."
+     },
+     {
+      "s": "B",
+      "t": "I'll remember.",
+      "hive": "This one will remember."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I didn't run today. Not away. Not even to you.",
+     "hive": "This one did not run today. Not away. Not even to you."
+    },
+    {
+     "s": "A",
+     "t": "I saw. You stood."
+    },
+    {
+     "s": "B",
+     "t": "I didn't know I could.",
+     "hive": "This one did not know it could."
+    },
+    {
+     "s": "A",
+     "t": "You always could. You just needed a reason."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What was your reason? Today?"
+    },
+    {
+     "s": "B",
+     "t": "You. You were tired. I wanted you to rest."
+    },
+    {
+     "s": "A",
+     "t": "So you stood."
+    },
+    {
+     "s": "B",
+     "t": "So I stood.",
+     "hive": "So this one stood."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'll still run sometimes. I can't help it.",
+     "hive": "This one will still run sometimes. It cannot help it."
+    },
+    {
+     "s": "A",
+     "t": "I know. Just run to me.",
+     "hive": "This one knows. Just run to it."
+    },
+    {
+     "s": "B",
+     "t": "Always to you."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll always be there. Big and wide and loud.",
+     "hive": "Then this one will always be there. Big and wide and loud."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

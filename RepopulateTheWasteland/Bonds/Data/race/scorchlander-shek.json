@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Scorchlander",
+  "Shek"
+ ],
+ "exchanges": [
+  {
+   "id": "scsh-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You didn't hide behind the others when we were attacked."
+    },
+    {
+     "s": "A",
+     "t": "Scorchlanders don't hide well. We stand out."
+    },
+    {
+     "s": "B",
+     "t": "Good. A Shek respects that."
+    }
+   ]
+  },
+  {
+   "id": "scsh-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your people and mine have traded a long time."
+    },
+    {
+     "s": "B",
+     "t": "Shek steel for Scorchlander cleverness."
+    },
+    {
+     "s": "A",
+     "t": "Seems a fair trade to me."
+    }
+   ]
+  },
+  {
+   "id": "scsh-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fix armour like a Shek smith."
+    },
+    {
+     "s": "A",
+     "t": "High praise."
+    },
+    {
+     "s": "B",
+     "t": "It is. Most smiths I've met I'd have punched."
+    }
+   ]
+  },
+  {
+   "id": "scsh-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Does it bother you, how the Holy Nation treats your kind?"
+    },
+    {
+     "s": "B",
+     "t": "It bothers me how few of them we've killed."
+    },
+    {
+     "s": "A",
+     "t": "I'll pretend I didn't hear that."
+    }
+   ]
+  },
+  {
+   "id": "scsh-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You don't talk down to me like the northerners do."
+    },
+    {
+     "s": "A",
+     "t": "Why would I? You'd break my nose."
+    },
+    {
+     "s": "B",
+     "t": "True. But you also mean it."
+    }
+   ]
+  },
+  {
+   "id": "scsh-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Tell me about the Stone Golem."
+    },
+    {
+     "s": "B",
+     "t": "The greatest Shek warrior. She fought for honour, not glory."
+    },
+    {
+     "s": "A",
+     "t": "Sounds like someone I know."
+    }
+   ]
+  },
+  {
+   "id": "scsh-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your people are small but tough. Like good iron."
+    },
+    {
+     "s": "A",
+     "t": "And yours are tough and tough. Like a wall."
+    },
+    {
+     "s": "B",
+     "t": "A wall that likes you. Remember that."
+    }
+   ]
+  },
+  {
+   "id": "scsh-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made a guard for your horn."
+    },
+    {
+     "s": "B",
+     "t": "A guard?"
+    },
+    {
+     "s": "A",
+     "t": "You keep cracking it on doorframes. This way you crack the doorframe instead."
+    }
+   ]
+  },
+  {
+   "id": "scsh-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When I die in battle, I want you to tell the story."
+    },
+    {
+     "s": "A",
+     "t": "You're not dying anywhere."
+    },
+    {
+     "s": "B",
+     "t": "Then tell it while I'm alive. Loudly. With lies."
+    }
+   ]
+  },
+  {
+   "id": "scsh-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Our children will be clever and strong."
+    },
+    {
+     "s": "B",
+     "t": "And they'll argue with everyone."
+    },
+    {
+     "s": "A",
+     "t": "Then they'll have a fine life."
+    }
+   ]
+  }
+ ]
+}

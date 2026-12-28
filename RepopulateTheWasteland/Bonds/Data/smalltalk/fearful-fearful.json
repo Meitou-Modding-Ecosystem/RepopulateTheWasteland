@@ -1,0 +1,657 @@
+{
+ "pair": [
+  "Fearful",
+  "Fearful"
+ ],
+ "chats": [
+  {
+   "id": "fefe-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Did you hear that?"
+    },
+    {
+     "s": "B",
+     "t": "Yes. I was hoping you didn't.",
+     "hive": "Yes. This one was hoping you didn't."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "So one of us could stay calm."
+    }
+   ]
+  },
+  {
+   "id": "fefe-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You checked the gate twice."
+    },
+    {
+     "s": "A",
+     "t": "Three times. You saw two."
+    },
+    {
+     "s": "B",
+     "t": "I checked it four.",
+     "hive": "This one checked it four."
+    },
+    {
+     "s": "A",
+     "t": "Then it's very closed."
+    }
+   ]
+  },
+  {
+   "id": "fefe-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Which way do we run if something comes?"
+    },
+    {
+     "s": "B",
+     "t": "I've picked three ways.",
+     "hive": "This one has picked three ways."
+    },
+    {
+     "s": "A",
+     "t": "I've picked the same three.",
+     "hive": "This one has picked the same three."
+    },
+    {
+     "s": "B",
+     "t": "Then we won't bump into each other."
+    }
+   ]
+  },
+  {
+   "id": "fefe-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Is that smoke over there?"
+    },
+    {
+     "s": "A",
+     "t": "It's cloud."
+    },
+    {
+     "s": "B",
+     "t": "Are you sure?"
+    },
+    {
+     "s": "A",
+     "t": "No."
+    }
+   ]
+  },
+  {
+   "id": "fefe-05",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You keep your blade drawn on the march."
+    },
+    {
+     "s": "B",
+     "t": "Saves time."
+    },
+    {
+     "s": "A",
+     "t": "I do the same. Nobody else understands.",
+     "hive": "This one does the same. Nobody else understands."
+    }
+   ]
+  },
+  {
+   "id": "fefe-06",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The others say we worry too much."
+    },
+    {
+     "s": "A",
+     "t": "The others don't count the bandits."
+    },
+    {
+     "s": "B",
+     "t": "Eleven yesterday."
+    },
+    {
+     "s": "A",
+     "t": "Twelve. One was in the bushes."
+    }
+   ]
+  },
+  {
+   "id": "fefe-07",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I don't like this town.",
+     "hive": "This one doesn't like this town."
+    },
+    {
+     "s": "B",
+     "t": "Too many people?"
+    },
+    {
+     "s": "A",
+     "t": "Too many people looking at us."
+    },
+    {
+     "s": "B",
+     "t": "They're looking at the merchant behind us."
+    },
+    {
+     "s": "A",
+     "t": "That's worse. Now I'm looking at him too.",
+     "hive": "That's worse. Now this one is looking at him too."
+    }
+   ]
+  },
+  {
+   "id": "fefe-08",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can we stand by the wall?"
+    },
+    {
+     "s": "A",
+     "t": "I was just about to ask.",
+     "hive": "This one was just about to ask."
+    },
+    {
+     "s": "B",
+     "t": "Back to back?"
+    },
+    {
+     "s": "A",
+     "t": "Back to wall. Then back to back."
+    }
+   ]
+  },
+  {
+   "id": "fefe-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "It's easier, being scared with someone."
+    },
+    {
+     "s": "B",
+     "t": "Twice the fear, though."
+    },
+    {
+     "s": "A",
+     "t": "Half each. That's how it feels."
+    }
+   ]
+  },
+  {
+   "id": "fefe-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I saw you shaking before the fight.",
+     "hive": "This one saw you shaking before the fight."
+    },
+    {
+     "s": "A",
+     "t": "You were too."
+    },
+    {
+     "s": "B",
+     "t": "I know. I liked that you were.",
+     "hive": "This one knows. It liked that you were."
+    }
+   ]
+  },
+  {
+   "id": "fefe-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We hid in the same ditch today."
+    },
+    {
+     "s": "B",
+     "t": "It was the best ditch."
+    },
+    {
+     "s": "A",
+     "t": "I know. I picked it first.",
+     "hive": "This one knows. It picked it first."
+    },
+    {
+     "s": "B",
+     "t": "I picked it at the same time.",
+     "hive": "This one picked it at the same time."
+    }
+   ]
+  },
+  {
+   "id": "fefe-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Let's keep watch together tonight."
+    },
+    {
+     "s": "A",
+     "t": "Two of us awake. Nothing gets by."
+    },
+    {
+     "s": "B",
+     "t": "And if something does, we'll both see it and both scream."
+    },
+    {
+     "s": "A",
+     "t": "Very loudly. That's the plan."
+    }
+   ]
+  },
+  {
+   "id": "fefe-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What's the thing that frightens you most?"
+    },
+    {
+     "s": "B",
+     "t": "Being caught by slavers. You?"
+    },
+    {
+     "s": "A",
+     "t": "Being forgotten in some ruin. Nobody coming.",
+     "hive": "Being forgotten in some ruin. Nobody coming for this one."
+    },
+    {
+     "s": "B",
+     "t": "I'd come.",
+     "hive": "This one would come."
+    }
+   ]
+  },
+  {
+   "id": "fefe-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I had an idea for a warning signal.",
+     "hive": "This one had an idea for a warning signal."
+    },
+    {
+     "s": "A",
+     "t": "What is it?"
+    },
+    {
+     "s": "B",
+     "t": "Two taps on the shoulder means run."
+    },
+    {
+     "s": "A",
+     "t": "And three?"
+    },
+    {
+     "s": "B",
+     "t": "Three means run faster."
+    }
+   ]
+  },
+  {
+   "id": "fefe-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The others went into the cave without us."
+    },
+    {
+     "s": "B",
+     "t": "Good. Let them meet whatever's in there."
+    },
+    {
+     "s": "A",
+     "t": "We'll go in after. Once it's tired."
+    }
+   ]
+  },
+  {
+   "id": "fefe-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You found the herbs that stopped my bleeding."
+    },
+    {
+     "s": "A",
+     "t": "I always carry some. Just in case.",
+     "hive": "This one always carries some. Just in case."
+    },
+    {
+     "s": "B",
+     "t": "I carry some too. For you, now.",
+     "hive": "This one carries some too. For you, now."
+    }
+   ]
+  },
+  {
+   "id": "fefe-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm less frightened than I used to be.",
+     "hive": "This one is less frightened than it used to be."
+    },
+    {
+     "s": "B",
+     "t": "Me too. Why do you think that is?",
+     "hive": "This one too. Why do you think that is?"
+    },
+    {
+     "s": "A",
+     "t": "I think it's you.",
+     "hive": "This one thinks it's you."
+    }
+   ]
+  },
+  {
+   "id": "fefe-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we ever get separated, where do we meet?"
+    },
+    {
+     "s": "A",
+     "t": "The last town we passed. By the well."
+    },
+    {
+     "s": "B",
+     "t": "I'd wait days.",
+     "hive": "This one would wait days."
+    },
+    {
+     "s": "A",
+     "t": "I'd wait longer.",
+     "hive": "This one would wait longer."
+    }
+   ]
+  },
+  {
+   "id": "fefe-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You walked out first today. To check the path."
+    },
+    {
+     "s": "B",
+     "t": "I didn't want you to have to.",
+     "hive": "This one didn't want you to have to."
+    },
+    {
+     "s": "A",
+     "t": "That was brave."
+    },
+    {
+     "s": "B",
+     "t": "It was terrifying. I'd do it again.",
+     "hive": "It was terrifying. This one would do it again."
+    }
+   ]
+  },
+  {
+   "id": "fefe-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever think about stopping somewhere safe?"
+    },
+    {
+     "s": "A",
+     "t": "All the time. A place with walls and a gate that locks."
+    },
+    {
+     "s": "B",
+     "t": "Two gates."
+    },
+    {
+     "s": "A",
+     "t": "Two gates. And you."
+    }
+   ]
+  },
+  {
+   "id": "fefe-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hold my hand while the storm passes.",
+     "hive": "Hold this one's hand while the storm passes."
+    },
+    {
+     "s": "B",
+     "t": "I was going to ask you the same.",
+     "hive": "This one was going to ask you the same."
+    },
+    {
+     "s": "A",
+     "t": "Then we're both holding on."
+    }
+   ]
+  },
+  {
+   "id": "fefe-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I don't feel like a coward when I'm with you.",
+     "hive": "This one doesn't feel like a coward when it's with you."
+    },
+    {
+     "s": "A",
+     "t": "You're not one. You stand when it counts."
+    },
+    {
+     "s": "B",
+     "t": "Only because you're standing too."
+    }
+   ]
+  },
+  {
+   "id": "fefe-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I used to think fear made me weak.",
+     "hive": "This one used to think fear made it weak."
+    },
+    {
+     "s": "B",
+     "t": "And now?"
+    },
+    {
+     "s": "A",
+     "t": "Now I think it kept me alive long enough to find you.",
+     "hive": "Now this one thinks fear kept it alive long enough to find you."
+    }
+   ]
+  },
+  {
+   "id": "fefe-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fought for me today. Really fought.",
+     "hive": "You fought for this one today. Really fought."
+    },
+    {
+     "s": "A",
+     "t": "I didn't think. I just did it.",
+     "hive": "This one didn't think. It just did it."
+    },
+    {
+     "s": "B",
+     "t": "I've never seen you do that.",
+     "hive": "This one has never seen you do that."
+    },
+    {
+     "s": "A",
+     "t": "Neither have I. It frightened me.",
+     "hive": "Neither has this one. It was frightened."
+    }
+   ]
+  },
+  {
+   "id": "fefe-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Let's not look behind us for a while."
+    },
+    {
+     "s": "B",
+     "t": "Can we?"
+    },
+    {
+     "s": "A",
+     "t": "Just for a few steps. Then we'll look twice as hard."
+    }
+   ]
+  },
+  {
+   "id": "fefe-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Tell me we'll be all right."
+    },
+    {
+     "s": "A",
+     "t": "We'll be all right."
+    },
+    {
+     "s": "B",
+     "t": "Do you believe it?"
+    },
+    {
+     "s": "A",
+     "t": "Saying it to you helps me believe it.",
+     "hive": "Saying it to you helps this one believe it."
+    }
+   ]
+  },
+  {
+   "id": "fefe-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "A trader in Squin once told me the brave die first.",
+     "hive": "A trader in Squin once told this one the brave die first."
+    },
+    {
+     "s": "B",
+     "t": "Then we'll live forever."
+    },
+    {
+     "s": "A",
+     "t": "Together. Very carefully."
+    }
+   ]
+  },
+  {
+   "id": "fefe-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm glad you're scared too.",
+     "hive": "This one is glad you're scared too."
+    },
+    {
+     "s": "A",
+     "t": "That's an odd thing to be glad of."
+    },
+    {
+     "s": "B",
+     "t": "It means you understand. Nobody else ever has."
+    }
+   ]
+  },
+  {
+   "id": "fefe-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The dark doesn't feel as big tonight."
+    },
+    {
+     "s": "B",
+     "t": "It's the same dark."
+    },
+    {
+     "s": "A",
+     "t": "It's got you in it. That makes it smaller."
+    }
+   ]
+  },
+  {
+   "id": "fefe-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Whatever happens, we run together."
+    },
+    {
+     "s": "A",
+     "t": "And hide together."
+    },
+    {
+     "s": "B",
+     "t": "And if we can't run or hide?"
+    },
+    {
+     "s": "A",
+     "t": "Then we stand. Together. Shaking."
+    },
+    {
+     "s": "B",
+     "t": "Shaking together. I can do that.",
+     "hive": "Shaking together. This one can do that."
+    }
+   ]
+  }
+ ]
+}

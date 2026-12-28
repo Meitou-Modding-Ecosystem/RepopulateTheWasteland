@@ -1,0 +1,359 @@
+{
+ "pair": [
+  "Smart",
+  "Dumb"
+ ],
+ "arc": "the-garden",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I planted a seed. In a pot. Look.",
+     "hive": "This one planted a seed. In a pot. Look."
+    },
+    {
+     "s": "A",
+     "t": "What kind?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. I found it.",
+     "hive": "This one does not know. It found it."
+    },
+    {
+     "s": "A",
+     "t": "It could be anything."
+    },
+    {
+     "s": "B",
+     "t": "That's the exciting part.",
+     "hive": "That is the exciting part."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The pot's by the bed.",
+     "hive": "The pot is by the bed."
+    },
+    {
+     "s": "B",
+     "t": "So it's warm. Seeds like warm.",
+     "hive": "So it is warm. Seeds like warm."
+    },
+    {
+     "s": "A",
+     "t": "Who told you that?"
+    },
+    {
+     "s": "B",
+     "t": "Nobody. I just know. I grew up on a farm.",
+     "hive": "Nobody. This one just knows. It grew up on a farm."
+    },
+    {
+     "s": "A",
+     "t": "You know more about plants than I do.",
+     "hive": "You know more about plants than this one does."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "It's sprouting! Look! A tiny leaf!"
+    },
+    {
+     "s": "A",
+     "t": "That's a cactus."
+    },
+    {
+     "s": "B",
+     "t": "Is it?"
+    },
+    {
+     "s": "A",
+     "t": "Look at the little spines. It's definitely a cactus."
+    },
+    {
+     "s": "B",
+     "t": "That's good. Cactus can't die. Even if I forget it.",
+     "hive": "That is good. Cactus cannot die. Even if this one forgets it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Someone knocked the cactus over! In the fight!"
+    },
+    {
+     "s": "A",
+     "t": "Is it alright?"
+    },
+    {
+     "s": "B",
+     "t": "It's alright. It's a cactus. It bit him back.",
+     "hive": "It is alright. It is a cactus. It bit him back."
+    },
+    {
+     "s": "A",
+     "t": "Plants don't bite."
+    },
+    {
+     "s": "B",
+     "t": "This one did. He's got spines in his hand."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I worry about the cactus in fights. What if someone kicks it?",
+      "hive": "This one worries about the cactus in fights. What if someone kicks it?"
+     },
+     {
+      "s": "A",
+      "t": "Then they'll get spines in their foot."
+     },
+     {
+      "s": "B",
+      "t": "That's fair.",
+      "hive": "That is fair."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I bought you some seeds. Real ones. Labelled. Beans, wheat, and something called cotton.",
+     "hive": "This one bought you some seeds. Real ones. Labelled. Beans, wheat, and something called cotton."
+    },
+    {
+     "s": "B",
+     "t": "Can you read me the labels?",
+     "hive": "Can you read this one the labels?"
+    },
+    {
+     "s": "A",
+     "t": "Every one."
+    },
+    {
+     "s": "B",
+     "t": "We could grow a whole garden."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "You should have a proper garden. With real seeds."
+     },
+     {
+      "s": "B",
+      "t": "Where? We're always walking."
+     },
+     {
+      "s": "A",
+      "t": "Somewhere. Someday. I'll buy the seeds now. Just in case.",
+      "hive": "Somewhere. Someday. This one will buy the seeds now. Just in case."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My family's farm burned. Raiders. I watched from the hill.",
+     "hive": "This one's family's farm burned. Raiders. It watched from the hill."
+    },
+    {
+     "s": "A",
+     "t": "How old were you?"
+    },
+    {
+     "s": "B",
+     "t": "Eight. I've never planted anything since. Until the cactus.",
+     "hive": "Eight. This one has never planted anything since. Until the cactus."
+    },
+    {
+     "s": "A",
+     "t": "Why the cactus?"
+    },
+    {
+     "s": "B",
+     "t": "Because you were there. I felt like things could grow again.",
+     "hive": "Because you were there. This one felt like things could grow again."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I put the cactus by your bed. To guard you.",
+     "hive": "You are awake. This one put the cactus by your bed. To guard you."
+    },
+    {
+     "s": "A",
+     "t": "Did it?"
+    },
+    {
+     "s": "B",
+     "t": "Nobody came near. It's very scary.",
+     "hive": "Nobody came near. It is very scary."
+    },
+    {
+     "s": "A",
+     "t": "Thank you. And thank the cactus."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever badly hurt, will you put the cactus by my bed?",
+      "hive": "If this one is ever badly hurt, will you put the cactus by its bed?"
+     },
+     {
+      "s": "B",
+      "t": "To guard you?"
+     },
+     {
+      "s": "A",
+      "t": "To make me smile. It always looks so grumpy.",
+      "hive": "To make this one smile. It always looks so grumpy."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been reading about farming. Soil, water, seasons.",
+     "hive": "This one has been reading about farming. Soil, water, seasons."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because I want to help with your garden. When we have one.",
+     "hive": "Because this one wants to help with your garden. When we have one."
+    },
+    {
+     "s": "B",
+     "t": "You'll read and I'll dig.",
+     "hive": "You will read and this one will dig."
+    },
+    {
+     "s": "A",
+     "t": "That's the plan."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The cactus flowered. Look. A little pink flower."
+    },
+    {
+     "s": "A",
+     "t": "I didn't know they did that.",
+     "hive": "This one did not know they did that."
+    },
+    {
+     "s": "B",
+     "t": "Only when they're happy. My grandma said.",
+     "hive": "Only when they are happy. This one's grandma said."
+    },
+    {
+     "s": "A",
+     "t": "Then it must be happy here. With us."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When we stop wandering, I want a farm. A small one. With you.",
+     "hive": "When we stop wandering, this one wants a farm. A small one. With you."
+    },
+    {
+     "s": "A",
+     "t": "Beans, wheat, cotton?"
+    },
+    {
+     "s": "B",
+     "t": "And the cactus. In the window."
+    },
+    {
+     "s": "A",
+     "t": "I'll read the seed labels. You'll make them grow.",
+     "hive": "This one will read the seed labels. You will make them grow."
+    },
+    {
+     "s": "B",
+     "t": "And nothing will ever burn it."
+    },
+    {
+     "s": "A",
+     "t": "Nothing. I promise.",
+     "hive": "Nothing. This one promises."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

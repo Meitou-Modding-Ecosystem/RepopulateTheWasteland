@@ -1,0 +1,370 @@
+{
+ "pair": [
+  "Dumb",
+  "Brave"
+ ],
+ "arc": "the-arm-wrestle",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Arm wrestle me.",
+     "hive": "Arm wrestle this one."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because I'm bored and you look strong.",
+     "hive": "Because this one is bored and you look strong."
+    },
+    {
+     "s": "B",
+     "t": "I am strong.",
+     "hive": "This one is strong."
+    },
+    {
+     "s": "A",
+     "t": "Prove it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You won. How did you win?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know. I just pushed.",
+     "hive": "This one does not know. It just pushed."
+    },
+    {
+     "s": "B",
+     "t": "Everyone just pushes."
+    },
+    {
+     "s": "A",
+     "t": "I pushed more.",
+     "hive": "This one pushed more."
+    },
+    {
+     "s": "B",
+     "t": "Rematch. Tomorrow."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been training. Lifting rocks.",
+     "hive": "This one has been training. Lifting rocks."
+    },
+    {
+     "s": "A",
+     "t": "Me too. I lifted a cart.",
+     "hive": "This one too. It lifted a cart."
+    },
+    {
+     "s": "B",
+     "t": "A whole cart?"
+    },
+    {
+     "s": "A",
+     "t": "A small one. With a goat in it."
+    },
+    {
+     "s": "B",
+     "t": "Was the goat alright?"
+    },
+    {
+     "s": "A",
+     "t": "The goat was very surprised."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You threw a man! Over your head!"
+    },
+    {
+     "s": "A",
+     "t": "He was in the way."
+    },
+    {
+     "s": "B",
+     "t": "Of what?"
+    },
+    {
+     "s": "A",
+     "t": "Of you. He was swinging at you."
+    },
+    {
+     "s": "B",
+     "t": "Rematch is cancelled. You'd win.",
+     "hive": "Rematch is cancelled. You would win."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next fight, let's see who knocks down more."
+     },
+     {
+      "s": "A",
+      "t": "Is that a contest?"
+     },
+     {
+      "s": "B",
+      "t": "Everything's a contest.",
+      "hive": "Everything is a contest."
+     },
+     {
+      "s": "A",
+      "t": "Then I'll win.",
+      "hive": "Then this one will win."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's an arm wrestling match here. Prize is a sword."
+    },
+    {
+     "s": "A",
+     "t": "You go. You want a sword."
+    },
+    {
+     "s": "B",
+     "t": "You'd win it.",
+     "hive": "You would win it."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll win it for you.",
+     "hive": "Then this one will win it for you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I've heard towns have arm wrestling contests. With prizes.",
+      "hive": "This one has heard towns have arm wrestling contests. With prizes."
+     },
+     {
+      "s": "A",
+      "t": "What prizes?"
+     },
+     {
+      "s": "B",
+      "t": "Swords. Money. Beer."
+     },
+     {
+      "s": "A",
+      "t": "I want the beer one.",
+      "hive": "This one wants the beer one."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've never lost at anything before you. Not once.",
+     "hive": "This one has never lost at anything before you. Not once."
+    },
+    {
+     "s": "A",
+     "t": "Is that bad?"
+    },
+    {
+     "s": "B",
+     "t": "It's strange. I thought I'd hate it.",
+     "hive": "It is strange. This one thought it would hate it."
+    },
+    {
+     "s": "A",
+     "t": "Do you?"
+    },
+    {
+     "s": "B",
+     "t": "No. Losing to you is nice."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. You took a hammer to the chest. For me.",
+     "hive": "You are awake. You took a hammer to the chest. For this one."
+    },
+    {
+     "s": "A",
+     "t": "Did I win?"
+    },
+    {
+     "s": "B",
+     "t": "Win what?"
+    },
+    {
+     "s": "A",
+     "t": "The fight."
+    },
+    {
+     "s": "B",
+     "t": "You won. You always win."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I get hurt, do I lose the contest?",
+      "hive": "If this one gets hurt, does it lose the contest?"
+     },
+     {
+      "s": "B",
+      "t": "No. If you get hurt, I win by carrying you.",
+      "hive": "No. If you get hurt, this one wins by carrying you."
+     },
+     {
+      "s": "A",
+      "t": "That's a good rule.",
+      "hive": "That is a good rule."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Arm wrestle me again.",
+     "hive": "Arm wrestle this one again."
+    },
+    {
+     "s": "B",
+     "t": "You'll win."
+    },
+    {
+     "s": "A",
+     "t": "I want to hold your hand. This is the only way I know.",
+     "hive": "This one wants to hold your hand. This is the only way it knows."
+    },
+    {
+     "s": "B",
+     "t": "You could just hold it."
+    },
+    {
+     "s": "A",
+     "t": "Can I?",
+     "hive": "Can this one?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We've been holding hands all day."
+    },
+    {
+     "s": "A",
+     "t": "Is that allowed? In a squad?"
+    },
+    {
+     "s": "B",
+     "t": "Who's going to stop us? You?",
+     "hive": "Who is going to stop us? You?"
+    },
+    {
+     "s": "A",
+     "t": "Nobody can stop me.",
+     "hive": "Nobody can stop this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I lost. Just now. On purpose.",
+     "hive": "This one lost. Just now. On purpose."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because I wanted you to win something. You're always so happy when you win.",
+     "hive": "Because this one wanted you to win something. You are always so happy when you win."
+    },
+    {
+     "s": "B",
+     "t": "I'm happy anyway. I've got you.",
+     "hive": "This one is happy anyway. It has got you."
+    },
+    {
+     "s": "A",
+     "t": "Then we both win."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

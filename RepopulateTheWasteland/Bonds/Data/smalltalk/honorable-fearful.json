@@ -1,0 +1,536 @@
+{
+ "pair": [
+  "Honorable",
+  "Fearful"
+ ],
+ "chats": [
+  {
+   "id": "hofe-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you think it'll rain? The acid kind?"
+    },
+    {
+     "s": "A",
+     "t": "Not today. The sky's the wrong colour for it."
+    },
+    {
+     "s": "B",
+     "t": "How do you know?"
+    },
+    {
+     "s": "A",
+     "t": "Years of walking. I'll tell you if it changes.",
+     "hive": "Years of walking. This one will tell you if it changes."
+    }
+   ]
+  },
+  {
+   "id": "hofe-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You jumped when the bull snorted."
+    },
+    {
+     "s": "B",
+     "t": "It sounded like something with claws.",
+     "hive": "It sounded like something with claws. This one jumped."
+    },
+    {
+     "s": "A",
+     "t": "It's a bull. The only thing it wants to kill is grass."
+    }
+   ]
+  },
+  {
+   "id": "hofe-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why aren't you ever scared?"
+    },
+    {
+     "s": "A",
+     "t": "I am. I just decided long ago it doesn't get a vote.",
+     "hive": "This one is. It just decided long ago fear does not get a vote."
+    }
+   ]
+  },
+  {
+   "id": "hofe-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Stay on my left on the road today.",
+     "hive": "Stay on this one's left on the road today."
+    },
+    {
+     "s": "B",
+     "t": "Why the left?"
+    },
+    {
+     "s": "A",
+     "t": "Because the ridges are on the right. If something comes, it meets me first.",
+     "hive": "Because the ridges are on the right. If something comes, it meets this one first."
+    }
+   ]
+  },
+  {
+   "id": "hofe-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I checked the doors twice. And the windows."
+    },
+    {
+     "s": "A",
+     "t": "Good. Check them a third time and then sleep. I'll keep watch.",
+     "hive": "Good. Check them a third time and then sleep. This one will keep watch."
+    }
+   ]
+  },
+  {
+   "id": "hofe-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You did well today. You stayed in formation."
+    },
+    {
+     "s": "B",
+     "t": "I wanted to run the whole time.",
+     "hive": "This one wanted to run the whole time."
+    },
+    {
+     "s": "A",
+     "t": "And you didn't. That's what doing well means."
+    }
+   ]
+  },
+  {
+   "id": "hofe-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Those travellers looked at us strangely."
+    },
+    {
+     "s": "A",
+     "t": "They looked at us like travellers do. Tired and hoping we're not bandits."
+    },
+    {
+     "s": "B",
+     "t": "I'll try to look less like a bandit.",
+     "hive": "This one will try to look less like a bandit."
+    }
+   ]
+  },
+  {
+   "id": "hofe-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've been carrying extra bandages."
+    },
+    {
+     "s": "B",
+     "t": "In case. Always in case."
+    },
+    {
+     "s": "A",
+     "t": "That's wise, not fearful."
+    }
+   ]
+  },
+  {
+   "id": "hofe-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When you're on watch, I sleep. When anyone else is, I don't.",
+     "hive": "When you are on watch, this one sleeps. When anyone else is, it does not."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll take more watches.",
+     "hive": "Then this one will take more watches."
+    }
+   ]
+  },
+  {
+   "id": "hofe-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You told me about the cage. That took courage."
+    },
+    {
+     "s": "B",
+     "t": "It took you asking. Nobody ever asked."
+    }
+   ]
+  },
+  {
+   "id": "hofe-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Will you teach me to use a sword properly?",
+     "hive": "Will you teach this one to use a sword properly?"
+    },
+    {
+     "s": "A",
+     "t": "Gladly. First lesson: you don't need to win. You just need to not lose until I get there.",
+     "hive": "Gladly. First lesson: you do not need to win. You just need to not lose until this one gets there."
+    }
+   ]
+  },
+  {
+   "id": "hofe-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You stepped in front of the cook when the dog went for her."
+    },
+    {
+     "s": "B",
+     "t": "I did? I don't remember deciding to.",
+     "hive": "This one did? It does not remember deciding to."
+    },
+    {
+     "s": "A",
+     "t": "That's how courage works. You don't decide. You just find you've done it."
+    }
+   ]
+  },
+  {
+   "id": "hofe-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What happens if you break your promise to me?",
+     "hive": "What happens if you break your promise to this one?"
+    },
+    {
+     "s": "A",
+     "t": "I won't.",
+     "hive": "This one will not."
+    },
+    {
+     "s": "B",
+     "t": "But if you did."
+    },
+    {
+     "s": "A",
+     "t": "Then I'd come back and keep it anyway. Late. But kept.",
+     "hive": "Then this one would come back and keep it anyway. Late. But kept."
+    }
+   ]
+  },
+  {
+   "id": "hofe-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've stopped flinching at the gate guards."
+    },
+    {
+     "s": "B",
+     "t": "I still want to. I just look at you instead.",
+     "hive": "This one still wants to. It just looks at you instead."
+    }
+   ]
+  },
+  {
+   "id": "hofe-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I cut three ropes today. In that slaver camp. Three people.",
+     "hive": "This one cut three ropes today. In that slaver camp. Three people."
+    },
+    {
+     "s": "A",
+     "t": "I saw. You didn't run.",
+     "hive": "This one saw. You did not run."
+    },
+    {
+     "s": "B",
+     "t": "I thought about the first one the whole time. It helped."
+    }
+   ]
+  },
+  {
+   "id": "hofe-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your hands stopped shaking before the fight today."
+    },
+    {
+     "s": "B",
+     "t": "I noticed. I don't know what to do with them now.",
+     "hive": "This one noticed. It does not know what to do with them now."
+    },
+    {
+     "s": "A",
+     "t": "Hold your sword with them. That's a start."
+    }
+   ]
+  },
+  {
+   "id": "hofe-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can I hold your hand? Just for the road through the pass?",
+     "hive": "Can this one hold your hand? Just for the road through the pass?"
+    },
+    {
+     "s": "A",
+     "t": "For the pass. And after, if you like."
+    }
+   ]
+  },
+  {
+   "id": "hofe-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're not afraid of me, are you?"
+    },
+    {
+     "s": "B",
+     "t": "You're the only thing in this whole world I'm not afraid of.",
+     "hive": "You are the only thing in this whole world this one is not afraid of."
+    }
+   ]
+  },
+  {
+   "id": "hofe-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I had a good dream last night. First one in years.",
+     "hive": "This one had a good dream last night. First one in years."
+    },
+    {
+     "s": "A",
+     "t": "What happened in it?"
+    },
+    {
+     "s": "B",
+     "t": "Nothing. We just sat somewhere quiet. Nothing came."
+    }
+   ]
+  },
+  {
+   "id": "hofe-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You saved me a seat nearest the door.",
+     "hive": "You saved this one a seat nearest the door."
+    },
+    {
+     "s": "B",
+     "t": "So you can protect me. And so you can see me while you do it.",
+     "hive": "So you can protect this one. And so you can see it while you do it."
+    }
+   ]
+  },
+  {
+   "id": "hofe-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Promise me again. The one from the first day.",
+     "hive": "Promise this one again. The one from the first day."
+    },
+    {
+     "s": "A",
+     "t": "I'll keep you alive out there.",
+     "hive": "This one will keep you alive out there."
+    },
+    {
+     "s": "B",
+     "t": "And in here?"
+    },
+    {
+     "s": "A",
+     "t": "In here I'll keep you happy. That one's harder.",
+     "hive": "In here this one will keep you happy. That one is harder."
+    }
+   ]
+  },
+  {
+   "id": "hofe-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're braver than when we met."
+    },
+    {
+     "s": "B",
+     "t": "I'm exactly as scared. I just have more reasons to stay now.",
+     "hive": "This one is exactly as scared. It just has more reasons to stay now."
+    }
+   ]
+  },
+  {
+   "id": "hofe-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If I ever do run again, I'll run to you. You told me that once.",
+     "hive": "If this one ever runs again, it will run to you. You told it that once."
+    },
+    {
+     "s": "A",
+     "t": "I meant it.",
+     "hive": "This one meant it."
+    }
+   ]
+  },
+  {
+   "id": "hofe-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You laughed in the middle of a storm."
+    },
+    {
+     "s": "B",
+     "t": "You were soaked. You looked like a drowned bonedog."
+    },
+    {
+     "s": "A",
+     "t": "That's the first time you've laughed with something outside."
+    }
+   ]
+  },
+  {
+   "id": "hofe-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When we find somewhere to settle, can it have a wall?"
+    },
+    {
+     "s": "A",
+     "t": "A big one. All the way round."
+    },
+    {
+     "s": "B",
+     "t": "And a gate you guard."
+    },
+    {
+     "s": "A",
+     "t": "And a gate I guard.",
+     "hive": "And a gate this one guards."
+    }
+   ]
+  },
+  {
+   "id": "hofe-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Stay by me tonight. The wind's loud.",
+     "hive": "Stay by this one tonight. The wind is loud."
+    },
+    {
+     "s": "B",
+     "t": "You want me to stay? For you?",
+     "hive": "You want this one to stay? For you?"
+    },
+    {
+     "s": "A",
+     "t": "Even I don't like the wind.",
+     "hive": "Even this one does not like the wind."
+    }
+   ]
+  },
+  {
+   "id": "hofe-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I counted. I've stayed in every fight for ten days now.",
+     "hive": "This one counted. It has stayed in every fight for ten days now."
+    },
+    {
+     "s": "A",
+     "t": "I counted too. I'm so proud of you I can barely stand it.",
+     "hive": "This one counted too. It is so proud of you it can barely stand it."
+    }
+   ]
+  },
+  {
+   "id": "hofe-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What are you most afraid of now?"
+    },
+    {
+     "s": "B",
+     "t": "Losing you. Everything else is small next to that."
+    }
+   ]
+  },
+  {
+   "id": "hofe-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You never once called me a coward. Even the first day.",
+     "hive": "You never once called this one a coward. Even the first day."
+    },
+    {
+     "s": "A",
+     "t": "Because you never were one. You were just alone."
+    }
+   ]
+  },
+  {
+   "id": "hofe-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight. I'm right here.",
+     "hive": "Goodnight. This one is right here."
+    },
+    {
+     "s": "B",
+     "t": "I know. That's why I can sleep.",
+     "hive": "This one knows. That is why it can sleep."
+    }
+   ]
+  }
+ ]
+}

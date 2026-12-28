@@ -1,0 +1,372 @@
+{
+ "pair": [
+  "Smart",
+  "Dumb"
+ ],
+ "arc": "the-riddle",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've got a riddle. What has a mouth but never eats?",
+     "hive": "This one has got a riddle. What has a mouth but never eats?"
+    },
+    {
+     "s": "A",
+     "t": "A river."
+    },
+    {
+     "s": "B",
+     "t": "How did you know?"
+    },
+    {
+     "s": "A",
+     "t": "Everyone knows that one."
+    },
+    {
+     "s": "B",
+     "t": "Oh. I thought I made it up.",
+     "hive": "Oh. This one thought it made it up."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Tell me another.",
+     "hive": "Tell this one another."
+    },
+    {
+     "s": "B",
+     "t": "What's brown and sticky?"
+    },
+    {
+     "s": "A",
+     "t": "A stick."
+    },
+    {
+     "s": "B",
+     "t": "How?"
+    },
+    {
+     "s": "A",
+     "t": "It's a very old riddle. I'm sorry.",
+     "hive": "It is a very old riddle. This one is sorry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Alright. I made this one up. For real. What has six legs, no head and runs at night?",
+     "hive": "Alright. This one made this up. For real. What has six legs, no head and runs at night?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know.",
+     "hive": "This one does not know."
+    },
+    {
+     "s": "B",
+     "t": "A spider that lost its head!"
+    },
+    {
+     "s": "A",
+     "t": "That's not how spiders work."
+    },
+    {
+     "s": "B",
+     "t": "That's how riddles work.",
+     "hive": "That is how riddles work."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What did the bandit say when I hit him?"
+    },
+    {
+     "s": "A",
+     "t": "What?"
+    },
+    {
+     "s": "B",
+     "t": "Nothing. He was asleep. Because I hit him.",
+     "hive": "Nothing. He was asleep. Because this one hit him."
+    },
+    {
+     "s": "A",
+     "t": "That's terrible."
+    },
+    {
+     "s": "B",
+     "t": "You're smiling."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I'm saving my best riddle for after a fight. When we need it.",
+      "hive": "This one is saving its best riddle for after a fight. When we need it."
+     },
+     {
+      "s": "A",
+      "t": "Why after a fight?"
+     },
+     {
+      "s": "B",
+      "t": "Because that's when people are sad. Riddles help sad.",
+      "hive": "Because that is when people are sad. Riddles help sad."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've got one for you. What gets wetter the more it dries?",
+     "hive": "This one has got one for you. What gets wetter the more it dries?"
+    },
+    {
+     "s": "B",
+     "t": "A fish?"
+    },
+    {
+     "s": "A",
+     "t": "A towel."
+    },
+    {
+     "s": "B",
+     "t": "A towel doesn't dry. It's already dry."
+    },
+    {
+     "s": "A",
+     "t": "It dries other things."
+    },
+    {
+     "s": "B",
+     "t": "That's cheating."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Here's one. What has keys but opens no locks?"
+     },
+     {
+      "s": "B",
+      "t": "A thief with bad keys."
+     },
+     {
+      "s": "A",
+      "t": "A piano."
+     },
+     {
+      "s": "B",
+      "t": "What's a piano?"
+     },
+     {
+      "s": "A",
+      "t": "That's a very long answer."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you like riddles?"
+    },
+    {
+     "s": "B",
+     "t": "My grandma told them. Every night. Before she died.",
+     "hive": "This one's grandma told them. Every night. Before she died."
+    },
+    {
+     "s": "A",
+     "t": "Do you remember them?"
+    },
+    {
+     "s": "B",
+     "t": "Some. I tell them so I don't forget her.",
+     "hive": "Some. This one tells them so it does not forget her."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake! I've got a riddle! What lay on the ground and then got up?",
+     "hive": "You are awake! This one has got a riddle! What lay on the ground and then got up?"
+    },
+    {
+     "s": "A",
+     "t": "Me?",
+     "hive": "This one?"
+    },
+    {
+     "s": "B",
+     "t": "You! You got it!"
+    },
+    {
+     "s": "A",
+     "t": "That's a very easy riddle."
+    },
+    {
+     "s": "B",
+     "t": "It's the best one I've ever made.",
+     "hive": "It is the best one this one has ever made."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If you get hurt, I'll tell you riddles till you wake up.",
+      "hive": "If you get hurt, this one will tell you riddles till you wake up."
+     },
+     {
+      "s": "A",
+      "t": "What if they're bad?"
+     },
+     {
+      "s": "B",
+      "t": "Then you'll wake up to tell me they're bad.",
+      "hive": "Then you will wake up to tell this one they are bad."
+     },
+     {
+      "s": "A",
+      "t": "That's actually quite clever."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I wrote down all of your grandma's riddles. The ones you remembered.",
+     "hive": "This one wrote down all of your grandma's riddles. The ones you remembered."
+    },
+    {
+     "s": "B",
+     "t": "You did?"
+    },
+    {
+     "s": "A",
+     "t": "Twenty three. In a little book. So you never forget her."
+    },
+    {
+     "s": "B",
+     "t": "Can you read them to me?",
+     "hive": "Can you read them to this one?"
+    },
+    {
+     "s": "A",
+     "t": "Every night. Like she did."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made a new one. A real one. What's clever, kind and always tired?",
+     "hive": "This one made a new one. A real one. What is clever, kind and always tired?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know.",
+     "hive": "This one does not know."
+    },
+    {
+     "s": "B",
+     "t": "You. You stay up reading."
+    },
+    {
+     "s": "A",
+     "t": "That's not a riddle. That's just me.",
+     "hive": "That is not a riddle. That is just this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Last one. What's the best thing that's ever happened to me?",
+     "hive": "Last one. What is the best thing that has ever happened to this one?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know. Tell me.",
+     "hive": "This one does not know. Tell it."
+    },
+    {
+     "s": "B",
+     "t": "It's a riddle. You have to guess."
+    },
+    {
+     "s": "A",
+     "t": "Is it me?",
+     "hive": "Is it this one?"
+    },
+    {
+     "s": "B",
+     "t": "You got it. You always get the good ones."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

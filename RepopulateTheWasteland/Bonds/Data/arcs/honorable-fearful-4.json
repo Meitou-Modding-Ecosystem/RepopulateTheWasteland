@@ -1,0 +1,354 @@
+{
+ "pair": [
+  "Honorable",
+  "Fearful"
+ ],
+ "arc": "the-slave-pen",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You flinched when that slaver walked past."
+    },
+    {
+     "s": "A",
+     "t": "I don't like slavers.",
+     "hive": "This one does not like slavers."
+    },
+    {
+     "s": "B",
+     "t": "Neither do I. I was owned by one. For three years.",
+     "hive": "Neither does this one. It was owned by one. For three years."
+    },
+    {
+     "s": "A",
+     "t": "I'm sorry.",
+     "hive": "This one is sorry."
+    },
+    {
+     "s": "B",
+     "t": "Don't be sorry. Just don't let me go back.",
+     "hive": "Do not be sorry. Just do not let this one go back."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I still wake up thinking I'm in the pen.",
+     "hive": "This one still wakes up thinking it is in the pen."
+    },
+    {
+     "s": "A",
+     "t": "You're not. You're here. With us."
+    },
+    {
+     "s": "B",
+     "t": "I know. It takes a breath to know.",
+     "hive": "This one knows. It takes a breath to know."
+    },
+    {
+     "s": "A",
+     "t": "Then breathe. I'll wait.",
+     "hive": "Then breathe. This one will wait."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been watching the roads. If we see slavers, we go the other way.",
+     "hive": "This one has been watching the roads. If we see slavers, we go the other way."
+    },
+    {
+     "s": "B",
+     "t": "You'd change the route for me?",
+     "hive": "You would change the route for this one?"
+    },
+    {
+     "s": "A",
+     "t": "I'd change everything for you.",
+     "hive": "This one would change everything for you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That's Rebirth. I can see it from here.",
+     "hive": "That is Rebirth. This one can see it from here."
+    },
+    {
+     "s": "A",
+     "t": "We're not going in."
+    },
+    {
+     "s": "B",
+     "t": "I know. I just wanted to look at it from outside. Free.",
+     "hive": "This one knows. It just wanted to look at it from outside. Free."
+    },
+    {
+     "s": "A",
+     "t": "You're free. And you're staying that way."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "There's a place I never want to see again. Rebirth.",
+      "hive": "There is a place this one never wants to see again. Rebirth."
+     },
+     {
+      "s": "A",
+      "t": "Then we'll never go."
+     },
+     {
+      "s": "B",
+      "t": "But I want to see it from far away. Once. To know I'm outside.",
+      "hive": "But this one wants to see it from far away. Once. To know it is outside."
+     },
+     {
+      "s": "A",
+      "t": "Then we'll do that. From a hilltop. I'll stand with you.",
+      "hive": "Then we will do that. From a hilltop. This one will stand with you."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "They were slavers. Those men. I saw the chains."
+    },
+    {
+     "s": "A",
+     "t": "And we freed the ones in the cages."
+    },
+    {
+     "s": "B",
+     "t": "I unlocked one. My hands were shaking.",
+     "hive": "This one unlocked one. Its hands were shaking."
+    },
+    {
+     "s": "A",
+     "t": "They were shaking and you still did it. That's the whole of courage."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we ever fight slavers, I don't know if I'll be any use.",
+      "hive": "If we ever fight slavers, this one does not know if it will be any use."
+     },
+     {
+      "s": "A",
+      "t": "You'll be the most use. You'll know which lock opens which cage."
+     },
+     {
+      "s": "B",
+      "t": "I hate that I know that.",
+      "hive": "This one hates that it knows that."
+     },
+     {
+      "s": "A",
+      "t": "I know. But someone in a cage won't hate it.",
+      "hive": "This one knows. But someone in a cage will not hate it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The woman I freed. She looked at me like I was a hero.",
+     "hive": "The woman this one freed. She looked at it like it was a hero."
+    },
+    {
+     "s": "A",
+     "t": "You are."
+    },
+    {
+     "s": "B",
+     "t": "I'm not. I'm scared all the time.",
+     "hive": "This one is not. It is scared all the time."
+    },
+    {
+     "s": "A",
+     "t": "Heroes are scared all the time. They just open the cage anyway."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. You took a blow meant for that freed woman.",
+     "hive": "You are awake. You took a blow meant for that freed woman."
+    },
+    {
+     "s": "B",
+     "t": "Is she safe?"
+    },
+    {
+     "s": "A",
+     "t": "She's safe. She's been sitting outside the tent all night."
+    },
+    {
+     "s": "B",
+     "t": "Waiting for me?",
+     "hive": "Waiting for this one?"
+    },
+    {
+     "s": "A",
+     "t": "Waiting for her hero. I told her you'd say you weren't one.",
+     "hive": "Waiting for her hero. This one told her you would say you were not one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if someone ever tries to put me back in chains?",
+      "hive": "What if someone ever tries to put this one back in chains?"
+     },
+     {
+      "s": "A",
+      "t": "They'll have to go through me first.",
+      "hive": "They will have to go through this one first."
+     },
+     {
+      "s": "B",
+      "t": "And if they do?"
+     },
+     {
+      "s": "A",
+      "t": "They won't. I'm very hard to go through.",
+      "hive": "They will not. This one is very hard to go through."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've stopped flinching. At chains. At slavers.",
+     "hive": "This one has stopped flinching. At chains. At slavers."
+    },
+    {
+     "s": "A",
+     "t": "I noticed.",
+     "hive": "This one noticed."
+    },
+    {
+     "s": "B",
+     "t": "It's because I know you're there. If I'm ever back in a pen, you'll come.",
+     "hive": "It is because this one knows you are there. If it is ever back in a pen, you will come."
+    },
+    {
+     "s": "A",
+     "t": "I'll come. Every time. With every key in the Wastes.",
+     "hive": "This one will come. Every time. With every key in the Wastes."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That freed woman sent word. She's living with the anti slavers now.",
+     "hive": "That freed woman sent word. She is living with the anti slavers now."
+    },
+    {
+     "s": "B",
+     "t": "Fighting them?"
+    },
+    {
+     "s": "A",
+     "t": "Teaching. She tells the children about a scared person who opened her cage."
+    },
+    {
+     "s": "B",
+     "t": "She tells them about me?",
+     "hive": "She tells them about this one?"
+    },
+    {
+     "s": "A",
+     "t": "She tells them you were the bravest person she ever met."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to think freedom meant being alone. Nobody owning me.",
+     "hive": "This one used to think freedom meant being alone. Nobody owning it."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now I think it means choosing who I belong with. I choose you.",
+     "hive": "Now this one thinks it means choosing who it belongs with. It chooses you."
+    },
+    {
+     "s": "A",
+     "t": "Then I choose you back. Freely.",
+     "hive": "Then this one chooses you back. Freely."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

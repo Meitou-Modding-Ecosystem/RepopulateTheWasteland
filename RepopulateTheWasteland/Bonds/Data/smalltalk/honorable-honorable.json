@@ -1,0 +1,517 @@
+{
+ "pair": [
+  "Honorable",
+  "Honorable"
+ ],
+ "chats": [
+  {
+   "id": "hoho-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You paid that farmer for the water. Nobody makes you pay for well water."
+    },
+    {
+     "s": "B",
+     "t": "He dug the well. That's reason enough."
+    }
+   ]
+  },
+  {
+   "id": "hoho-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You let the bandit surrender."
+    },
+    {
+     "s": "A",
+     "t": "He asked. I don't kill men who ask.",
+     "hive": "He asked. This one does not kill men who ask."
+    }
+   ]
+  },
+  {
+   "id": "hoho-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your blade's notched. You should have it seen to."
+    },
+    {
+     "s": "B",
+     "t": "It's notched because it held. I'll fix it when it stops holding.",
+     "hive": "It is notched because it held. This one will fix it when it stops holding."
+    }
+   ]
+  },
+  {
+   "id": "hoho-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The squad drew lots for watch and you took the worst one."
+    },
+    {
+     "s": "A",
+     "t": "Someone had to. I'd rather it was me than the new one.",
+     "hive": "Someone had to. Better this one than the new one."
+    }
+   ]
+  },
+  {
+   "id": "hoho-05",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What do you do when your word and your orders disagree?"
+    },
+    {
+     "s": "B",
+     "t": "I keep my word and take the punishment. Orders change. Words shouldn't.",
+     "hive": "This one keeps its word and takes the punishment. Orders change. Words should not."
+    }
+   ]
+  },
+  {
+   "id": "hoho-06",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That merchant overpaid us by twenty cats."
+    },
+    {
+     "s": "A",
+     "t": "Then we walk back."
+    },
+    {
+     "s": "B",
+     "t": "It's an hour each way."
+    },
+    {
+     "s": "A",
+     "t": "Then we'd better start now."
+    }
+   ]
+  },
+  {
+   "id": "hoho-07",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you ever wish you could just lie, once, and have it be easy?"
+    },
+    {
+     "s": "B",
+     "t": "Every day. That's what makes it worth anything when I don't.",
+     "hive": "Every day. That is what makes it worth anything when this one does not."
+    }
+   ]
+  },
+  {
+   "id": "hoho-08",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The others laugh at us. Say we're stiff."
+    },
+    {
+     "s": "A",
+     "t": "Let them. Stiff things hold weight."
+    }
+   ]
+  },
+  {
+   "id": "hoho-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've noticed you always sit where you can see the whole squad."
+    },
+    {
+     "s": "B",
+     "t": "So have you. I wondered if you'd noticed.",
+     "hive": "So have you. This one wondered if you had noticed."
+    }
+   ]
+  },
+  {
+   "id": "hoho-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When this is over, whatever this is, what will you do?"
+    },
+    {
+     "s": "A",
+     "t": "Find a place where my word counts for something. Maybe build one.",
+     "hive": "Find a place where this one's word counts for something. Maybe build one."
+    }
+   ]
+  },
+  {
+   "id": "hoho-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You mended my strap while I slept."
+    },
+    {
+     "s": "B",
+     "t": "You'd have done the same for me.",
+     "hive": "You would have done the same for this one."
+    },
+    {
+     "s": "A",
+     "t": "I would. I'm just not used to being the one it's done for.",
+     "hive": "This one would. It is just not used to being the one it is done for."
+    }
+   ]
+  },
+  {
+   "id": "hoho-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I trust you. I don't say that to many people.",
+     "hive": "This one trusts you. It does not say that to many people."
+    },
+    {
+     "s": "A",
+     "t": "I know. That's why it matters.",
+     "hive": "This one knows. That is why it matters."
+    }
+   ]
+  },
+  {
+   "id": "hoho-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What's the hardest promise you ever kept?"
+    },
+    {
+     "s": "B",
+     "t": "To stay away from somewhere I wanted very much to go back to."
+    },
+    {
+     "s": "A",
+     "t": "Did it get easier?"
+    },
+    {
+     "s": "B",
+     "t": "No. It just got older."
+    }
+   ]
+  },
+  {
+   "id": "hoho-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You hum when you sharpen your blade."
+    },
+    {
+     "s": "A",
+     "t": "I don't.",
+     "hive": "This one does not."
+    },
+    {
+     "s": "B",
+     "t": "You do. It's the same four notes. I like it.",
+     "hive": "You do. It is the same four notes. This one likes it."
+    }
+   ]
+  },
+  {
+   "id": "hoho-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you think honest people are rarer now, or were there always this few?"
+    },
+    {
+     "s": "B",
+     "t": "Always this few. They just stand out more against the dust."
+    }
+   ]
+  },
+  {
+   "id": "hoho-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When you said you'd come back for me, I believed you. First time I've believed anyone in years.",
+     "hive": "When you said you would come back for this one, it believed you. First time it has believed anyone in years."
+    },
+    {
+     "s": "A",
+     "t": "Good. I'd hate to be the one who broke that.",
+     "hive": "Good. This one would hate to be the one who broke that."
+    }
+   ]
+  },
+  {
+   "id": "hoho-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Morning. You slept through the dawn bell."
+    },
+    {
+     "s": "B",
+     "t": "I was warm. It was worth being late for.",
+     "hive": "This one was warm. It was worth being late for."
+    }
+   ]
+  },
+  {
+   "id": "hoho-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here. I saved you the good half of the bread.",
+     "hive": "Here. This one saved you the good half of the bread."
+    },
+    {
+     "s": "A",
+     "t": "There's no good half. It's all the same bread."
+    },
+    {
+     "s": "B",
+     "t": "This half was nearer to me. I chose it for you.",
+     "hive": "This half was nearer to this one. It chose it for you."
+    }
+   ]
+  },
+  {
+   "id": "hoho-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'd keep every promise twice if it meant more days like this one.",
+     "hive": "This one would keep every promise twice if it meant more days like this."
+    },
+    {
+     "s": "B",
+     "t": "You don't have to. You only have to keep one. Stay."
+    }
+   ]
+  },
+  {
+   "id": "hoho-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your hands are cold. Give them here."
+    },
+    {
+     "s": "A",
+     "t": "You'll freeze too."
+    },
+    {
+     "s": "B",
+     "t": "Then we'll freeze together. Better than freezing honestly alone."
+    }
+   ]
+  },
+  {
+   "id": "hoho-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I used to think honour was a lonely thing.",
+     "hive": "This one used to think honour was a lonely thing."
+    },
+    {
+     "s": "B",
+     "t": "And now?"
+    },
+    {
+     "s": "A",
+     "t": "Now I think it's just better shared.",
+     "hive": "Now this one thinks it is just better shared."
+    }
+   ]
+  },
+  {
+   "id": "hoho-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If anyone ever asks me what I'm proudest of, it won't be a fight.",
+     "hive": "If anyone ever asks this one what it is proudest of, it will not be a fight."
+    },
+    {
+     "s": "A",
+     "t": "What will it be?"
+    },
+    {
+     "s": "B",
+     "t": "You. That you chose to stand next to me.",
+     "hive": "You. That you chose to stand next to this one."
+    }
+   ]
+  },
+  {
+   "id": "hoho-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Say something true. Anything."
+    },
+    {
+     "s": "B",
+     "t": "I'm happy. I'm not sure I've said that out loud before.",
+     "hive": "This one is happy. It is not sure it has said that out loud before."
+    }
+   ]
+  },
+  {
+   "id": "hoho-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You took my watch again."
+    },
+    {
+     "s": "A",
+     "t": "You needed sleep."
+    },
+    {
+     "s": "B",
+     "t": "You keep doing kind things behind my back and I can't pay them back fast enough.",
+     "hive": "You keep doing kind things behind this one's back and it cannot pay them back fast enough."
+    },
+    {
+     "s": "A",
+     "t": "Then don't. Just let them be."
+    }
+   ]
+  },
+  {
+   "id": "hoho-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'd swear any oath you asked me to.",
+     "hive": "This one would swear any oath you asked it to."
+    },
+    {
+     "s": "B",
+     "t": "I'd never ask you to swear anything you didn't already mean.",
+     "hive": "This one would never ask you to swear anything you did not already mean."
+    }
+   ]
+  },
+  {
+   "id": "hoho-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Wherever we end up, I want a door that locks and a table for two.",
+     "hive": "Wherever we end up, this one wants a door that locks and a table for two."
+    },
+    {
+     "s": "A",
+     "t": "And a shelf for your blades."
+    },
+    {
+     "s": "B",
+     "t": "And a shelf for yours. Side by side."
+    }
+   ]
+  },
+  {
+   "id": "hoho-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You laughed at the cook's joke today."
+    },
+    {
+     "s": "B",
+     "t": "It was a terrible joke."
+    },
+    {
+     "s": "A",
+     "t": "I know. I'd never heard you laugh until lately.",
+     "hive": "This one knows. It had never heard you laugh until lately."
+    }
+   ]
+  },
+  {
+   "id": "hoho-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If I'm ever wrong, you'll tell me. Won't you?",
+     "hive": "If this one is ever wrong, you will tell it. Will you not?"
+    },
+    {
+     "s": "A",
+     "t": "Gently. And then I'll stand beside you while you fix it.",
+     "hive": "Gently. And then this one will stand beside you while you fix it."
+    }
+   ]
+  },
+  {
+   "id": "hoho-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The road's long tomorrow."
+    },
+    {
+     "s": "B",
+     "t": "Every road's shorter with you on it."
+    },
+    {
+     "s": "A",
+     "t": "That's the least stiff thing you've ever said."
+    },
+    {
+     "s": "B",
+     "t": "Don't tell anyone."
+    }
+   ]
+  },
+  {
+   "id": "hoho-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Goodnight. I'll be here in the morning.",
+     "hive": "Goodnight. This one will be here in the morning."
+    },
+    {
+     "s": "A",
+     "t": "I know. You promised.",
+     "hive": "This one knows. You promised."
+    }
+   ]
+  }
+ ]
+}

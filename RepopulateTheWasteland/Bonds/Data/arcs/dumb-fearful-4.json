@@ -1,0 +1,370 @@
+{
+ "pair": [
+  "Dumb",
+  "Fearful"
+ ],
+ "arc": "the-dark",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can you hold my hand? In the cave? It's very dark.",
+     "hive": "Can you hold this one's hand? In the cave? It is very dark."
+    },
+    {
+     "s": "A",
+     "t": "I like the dark.",
+     "hive": "This one likes the dark."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because you can't see how messy everything is."
+    },
+    {
+     "s": "B",
+     "t": "That's the strangest thing anyone's ever said.",
+     "hive": "That is the strangest thing anyone has ever said."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you want the lamp on?"
+    },
+    {
+     "s": "B",
+     "t": "Please."
+    },
+    {
+     "s": "A",
+     "t": "I'll sleep with my face in the pillow. Then it's dark for me and light for you.",
+     "hive": "This one will sleep with its face in the pillow. Then it is dark for it and light for you."
+    },
+    {
+     "s": "B",
+     "t": "That's very kind.",
+     "hive": "That is very kind."
+    },
+    {
+     "s": "A",
+     "t": "It's very comfy.",
+     "hive": "It is very comfy."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What do you see in the dark? When you like it so much?"
+    },
+    {
+     "s": "A",
+     "t": "Nothing. That's the good bit. Nothing to worry about."
+    },
+    {
+     "s": "B",
+     "t": "I see everything. All the things that might be there.",
+     "hive": "This one sees everything. All the things that might be there."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll tell you what's really there. Nothing. And me.",
+     "hive": "Then this one will tell you what is really there. Nothing. And this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We fought in the dark! In the cave!"
+    },
+    {
+     "s": "A",
+     "t": "You held my belt the whole time.",
+     "hive": "You held this one's belt the whole time."
+    },
+    {
+     "s": "B",
+     "t": "I didn't let go!",
+     "hive": "This one did not let go!"
+    },
+    {
+     "s": "A",
+     "t": "I fought with you hanging off me. It was like a backpack.",
+     "hive": "This one fought with you hanging off it. It was like a backpack."
+    },
+    {
+     "s": "B",
+     "t": "A brave backpack?"
+    },
+    {
+     "s": "A",
+     "t": "The bravest backpack."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if we have to fight in the dark?"
+     },
+     {
+      "s": "A",
+      "t": "Hold my belt. Don't let go.",
+      "hive": "Hold this one's belt. Do not let go."
+     },
+     {
+      "s": "B",
+      "t": "You'll be slower."
+     },
+     {
+      "s": "A",
+      "t": "I'll be heavier. That helps.",
+      "hive": "This one will be heavier. That helps."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I bought glow moss. It shines in the dark. Look.",
+     "hive": "This one bought glow moss. It shines in the dark. Look."
+    },
+    {
+     "s": "B",
+     "t": "It's green!"
+    },
+    {
+     "s": "A",
+     "t": "It's yours. Put it by your bed."
+    },
+    {
+     "s": "B",
+     "t": "Now the dark is green."
+    },
+    {
+     "s": "A",
+     "t": "Green dark isn't scary. It's just a funny colour.",
+     "hive": "Green dark is not scary. It is just a funny colour."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I've heard there's moss that glows. In the swamps.",
+      "hive": "This one has heard there is moss that glows. In the swamps."
+     },
+     {
+      "s": "B",
+      "t": "Glows?"
+     },
+     {
+      "s": "A",
+      "t": "Green. Like a little lamp that grows."
+     },
+     {
+      "s": "B",
+      "t": "I want some.",
+      "hive": "This one wants some."
+     },
+     {
+      "s": "A",
+      "t": "I'll find it. I'm good at finding things.",
+      "hive": "This one will find it. It is good at finding things."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The dark makes me think about the cellar. Where they kept me.",
+     "hive": "The dark makes this one think about the cellar. Where they kept it."
+    },
+    {
+     "s": "A",
+     "t": "Who?"
+    },
+    {
+     "s": "B",
+     "t": "Slavers. For a month. No light at all."
+    },
+    {
+     "s": "A",
+     "t": "I'm glad you're out.",
+     "hive": "This one is glad you are out."
+    },
+    {
+     "s": "B",
+     "t": "Me too. Every morning I'm glad.",
+     "hive": "This one too. Every morning it is glad."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. It's night. I put the glow moss on your chest.",
+     "hive": "You are awake. It is night. This one put the glow moss on your chest."
+    },
+    {
+     "s": "B",
+     "t": "I woke up green.",
+     "hive": "This one woke up green."
+    },
+    {
+     "s": "A",
+     "t": "So you'd know where you were."
+    },
+    {
+     "s": "B",
+     "t": "I knew. I saw the moss and I knew you'd been here.",
+     "hive": "This one knew. It saw the moss and it knew you had been here."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you ever wake in the dark, look for the glow moss. And then for me.",
+      "hive": "If you ever wake in the dark, look for the glow moss. And then for this one."
+     },
+     {
+      "s": "B",
+      "t": "In that order?"
+     },
+     {
+      "s": "A",
+      "t": "The moss is easier to see."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I slept without the moss. Last night.",
+     "hive": "This one slept without the moss. Last night."
+    },
+    {
+     "s": "A",
+     "t": "How was it?"
+    },
+    {
+     "s": "B",
+     "t": "Dark. But I could hear you snoring. So I knew.",
+     "hive": "Dark. But this one could hear you snoring. So it knew."
+    },
+    {
+     "s": "A",
+     "t": "I snore?",
+     "hive": "This one snores?"
+    },
+    {
+     "s": "B",
+     "t": "Loudly. It's the best noise in the dark."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm going to teach you to like the dark. Like me.",
+     "hive": "This one is going to teach you to like the dark. Like it."
+    },
+    {
+     "s": "B",
+     "t": "How?"
+    },
+    {
+     "s": "A",
+     "t": "We'll lie on the roof. At night. And look up. The dark's got stars in it."
+    },
+    {
+     "s": "B",
+     "t": "I never looked up. Only around.",
+     "hive": "This one never looked up. Only around."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The stars. They're in the dark. All the time.",
+     "hive": "The stars. They are in the dark. All the time."
+    },
+    {
+     "s": "A",
+     "t": "That's what I like. The dark's full of nice things.",
+     "hive": "That is what this one likes. The dark is full of nice things."
+    },
+    {
+     "s": "B",
+     "t": "Like you."
+    },
+    {
+     "s": "A",
+     "t": "Like us."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

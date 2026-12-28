@@ -1,0 +1,348 @@
+{
+ "pair": [
+  "Smart",
+  "Brave"
+ ],
+ "arc": "the-armour-fit",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your armour's put on wrong.",
+     "hive": "Your armour is put on wrong."
+    },
+    {
+     "s": "B",
+     "t": "It is not."
+    },
+    {
+     "s": "A",
+     "t": "The chest plate's on backwards. The ridge goes forward."
+    },
+    {
+     "s": "B",
+     "t": "I've worn it this way for two years!",
+     "hive": "This one has worn it this way for two years!"
+    },
+    {
+     "s": "A",
+     "t": "That explains the bruises."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Show me. The right way.",
+     "hive": "Show this one. The right way."
+    },
+    {
+     "s": "A",
+     "t": "Here. Arms up. Ridge forward. Straps behind."
+    },
+    {
+     "s": "B",
+     "t": "It feels strange."
+    },
+    {
+     "s": "A",
+     "t": "It feels right. Your body just doesn't know it yet."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been reading about armour. The Holy Nation have a whole book.",
+     "hive": "This one has been reading about armour. The Holy Nation have a whole book."
+    },
+    {
+     "s": "B",
+     "t": "About how to wear it?"
+    },
+    {
+     "s": "A",
+     "t": "About how to wear it, fix it, and fit it."
+    },
+    {
+     "s": "B",
+     "t": "I didn't know armour had books.",
+     "hive": "This one did not know armour had books."
+    },
+    {
+     "s": "A",
+     "t": "Everything has books."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "A sword hit my chest and slid off! Slid right off!",
+     "hive": "A sword hit this one's chest and slid off! Slid right off!"
+    },
+    {
+     "s": "A",
+     "t": "Because the ridge was forward. It turns the blade."
+    },
+    {
+     "s": "B",
+     "t": "I've been wearing it wrong for two years.",
+     "hive": "This one has been wearing it wrong for two years."
+    },
+    {
+     "s": "A",
+     "t": "You've been very lucky for two years."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I want to see if your armour trick works. In a real fight.",
+      "hive": "This one wants to see if your armour trick works. In a real fight."
+     },
+     {
+      "s": "A",
+      "t": "It's not a trick. It's how it's made."
+     },
+     {
+      "s": "B",
+      "t": "It's a trick to me.",
+      "hive": "It is a trick to this one."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The armourer here says your plate's good. Old but good."
+    },
+    {
+     "s": "B",
+     "t": "I told you.",
+     "hive": "This one told you."
+    },
+    {
+     "s": "A",
+     "t": "He also said whoever fitted it last was an idiot."
+    },
+    {
+     "s": "B",
+     "t": "That was me.",
+     "hive": "That was this one."
+    },
+    {
+     "s": "A",
+     "t": "I know. I didn't tell him.",
+     "hive": "This one knows. It did not tell him."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Your armour needs new straps. The old ones are cracking."
+     },
+     {
+      "s": "B",
+      "t": "Can you fix them?"
+     },
+     {
+      "s": "A",
+      "t": "I can read how. You'll have to do the pulling. I'm not strong.",
+      "hive": "This one can read how. You will have to do the pulling. It is not strong."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Nobody ever helped me with my armour. I just put it on and hoped.",
+     "hive": "Nobody ever helped this one with its armour. It just put it on and hoped."
+    },
+    {
+     "s": "A",
+     "t": "Hope isn't a strap."
+    },
+    {
+     "s": "B",
+     "t": "That's a good line.",
+     "hive": "That is a good line."
+    },
+    {
+     "s": "A",
+     "t": "I read it in the book. I've been waiting to use it.",
+     "hive": "This one read it in the book. It has been waiting to use it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. The plate held. They hit you nine times. Nine.",
+     "hive": "You are awake. The plate held. They hit you nine times. Nine."
+    },
+    {
+     "s": "B",
+     "t": "Nine?"
+    },
+    {
+     "s": "A",
+     "t": "I counted. Every one slid off. Except the one to the head.",
+     "hive": "This one counted. Every one slid off. Except the one to the head."
+    },
+    {
+     "s": "B",
+     "t": "I don't have a helmet.",
+     "hive": "This one does not have a helmet."
+    },
+    {
+     "s": "A",
+     "t": "You do now. I bought one while you slept.",
+     "hive": "You do now. This one bought one while you slept."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "You need a helmet. You never wear one."
+     },
+     {
+      "s": "B",
+      "t": "They're hot."
+     },
+     {
+      "s": "A",
+      "t": "So is bleeding."
+     },
+     {
+      "s": "B",
+      "t": "That's a terrible line.",
+      "hive": "That is a terrible line."
+     },
+     {
+      "s": "A",
+      "t": "It's true though."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I let you fit my whole kit today. Every strap. Every buckle.",
+     "hive": "This one let you fit its whole kit today. Every strap. Every buckle."
+    },
+    {
+     "s": "A",
+     "t": "You stood very still."
+    },
+    {
+     "s": "B",
+     "t": "I trusted you. With my life. That's what armour is.",
+     "hive": "This one trusted you. With its life. That is what armour is."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I wrote you a little book. How to wear your armour. With pictures.",
+     "hive": "This one wrote you a little book. How to wear your armour. With pictures."
+    },
+    {
+     "s": "B",
+     "t": "Pictures of me?",
+     "hive": "Pictures of this one?"
+    },
+    {
+     "s": "A",
+     "t": "Pictures of you. Ridge forward. Very handsome."
+    },
+    {
+     "s": "B",
+     "t": "I'll keep it in my pack.",
+     "hive": "This one will keep it in its pack."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're my armour now. You know that?",
+     "hive": "You are this one's armour now. You know that?"
+    },
+    {
+     "s": "A",
+     "t": "I'm not very strong.",
+     "hive": "This one is not very strong."
+    },
+    {
+     "s": "B",
+     "t": "You don't need to be. You make me stronger. Every strap.",
+     "hive": "You do not need to be. You make this one stronger. Every strap."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll fit you every morning. Forever.",
+     "hive": "Then this one will fit you every morning. Forever."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

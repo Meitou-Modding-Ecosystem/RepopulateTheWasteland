@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Scorchlander",
+  "Scorchlander"
+ ],
+ "exchanges": [
+  {
+   "id": "scsc-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "These northerners sweat at the first warm breeze."
+    },
+    {
+     "s": "B",
+     "t": "And complain about it all day."
+    },
+    {
+     "s": "A",
+     "t": "Bless them. They'd never last a week back home."
+    }
+   ]
+  },
+  {
+   "id": "scsc-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You tinker like my uncle used to."
+    },
+    {
+     "s": "A",
+     "t": "Every Scorchlander tinkers. It's in the blood."
+    },
+    {
+     "s": "B",
+     "t": "Then show me what you're building out of that broken lockbox."
+    }
+   ]
+  },
+  {
+   "id": "scsc-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you remember the smell of the south after rain?"
+    },
+    {
+     "s": "B",
+     "t": "It rained twice in my life. I remember both."
+    },
+    {
+     "s": "A",
+     "t": "Same. Hot stone and dust settling."
+    }
+   ]
+  },
+  {
+   "id": "scsc-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "People here see dark skin and think we're all Shinobi thieves."
+    },
+    {
+     "s": "A",
+     "t": "Let them. It keeps their hands off our packs."
+    },
+    {
+     "s": "B",
+     "t": "Ha. That's true."
+    }
+   ]
+  },
+  {
+   "id": "scsc-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "It's good to hear someone say things the way I say them."
+    },
+    {
+     "s": "B",
+     "t": "Out here it's all clipped northern talk."
+    },
+    {
+     "s": "A",
+     "t": "Talk slow with me, then. Like home."
+    }
+   ]
+  },
+  {
+   "id": "scsc-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I lost my family to the heat sickness one bad summer."
+    },
+    {
+     "s": "A",
+     "t": "Mine went to raiders. The south takes everyone one way or another."
+    },
+    {
+     "s": "B",
+     "t": "It gave me you, though. Eventually."
+    }
+   ]
+  },
+  {
+   "id": "scsc-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been building something for you."
+    },
+    {
+     "s": "B",
+     "t": "What is it?"
+    },
+    {
+     "s": "A",
+     "t": "A cooling fan for your helmet. Don't laugh, it almost works."
+    }
+   ]
+  },
+  {
+   "id": "scsc-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we ever go back south, I want to go with you."
+    },
+    {
+     "s": "A",
+     "t": "There's nothing left down there."
+    },
+    {
+     "s": "B",
+     "t": "There's sun and sand and us. That's enough to start with."
+    }
+   ]
+  },
+  {
+   "id": "scsc-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're the only one who knows what home felt like."
+    },
+    {
+     "s": "B",
+     "t": "Hot. Hard. Honest."
+    },
+    {
+     "s": "A",
+     "t": "Like you."
+    }
+   ]
+  },
+  {
+   "id": "scsc-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Our children won't fear the sun."
+    },
+    {
+     "s": "A",
+     "t": "They'll take apart everything they touch."
+    },
+    {
+     "s": "B",
+     "t": "Good. Then they'll be ours."
+    }
+   ]
+  }
+ ]
+}

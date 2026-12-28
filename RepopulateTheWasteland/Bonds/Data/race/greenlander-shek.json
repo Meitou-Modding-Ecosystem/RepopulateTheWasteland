@@ -1,0 +1,188 @@
+{
+ "races": [
+  "Greenlander",
+  "Shek"
+ ],
+ "exchanges": [
+  {
+   "id": "grsh-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Greenlanders. Your people run when the fighting starts."
+    },
+    {
+     "s": "A",
+     "t": "Some of us do. I'm still here."
+    },
+    {
+     "s": "B",
+     "t": "For now. I'll be watching."
+    }
+   ]
+  },
+  {
+   "id": "grsh-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do the horns ever get caught on things?"
+    },
+    {
+     "s": "B",
+     "t": "Doorways built for your kind. Every time."
+    },
+    {
+     "s": "A",
+     "t": "I'll start ducking for you."
+    }
+   ]
+  },
+  {
+   "id": "grsh-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The Holy Nation burned Shek villages for years."
+    },
+    {
+     "s": "A",
+     "t": "I'm not the Holy Nation."
+    },
+    {
+     "s": "B",
+     "t": "You sound like them when you pray. That's enough for now."
+    }
+   ]
+  },
+  {
+   "id": "grsh-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You fight like the battle is a prayer."
+    },
+    {
+     "s": "B",
+     "t": "For a Shek it is. Kral taught us that."
+    },
+    {
+     "s": "A",
+     "t": "Then you pray louder than anyone I've met."
+    }
+   ]
+  },
+  {
+   "id": "grsh-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You didn't flinch when the bandits charged."
+    },
+    {
+     "s": "A",
+     "t": "I flinched on the inside."
+    },
+    {
+     "s": "B",
+     "t": "Inside doesn't count. You stood. That counts."
+    }
+   ]
+  },
+  {
+   "id": "grsh-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What does it take to earn a Shek's trust?"
+    },
+    {
+     "s": "B",
+     "t": "Blood spilled side by side. You've paid some of it."
+    },
+    {
+     "s": "A",
+     "t": "How much more do I owe?"
+    }
+   ]
+  },
+  {
+   "id": "grsh-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your sword arm is weak, Greenlander."
+    },
+    {
+     "s": "A",
+     "t": "Then train it."
+    },
+    {
+     "s": "B",
+     "t": "Hm. Maybe your people aren't all soft after all."
+    }
+   ]
+  },
+  {
+   "id": "grsh-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You still call me Greenlander."
+    },
+    {
+     "s": "B",
+     "t": "It used to be an insult."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now it's the name of the one I'd die for."
+    }
+   ]
+  },
+  {
+   "id": "grsh-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I told my ancestors about you."
+    },
+    {
+     "s": "A",
+     "t": "What did they say?"
+    },
+    {
+     "s": "B",
+     "t": "Nothing. They're dead. But I think they'd laugh and let you stay."
+    }
+   ]
+  },
+  {
+   "id": "grsh-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Our children might have horns."
+    },
+    {
+     "s": "B",
+     "t": "Little ones. And your soft heart."
+    },
+    {
+     "s": "A",
+     "t": "That's a dangerous mix."
+    }
+   ]
+  }
+ ]
+}

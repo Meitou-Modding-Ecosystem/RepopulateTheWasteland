@@ -1,0 +1,381 @@
+{
+ "pair": [
+  "Honorable",
+  "Dumb"
+ ],
+ "arc": "the-big-word",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You said a big word yesterday. Integrity."
+    },
+    {
+     "s": "A",
+     "t": "I did.",
+     "hive": "This one did."
+    },
+    {
+     "s": "B",
+     "t": "What does it mean?"
+    },
+    {
+     "s": "A",
+     "t": "It means you're the same person when nobody's watching."
+    },
+    {
+     "s": "B",
+     "t": "Oh. I'm always the same person. I'm not clever enough to be two.",
+     "hive": "Oh. This one is always the same person. It is not clever enough to be two."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You know, what you said earlier. That's integrity.",
+     "hive": "You know, what you said earlier. That is integrity."
+    },
+    {
+     "s": "B",
+     "t": "What did I say?",
+     "hive": "What did this one say?"
+    },
+    {
+     "s": "A",
+     "t": "That you're always the same person."
+    },
+    {
+     "s": "B",
+     "t": "That's just me being me.",
+     "hive": "That is just this one being itself."
+    },
+    {
+     "s": "A",
+     "t": "That's what integrity is."
+    },
+    {
+     "s": "B",
+     "t": "Huh. I had it all along.",
+     "hive": "Huh. This one had it all along."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Teach me another big word.",
+     "hive": "Teach this one another big word."
+    },
+    {
+     "s": "A",
+     "t": "Steadfast."
+    },
+    {
+     "s": "B",
+     "t": "Steadfast. What's it mean?"
+    },
+    {
+     "s": "A",
+     "t": "You stay where you're needed. Even when it's hard."
+    },
+    {
+     "s": "B",
+     "t": "Like a rock. Rock words are my favourite.",
+     "hive": "Like a rock. Rock words are this one's favourite."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You didn't move from that doorway the whole fight."
+    },
+    {
+     "s": "B",
+     "t": "You said stay there."
+    },
+    {
+     "s": "A",
+     "t": "I did. You were steadfast."
+    },
+    {
+     "s": "B",
+     "t": "I was steadfast! I used the word!",
+     "hive": "This one was steadfast! It used the word!"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next fight, tell me where to stand and I'll be steadfast there.",
+      "hive": "Next fight, tell this one where to stand and it will be steadfast there."
+     },
+     {
+      "s": "A",
+      "t": "Even if it's scary?"
+     },
+     {
+      "s": "B",
+      "t": "Especially then. That's the whole word.",
+      "hive": "Especially then. That is the whole word."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That trader called me stupid.",
+     "hive": "That trader called this one stupid."
+    },
+    {
+     "s": "A",
+     "t": "He's wrong."
+    },
+    {
+     "s": "B",
+     "t": "He's a bit right."
+    },
+    {
+     "s": "A",
+     "t": "He's wrong about what matters. You're good. That's worth more than clever."
+    },
+    {
+     "s": "B",
+     "t": "Is there a big word for that?"
+    },
+    {
+     "s": "A",
+     "t": "Decent. It's not big, but it's the best one I know.",
+     "hive": "Decent. It is not big, but it is the best one this one knows."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "People in towns call me names sometimes.",
+      "hive": "People in towns call this one names sometimes."
+     },
+     {
+      "s": "A",
+      "t": "Next time, I'll be standing right next to you.",
+      "hive": "Next time, this one will be standing right next to you."
+     },
+     {
+      "s": "B",
+      "t": "Will you say a big word at them?"
+     },
+     {
+      "s": "A",
+      "t": "Several."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Nobody ever taught me words. They just said I was slow.",
+     "hive": "Nobody ever taught this one words. They just said it was slow."
+    },
+    {
+     "s": "A",
+     "t": "Who said that?"
+    },
+    {
+     "s": "B",
+     "t": "Everyone. My dad. My boss in the mines.",
+     "hive": "Everyone. This one's dad. Its boss in the mines."
+    },
+    {
+     "s": "A",
+     "t": "Slow isn't stupid. Slow is just careful."
+    },
+    {
+     "s": "B",
+     "t": "You're the first one who ever said that."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. You were very brave."
+    },
+    {
+     "s": "B",
+     "t": "Was I steadfast?",
+     "hive": "Was this one steadfast?"
+    },
+    {
+     "s": "A",
+     "t": "You were the most steadfast person in the whole squad."
+    },
+    {
+     "s": "B",
+     "t": "Good. I'll write it on my arm.",
+     "hive": "Good. This one will write it on its arm."
+    },
+    {
+     "s": "A",
+     "t": "You can't write."
+    },
+    {
+     "s": "B",
+     "t": "You'll do it for me.",
+     "hive": "You will do it for this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I get hurt being steadfast, is that alright?",
+      "hive": "If this one gets hurt being steadfast, is that alright?"
+     },
+     {
+      "s": "A",
+      "t": "It's alright. But I'd rather you were steadfast and whole.",
+      "hive": "It is alright. But this one would rather you were steadfast and whole."
+     },
+     {
+      "s": "B",
+      "t": "Steadfast and whole. Two words. I'll remember.",
+      "hive": "Steadfast and whole. Two words. This one will remember."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been saving up a word. For you.",
+     "hive": "This one has been saving up a word. For you."
+    },
+    {
+     "s": "A",
+     "t": "Which one?"
+    },
+    {
+     "s": "B",
+     "t": "Loyal. I heard someone say it about a soldier."
+    },
+    {
+     "s": "A",
+     "t": "Do you know what it means?"
+    },
+    {
+     "s": "B",
+     "t": "It means you. That's all I need to know.",
+     "hive": "It means you. That is all this one needs to know."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You use the words better than I do now.",
+     "hive": "You use the words better than this one does now."
+    },
+    {
+     "s": "B",
+     "t": "I use them on the right people. That's the trick.",
+     "hive": "This one uses them on the right people. That is the trick."
+    },
+    {
+     "s": "A",
+     "t": "That's not a trick. That's wisdom."
+    },
+    {
+     "s": "B",
+     "t": "Is that a big word too?"
+    },
+    {
+     "s": "A",
+     "t": "It's the biggest one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've got one more word. I'm not sure if I'm saying it right.",
+     "hive": "This one has one more word. It is not sure it is saying it right."
+    },
+    {
+     "s": "A",
+     "t": "Say it."
+    },
+    {
+     "s": "B",
+     "t": "Love. I love you. Is that the right way?",
+     "hive": "Love. This one loves you. Is that the right way?"
+    },
+    {
+     "s": "A",
+     "t": "That's exactly the right way.",
+     "hive": "That is exactly the right way."
+    },
+    {
+     "s": "B",
+     "t": "Good. I'll keep using it then.",
+     "hive": "Good. This one will keep using it then."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

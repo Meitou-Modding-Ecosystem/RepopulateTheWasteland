@@ -1,0 +1,332 @@
+{
+ "pair": [
+  "Brave",
+  "Fearful"
+ ],
+ "arc": "the-nightmare",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You were shouting. In your sleep."
+    },
+    {
+     "s": "B",
+     "t": "I'm sorry. Did I wake you?",
+     "hive": "This one is sorry. Did it wake you?"
+    },
+    {
+     "s": "A",
+     "t": "I don't mind. What were you dreaming?",
+     "hive": "This one does not mind. What were you dreaming?"
+    },
+    {
+     "s": "B",
+     "t": "The same thing. Always the same."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Tell me the dream.",
+     "hive": "Tell this one the dream."
+    },
+    {
+     "s": "B",
+     "t": "There's a door. Something's behind it. Knocking. I can't run.",
+     "hive": "There is a door. Something is behind it. Knocking. This one cannot run."
+    },
+    {
+     "s": "A",
+     "t": "What's behind it?"
+    },
+    {
+     "s": "B",
+     "t": "I never find out. I wake up first.",
+     "hive": "This one never finds out. It wakes up first."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Next time you have the dream, open the door."
+    },
+    {
+     "s": "B",
+     "t": "I can't.",
+     "hive": "This one cannot."
+    },
+    {
+     "s": "A",
+     "t": "You can. I'll be on the other side. Pretend I'm there.",
+     "hive": "You can. This one will be on the other side. Pretend it is there."
+    },
+    {
+     "s": "B",
+     "t": "You can't be in my dream.",
+     "hive": "You cannot be in this one's dream."
+    },
+    {
+     "s": "A",
+     "t": "Watch me.",
+     "hive": "Watch this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That fight felt like the dream. I froze at the door.",
+     "hive": "That fight felt like the dream. This one froze at the door."
+    },
+    {
+     "s": "A",
+     "t": "And then?"
+    },
+    {
+     "s": "B",
+     "t": "And then I heard you shout. So I opened it.",
+     "hive": "And then this one heard you shout. So it opened it."
+    },
+    {
+     "s": "A",
+     "t": "What was behind it?"
+    },
+    {
+     "s": "B",
+     "t": "A bandit. A small one. I hit him.",
+     "hive": "A bandit. A small one. This one hit him."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if I freeze in a fight? Like in the dream?",
+      "hive": "What if this one freezes in a fight? Like in the dream?"
+     },
+     {
+      "s": "A",
+      "t": "Then I'll shout your name. Like I'm on the other side of the door.",
+      "hive": "Then this one will shout your name. Like it is on the other side of the door."
+     },
+     {
+      "s": "B",
+      "t": "And I'll open it?"
+     },
+     {
+      "s": "A",
+      "t": "You'll open it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I had the dream. Last night. I opened the door.",
+     "hive": "This one had the dream. Last night. It opened the door."
+    },
+    {
+     "s": "A",
+     "t": "What was there?"
+    },
+    {
+     "s": "B",
+     "t": "You. Standing there. With a sword. Bored."
+    },
+    {
+     "s": "A",
+     "t": "Bored?"
+    },
+    {
+     "s": "B",
+     "t": "You said, took you long enough."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Where did the dream start?"
+    },
+    {
+     "s": "B",
+     "t": "My father kept me in a cellar. When I was bad. He'd knock on the door. Before he opened it.",
+     "hive": "This one's father kept it in a cellar. When it was bad. He would knock on the door. Before he opened it."
+    },
+    {
+     "s": "A",
+     "t": "That's the knocking."
+    },
+    {
+     "s": "B",
+     "t": "That's the knocking.",
+     "hive": "That is the knocking."
+    },
+    {
+     "s": "A",
+     "t": "He'll never knock again. Not while I'm alive.",
+     "hive": "He will never knock again. Not while this one is alive."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. You were shouting. In your sleep. While they stitched you.",
+     "hive": "You are awake. You were shouting. In your sleep. While they stitched you."
+    },
+    {
+     "s": "A",
+     "t": "Was I?",
+     "hive": "Was this one?"
+    },
+    {
+     "s": "B",
+     "t": "I held your hand. I said I'm on the other side of the door.",
+     "hive": "This one held your hand. It said it is on the other side of the door."
+    },
+    {
+     "s": "A",
+     "t": "I think I heard you.",
+     "hive": "This one thinks it heard you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever hurt and dreaming bad, will you talk to me?",
+      "hive": "If this one is ever hurt and dreaming bad, will you talk to it?"
+     },
+     {
+      "s": "B",
+      "t": "What would I say?",
+      "hive": "What would this one say?"
+     },
+     {
+      "s": "A",
+      "t": "The same thing I say to you. That you're on the other side.",
+      "hive": "The same thing this one says to you. That you are on the other side."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "No dream for ten nights."
+    },
+    {
+     "s": "A",
+     "t": "None?"
+    },
+    {
+     "s": "B",
+     "t": "None. I think the door's gone.",
+     "hive": "None. This one thinks the door is gone."
+    },
+    {
+     "s": "A",
+     "t": "Or you've stopped being scared of it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've started having a dream. About you.",
+     "hive": "This one has started having a dream. About you."
+    },
+    {
+     "s": "B",
+     "t": "A bad one?"
+    },
+    {
+     "s": "A",
+     "t": "A good one. We're old. Somewhere green. There's no doors at all."
+    },
+    {
+     "s": "B",
+     "t": "That's a good dream.",
+     "hive": "That is a good dream."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Will you be on the other side of every door? For the rest of my life?",
+     "hive": "Will you be on the other side of every door? For the rest of this one's life?"
+    },
+    {
+     "s": "A",
+     "t": "Every door."
+    },
+    {
+     "s": "B",
+     "t": "And when there are no doors?"
+    },
+    {
+     "s": "A",
+     "t": "Then I'll be next to you. In the green place.",
+     "hive": "Then this one will be next to you. In the green place."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

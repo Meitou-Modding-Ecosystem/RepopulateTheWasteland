@@ -1,0 +1,370 @@
+{
+ "pair": [
+  "Dumb",
+  "Fearful"
+ ],
+ "arc": "the-storm",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a storm coming. A big one. Look at the sky.",
+     "hive": "There is a storm coming. A big one. Look at the sky."
+    },
+    {
+     "s": "A",
+     "t": "It's pretty.",
+     "hive": "It is pretty."
+    },
+    {
+     "s": "B",
+     "t": "It's an acid storm! It'll burn us!",
+     "hive": "It is an acid storm! It will burn us!"
+    },
+    {
+     "s": "A",
+     "t": "Oh. It's still pretty though."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The rain's hissing on the roof. Can you hear it?",
+     "hive": "The rain is hissing on the roof. Can you hear it?"
+    },
+    {
+     "s": "A",
+     "t": "It sounds like bacon."
+    },
+    {
+     "s": "B",
+     "t": "It sounds like death."
+    },
+    {
+     "s": "A",
+     "t": "Death bacon."
+    },
+    {
+     "s": "B",
+     "t": "That's not funny.",
+     "hive": "That is not funny."
+    },
+    {
+     "s": "A",
+     "t": "You laughed a bit."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made you a hat. Out of a pot. For the acid rain.",
+     "hive": "This one made you a hat. Out of a pot. For the acid rain."
+    },
+    {
+     "s": "B",
+     "t": "A pot hat?"
+    },
+    {
+     "s": "A",
+     "t": "It's metal. Rain bounces.",
+     "hive": "It is metal. Rain bounces."
+    },
+    {
+     "s": "B",
+     "t": "That's actually clever.",
+     "hive": "That is actually clever."
+    },
+    {
+     "s": "A",
+     "t": "I'm clever about hats.",
+     "hive": "This one is clever about hats."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We fought in the rain! I was so scared!",
+     "hive": "We fought in the rain! This one was so scared!"
+    },
+    {
+     "s": "A",
+     "t": "You wore the pot hat."
+    },
+    {
+     "s": "B",
+     "t": "It worked! The rain bounced!"
+    },
+    {
+     "s": "A",
+     "t": "And so did that sword. Off the pot."
+    },
+    {
+     "s": "B",
+     "t": "The pot saved me twice.",
+     "hive": "The pot saved this one twice."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if there's a fight in the acid rain?",
+      "hive": "What if there is a fight in the acid rain?"
+     },
+     {
+      "s": "A",
+      "t": "Wear the pot."
+     },
+     {
+      "s": "B",
+      "t": "What if I lose the pot?",
+      "hive": "What if this one loses the pot?"
+     },
+     {
+      "s": "A",
+      "t": "Wear my pot.",
+      "hive": "Wear this one's pot."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a shelter here. With a stone roof. Acid can't get through."
+    },
+    {
+     "s": "B",
+     "t": "Can we stay here? Till the storm passes?"
+    },
+    {
+     "s": "A",
+     "t": "We can stay here all week."
+    },
+    {
+     "s": "B",
+     "t": "You'd stay a week for me?",
+     "hive": "You would stay a week for this one?"
+    },
+    {
+     "s": "A",
+     "t": "I like stone roofs. And you.",
+     "hive": "This one likes stone roofs. And you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we're in town, can we find somewhere with a stone roof?",
+      "hive": "When we are in town, can we find somewhere with a stone roof?"
+     },
+     {
+      "s": "A",
+      "t": "For the rain?"
+     },
+     {
+      "s": "B",
+      "t": "For everything. Stone roofs are safe."
+     },
+     {
+      "s": "A",
+      "t": "I'll find one. The stoniest one.",
+      "hive": "This one will find one. The stoniest one."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My sister got caught in an acid storm. Out in the open.",
+     "hive": "This one's sister got caught in an acid storm. Out in the open."
+    },
+    {
+     "s": "A",
+     "t": "Was she alright?"
+    },
+    {
+     "s": "B",
+     "t": "She lost her eyes. She's alive. But I've been scared of storms ever since.",
+     "hive": "She lost her eyes. She is alive. But this one has been scared of storms ever since."
+    },
+    {
+     "s": "A",
+     "t": "I'd be scared too.",
+     "hive": "This one would be scared too."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. The storm came while you were down. I covered you.",
+     "hive": "You are awake. The storm came while you were down. This one covered you."
+    },
+    {
+     "s": "B",
+     "t": "With what?"
+    },
+    {
+     "s": "A",
+     "t": "With me. And the pot.",
+     "hive": "With this one. And the pot."
+    },
+    {
+     "s": "B",
+     "t": "You got burned."
+    },
+    {
+     "s": "A",
+     "t": "A little. My back. You didn't.",
+     "hive": "A little. This one's back. You did not."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you're ever down in a storm, I'll lie on top of you.",
+      "hive": "If you are ever down in a storm, this one will lie on top of you."
+     },
+     {
+      "s": "B",
+      "t": "You'll get burned."
+     },
+     {
+      "s": "A",
+      "t": "I've got a thick back. It's my best part.",
+      "hive": "This one has got a thick back. It is its best part."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I watched the storm tonight. From the window. I wasn't scared.",
+     "hive": "This one watched the storm tonight. From the window. It was not scared."
+    },
+    {
+     "s": "A",
+     "t": "Not at all?"
+    },
+    {
+     "s": "B",
+     "t": "A bit. But you were next to me. And you said it was pretty.",
+     "hive": "A bit. But you were next to this one. And you said it was pretty."
+    },
+    {
+     "s": "A",
+     "t": "It is pretty."
+    },
+    {
+     "s": "B",
+     "t": "It is. I can see that now.",
+     "hive": "It is. This one can see that now."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've made you a better hat. A real one. With a pot inside.",
+     "hive": "This one has made you a better hat. A real one. With a pot inside."
+    },
+    {
+     "s": "B",
+     "t": "A secret pot hat?"
+    },
+    {
+     "s": "A",
+     "t": "So nobody laughs. But the rain still bounces."
+    },
+    {
+     "s": "B",
+     "t": "You're the kindest person I know.",
+     "hive": "You are the kindest person this one knows."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm not scared of storms any more. Not really.",
+     "hive": "This one is not scared of storms any more. Not really."
+    },
+    {
+     "s": "A",
+     "t": "Because of the hat?"
+    },
+    {
+     "s": "B",
+     "t": "Because of you. You make every storm pretty."
+    },
+    {
+     "s": "A",
+     "t": "Death bacon."
+    },
+    {
+     "s": "B",
+     "t": "Pretty death bacon."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "pair": [
+  "Traitorous",
+  "Traitorous"
+ ],
+ "arc": "the-double-cross",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I know you've been selling our route to the Manhunters.",
+     "hive": "This one knows you have been selling our route to the Manhunters."
+    },
+    {
+     "s": "A",
+     "t": "I know you've been selling it to the Shinobi.",
+     "hive": "This one knows you have been selling it to the Shinobi."
+    },
+    {
+     "s": "B",
+     "t": "So we're both selling the same route."
+    },
+    {
+     "s": "A",
+     "t": "To two different buyers. Which is why they keep fighting each other instead of us."
+    },
+    {
+     "s": "B",
+     "t": "That's either clever or an accident."
+    },
+    {
+     "s": "A",
+     "t": "Let's call it clever."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Shall we stop?"
+    },
+    {
+     "s": "B",
+     "t": "Stop selling? It's good money."
+    },
+    {
+     "s": "A",
+     "t": "It's good money until one of them gets there first."
+    },
+    {
+     "s": "B",
+     "t": "Alright. One more sale. Then we stop. Together."
+    },
+    {
+     "s": "A",
+     "t": "Shake on it."
+    },
+    {
+     "s": "B",
+     "t": "With which hand?"
+    },
+    {
+     "s": "A",
+     "t": "The one without the knife."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I sold it one last time. To the Shinobi. Like we said.",
+     "hive": "This one sold it one last time. To the Shinobi. Like we said."
+    },
+    {
+     "s": "A",
+     "t": "I sold it too.",
+     "hive": "This one sold it too."
+    },
+    {
+     "s": "B",
+     "t": "To the Manhunters?"
+    },
+    {
+     "s": "A",
+     "t": "To both. I wanted to see what you'd do.",
+     "hive": "To both. This one wanted to see what you would do."
+    },
+    {
+     "s": "B",
+     "t": "You're a terrible person."
+    },
+    {
+     "s": "A",
+     "t": "I'm the right terrible person for you.",
+     "hive": "This one is the right terrible person for you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The Shinobi and the Manhunters met at the crossroads. Like we planned."
+    },
+    {
+     "s": "B",
+     "t": "Like you planned."
+    },
+    {
+     "s": "A",
+     "t": "You helped."
+    },
+    {
+     "s": "B",
+     "t": "I helped them kill each other. That's a strange sort of help.",
+     "hive": "This one helped them kill each other. That is a strange sort of help."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "One day all the people we've sold out are going to meet at once."
+     },
+     {
+      "s": "A",
+      "t": "And kill us?"
+     },
+     {
+      "s": "B",
+      "t": "Or each other. Depends who gets there first."
+     },
+     {
+      "s": "A",
+      "t": "Then let's make sure we're very far away that day."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a Shinobi on the corner. He's watching us."
+    },
+    {
+     "s": "B",
+     "t": "He's watching you. I paid him.",
+     "hive": "He is watching you. This one paid him."
+    },
+    {
+     "s": "A",
+     "t": "You paid him to watch me?",
+     "hive": "You paid him to watch this one?"
+    },
+    {
+     "s": "B",
+     "t": "I paid him to make sure nobody stabbed you. You've annoyed a lot of people.",
+     "hive": "This one paid him to make sure nobody stabbed you. You have annoyed a lot of people."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If we're ever in a town where they know us, what's the plan?",
+      "hive": "If we are ever in a town where they know us, what is the plan?"
+     },
+     {
+      "s": "B",
+      "t": "You make a scene. I leave quietly with everyone's purses."
+     },
+     {
+      "s": "A",
+      "t": "And then?"
+     },
+     {
+      "s": "B",
+      "t": "Then I come back for you. Probably.",
+      "hive": "Then this one comes back for you. Probably."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you do it? The selling, the playing both sides?"
+    },
+    {
+     "s": "A",
+     "t": "Because if you're only on one side, someone can count on you. If someone can count on you, they can use you.",
+     "hive": "Because if you are only on one side, someone can count on you. If someone can count on you, they can use you."
+    },
+    {
+     "s": "B",
+     "t": "That's very lonely."
+    },
+    {
+     "s": "A",
+     "t": "It was. Until you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. Someone stabbed you. One of the Manhunters, I think.",
+     "hive": "You are awake. Someone stabbed you. One of the Manhunters, this one thinks."
+    },
+    {
+     "s": "B",
+     "t": "Did you sell me out?",
+     "hive": "Did you sell this one out?"
+    },
+    {
+     "s": "A",
+     "t": "No. I sold him out. To the Shinobi. He won't bother you again.",
+     "hive": "No. This one sold him out. To the Shinobi. He will not bother you again."
+    },
+    {
+     "s": "B",
+     "t": "That's the most romantic thing you've ever done.",
+     "hive": "That is the most romantic thing you have ever done."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If someone ever hurts me, will you sell them out?",
+      "hive": "If someone ever hurts this one, will you sell them out?"
+     },
+     {
+      "s": "A",
+      "t": "I'll sell them to everyone. At a discount.",
+      "hive": "This one will sell them to everyone. At a discount."
+     },
+     {
+      "s": "B",
+      "t": "That's sweet.",
+      "hive": "That is sweet."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've stopped selling routes. All of them.",
+     "hive": "This one has stopped selling routes. All of them."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because one of those routes had you on it. I don't want to be on both sides of you.",
+     "hive": "Because one of those routes had you on it. This one does not want to be on both sides of you."
+    },
+    {
+     "s": "B",
+     "t": "That's the most honest thing you've ever said."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "So you're on one side now. Mine.",
+     "hive": "So you are on one side now. This one's."
+    },
+    {
+     "s": "A",
+     "t": "Only yours. Someone can count on me now.",
+     "hive": "Only yours. Someone can count on this one now."
+    },
+    {
+     "s": "B",
+     "t": "And use you?"
+    },
+    {
+     "s": "A",
+     "t": "Use me all you like. I don't mind it from you.",
+     "hive": "Use this one all you like. It does not mind it from you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'll be on your side too. Only yours.",
+     "hive": "This one will be on your side too. Only yours."
+    },
+    {
+     "s": "A",
+     "t": "No double cross?"
+    },
+    {
+     "s": "B",
+     "t": "Not even a single one."
+    },
+    {
+     "s": "A",
+     "t": "Then shake on it."
+    },
+    {
+     "s": "B",
+     "t": "With both hands this time. No knives."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

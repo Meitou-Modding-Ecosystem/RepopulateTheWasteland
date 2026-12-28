@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Skeleton",
+  "Skeleton"
+ ],
+ "exchanges": [
+  {
+   "id": "sksk-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your left knee is grinding."
+    },
+    {
+     "s": "B",
+     "t": "So is yours. I did not wish to mention it."
+    },
+    {
+     "s": "A",
+     "t": "We will share a repair kit tonight."
+    }
+   ]
+  },
+  {
+   "id": "sksk-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Which empire were you built under?"
+    },
+    {
+     "s": "A",
+     "t": "The second, I believe. My records are damaged."
+    },
+    {
+     "s": "B",
+     "t": "Mine too. Perhaps we passed each other once, in some hall."
+    }
+   ]
+  },
+  {
+   "id": "sksk-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The humans keep offering me food."
+    },
+    {
+     "s": "B",
+     "t": "I accept it and give it to the nearest dog."
+    },
+    {
+     "s": "A",
+     "t": "That is very efficient."
+    }
+   ]
+  },
+  {
+   "id": "sksk-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The Holy Nation calls us Narko's demons."
+    },
+    {
+     "s": "A",
+     "t": "I have never met Narko. I would remember."
+    },
+    {
+     "s": "B",
+     "t": "Perhaps. Our memories are not reliable."
+    }
+   ]
+  },
+  {
+   "id": "sksk-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I have run diagnostics on myself four times today."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Something feels different when you are near. I cannot find the fault."
+    }
+   ]
+  },
+  {
+   "id": "sksk-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There is a gap in my memory a hundred years wide."
+    },
+    {
+     "s": "A",
+     "t": "There is one in mine too."
+    },
+    {
+     "s": "B",
+     "t": "Perhaps we lost the same years. That feels like company."
+    }
+   ]
+  },
+  {
+   "id": "sksk-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The others sleep. We stand watch."
+    },
+    {
+     "s": "B",
+     "t": "We always have."
+    },
+    {
+     "s": "A",
+     "t": "It is less dull with two."
+    }
+   ]
+  },
+  {
+   "id": "sksk-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I have decided you are not a fault."
+    },
+    {
+     "s": "A",
+     "t": "What am I?"
+    },
+    {
+     "s": "B",
+     "t": "An upgrade."
+    }
+   ]
+  },
+  {
+   "id": "sksk-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We will outlast everyone here."
+    },
+    {
+     "s": "B",
+     "t": "I know. It used to frighten me."
+    },
+    {
+     "s": "A",
+     "t": "Now we will outlast them together."
+    }
+   ]
+  },
+  {
+   "id": "sksk-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I spent centuries alone in the dust."
+    },
+    {
+     "s": "A",
+     "t": "As did I."
+    },
+    {
+     "s": "B",
+     "t": "I am done with that. Stay."
+    }
+   ]
+  }
+ ]
+}

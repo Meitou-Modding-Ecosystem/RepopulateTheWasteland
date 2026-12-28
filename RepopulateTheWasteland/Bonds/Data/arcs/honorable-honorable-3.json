@@ -1,0 +1,405 @@
+{
+ "pair": [
+  "Honorable",
+  "Honorable"
+ ],
+ "arc": "the-judge",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You let that thief go yesterday."
+    },
+    {
+     "s": "B",
+     "t": "He was a boy. He stole bread."
+    },
+    {
+     "s": "A",
+     "t": "He stole from us."
+    },
+    {
+     "s": "B",
+     "t": "He stole from hunger. There's a difference.",
+     "hive": "He stole from hunger. There is a difference."
+    },
+    {
+     "s": "A",
+     "t": "I'm not sure there is. But I'd like to hear you explain it.",
+     "hive": "This one is not sure there is. But it would like to hear you explain it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You still angry about the boy?"
+    },
+    {
+     "s": "A",
+     "t": "I'm thinking about him. Not angry.",
+     "hive": "This one is thinking about him. Not angry."
+    },
+    {
+     "s": "B",
+     "t": "What are you thinking?"
+    },
+    {
+     "s": "A",
+     "t": "That a law with no mercy in it is just a club. And that mercy with no law is just a mood."
+    },
+    {
+     "s": "B",
+     "t": "So which am I?"
+    },
+    {
+     "s": "A",
+     "t": "Ask me again in a month.",
+     "hive": "Ask this one again in a month."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "In the Holy Nation they'd have taken his hand."
+    },
+    {
+     "s": "B",
+     "t": "And in the Shek Kingdom they'd have laughed at him for getting caught."
+    },
+    {
+     "s": "A",
+     "t": "Neither is right."
+    },
+    {
+     "s": "B",
+     "t": "No. So we make our own rule. Just us."
+    },
+    {
+     "s": "A",
+     "t": "Alright. First offence, a warning. Second, he works it off."
+    },
+    {
+     "s": "B",
+     "t": "And third?"
+    },
+    {
+     "s": "A",
+     "t": "Third, I let you decide. You're kinder than I am.",
+     "hive": "Third, you decide. You are kinder than this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That one surrendered and you still struck him."
+    },
+    {
+     "s": "B",
+     "t": "He was reaching for a knife."
+    },
+    {
+     "s": "A",
+     "t": "Was he?"
+    },
+    {
+     "s": "B",
+     "t": "I thought so. I'm not certain now.",
+     "hive": "This one thought so. It is not certain now."
+    },
+    {
+     "s": "A",
+     "t": "Then we both carry that one. Not just you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Do you think we'd agree on who deserves to die? In a fight, with no time?"
+     },
+     {
+      "s": "A",
+      "t": "No. But I'd trust your call over most.",
+      "hive": "No. But this one would trust your call over most."
+     },
+     {
+      "s": "B",
+      "t": "Even if I got it wrong?",
+      "hive": "Even if this one got it wrong?"
+     },
+     {
+      "s": "A",
+      "t": "Especially then. You'd never forgive yourself. That's what makes you safe."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Look at that. They've got a man in the stocks for being in debt."
+    },
+    {
+     "s": "A",
+     "t": "Debt isn't a crime."
+    },
+    {
+     "s": "B",
+     "t": "It is here."
+    },
+    {
+     "s": "A",
+     "t": "Then here's wrong. Let's pay it."
+    },
+    {
+     "s": "B",
+     "t": "You'd pay a stranger's debt?"
+    },
+    {
+     "s": "A",
+     "t": "I'd pay for the town to be a little less wrong. It's cheap at the price.",
+     "hive": "This one would pay for the town to be a little less wrong. It is cheap at the price."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If we ever pass a man in the stocks for a small thing, I mean to buy him out.",
+      "hive": "If we ever pass a man in the stocks for a small thing, this one means to buy him out."
+     },
+     {
+      "s": "B",
+      "t": "With what? We're always broke."
+     },
+     {
+      "s": "A",
+      "t": "With your share and mine."
+     },
+     {
+      "s": "B",
+      "t": "You've decided my share already."
+     },
+     {
+      "s": "A",
+      "t": "I've decided you'd agree. Was I wrong?",
+      "hive": "This one decided you would agree. Was it wrong?"
+     },
+     {
+      "s": "B",
+      "t": "No. Annoyingly."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I was a judge once. In a little town that isn't there anymore.",
+     "hive": "This one was a judge once. In a little town that is not there anymore."
+    },
+    {
+     "s": "A",
+     "t": "What happened to it?"
+    },
+    {
+     "s": "B",
+     "t": "Raiders. I sentenced one of their scouts to hang. They came back for him with forty men.",
+     "hive": "Raiders. This one sentenced one of their scouts to hang. They came back for him with forty men."
+    },
+    {
+     "s": "A",
+     "t": "That isn't on you."
+    },
+    {
+     "s": "B",
+     "t": "I know it isn't. It feels like it is.",
+     "hive": "This one knows. It feels like it is."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. Good. You went down shielding that farmer."
+    },
+    {
+     "s": "A",
+     "t": "Is he alive?"
+    },
+    {
+     "s": "B",
+     "t": "He is. You're the one who nearly wasn't."
+    },
+    {
+     "s": "A",
+     "t": "Then it was a fair trade."
+    },
+    {
+     "s": "B",
+     "t": "I'm the judge here, and I say it wasn't.",
+     "hive": "This one is the judge here, and it says it was not."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I die doing something right, don't mourn too long.",
+      "hive": "If this one dies doing something right, do not mourn too long."
+     },
+     {
+      "s": "B",
+      "t": "I'll mourn as long as I like. That's my right.",
+      "hive": "This one will mourn as long as it likes. That is its right."
+     },
+     {
+      "s": "A",
+      "t": "Fair. Overruled."
+     },
+     {
+      "s": "B",
+      "t": "You can't overrule me. You're not the judge.",
+      "hive": "You cannot overrule this one. You are not the judge."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The boy came back. The thief. He asked if he could carry water for us."
+    },
+    {
+     "s": "B",
+     "t": "And?"
+    },
+    {
+     "s": "A",
+     "t": "I said yes. I'm paying him two cats a day.",
+     "hive": "This one said yes. It is paying him two cats a day."
+    },
+    {
+     "s": "B",
+     "t": "So mercy won."
+    },
+    {
+     "s": "A",
+     "t": "Mercy and law together. He works, he eats, nobody loses a hand."
+    },
+    {
+     "s": "B",
+     "t": "I'll write that down. Our first ruling.",
+     "hive": "This one will write that down. Our first ruling."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been thinking about the town I lost. I want to build something like it.",
+     "hive": "This one has been thinking about the town it lost. It wants to build something like it."
+    },
+    {
+     "s": "A",
+     "t": "A town?"
+    },
+    {
+     "s": "B",
+     "t": "A place with fair rules. Somewhere a boy who steals bread gets fed instead."
+    },
+    {
+     "s": "A",
+     "t": "I'd live there.",
+     "hive": "This one would live there."
+    },
+    {
+     "s": "B",
+     "t": "I'd hope so. I'd need a second judge.",
+     "hive": "This one would hope so. It would need a second judge."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've decided something about you. Formally.",
+     "hive": "This one has decided something about you. Formally."
+    },
+    {
+     "s": "B",
+     "t": "Should I be nervous?",
+     "hive": "Should this one be nervous?"
+    },
+    {
+     "s": "A",
+     "t": "The ruling is that you are the fairest person I know. No appeal.",
+     "hive": "The ruling is that you are the fairest person this one knows. No appeal."
+    },
+    {
+     "s": "B",
+     "t": "Then my ruling is the same about you.",
+     "hive": "Then this one's ruling is the same about you."
+    },
+    {
+     "s": "A",
+     "t": "Two judges, one verdict. Court's closed."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

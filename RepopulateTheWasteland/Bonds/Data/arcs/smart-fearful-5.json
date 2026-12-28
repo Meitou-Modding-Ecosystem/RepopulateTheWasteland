@@ -1,0 +1,346 @@
+{
+ "pair": [
+  "Smart",
+  "Fearful"
+ ],
+ "arc": "the-locked-door",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a door in the ruin. Locked. I don't want to open it.",
+     "hive": "There is a door in the ruin. Locked. This one does not want to open it."
+    },
+    {
+     "s": "A",
+     "t": "Why not?"
+    },
+    {
+     "s": "B",
+     "t": "Things behind locked doors are locked in for a reason."
+    },
+    {
+     "s": "A",
+     "t": "Or someone wanted to keep things safe."
+    },
+    {
+     "s": "B",
+     "t": "I prefer my version.",
+     "hive": "This one prefers its version."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I can't stop thinking about the door.",
+     "hive": "This one cannot stop thinking about the door."
+    },
+    {
+     "s": "B",
+     "t": "I know. You were muttering in your sleep.",
+     "hive": "This one knows. You were muttering in your sleep."
+    },
+    {
+     "s": "A",
+     "t": "What did I say?"
+    },
+    {
+     "s": "B",
+     "t": "You said tumblers. Over and over."
+    },
+    {
+     "s": "A",
+     "t": "That's lock words.",
+     "hive": "That is lock words."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've worked out the lock. It's a puzzle lock. Five tumblers.",
+     "hive": "This one has worked out the lock. It is a puzzle lock. Five tumblers."
+    },
+    {
+     "s": "B",
+     "t": "Can you open it?"
+    },
+    {
+     "s": "A",
+     "t": "Yes. But I won't without you.",
+     "hive": "Yes. But this one will not without you."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because you'll notice what's wrong before I do.",
+     "hive": "Because you will notice what is wrong before this one does."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Spiders. Behind the door. I knew it.",
+     "hive": "Spiders. Behind the door. This one knew it."
+    },
+    {
+     "s": "A",
+     "t": "You did. You stepped back before it opened."
+    },
+    {
+     "s": "B",
+     "t": "I heard the clicking.",
+     "hive": "This one heard the clicking."
+    },
+    {
+     "s": "A",
+     "t": "Your fear saved us both."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we open the door and something comes out, what do we do?"
+     },
+     {
+      "s": "A",
+      "t": "You step back. I step back. Then we see."
+     },
+     {
+      "s": "B",
+      "t": "That's your plan? Step back?",
+      "hive": "That is your plan? Step back?"
+     },
+     {
+      "s": "A",
+      "t": "It's the best plan for locked doors.",
+      "hive": "It is the best plan for locked doors."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Behind the spiders. There's a room. Books. Hundreds."
+    },
+    {
+     "s": "B",
+     "t": "Books? That's what was locked away?",
+     "hive": "Books? That is what was locked away?"
+    },
+    {
+     "s": "A",
+     "t": "Someone wanted them safe. Like I said.",
+     "hive": "Someone wanted them safe. Like this one said."
+    },
+    {
+     "s": "B",
+     "t": "And the spiders?"
+    },
+    {
+     "s": "A",
+     "t": "Were the lock's guards. We were both right."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm scared of doors because of my father. He locked me in the cellar. When I cried.",
+     "hive": "This one is scared of doors because of its father. He locked it in the cellar. When it cried."
+    },
+    {
+     "s": "A",
+     "t": "How long?"
+    },
+    {
+     "s": "B",
+     "t": "Sometimes days."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll never close a door on you. Ever.",
+     "hive": "Then this one will never close a door on you. Ever."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. The ruin door slammed. You were inside.",
+     "hive": "You are awake. The ruin door slammed. You were inside."
+    },
+    {
+     "s": "B",
+     "t": "I remember the dark.",
+     "hive": "This one remembers the dark."
+    },
+    {
+     "s": "A",
+     "t": "I picked the lock in eleven seconds. The fastest I've ever done anything.",
+     "hive": "This one picked the lock in eleven seconds. The fastest it has ever done anything."
+    },
+    {
+     "s": "B",
+     "t": "You came for me.",
+     "hive": "You came for this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm ever stuck behind a door, will you come?",
+      "hive": "If this one is ever stuck behind a door, will you come?"
+     },
+     {
+      "s": "A",
+      "t": "I'll open any lock in the world. For you.",
+      "hive": "This one will open any lock in the world. For you."
+     },
+     {
+      "s": "B",
+      "t": "Any lock?"
+     },
+     {
+      "s": "A",
+      "t": "I've been practising. Just in case.",
+      "hive": "This one has been practising. Just in case."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've taken the door off our room. Did you notice?",
+     "hive": "This one has taken the door off our room. Did you notice?"
+    },
+    {
+     "s": "B",
+     "t": "There's a curtain.",
+     "hive": "There is a curtain."
+    },
+    {
+     "s": "A",
+     "t": "A curtain can't lock."
+    },
+    {
+     "s": "B",
+     "t": "You did that for me?",
+     "hive": "You did that for this one?"
+    },
+    {
+     "s": "A",
+     "t": "You sleep better. I can tell.",
+     "hive": "You sleep better. This one can tell."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I read one of the books from the ruin. About locks.",
+     "hive": "This one read one of the books from the ruin. About locks."
+    },
+    {
+     "s": "A",
+     "t": "You can read?"
+    },
+    {
+     "s": "B",
+     "t": "You taught me. Slowly.",
+     "hive": "You taught this one. Slowly."
+    },
+    {
+     "s": "A",
+     "t": "And now you know locks."
+    },
+    {
+     "s": "B",
+     "t": "Now I know how to get out. I'll never be scared of a door again.",
+     "hive": "Now this one knows how to get out. It will never be scared of a door again."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here. A key. To nothing."
+    },
+    {
+     "s": "B",
+     "t": "What's it for?"
+    },
+    {
+     "s": "A",
+     "t": "It's to remind you. You're never locked in. Not with me.",
+     "hive": "It is to remind you. You are never locked in. Not with this one."
+    },
+    {
+     "s": "B",
+     "t": "I'll wear it. Every day.",
+     "hive": "This one will wear it. Every day."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

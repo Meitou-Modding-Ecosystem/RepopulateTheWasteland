@@ -1,0 +1,367 @@
+{
+ "pair": [
+  "Traitorous",
+  "Fearful"
+ ],
+ "arc": "the-informer",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That man at the bar. He asked about our squad. I saw you talking to him.",
+     "hive": "That man at the bar. He asked about our squad. This one saw you talking to him."
+    },
+    {
+     "s": "A",
+     "t": "I told him nothing.",
+     "hive": "This one told him nothing."
+    },
+    {
+     "s": "B",
+     "t": "You told him something. He paid you."
+    },
+    {
+     "s": "A",
+     "t": "I told him lies. Wrong numbers. Wrong roads."
+    },
+    {
+     "s": "B",
+     "t": "Oh. That's clever.",
+     "hive": "Oh. That is clever."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Who was he?"
+    },
+    {
+     "s": "A",
+     "t": "A spy. For bandits. He wanted to know when we'd be on the road."
+    },
+    {
+     "s": "B",
+     "t": "And you lied?"
+    },
+    {
+     "s": "A",
+     "t": "I always lie to spies. It's good money.",
+     "hive": "This one always lies to spies. It is good money."
+    },
+    {
+     "s": "B",
+     "t": "What if he finds out?"
+    },
+    {
+     "s": "A",
+     "t": "Then he'll be angry. Spies are always angry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm scared he'll find out. The spy.",
+     "hive": "This one is scared he will find out. The spy."
+    },
+    {
+     "s": "A",
+     "t": "He will. Eventually."
+    },
+    {
+     "s": "B",
+     "t": "That's not comforting!",
+     "hive": "That is not comforting!"
+    },
+    {
+     "s": "A",
+     "t": "But by then we'll be far away. That's the trick."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Bandits! On the road you said they wouldn't be!"
+    },
+    {
+     "s": "A",
+     "t": "I told the spy the wrong road. They must have guessed."
+    },
+    {
+     "s": "B",
+     "t": "You said lying was clever!"
+    },
+    {
+     "s": "A",
+     "t": "Lying is clever. Bandits are sometimes cleverer."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if the bandits come anyway? Even with your lies?"
+     },
+     {
+      "s": "A",
+      "t": "Then we fight. Or we hide."
+     },
+     {
+      "s": "B",
+      "t": "I'd rather hide.",
+      "hive": "This one would rather hide."
+     },
+     {
+      "s": "A",
+      "t": "I know. I've marked three hiding spots on the road.",
+      "hive": "This one knows. It has marked three hiding spots on the road."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The spy's here. He's seen us."
+    },
+    {
+     "s": "B",
+     "t": "What do we do?"
+    },
+    {
+     "s": "A",
+     "t": "I go and sell him more lies. You stand by the door looking scared.",
+     "hive": "This one goes and sells him more lies. You stand by the door looking scared."
+    },
+    {
+     "s": "B",
+     "t": "I don't have to pretend.",
+     "hive": "This one does not have to pretend."
+    },
+    {
+     "s": "A",
+     "t": "That's why you're perfect for it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If we ever see the spy again, I want your help.",
+      "hive": "If we ever see the spy again, this one wants your help."
+     },
+     {
+      "s": "B",
+      "t": "Me? I'd be useless.",
+      "hive": "This one? It would be useless."
+     },
+     {
+      "s": "A",
+      "t": "You look scared. Scared people look honest. You'd stand next to me and he'd believe every word.",
+      "hive": "You look scared. Scared people look honest. You would stand next to this one and he would believe every word."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You use me being scared. As a tool.",
+     "hive": "You use this one being scared. As a tool."
+    },
+    {
+     "s": "A",
+     "t": "Does it upset you?"
+    },
+    {
+     "s": "B",
+     "t": "No. It's the first time it's ever been useful.",
+     "hive": "No. It is the first time it has ever been useful."
+    },
+    {
+     "s": "A",
+     "t": "It's very useful. You're the best partner I've ever had.",
+     "hive": "It is very useful. You are the best partner this one has ever had."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. The spy's men found us.",
+     "hive": "You are awake. The spy's men found us."
+    },
+    {
+     "s": "B",
+     "t": "Did we win?"
+    },
+    {
+     "s": "A",
+     "t": "We won. I told the spy his men were coming for him. He ran. They followed him."
+    },
+    {
+     "s": "B",
+     "t": "You lied us out of a fight?"
+    },
+    {
+     "s": "A",
+     "t": "I lied us out of the second half of one.",
+     "hive": "This one lied us out of the second half of one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if the spy's men catch me when I'm alone?",
+      "hive": "What if the spy's men catch this one when it is alone?"
+     },
+     {
+      "s": "A",
+      "t": "Tell them I owe you money. They'll keep you alive to collect.",
+      "hive": "Tell them this one owes you money. They will keep you alive to collect."
+     },
+     {
+      "s": "B",
+      "t": "Do you owe me money?",
+      "hive": "Do you owe this one money?"
+     },
+     {
+      "s": "A",
+      "t": "Not yet. I'll borrow some to make it true.",
+      "hive": "Not yet. This one will borrow some to make it true."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I lied to someone today. Myself. Without you.",
+     "hive": "This one lied to someone today. Itself. Without you."
+    },
+    {
+     "s": "A",
+     "t": "Who?"
+    },
+    {
+     "s": "B",
+     "t": "A slaver at the gate. I told him we were Holy Nation.",
+     "hive": "A slaver at the gate. This one told him we were Holy Nation."
+    },
+    {
+     "s": "A",
+     "t": "Did it work?"
+    },
+    {
+     "s": "B",
+     "t": "He let us through. I was shaking.",
+     "hive": "He let us through. This one was shaking."
+    },
+    {
+     "s": "A",
+     "t": "Shaking made it believable. I'm proud of you.",
+     "hive": "Shaking made it believable. This one is proud of you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're getting good at this."
+    },
+    {
+     "s": "B",
+     "t": "I learned from the best liar in the Wastes.",
+     "hive": "This one learned from the best liar in the Wastes."
+    },
+    {
+     "s": "A",
+     "t": "I'm not the best.",
+     "hive": "This one is not the best."
+    },
+    {
+     "s": "B",
+     "t": "You're the best one who's on my side.",
+     "hive": "You are the best one who is on this one's side."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'll never lie to you. Everyone else, yes. Never you.",
+     "hive": "This one will never lie to you. Everyone else, yes. Never you."
+    },
+    {
+     "s": "B",
+     "t": "How do I know that's not a lie?",
+     "hive": "How does this one know that is not a lie?"
+    },
+    {
+     "s": "A",
+     "t": "Because you'd see it. You always see me.",
+     "hive": "Because you would see it. You always see this one."
+    },
+    {
+     "s": "B",
+     "t": "I do. And I like what I see.",
+     "hive": "This one does. And it likes what it sees."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

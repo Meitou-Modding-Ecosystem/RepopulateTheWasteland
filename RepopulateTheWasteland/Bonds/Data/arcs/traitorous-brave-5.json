@@ -1,0 +1,365 @@
+{
+ "pair": [
+  "Traitorous",
+  "Brave"
+ ],
+ "arc": "the-stolen-armour",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your armour. That's Samurai plate. Where'd you get it?",
+     "hive": "Your armour. That is Samurai plate. Where did you get it?"
+    },
+    {
+     "s": "A",
+     "t": "A Samurai."
+    },
+    {
+     "s": "B",
+     "t": "He gave it to you?"
+    },
+    {
+     "s": "A",
+     "t": "He didn't notice he was giving it to me.",
+     "hive": "He did not notice he was giving it to this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You stole armour off a Samurai. While he was wearing it?"
+    },
+    {
+     "s": "A",
+     "t": "While he was sleeping. In a bathhouse."
+    },
+    {
+     "s": "B",
+     "t": "That's the bravest thing I've ever heard. And the stupidest.",
+     "hive": "That is the bravest thing this one has ever heard. And the stupidest."
+    },
+    {
+     "s": "A",
+     "t": "You're the one who charges beak things."
+    },
+    {
+     "s": "B",
+     "t": "That's different.",
+     "hive": "That is different."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "It doesn't fit you right. The plate's too big."
+    },
+    {
+     "s": "A",
+     "t": "It was made for a bigger man."
+    },
+    {
+     "s": "B",
+     "t": "It's going to get you killed. The gaps at the side.",
+     "hive": "It is going to get you killed. The gaps at the side."
+    },
+    {
+     "s": "A",
+     "t": "Then what do I do?"
+    },
+    {
+     "s": "B",
+     "t": "Let me fix it. I know armour.",
+     "hive": "Let this one fix it. It knows armour."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The side plate held. Did you feel it?"
+    },
+    {
+     "s": "A",
+     "t": "I felt a sword hit and bounce. Yes.",
+     "hive": "This one felt a sword hit and bounce. Yes."
+    },
+    {
+     "s": "B",
+     "t": "That was my fix. A new strap.",
+     "hive": "That was this one's fix. A new strap."
+    },
+    {
+     "s": "A",
+     "t": "You saved my ribs.",
+     "hive": "You saved this one's ribs."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we next fight, I want to see how the armour moves on you.",
+      "hive": "When we next fight, this one wants to see how the armour moves on you."
+     },
+     {
+      "s": "A",
+      "t": "You want to watch me fight?",
+      "hive": "You want to watch this one fight?"
+     },
+     {
+      "s": "B",
+      "t": "I want to watch the armour. You're just inside it.",
+      "hive": "This one wants to watch the armour. You are just inside it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That's him. The Samurai. With new armour."
+    },
+    {
+     "s": "B",
+     "t": "Does he know it was you?"
+    },
+    {
+     "s": "A",
+     "t": "I don't think so.",
+     "hive": "This one does not think so."
+    },
+    {
+     "s": "B",
+     "t": "He's looking at you."
+    },
+    {
+     "s": "A",
+     "t": "He's looking at his old armour. Walk faster."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If we ever see that Samurai again, I'm hiding behind you.",
+      "hive": "If we ever see that Samurai again, this one is hiding behind you."
+     },
+     {
+      "s": "B",
+      "t": "You stole his armour and you're scared of him?"
+     },
+     {
+      "s": "A",
+      "t": "Terrified. He's a very large man."
+     },
+     {
+      "s": "B",
+      "t": "Then I'll stand very large in front of you.",
+      "hive": "Then this one will stand very large in front of you."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why steal armour? You could have stolen money."
+    },
+    {
+     "s": "A",
+     "t": "Because I wanted to stop getting hurt. I was tired of bleeding.",
+     "hive": "Because this one wanted to stop getting hurt. It was tired of bleeding."
+    },
+    {
+     "s": "B",
+     "t": "That's a good reason.",
+     "hive": "That is a good reason."
+    },
+    {
+     "s": "A",
+     "t": "It's the only honest thing I've ever stolen for.",
+     "hive": "It is the only honest thing this one has ever stolen for."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. The armour held. Mostly.",
+     "hive": "You are awake. The armour held. Mostly."
+    },
+    {
+     "s": "A",
+     "t": "Mostly?"
+    },
+    {
+     "s": "B",
+     "t": "Your arm wasn't in the armour. That's where they got you.",
+     "hive": "Your arm was not in the armour. That is where they got you."
+    },
+    {
+     "s": "A",
+     "t": "I need arm armour.",
+     "hive": "This one needs arm armour."
+    },
+    {
+     "s": "B",
+     "t": "I'm making you some. Out of my old greaves.",
+     "hive": "This one is making you some. Out of its old greaves."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "My arms are always bare. In every fight.",
+      "hive": "This one's arms are always bare. In every fight."
+     },
+     {
+      "s": "B",
+      "t": "I know. It's bothered me since we met.",
+      "hive": "This one knows. It has bothered it since we met."
+     },
+     {
+      "s": "A",
+      "t": "Really?"
+     },
+     {
+      "s": "B",
+      "t": "I notice where people get hurt. It's what I do.",
+      "hive": "This one notices where people get hurt. It is what it does."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here. Arm guards. From my old greaves.",
+     "hive": "Here. Arm guards. From this one's old greaves."
+    },
+    {
+     "s": "A",
+     "t": "You made these?"
+    },
+    {
+     "s": "B",
+     "t": "With my own hands. Don't steal them off yourself.",
+     "hive": "With this one's own hands. Do not steal them off yourself."
+    },
+    {
+     "s": "A",
+     "t": "This is the first armour I've ever been given.",
+     "hive": "This is the first armour this one has ever been given."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm going to give the Samurai his armour back.",
+     "hive": "This one is going to give the Samurai his armour back."
+    },
+    {
+     "s": "B",
+     "t": "Why? It fits you now."
+    },
+    {
+     "s": "A",
+     "t": "Because I don't need it. I've got your arm guards and I've got you.",
+     "hive": "Because this one does not need it. It has got your arm guards and it has got you."
+    },
+    {
+     "s": "B",
+     "t": "That's the bravest thing you've ever said.",
+     "hive": "That is the bravest thing you have ever said."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You don't need stolen armour. You've got me.",
+     "hive": "You do not need stolen armour. You have got this one."
+    },
+    {
+     "s": "A",
+     "t": "Is that a promise?"
+    },
+    {
+     "s": "B",
+     "t": "It's a shield. Better than plate.",
+     "hive": "It is a shield. Better than plate."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll wear you every day.",
+     "hive": "Then this one will wear you every day."
+    },
+    {
+     "s": "B",
+     "t": "That sounded strange."
+    },
+    {
+     "s": "A",
+     "t": "I know. I meant it anyway.",
+     "hive": "This one knows. It meant it anyway."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

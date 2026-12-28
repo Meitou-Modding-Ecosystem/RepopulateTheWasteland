@@ -1,0 +1,354 @@
+{
+ "pair": [
+  "Smart",
+  "Dumb"
+ ],
+ "arc": "the-lesson",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's that mark on the signpost say?",
+     "hive": "What does that mark on the signpost say?"
+    },
+    {
+     "s": "A",
+     "t": "It says Squin. Four leagues."
+    },
+    {
+     "s": "B",
+     "t": "How do you know?"
+    },
+    {
+     "s": "A",
+     "t": "I read it. Can't you read?"
+    },
+    {
+     "s": "B",
+     "t": "No. Nobody taught me.",
+     "hive": "No. Nobody taught this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you want to learn? Reading?"
+    },
+    {
+     "s": "B",
+     "t": "I'm too stupid.",
+     "hive": "This one is too stupid."
+    },
+    {
+     "s": "A",
+     "t": "Who told you that?"
+    },
+    {
+     "s": "B",
+     "t": "Everyone."
+    },
+    {
+     "s": "A",
+     "t": "Everyone was wrong. I'll teach you. One letter a day.",
+     "hive": "Everyone was wrong. This one will teach you. One letter a day."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "This is an S. It looks like a snake. It sounds like a snake. Sss."
+    },
+    {
+     "s": "B",
+     "t": "Sss. Like the Shek say."
+    },
+    {
+     "s": "A",
+     "t": "Exactly like the Shek say. Shek starts with that letter."
+    },
+    {
+     "s": "B",
+     "t": "I know a letter! I know one letter!",
+     "hive": "This one knows a letter! It knows one letter!"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That sign! It's got an S! S for... for..."
+    },
+    {
+     "s": "A",
+     "t": "Shop. S for shop."
+    },
+    {
+     "s": "B",
+     "t": "I read a sign! Almost!",
+     "hive": "This one read a sign! Almost!"
+    },
+    {
+     "s": "A",
+     "t": "You read the first letter of a sign. That's how everyone starts."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I've been looking for S everywhere. On packs. On crates.",
+      "hive": "This one has been looking for S everywhere. On packs. On crates."
+     },
+     {
+      "s": "A",
+      "t": "How many have you found?"
+     },
+     {
+      "s": "B",
+      "t": "Eleven. And one that was backwards."
+     },
+     {
+      "s": "A",
+      "t": "That was probably a Z."
+     },
+     {
+      "s": "B",
+      "t": "Z is a stupid letter."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I saw a word on a shield. In the fight. I tried to read it.",
+     "hive": "This one saw a word on a shield. In the fight. It tried to read it."
+    },
+    {
+     "s": "A",
+     "t": "In the middle of a fight?"
+    },
+    {
+     "s": "B",
+     "t": "It said STOP. I think. So I stopped. Then he hit me."
+    },
+    {
+     "s": "A",
+     "t": "You read your first whole word and it nearly killed you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What's the most important word to know? In a fight?"
+     },
+     {
+      "s": "A",
+      "t": "Run. R. U. N."
+     },
+     {
+      "s": "B",
+      "t": "Run. That's easy.",
+      "hive": "Run. That is easy."
+     },
+     {
+      "s": "A",
+      "t": "It's the word that's saved me most.",
+      "hive": "It is the word that has saved this one most."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why did nobody teach you?"
+    },
+    {
+     "s": "B",
+     "t": "My family farmed. Reading doesn't grow beans."
+    },
+    {
+     "s": "A",
+     "t": "Reading tells you how to grow better beans."
+    },
+    {
+     "s": "B",
+     "t": "Then my family had worse beans than they needed."
+    },
+    {
+     "s": "A",
+     "t": "Probably. I'm sorry.",
+     "hive": "Probably. This one is sorry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can you write my name? So I can see it?",
+     "hive": "Can you write this one's name? So it can see it?"
+    },
+    {
+     "s": "A",
+     "t": "Here. In the dirt."
+    },
+    {
+     "s": "B",
+     "t": "That's me?",
+     "hive": "That is this one?"
+    },
+    {
+     "s": "A",
+     "t": "That's you. Copy it. Underneath."
+    },
+    {
+     "s": "B",
+     "t": "It's wobbly."
+    },
+    {
+     "s": "A",
+     "t": "It's yours. It's perfect."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I wrote your name. On my arm. In charcoal.",
+     "hive": "This one wrote your name. On its arm. In charcoal."
+    },
+    {
+     "s": "A",
+     "t": "You spelled it right."
+    },
+    {
+     "s": "B",
+     "t": "I practised. All day."
+    },
+    {
+     "s": "A",
+     "t": "That's the best thing anyone's ever written.",
+     "hive": "That is the best thing anyone has ever written."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I read the enemy's banner! It said Holy Nation!",
+     "hive": "This one read the enemy's banner! It said Holy Nation!"
+    },
+    {
+     "s": "A",
+     "t": "You did. Before I did.",
+     "hive": "You did. Before this one did."
+    },
+    {
+     "s": "B",
+     "t": "I'm a reader now.",
+     "hive": "This one is a reader now."
+    },
+    {
+     "s": "A",
+     "t": "You're a reader. A fighting reader."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I can read most signs now. And some packs.",
+      "hive": "This one can read most signs now. And some packs."
+     },
+     {
+      "s": "A",
+      "t": "That's amazing."
+     },
+     {
+      "s": "B",
+      "t": "I read a letter someone dropped. It was boring."
+     },
+     {
+      "s": "A",
+      "t": "Most letters are. That's the secret nobody tells you."
+     }
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I wrote you something. A whole sentence. Don't laugh.",
+     "hive": "This one wrote you something. A whole sentence. Do not laugh."
+    },
+    {
+     "s": "A",
+     "t": "It says I love you. With one letter backwards."
+    },
+    {
+     "s": "B",
+     "t": "Which one?"
+    },
+    {
+     "s": "A",
+     "t": "It doesn't matter. It's the best sentence I've ever read.",
+     "hive": "It does not matter. It is the best sentence this one has ever read."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

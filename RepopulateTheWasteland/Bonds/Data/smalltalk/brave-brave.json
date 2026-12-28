@@ -1,0 +1,661 @@
+{
+ "pair": [
+  "Brave",
+  "Brave"
+ ],
+ "chats": [
+  {
+   "id": "brbr-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I got to that bandit before you.",
+     "hive": "This one got to that bandit before you."
+    },
+    {
+     "s": "B",
+     "t": "I got to the two behind him.",
+     "hive": "This one got to the two behind him."
+    },
+    {
+     "s": "A",
+     "t": "I'm counting the first one double.",
+     "hive": "This one is counting the first one double."
+    }
+   ]
+  },
+  {
+   "id": "brbr-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're bleeding."
+    },
+    {
+     "s": "A",
+     "t": "So are you."
+    },
+    {
+     "s": "B",
+     "t": "Mine's from a bigger sword."
+    },
+    {
+     "s": "A",
+     "t": "Size doesn't count. Depth counts."
+    }
+   ]
+  },
+  {
+   "id": "brbr-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Race you to the ridge."
+    },
+    {
+     "s": "B",
+     "t": "In full armour?"
+    },
+    {
+     "s": "A",
+     "t": "Scared?"
+    },
+    {
+     "s": "B",
+     "t": "Never. Go."
+    }
+   ]
+  },
+  {
+   "id": "brbr-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I heard there's a pack of beak things in the next valley.",
+     "hive": "This one heard there's a pack of beak things in the next valley."
+    },
+    {
+     "s": "A",
+     "t": "How many?"
+    },
+    {
+     "s": "B",
+     "t": "Enough for both of us."
+    },
+    {
+     "s": "A",
+     "t": "Then we'll go round the other way. Just this once."
+    }
+   ]
+  },
+  {
+   "id": "brbr-05",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Who taught you to fight?"
+    },
+    {
+     "s": "B",
+     "t": "Bandits. They didn't mean to."
+    },
+    {
+     "s": "A",
+     "t": "Same teachers. Different lessons."
+    }
+   ]
+  },
+  {
+   "id": "brbr-06",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your stance is too wide."
+    },
+    {
+     "s": "A",
+     "t": "Your stance is too proud."
+    },
+    {
+     "s": "B",
+     "t": "There's no such thing."
+    },
+    {
+     "s": "A",
+     "t": "There is. I've seen it get people killed.",
+     "hive": "There is. This one has seen it get people killed."
+    }
+   ]
+  },
+  {
+   "id": "brbr-07",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You went in without waiting for me.",
+     "hive": "You went in without waiting for this one."
+    },
+    {
+     "s": "B",
+     "t": "You'd have done the same."
+    },
+    {
+     "s": "A",
+     "t": "I would. Doesn't mean I liked watching it.",
+     "hive": "This one would. Doesn't mean this one liked watching it."
+    }
+   ]
+  },
+  {
+   "id": "brbr-08",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Arm wrestle?"
+    },
+    {
+     "s": "A",
+     "t": "Again?"
+    },
+    {
+     "s": "B",
+     "t": "You won last time. I can't sleep.",
+     "hive": "You won last time. This one can't sleep."
+    },
+    {
+     "s": "A",
+     "t": "Fine. Elbow on the crate."
+    }
+   ]
+  },
+  {
+   "id": "brbr-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're the only one who doesn't tell me to slow down.",
+     "hive": "You're the only one who doesn't tell this one to slow down."
+    },
+    {
+     "s": "B",
+     "t": "Why would I? I'd have to slow down too.",
+     "hive": "Why would this one? It would have to slow down too."
+    }
+   ]
+  },
+  {
+   "id": "brbr-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I like fighting next to you.",
+     "hive": "This one likes fighting next to you."
+    },
+    {
+     "s": "A",
+     "t": "Because I'm good?",
+     "hive": "Because this one is good?"
+    },
+    {
+     "s": "B",
+     "t": "Because I never have to look behind me.",
+     "hive": "Because this one never has to look behind it."
+    }
+   ]
+  },
+  {
+   "id": "brbr-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Have you ever lost a fight?"
+    },
+    {
+     "s": "B",
+     "t": "Plenty. I just got up after.",
+     "hive": "Plenty. This one just got up after."
+    },
+    {
+     "s": "A",
+     "t": "That's all fighting is, really. Getting up."
+    }
+   ]
+  },
+  {
+   "id": "brbr-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You laughed when that Holy Nation patrol came at us."
+    },
+    {
+     "s": "A",
+     "t": "Didn't you?"
+    },
+    {
+     "s": "B",
+     "t": "Louder than you.",
+     "hive": "Louder than you. This one made sure."
+    }
+   ]
+  },
+  {
+   "id": "brbr-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What scares you, if anything?"
+    },
+    {
+     "s": "B",
+     "t": "Being useless. Standing still while others bleed."
+    },
+    {
+     "s": "A",
+     "t": "Me too. Worse than any blade.",
+     "hive": "This one too. Worse than any blade."
+    }
+   ]
+  },
+  {
+   "id": "brbr-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You took the bigger one today. I wanted him.",
+     "hive": "You took the bigger one today. This one wanted him."
+    },
+    {
+     "s": "A",
+     "t": "You can have the bigger one next time."
+    },
+    {
+     "s": "B",
+     "t": "Promise?"
+    },
+    {
+     "s": "A",
+     "t": "I'll point and shout. You'll know.",
+     "hive": "This one will point and shout. You'll know."
+    }
+   ]
+  },
+  {
+   "id": "brbr-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Let me look at that cut."
+    },
+    {
+     "s": "B",
+     "t": "It's nothing."
+    },
+    {
+     "s": "A",
+     "t": "Everything is nothing to you. Sit."
+    },
+    {
+     "s": "B",
+     "t": "Bossy."
+    },
+    {
+     "s": "A",
+     "t": "Careful. I like you whole.",
+     "hive": "Careful. This one likes you whole."
+    }
+   ]
+  },
+  {
+   "id": "brbr-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The others step back when we argue."
+    },
+    {
+     "s": "A",
+     "t": "We don't argue. We compete."
+    },
+    {
+     "s": "B",
+     "t": "Loudly."
+    },
+    {
+     "s": "A",
+     "t": "Bravely."
+    }
+   ]
+  },
+  {
+   "id": "brbr-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I don't keep score with you anymore.",
+     "hive": "This one doesn't keep score with you anymore."
+    },
+    {
+     "s": "B",
+     "t": "Liar."
+    },
+    {
+     "s": "A",
+     "t": "All right, I do. But I want you to win sometimes now.",
+     "hive": "All right, this one does. But it wants you to win sometimes now."
+    }
+   ]
+  },
+  {
+   "id": "brbr-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When you fell today, my heart stopped.",
+     "hive": "When you fell today, this one's heart stopped."
+    },
+    {
+     "s": "A",
+     "t": "I got back up.",
+     "hive": "This one got back up."
+    },
+    {
+     "s": "B",
+     "t": "I know. Do it faster next time.",
+     "hive": "This one knows. Do it faster next time."
+    }
+   ]
+  },
+  {
+   "id": "brbr-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We could take on an army together."
+    },
+    {
+     "s": "B",
+     "t": "We could."
+    },
+    {
+     "s": "A",
+     "t": "We shouldn't, though."
+    },
+    {
+     "s": "B",
+     "t": "No. I want more days with you first.",
+     "hive": "No. This one wants more days with you first."
+    }
+   ]
+  },
+  {
+   "id": "brbr-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I don't need to prove anything to you.",
+     "hive": "This one doesn't need to prove anything to you."
+    },
+    {
+     "s": "A",
+     "t": "You never did."
+    },
+    {
+     "s": "B",
+     "t": "I know that now. Took a while.",
+     "hive": "This one knows that now. Took a while."
+    }
+   ]
+  },
+  {
+   "id": "brbr-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Sit down. No sparring tonight."
+    },
+    {
+     "s": "B",
+     "t": "What do we do instead?"
+    },
+    {
+     "s": "A",
+     "t": "Nothing. Next to each other."
+    },
+    {
+     "s": "B",
+     "t": "That might be the hardest thing I've ever tried.",
+     "hive": "That might be the hardest thing this one has ever tried."
+    }
+   ]
+  },
+  {
+   "id": "brbr-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're the bravest person I know.",
+     "hive": "You're the bravest person this one knows."
+    },
+    {
+     "s": "A",
+     "t": "Second bravest."
+    },
+    {
+     "s": "B",
+     "t": "Who's first?"
+    },
+    {
+     "s": "A",
+     "t": "The one who keeps choosing to stand next to me.",
+     "hive": "The one who keeps choosing to stand next to this one."
+    }
+   ]
+  },
+  {
+   "id": "brbr-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If I go down for good, don't you dare stop fighting.",
+     "hive": "If this one goes down for good, don't you dare stop fighting."
+    },
+    {
+     "s": "B",
+     "t": "I'd fight harder.",
+     "hive": "This one would fight harder."
+    },
+    {
+     "s": "A",
+     "t": "That's not the same as fighting smart."
+    },
+    {
+     "s": "B",
+     "t": "Then don't go down. Problem solved."
+    }
+   ]
+  },
+  {
+   "id": "brbr-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I let you have the last bandit today.",
+     "hive": "This one let you have the last bandit today."
+    },
+    {
+     "s": "A",
+     "t": "I saw. Why?",
+     "hive": "This one saw. Why?"
+    },
+    {
+     "s": "B",
+     "t": "You looked like you wanted it more than I did.",
+     "hive": "You looked like you wanted it more than this one did."
+    },
+    {
+     "s": "A",
+     "t": "That's the kindest thing a warrior's ever done for me.",
+     "hive": "That's the kindest thing a warrior's ever done for this one."
+    }
+   ]
+  },
+  {
+   "id": "brbr-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you ever want to stop?"
+    },
+    {
+     "s": "B",
+     "t": "Fighting?"
+    },
+    {
+     "s": "A",
+     "t": "Running at things. Just for a while."
+    },
+    {
+     "s": "B",
+     "t": "With you? Maybe. Ask me again in a year.",
+     "hive": "With you? Maybe. Ask this one again in a year."
+    }
+   ]
+  },
+  {
+   "id": "brbr-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I counted your scars while you slept.",
+     "hive": "This one counted your scars while you slept."
+    },
+    {
+     "s": "A",
+     "t": "How many?"
+    },
+    {
+     "s": "B",
+     "t": "Thirty one. I've got thirty four.",
+     "hive": "Thirty one. This one has thirty four."
+    },
+    {
+     "s": "A",
+     "t": "Of course you do."
+    }
+   ]
+  },
+  {
+   "id": "brbr-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Nobody's ever matched me before.",
+     "hive": "Nobody's ever matched this one before."
+    },
+    {
+     "s": "B",
+     "t": "I don't want to match you. I want to stand beside you.",
+     "hive": "This one doesn't want to match you. It wants to stand beside you."
+    },
+    {
+     "s": "A",
+     "t": "That's harder."
+    },
+    {
+     "s": "B",
+     "t": "That's why I want it.",
+     "hive": "That's why this one wants it."
+    }
+   ]
+  },
+  {
+   "id": "brbr-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Are you scared right now?"
+    },
+    {
+     "s": "A",
+     "t": "A little. Big fight tomorrow."
+    },
+    {
+     "s": "B",
+     "t": "Good. Then I'm not the only one.",
+     "hive": "Good. Then this one isn't the only one."
+    },
+    {
+     "s": "A",
+     "t": "Never were."
+    }
+   ]
+  },
+  {
+   "id": "brbr-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "People will tell stories about us one day."
+    },
+    {
+     "s": "B",
+     "t": "Two fools who never ran."
+    },
+    {
+     "s": "A",
+     "t": "Two fools who never ran from each other."
+    }
+   ]
+  },
+  {
+   "id": "brbr-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Whatever comes over that hill, we meet it together."
+    },
+    {
+     "s": "A",
+     "t": "Side by side."
+    },
+    {
+     "s": "B",
+     "t": "Neither of us first."
+    },
+    {
+     "s": "A",
+     "t": "Fine. But I'll still be a step ahead.",
+     "hive": "Fine. But this one will still be a step ahead."
+    },
+    {
+     "s": "B",
+     "t": "Not if I see you coming.",
+     "hive": "Not if this one sees you coming."
+    }
+   ]
+  }
+ ]
+}

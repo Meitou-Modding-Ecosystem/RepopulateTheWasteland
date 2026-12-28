@@ -1,0 +1,375 @@
+{
+ "pair": [
+  "Dumb",
+  "Brave"
+ ],
+ "arc": "the-hat",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I found a hat. On a dead bandit.",
+     "hive": "This one found a hat. On a dead bandit."
+    },
+    {
+     "s": "B",
+     "t": "That's a straw hat. It's got a hole in it.",
+     "hive": "That is a straw hat. It has got a hole in it."
+    },
+    {
+     "s": "A",
+     "t": "For my ear."
+    },
+    {
+     "s": "B",
+     "t": "Your ear goes through the hole?"
+    },
+    {
+     "s": "A",
+     "t": "It does now."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're wearing the hat in bed."
+    },
+    {
+     "s": "A",
+     "t": "I like it.",
+     "hive": "This one likes it."
+    },
+    {
+     "s": "B",
+     "t": "It's a fighting hat. Not a bed hat.",
+     "hive": "It is a fighting hat. Not a bed hat."
+    },
+    {
+     "s": "A",
+     "t": "It's an everything hat.",
+     "hive": "It is an everything hat."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can I try the hat?",
+     "hive": "Can this one try the hat?"
+    },
+    {
+     "s": "A",
+     "t": "No."
+    },
+    {
+     "s": "B",
+     "t": "Please?"
+    },
+    {
+     "s": "A",
+     "t": "Alright. One minute."
+    },
+    {
+     "s": "B",
+     "t": "It doesn't fit. My ear won't go in the hole.",
+     "hive": "It does not fit. This one's ear will not go in the hole."
+    },
+    {
+     "s": "A",
+     "t": "It's my hat. It knows my ear.",
+     "hive": "It is this one's hat. It knows this one's ear."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My hat! Someone cut it! There's two holes now!",
+     "hive": "This one's hat! Someone cut it! There are two holes now!"
+    },
+    {
+     "s": "B",
+     "t": "Now you've got one for each ear."
+    },
+    {
+     "s": "A",
+     "t": "That's better!",
+     "hive": "That is better!"
+    },
+    {
+     "s": "B",
+     "t": "I'll tell the bandit thank you. When he wakes up.",
+     "hive": "This one will tell the bandit thank you. When he wakes up."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I'm scared someone will hurt my hat in a fight.",
+      "hive": "This one is scared someone will hurt its hat in a fight."
+     },
+     {
+      "s": "B",
+      "t": "Take it off when we fight."
+     },
+     {
+      "s": "A",
+      "t": "Then my head gets cold."
+     },
+     {
+      "s": "B",
+      "t": "It's a desert.",
+      "hive": "It is a desert."
+     },
+     {
+      "s": "A",
+      "t": "My head gets cold anyway.",
+      "hive": "This one's head gets cold anyway."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a hat shop. Let's get you a real one."
+    },
+    {
+     "s": "A",
+     "t": "I've got a real one.",
+     "hive": "This one has got a real one."
+    },
+    {
+     "s": "B",
+     "t": "One without holes."
+    },
+    {
+     "s": "A",
+     "t": "But then where do my ears go?",
+     "hive": "But then where do this one's ears go?"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I want to buy you a new hat. When we're in town.",
+      "hive": "This one wants to buy you a new hat. When we are in town."
+     },
+     {
+      "s": "A",
+      "t": "Why?"
+     },
+     {
+      "s": "B",
+      "t": "Because yours is falling apart."
+     },
+     {
+      "s": "A",
+      "t": "So am I. We match.",
+      "hive": "So is this one. We match."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The hat. The bandit I took it from. He was my age.",
+     "hive": "The hat. The bandit this one took it from. He was its age."
+    },
+    {
+     "s": "B",
+     "t": "Does that bother you?"
+    },
+    {
+     "s": "A",
+     "t": "I wear it so someone remembers him.",
+     "hive": "This one wears it so someone remembers him."
+    },
+    {
+     "s": "B",
+     "t": "That's a kind thing.",
+     "hive": "That is a kind thing."
+    },
+    {
+     "s": "A",
+     "t": "It's just a hat.",
+     "hive": "It is just a hat."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I put my hat on you. To keep the sun off.",
+     "hive": "You are awake. This one put its hat on you. To keep the sun off."
+    },
+    {
+     "s": "B",
+     "t": "Your hat?"
+    },
+    {
+     "s": "A",
+     "t": "My hat. You can borrow it. Till you're better.",
+     "hive": "This one's hat. You can borrow it. Till you are better."
+    },
+    {
+     "s": "B",
+     "t": "My ears don't fit the holes.",
+     "hive": "This one's ears do not fit the holes."
+    },
+    {
+     "s": "A",
+     "t": "That's alright. It's still a hat.",
+     "hive": "That is alright. It is still a hat."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you ever get hurt, you can have my hat.",
+      "hive": "If you ever get hurt, you can have this one's hat."
+     },
+     {
+      "s": "B",
+      "t": "Your hat? You never take it off."
+     },
+     {
+      "s": "A",
+      "t": "For you I would.",
+      "hive": "For you this one would."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made a hat. For me. With two holes.",
+     "hive": "This one made a hat. For it. With two holes."
+    },
+    {
+     "s": "A",
+     "t": "Now we match!"
+    },
+    {
+     "s": "B",
+     "t": "Now we match."
+    },
+    {
+     "s": "A",
+     "t": "Everyone will know we're together."
+    },
+    {
+     "s": "B",
+     "t": "Because of the hats."
+    },
+    {
+     "s": "A",
+     "t": "Because of the hats."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The squad laughs at our hats."
+    },
+    {
+     "s": "B",
+     "t": "Let them."
+    },
+    {
+     "s": "A",
+     "t": "Do you mind?"
+    },
+    {
+     "s": "B",
+     "t": "No. I've never been laughed at for being happy before.",
+     "hive": "No. This one has never been laughed at for being happy before."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'll wear this hat forever.",
+     "hive": "This one will wear this hat forever."
+    },
+    {
+     "s": "B",
+     "t": "Even when it falls apart?"
+    },
+    {
+     "s": "A",
+     "t": "I'll sew it. You'll help.",
+     "hive": "This one will sew it. You will help."
+    },
+    {
+     "s": "B",
+     "t": "I can't sew.",
+     "hive": "This one cannot sew."
+    },
+    {
+     "s": "A",
+     "t": "You can learn. We've got forever."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

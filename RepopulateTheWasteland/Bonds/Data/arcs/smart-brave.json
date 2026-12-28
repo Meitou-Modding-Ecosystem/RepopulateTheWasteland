@@ -1,0 +1,374 @@
+{
+ "pair": [
+  "Smart",
+  "Brave"
+ ],
+ "arc": "the-plan",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If we're going to work together, I need you to follow plans.",
+     "hive": "If we work together, this one needs you to follow plans."
+    },
+    {
+     "s": "B",
+     "t": "Plans! Ha. The best plan is to hit them before they hit you."
+    },
+    {
+     "s": "A",
+     "t": "That isn't a plan. That's a reflex."
+    },
+    {
+     "s": "B",
+     "t": "It's worked so far."
+    },
+    {
+     "s": "A",
+     "t": "So far is doing a lot of work in that sentence."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "So tomorrow, we come in from the east with the sun behind us. Then you hold the gap while I take the archers. Then we swing round to the wagon. Then..."
+    },
+    {
+     "s": "B",
+     "t": "Mm."
+    },
+    {
+     "s": "A",
+     "t": "Are you listening? Then we swing round..."
+    },
+    {
+     "s": "B",
+     "t": "Asleep. Sorry. Was there a part where I hit someone?",
+     "hive": "Asleep. Sorry. Was there a part where this one hits someone?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Instinct gets people killed. A plan tells everyone where to be."
+    },
+    {
+     "s": "B",
+     "t": "A plan is a list of things that won't happen."
+    },
+    {
+     "s": "A",
+     "t": "And instinct is a list of things that already went wrong."
+    },
+    {
+     "s": "B",
+     "t": "You think too long. By the time you've decided, I've already won.",
+     "hive": "You think too long. By the time you decide, this one has already won."
+    },
+    {
+     "s": "A",
+     "t": "Or died. That's also quick."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You ignored the plan. Completely."
+    },
+    {
+     "s": "B",
+     "t": "And we won."
+    },
+    {
+     "s": "A",
+     "t": "We won because they were worse at plans than you are."
+    },
+    {
+     "s": "B",
+     "t": "Admit it. It was a good charge."
+    },
+    {
+     "s": "A",
+     "t": "It was a magnificent charge. It was also madness. I hate that it worked.",
+     "hive": "It was a magnificent charge. It was also madness. This one hates that it worked."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Next fight, will you follow the plan? Just once, so I can see what it looks like?",
+      "hive": "Next fight, will you follow the plan? Just once, so this one can see what it looks like?"
+     },
+     {
+      "s": "B",
+      "t": "If the plan has a part where I charge, I'll follow it all day.",
+      "hive": "If the plan has a part where this one charges, it will follow it all day."
+     },
+     {
+      "s": "A",
+      "t": "The plan has a part where you wait."
+     },
+     {
+      "s": "B",
+      "t": "Then the plan needs work."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That one. Five thousand cats for the bandit boss in the Bonefields."
+    },
+    {
+     "s": "A",
+     "t": "That one. Four hundred cats for a thief hiding in a shack two hours away."
+    },
+    {
+     "s": "B",
+     "t": "Four hundred? I sneeze four hundred."
+    },
+    {
+     "s": "A",
+     "t": "You'd sneeze yourself into a grave for five thousand."
+    },
+    {
+     "s": "B",
+     "t": "What a grave it'd be, though."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we pass a bounty board, I'm picking the biggest one on it.",
+      "hive": "When we pass a bounty board, this one picks the biggest one on it."
+     },
+     {
+      "s": "A",
+      "t": "And I'm picking the one we'll survive.",
+      "hive": "And this one picks the one we will survive."
+     },
+     {
+      "s": "B",
+      "t": "Fine. We'll pick one each and do yours first."
+     },
+     {
+      "s": "A",
+      "t": "That's almost a plan. I'm proud of you.",
+      "hive": "That is almost a plan. This one is proud of you."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you think so much? Honestly."
+    },
+    {
+     "s": "A",
+     "t": "Because when nobody plans, things fall apart. People panic. People die in the mess."
+    },
+    {
+     "s": "B",
+     "t": "You've seen it."
+    },
+    {
+     "s": "A",
+     "t": "I've seen it. It's the worst thing I know. Chaos frightens me more than any blade.",
+     "hive": "This one has seen it. It is the worst thing it knows. Chaos frightens this one more than any blade."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here. New plan. We come in from the east. And then, at this point, you charge."
+    },
+    {
+     "s": "B",
+     "t": "I charge?"
+    },
+    {
+     "s": "A",
+     "t": "You charge. Straight down the middle. While they're all looking at you, I take the rest."
+    },
+    {
+     "s": "B",
+     "t": "You put a charge in the plan."
+    },
+    {
+     "s": "A",
+     "t": "I put you in the plan. You're the best charge I've got.",
+     "hive": "This one put you in the plan. You are the best charge it has."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you see it? I charged right when you said, and they all turned, and you came round the side.",
+     "hive": "Did you see it? This one charged right when you said, and they all turned, and you came round the side."
+    },
+    {
+     "s": "A",
+     "t": "I saw. It worked exactly as drawn.",
+     "hive": "This one saw. It worked exactly as drawn."
+    },
+    {
+     "s": "B",
+     "t": "It felt even better than charging on my own.",
+     "hive": "It felt even better than charging alone."
+    },
+    {
+     "s": "A",
+     "t": "That's what a good plan is for. Making brave people even more dangerous."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Tell me the plan again. The one with my charge in it.",
+      "hive": "Tell this one the plan again. The one with its charge in it."
+     },
+     {
+      "s": "A",
+      "t": "East side, sun behind us, you charge at the signal, I take the flank."
+     },
+     {
+      "s": "B",
+      "t": "I like that plan. I'd follow that plan.",
+      "hive": "This one likes that plan. It would follow that plan."
+     },
+     {
+      "s": "A",
+      "t": "That's the nicest thing anyone's ever said about my work.",
+      "hive": "That is the nicest thing anyone has ever said about this one's work."
+     }
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The plan. What happened to the plan?"
+    },
+    {
+     "s": "A",
+     "t": "You went down. So I threw the plan away and did something stupid.",
+     "hive": "You went down. So this one threw the plan away and did something stupid."
+    },
+    {
+     "s": "B",
+     "t": "You charged?"
+    },
+    {
+     "s": "A",
+     "t": "I charged. Badly. Shouting. It worked. Don't tell anyone.",
+     "hive": "This one charged. Badly. Shouting. It worked. Tell no one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I need you to know something. If you go down, I'll throw every plan away to get to you.",
+      "hive": "This one needs you to know something. If you go down, it will throw every plan away to get to you."
+     },
+     {
+      "s": "B",
+      "t": "You? Throw away a plan?"
+     },
+     {
+      "s": "A",
+      "t": "Every plan I've ever made is worth less than you.",
+      "hive": "Every plan this one has ever made is worth less than you."
+     },
+     {
+      "s": "B",
+      "t": "That's the bravest thing I've heard you say.",
+      "hive": "That is the bravest thing this one has heard you say."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'd follow your plans anywhere. I mean it.",
+     "hive": "This one would follow your plans anywhere. It means it."
+    },
+    {
+     "s": "A",
+     "t": "And I'll plan around you forever. Every plan, a place where you charge.",
+     "hive": "And this one will plan around you forever. Every plan, a place where you charge."
+    },
+    {
+     "s": "B",
+     "t": "That's the best plan you've ever had."
+    },
+    {
+     "s": "A",
+     "t": "It is. And it doesn't have a single hole in it."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

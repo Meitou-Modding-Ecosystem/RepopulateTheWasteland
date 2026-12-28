@@ -1,0 +1,384 @@
+[
+  {
+    "version": "0.37.3",
+    "lines": [
+      "The Bed clothes window no longer covers its labels with the slots. Each label sits centred above its slot with room for all its words."
+    ]
+  },
+  {
+    "version": "0.37.2",
+    "lines": [
+      "Bed clothes laid in a bed, or Underwear in bed switched, while a partner sleeps now apply at once instead of the next night."
+    ]
+  },
+  {
+    "version": "0.37.1",
+    "lines": [
+      "A couple lying down on a day they already had their chance is told the next one comes after midnight."
+    ]
+  },
+  {
+    "version": "0.37.0",
+    "lines": [
+      "Double beds keep bed clothes and weapons for each partner. Open Bed clothes on the bed and put in what the sire and the birth giver should wear, and they change into it when they lie down and back when they get up.",
+      "Turn on Underwear in bed to have partners take off everything else too, weapons included, down to their underwear."
+    ]
+  },
+  {
+    "version": "0.36.2",
+    "lines": [
+      "Each night a couple in bed has no child, a notice says why, including when the chance just missed."
+    ]
+  },
+  {
+    "version": "0.36.1",
+    "lines": [
+      "A couple chatting in bed no longer turns to face each other, so their bed animation stays in place."
+    ]
+  },
+  {
+    "version": "0.36.0",
+    "lines": [
+      "A child stands up with a toddler's body, short-legged and round-bellied, and grows into its adult build over its growing-up days."
+    ]
+  },
+  {
+    "version": "0.35.2",
+    "lines": [
+      "The crib's panel shows the baby's age and readiness in full.",
+      "A baby in an upstairs crib no longer shows through while you look at a lower floor."
+    ]
+  },
+  {
+    "version": "0.35.1",
+    "lines": [
+      "Move a baby in and out of a crib through the crib's inventory. Its right-click menu now only offers Age up."
+    ]
+  },
+  {
+    "version": "0.35.0",
+    "lines": [
+      "The crib has its own inventory with room for one baby, and the baby is shown lying in it.",
+      "Put a baby in a crib or take it out at any time. Only aging up waits until the baby is ready.",
+      "Select a crib to see its baby's parents, race, age and when it can age up."
+    ]
+  },
+  {
+    "version": "0.34.1",
+    "lines": [
+      "Growing children never have a beard."
+    ]
+  },
+  {
+    "version": "0.34.0",
+    "lines": [
+      "A child that just stood up walks at 3 mph at most, rising to its usual speed over 5 days.",
+      "Children stop stumbling after 2 days, or sooner once their Athletics reaches 10."
+    ]
+  },
+  {
+    "version": "0.33.0",
+    "lines": [
+      "A baby is ready for a crib after 4 days in the carrier, not 48.",
+      "Growing children work at a fifth of the usual speed (setting).",
+      "For their first 2 days on their feet, children walk no faster than 3 mph and stumble every 10 to 30 seconds."
+    ]
+  },
+  {
+    "version": "0.32.0",
+    "lines": [
+      "New setting Any bed in the same building: a trying couple can conceive while both sleep in one building, in any beds. Off by default."
+    ]
+  },
+  {
+    "version": "0.31.0",
+    "lines": [
+      "A newborn is now a Baby you carry, not a carrier. Make a Baby Carrier at the Clothing Bench after Clothing Manufacture. It holds one baby and nothing else.",
+      "A baby in a carrier from an older save comes out as a Baby and goes back into the carrier."
+    ]
+  },
+  {
+    "version": "0.30.5",
+    "lines": [
+      "The Crib has its own model, a wooden cot with a cloth canopy, in place of the base game's bed."
+    ]
+  },
+  {
+    "version": "0.30.4",
+    "lines": [
+      "Spooning in the Double Bed now holds a pose set by hand, and both partners breathe slowly, out of step with each other."
+    ]
+  },
+  {
+    "version": "0.30.3",
+    "lines": [
+      "The couples' talk now speaks Ukrainian too, all of it."
+    ]
+  },
+  {
+    "version": "0.30.2",
+    "lines": [
+      "Repopulate The Wasteland's menus and messages now speak Ukrainian, the language Meitou adds to Kenshi's nine. The couples' talk follows."
+    ]
+  },
+  {
+    "version": "0.30.1",
+    "lines": [
+      "A baby carrier dropped on the ground now shows the baby lying there (a loaf of bread for now). Pick the baby up and they go back in a carrier."
+    ]
+  },
+  {
+    "version": "0.30.0",
+    "lines": [
+      "A newborn now rides in a Baby Carrier on the parent's back. After 48 days (a setting) it is ready for a crib.",
+      "Build a Crib, put the baby in it and choose Age up the baby to have them stand up as a child in your squad. The carrier and crib use placeholder looks for now."
+    ]
+  },
+  {
+    "version": "0.29.0",
+    "lines": [
+      "Children take after one parent more than the other: half their face and body lean strongly toward that parent, and they get that parent's head, hair and beard.",
+      "Hair colour blends sensibly: a red haired and a blue haired parent no longer have a green haired child."
+    ]
+  },
+  {
+    "version": "0.28.10",
+    "lines": [
+      "A pregnancy no longer waits for room in a squad that does not count toward the faction size, and server squad caps are respected."
+    ]
+  },
+  {
+    "version": "0.28.9",
+    "lines": [
+      "Bond talk is now in Italian."
+    ]
+  },
+  {
+    "version": "0.28.8",
+    "lines": [
+      "Bond talk is now in Korean."
+    ]
+  },
+  {
+    "version": "0.28.7",
+    "lines": [
+      "Bond talk is now in Japanese."
+    ]
+  },
+  {
+    "version": "0.28.6",
+    "lines": [
+      "Bond talk is now in Portuguese."
+    ]
+  },
+  {
+    "version": "0.28.5",
+    "lines": [
+      "Bond talk is now in French."
+    ]
+  },
+  {
+    "version": "0.28.4",
+    "lines": [
+      "Bond talk is now in Spanish."
+    ]
+  },
+  {
+    "version": "0.28.3",
+    "lines": [
+      "Bond talk is now in German."
+    ]
+  },
+  {
+    "version": "0.28.2",
+    "lines": [
+      "Bond talk is now in Chinese."
+    ]
+  },
+  {
+    "version": "0.28.1",
+    "lines": [
+      "Bond talk is now in Russian."
+    ]
+  },
+  {
+    "version": "0.28.0",
+    "lines": [
+      "The menus, settings, notices and the board now show in every language Kenshi ships. Bond talk follows as its translations arrive."
+    ]
+  },
+  {
+    "version": "0.27.0",
+    "lines": [
+      "New setting, Pair at any bond level: when on, the planning board can pair any two people, even strangers."
+    ]
+  },
+  {
+    "version": "0.26.0",
+    "lines": [
+      "Four new stories for every pair of personalities: 84 in all, so couples who meet again, or two couples alike, hear different ones."
+    ]
+  },
+  {
+    "version": "0.25.0",
+    "lines": [
+      "The Family Planning Board can encourage two people: half of each one's chats wait for a moment with the other."
+    ]
+  },
+  {
+    "version": "0.24.0",
+    "lines": [
+      "Needs Meitou 0.36.0 or newer.",
+      "After giving birth a parent is worn out for a day: a fifth of the usual speed, and half speed at work and in a fight. A bath doesn't cure it unless the new setting allows it.",
+      "Newborns start at half an adult's health and grow into the rest.",
+      "Pairs chat at most every 12 hours instead of every 3."
+    ]
+  },
+  {
+    "version": "0.23.0",
+    "lines": [
+      "On the newest Meitou each partner in a Double Bed lies in a spot of their own instead of sharing one."
+    ]
+  },
+  {
+    "version": "0.22.1",
+    "lines": [
+      "The little spoon lies more on her side and lines up better with her partner."
+    ]
+  },
+  {
+    "version": "0.22.0",
+    "lines": [
+      "Spooning couples now lie together on the Double Bed's mattress instead of on the floor beside it."
+    ]
+  },
+  {
+    "version": "0.21.1",
+    "lines": [
+      "The game log names the mod's animation files when they are missing from its folder, so a broken install is easy to spot."
+    ]
+  },
+  {
+    "version": "0.21.0",
+    "lines": [
+      "Spooning and the labor animation now come with the mod, so couples cuddle and labor plays on every race on the human skeletons without Kenshi Animations or any other animation mod."
+    ]
+  },
+  {
+    "version": "0.20.0",
+    "lines": [
+      "Couple animation packs can mark their animation files once and have them reach every race on the human skeletons, from any mod and in any load order."
+    ]
+  },
+  {
+    "version": "0.19.1",
+    "lines": [
+      "A couple whose bodies can't play their bed animation sleeps as usual instead of standing in the bed, and the Family Planning Board says which clip is missing. Labor falls back the same way."
+    ]
+  },
+  {
+    "version": "0.19.0",
+    "lines": [
+      "Animation packs can check both bodies and the Swap setting before either partner starts a shared bed animation.",
+      "Checking belly growth takes less work. On older engines with a single shared list, another mod's body changes take priority."
+    ]
+  },
+  {
+    "version": "0.18.0",
+    "lines": [
+      "The belly keeps its own layer of body shapes, so other mods that reshape bodies (muscle, weight) can work alongside it. Older Meitou versions keep showing it as before."
+    ]
+  },
+  {
+    "version": "0.17.1",
+    "lines": [
+      "The animation lists on the Family Planning Board fit their cells, name the mod each animation comes from, and show its clips when you hover a row."
+    ]
+  },
+  {
+    "version": "0.17.0",
+    "lines": [
+      "A couple's two animations start together and stay in step; mods can line both up on the mattress (needs a Meitou with the matching engine change)."
+    ]
+  },
+  {
+    "version": "0.16.0",
+    "lines": [
+      "Each couple has its own list of animations on the Family Planning Board: turn each on or off and swap who plays which part. A couple with several on picks one each night."
+    ]
+  },
+  {
+    "version": "0.15.0",
+    "lines": [
+      "Settings and the Family Planning Board list every couple animation and the mod it comes from: turn each on or off, or swap which partner plays which part."
+    ]
+  },
+  {
+    "version": "0.14.1",
+    "lines": [
+      "Fixed: the spooning and labor animations from Kenshi Animations never played."
+    ]
+  },
+  {
+    "version": "0.14.0",
+    "lines": [
+      "A couple animation plays for both partners or neither: when it can't play in a bed, both sleep as usual and the board says why."
+    ]
+  },
+  {
+    "version": "0.13.0",
+    "lines": [
+      "Couple animations put the partner who can sire in the leading pose (the big spoon) and the one who can give birth in the other."
+    ]
+  },
+  {
+    "version": "0.12.0",
+    "lines": [
+      "Other mods can make their own beds count as a double bed for couples."
+    ]
+  },
+  {
+    "version": "0.11.0",
+    "lines": [
+      "With Kenshi Animations installed, couples in a Double Bed can spoon (new couples start on it; change it on the board's Couples tab).",
+      "With Kenshi Animations installed, labor plays its own animation in place of lying knocked out."
+    ]
+  },
+  {
+    "version": "0.10.0",
+    "lines": [
+      "Labor before every birth: the mother lies down for about a minute while a gold notice flashes on screen (setting \"Labor (seconds)\")."
+    ]
+  },
+  {
+    "version": "0.9.5",
+    "lines": [
+      "The breasts grow slightly through the pregnancy, alongside the belly."
+    ]
+  },
+  {
+    "version": "0.9.4",
+    "lines": [
+      "The pregnant belly is smoother: its side view is one round curve from under the breasts down to the groin instead of a point at the navel."
+    ]
+  },
+  {
+    "version": "0.9.3",
+    "lines": [
+      "The pregnant belly is much bigger and rounder: the old one moved only a few points of the body and barely showed.",
+      "Debug menu (F10): \"Families: show full belly (test)\" shows a full-term belly on the selected character."
+    ]
+  },
+  {
+    "version": "0.9.2",
+    "lines": [
+      "Debug menu (F10): \"Bonds: add points\" raises the bond between the selected character and a squadmate you name, e.g. 3 Ana."
+    ]
+  },
+  {
+    "version": "0.9.1",
+    "lines": [
+      "A What's new window lists what changed since the version you last played, once per update."
+    ]
+  }
+]

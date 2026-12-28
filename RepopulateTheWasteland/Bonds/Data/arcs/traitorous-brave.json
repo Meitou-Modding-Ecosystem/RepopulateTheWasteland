@@ -1,0 +1,344 @@
+{
+ "pair": [
+  "Traitorous",
+  "Brave"
+ ],
+ "arc": "who-runs",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Stick close to me in a fight and you'll live long enough to tell stories about it.",
+     "hive": "Stay close to this one in a fight and you will live long enough to tell stories about it."
+    },
+    {
+     "s": "A",
+     "t": "I've lived long enough already by sticking close to the door.",
+     "hive": "This one has lived long enough already by staying close to the door."
+    },
+    {
+     "s": "B",
+     "t": "The door? What's at the door?"
+    },
+    {
+     "s": "A",
+     "t": "The way out. Always worth knowing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Third window on the left, back stair, and the gap in the fence by the water barrel."
+    },
+    {
+     "s": "B",
+     "t": "What are you muttering about?"
+    },
+    {
+     "s": "A",
+     "t": "Ways out. I always know three, wherever I sleep.",
+     "hive": "Ways out. This one always knows three, wherever it sleeps."
+    },
+    {
+     "s": "B",
+     "t": "I've never needed a way out.",
+     "hive": "This one has never needed a way out."
+    },
+    {
+     "s": "A",
+     "t": "That's what everyone says, right up until the roof is on fire."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'll bet you ten cats I can hit that post with a stone from here."
+    },
+    {
+     "s": "A",
+     "t": "Done."
+    },
+    {
+     "s": "B",
+     "t": "There. First throw."
+    },
+    {
+     "s": "A",
+     "t": "And yet you'll notice the post is now leaning against my boot, a little closer than it was.",
+     "hive": "And yet you will notice the post is now leaning against this one's boot, a little closer than it was."
+    },
+    {
+     "s": "B",
+     "t": "You cheated! You moved the post!"
+    },
+    {
+     "s": "A",
+     "t": "I said done. I never said fair.",
+     "hive": "This one said done. It never said fair."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Where did you go? One moment you were beside me, the next you were gone."
+    },
+    {
+     "s": "A",
+     "t": "Behind him. Where his armour stops."
+    },
+    {
+     "s": "B",
+     "t": "That's a coward's way to fight."
+    },
+    {
+     "s": "A",
+     "t": "He's on the ground and you're not. Call it what you like."
+    },
+    {
+     "s": "B",
+     "t": "It worked. I hate that it worked.",
+     "hive": "It worked. This one hates that it worked."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we fight, I go straight at them. Face to face."
+     },
+     {
+      "s": "A",
+      "t": "And I go wherever they aren't looking. Which is usually behind them."
+     },
+     {
+      "s": "B",
+      "t": "That's a coward's way."
+     },
+     {
+      "s": "A",
+      "t": "It's a living way. Try it once before you judge it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You were about to hit a town guard. In front of his friends. In his own town."
+    },
+    {
+     "s": "B",
+     "t": "He shoved me.",
+     "hive": "He shoved this one."
+    },
+    {
+     "s": "A",
+     "t": "And I told him you're a famous duellist from Heng who kills men for sneezing. He apologised.",
+     "hive": "And this one told him you are a famous duellist from Heng who kills men for sneezing. He apologised."
+    },
+    {
+     "s": "B",
+     "t": "I'm not a famous duellist.",
+     "hive": "This one is not a famous duellist."
+    },
+    {
+     "s": "A",
+     "t": "You are now. Walk like one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Promise me something. Next town we're in, don't punch a guard.",
+      "hive": "Promise this one something. Next town we are in, do not punch a guard."
+     },
+     {
+      "s": "B",
+      "t": "What if he deserves it?"
+     },
+     {
+      "s": "A",
+      "t": "Then point at him and I'll ruin his life with words. It lasts longer.",
+      "hive": "Then point at him and this one will ruin his life with words. It lasts longer."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Running is cowardice. That's all there is to it."
+    },
+    {
+     "s": "A",
+     "t": "Running is sense. Dead heroes don't get second fights."
+    },
+    {
+     "s": "B",
+     "t": "A person who runs once runs forever."
+    },
+    {
+     "s": "A",
+     "t": "A person who never runs dies once. Usually young."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That trick you did. Getting behind him. Show me.",
+     "hive": "That trick you did. Getting behind him. Show this one."
+    },
+    {
+     "s": "A",
+     "t": "You want to learn to fight dirty? You?"
+    },
+    {
+     "s": "B",
+     "t": "I want to learn to win. Show me before I change my mind.",
+     "hive": "This one wants to learn to win. Show it before it changes its mind."
+    },
+    {
+     "s": "A",
+     "t": "Step left as he swings. Don't block. Let him follow his own weight."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're still here. I saw you by the door. You could have gone.",
+     "hive": "You are still here. This one saw you by the door. You could have gone."
+    },
+    {
+     "s": "A",
+     "t": "I could have."
+    },
+    {
+     "s": "B",
+     "t": "Why didn't you?"
+    },
+    {
+     "s": "A",
+     "t": "I don't know. My feet went the wrong way. Toward you.",
+     "hive": "This one does not know. Its feet went the wrong way. Toward you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I'll tell you something. I ran once, years ago. A friend of mine stayed. I heard them stop shouting from half a mile away.",
+      "hive": "This one will tell you something. It ran once, years ago. A friend stayed. It heard them stop shouting from half a mile away."
+     },
+     {
+      "s": "B",
+      "t": "You think about it."
+     },
+     {
+      "s": "A",
+      "t": "Every time I find a door.",
+      "hive": "Every time this one finds a door."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There were two times I should have run. Both times I stayed. Both times someone else paid.",
+     "hive": "There were two times this one should have run. Both times it stayed. Both times someone else paid."
+    },
+    {
+     "s": "A",
+     "t": "That's not cowardice. That's just being wrong."
+    },
+    {
+     "s": "B",
+     "t": "You're the first person who's ever said that and made it sound kind."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've worked it out. You charge. I watch the exits.",
+     "hive": "This one has worked it out. You charge. It watches the exits."
+    },
+    {
+     "s": "B",
+     "t": "And if it goes bad?"
+    },
+    {
+     "s": "A",
+     "t": "Then I find us a way out. Both of us. Not just me.",
+     "hive": "Then this one finds us a way out. Both of us. Not just this one."
+    },
+    {
+     "s": "B",
+     "t": "And neither of us leaves the other."
+    },
+    {
+     "s": "A",
+     "t": "Neither of us leaves. Even I can keep that.",
+     "hive": "Neither of us leaves. Even this one can keep that."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

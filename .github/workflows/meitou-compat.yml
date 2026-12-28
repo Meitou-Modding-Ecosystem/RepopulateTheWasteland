@@ -13,6 +13,8 @@ permissions:
 
 jobs:
   compat:
+    # Until the repository is in the org (public, free Actions minutes), only a manual run checks.
+    if: ${{ github.repository_owner == 'Meitou-Modding-Ecosystem' || github.event_name == 'workflow_dispatch' }}
     permissions:
       contents: write
       issues: write

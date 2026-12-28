@@ -1,0 +1,569 @@
+{
+ "pair": [
+  "Smart",
+  "Smart"
+ ],
+ "chats": [
+  {
+   "id": "smsm-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The water ration's off by a day. Someone's drinking extra."
+    },
+    {
+     "s": "B",
+     "t": "The bull. He found the barrel. I've already moved it.",
+     "hive": "The bull. He found the barrel. This one has already moved it."
+    }
+   ]
+  },
+  {
+   "id": "smsm-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you think the Skeletons stopped building?"
+    },
+    {
+     "s": "A",
+     "t": "Something broke that only the old world could fix."
+    },
+    {
+     "s": "B",
+     "t": "Or they got bored. Never rule out boredom."
+    }
+   ]
+  },
+  {
+   "id": "smsm-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Three moves. I'll have your king in three moves.",
+     "hive": "Three moves. This one will have your king in three moves."
+    },
+    {
+     "s": "B",
+     "t": "Four. You forgot my knight.",
+     "hive": "Four. You forgot this one's knight."
+    },
+    {
+     "s": "A",
+     "t": "I didn't forget. I was being generous."
+    }
+   ]
+  },
+  {
+   "id": "smsm-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Have you noticed the bonedogs only hunt at dawn round here?"
+    },
+    {
+     "s": "A",
+     "t": "Wind direction. They hunt with their noses into it."
+    },
+    {
+     "s": "B",
+     "t": "That's what I thought. I wanted to see if you'd say it.",
+     "hive": "That is what this one thought. It wanted to see if you would say it."
+    }
+   ]
+  },
+  {
+   "id": "smsm-05",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've rearranged the storeroom."
+    },
+    {
+     "s": "B",
+     "t": "By weight and use. Heavy at the bottom, often used at the front."
+    },
+    {
+     "s": "A",
+     "t": "I'd have done it by colour."
+    },
+    {
+     "s": "B",
+     "t": "You would not."
+    },
+    {
+     "s": "A",
+     "t": "No. But your face was worth it."
+    }
+   ]
+  },
+  {
+   "id": "smsm-06",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How many steps from here to the gate?"
+    },
+    {
+     "s": "A",
+     "t": "Four hundred and twelve. I counted yesterday.",
+     "hive": "Four hundred and twelve. This one counted yesterday."
+    },
+    {
+     "s": "B",
+     "t": "I got four hundred and nine."
+    },
+    {
+     "s": "A",
+     "t": "You've got longer legs."
+    }
+   ]
+  },
+  {
+   "id": "smsm-07",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That trader's scales are off."
+    },
+    {
+     "s": "B",
+     "t": "By a tenth. I noticed too. Shall we tell him or use it?"
+    },
+    {
+     "s": "A",
+     "t": "Tell him. Then he'll owe us a favour, which is worth more."
+    }
+   ]
+  },
+  {
+   "id": "smsm-08",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's the cleverest thing you've ever done?"
+    },
+    {
+     "s": "A",
+     "t": "Talked a Holy Nation patrol into escorting me past a bandit camp.",
+     "hive": "Talked a Holy Nation patrol into escorting this one past a bandit camp."
+    },
+    {
+     "s": "B",
+     "t": "Good. Mine was talking the bandits into attacking the patrol.",
+     "hive": "Good. This one's was talking the bandits into attacking the patrol."
+    }
+   ]
+  },
+  {
+   "id": "smsm-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've been wrong twice this week."
+    },
+    {
+     "s": "B",
+     "t": "You counted?"
+    },
+    {
+     "s": "A",
+     "t": "I keep a list. It's very short. I treasure it.",
+     "hive": "This one keeps a list. It is very short. It treasures it."
+    }
+   ]
+  },
+  {
+   "id": "smsm-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I can't sleep. My head won't stop.",
+     "hive": "This one cannot sleep. Its head will not stop."
+    },
+    {
+     "s": "A",
+     "t": "Tell me what's in it. Two heads empty faster than one.",
+     "hive": "Tell this one what is in it. Two heads empty faster than one."
+    }
+   ]
+  },
+  {
+   "id": "smsm-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've added three ruins to the map."
+    },
+    {
+     "s": "B",
+     "t": "I added four. One of yours is a rock.",
+     "hive": "This one added four. One of yours is a rock."
+    },
+    {
+     "s": "A",
+     "t": "It's a rock that looks very ruined."
+    }
+   ]
+  },
+  {
+   "id": "smsm-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever get lonely? Being the cleverest person in the room?"
+    },
+    {
+     "s": "A",
+     "t": "I used to. Then you walked in and ruined it.",
+     "hive": "This one used to. Then you walked in and ruined it."
+    }
+   ]
+  },
+  {
+   "id": "smsm-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your theory about the old towers. I've been testing it."
+    },
+    {
+     "s": "B",
+     "t": "And?"
+    },
+    {
+     "s": "A",
+     "t": "It holds. I'm annoyed.",
+     "hive": "It holds. This one is annoyed."
+    }
+   ]
+  },
+  {
+   "id": "smsm-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Read me the next page. You do the voices better."
+    },
+    {
+     "s": "A",
+     "t": "The book doesn't have voices."
+    },
+    {
+     "s": "B",
+     "t": "You do them anyway. It's my favourite part.",
+     "hive": "You do them anyway. It is this one's favourite part."
+    }
+   ]
+  },
+  {
+   "id": "smsm-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I found an error in my own notes. A whole day wrong.",
+     "hive": "This one found an error in its own notes. A whole day wrong."
+    },
+    {
+     "s": "B",
+     "t": "Show me. Ah. You carried a seven as a one.",
+     "hive": "Show this one. Ah. You carried a seven as a one."
+    },
+    {
+     "s": "A",
+     "t": "I'm never going to live this down.",
+     "hive": "This one is never going to live this down."
+    }
+   ]
+  },
+  {
+   "id": "smsm-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's something you don't understand?"
+    },
+    {
+     "s": "A",
+     "t": "People who don't want to understand things."
+    },
+    {
+     "s": "B",
+     "t": "Same. They seem so peaceful."
+    }
+   ]
+  },
+  {
+   "id": "smsm-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I worked something out. My mood improves by roughly half when you're nearby.",
+     "hive": "This one worked something out. Its mood improves by roughly half when you are nearby."
+    },
+    {
+     "s": "B",
+     "t": "Only half?"
+    },
+    {
+     "s": "A",
+     "t": "The other half is the weather."
+    }
+   ]
+  },
+  {
+   "id": "smsm-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've started leaving gaps in my plans. For you to fill.",
+     "hive": "This one has started leaving gaps in its plans. For you to fill."
+    },
+    {
+     "s": "A",
+     "t": "I noticed. I've been filling them with naps.",
+     "hive": "This one noticed. It has been filling them with naps."
+    }
+   ]
+  },
+  {
+   "id": "smsm-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you know what's rarer than a clever person?"
+    },
+    {
+     "s": "B",
+     "t": "Two clever people who don't hate each other."
+    },
+    {
+     "s": "A",
+     "t": "I was going to say that.",
+     "hive": "This one was going to say that."
+    },
+    {
+     "s": "B",
+     "t": "I know. That's why I said it first.",
+     "hive": "This one knows. That is why it said it first."
+    }
+   ]
+  },
+  {
+   "id": "smsm-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I added a new place to the map. Right in the middle."
+    },
+    {
+     "s": "A",
+     "t": "What is it?"
+    },
+    {
+     "s": "B",
+     "t": "Here. Wherever we are right now. I've labelled it \"home\".",
+     "hive": "Here. Wherever we are right now. This one has labelled it \"home\"."
+    }
+   ]
+  },
+  {
+   "id": "smsm-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You lost the argument about the river on purpose."
+    },
+    {
+     "s": "B",
+     "t": "You looked so pleased with yourself. I couldn't take it away.",
+     "hive": "You looked so pleased with yourself. This one could not take it away."
+    }
+   ]
+  },
+  {
+   "id": "smsm-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Let's never stop arguing. It's the best part of my day.",
+     "hive": "We should never stop arguing. It is the best part of this one's day."
+    },
+    {
+     "s": "A",
+     "t": "Agreed. Wait. That means we're agreeing. That's not arguing."
+    },
+    {
+     "s": "B",
+     "t": "Ruined it."
+    }
+   ]
+  },
+  {
+   "id": "smsm-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want to know everything about you. Every detail.",
+     "hive": "This one wants to know everything about you. Every detail."
+    },
+    {
+     "s": "B",
+     "t": "That's a lot of detail."
+    },
+    {
+     "s": "A",
+     "t": "I've got time. I've cleared my schedule. Permanently.",
+     "hive": "This one has time. It has cleared its schedule. Permanently."
+    }
+   ]
+  },
+  {
+   "id": "smsm-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Hold still. You've got ink on your face. Again."
+    },
+    {
+     "s": "A",
+     "t": "From the map."
+    },
+    {
+     "s": "B",
+     "t": "You're the only person I'd let get ink on my map.",
+     "hive": "You are the only person this one would let get ink on its map."
+    }
+   ]
+  },
+  {
+   "id": "smsm-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The Theory needs a new chapter."
+    },
+    {
+     "s": "B",
+     "t": "About what?"
+    },
+    {
+     "s": "A",
+     "t": "Us. How two minds work better than one."
+    },
+    {
+     "s": "B",
+     "t": "That's not science."
+    },
+    {
+     "s": "A",
+     "t": "It's the most tested thing I know.",
+     "hive": "It is the most tested thing this one knows."
+    }
+   ]
+  },
+  {
+   "id": "smsm-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we ever settle, we need a room just for books."
+    },
+    {
+     "s": "A",
+     "t": "And a room just for maps."
+    },
+    {
+     "s": "B",
+     "t": "And a room just for arguing."
+    },
+    {
+     "s": "A",
+     "t": "That's every room."
+    }
+   ]
+  },
+  {
+   "id": "smsm-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I couldn't solve it today. The lock on the old vault.",
+     "hive": "This one could not solve it today. The lock on the old vault."
+    },
+    {
+     "s": "B",
+     "t": "Tomorrow. Together. Nothing's beaten both of us yet."
+    }
+   ]
+  },
+  {
+   "id": "smsm-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What are you thinking about?"
+    },
+    {
+     "s": "A",
+     "t": "How the old world must have had people like us. I hope they found each other too.",
+     "hive": "How the old world must have had people like us. This one hopes they found each other too."
+    }
+   ]
+  },
+  {
+   "id": "smsm-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I proved something today."
+    },
+    {
+     "s": "B",
+     "t": "What?"
+    },
+    {
+     "s": "A",
+     "t": "That I'm happier now than I've ever been. The evidence is overwhelming.",
+     "hive": "That this one is happier now than it has ever been. The evidence is overwhelming."
+    }
+   ]
+  },
+  {
+   "id": "smsm-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Goodnight. Same argument tomorrow?"
+    },
+    {
+     "s": "A",
+     "t": "Same argument. I'll bring new evidence.",
+     "hive": "Same argument. This one will bring new evidence."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+// The Family Planning Board in the Independent style: the same board as the Wasteland one with another look.
+{ "name": "Family Planning Board (Independent)", "description": "A board where the squad plans its days, training and travels. Open it to see who has grown close.", "height": 1.9, "materials": 2, "placement": "both", "createsTown": false, "research": "none", "category": "INTERIOR", "group": "Family Planning Board" }

@@ -1,0 +1,533 @@
+{
+ "pair": [
+  "Honorable",
+  "Brave"
+ ],
+ "chats": [
+  {
+   "id": "hobr-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Good fight today."
+    },
+    {
+     "s": "A",
+     "t": "Good fight. You kept your guard up for once."
+    },
+    {
+     "s": "B",
+     "t": "Once is all it takes."
+    }
+   ]
+  },
+  {
+   "id": "hobr-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're bleeding."
+    },
+    {
+     "s": "B",
+     "t": "Am I? Huh. So I am. Good sign. Means I was in the thick of it.",
+     "hive": "Is this one? Huh. So it is. Good sign. Means it was in the thick of it."
+    }
+   ]
+  },
+  {
+   "id": "hobr-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How many did you get?"
+    },
+    {
+     "s": "A",
+     "t": "I didn't count. I don't fight to count.",
+     "hive": "This one did not count. It does not fight to count."
+    },
+    {
+     "s": "B",
+     "t": "I got four. Just so you know."
+    }
+   ]
+  },
+  {
+   "id": "hobr-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You charged before the signal."
+    },
+    {
+     "s": "B",
+     "t": "The signal was taking too long."
+    },
+    {
+     "s": "A",
+     "t": "The signal was me drawing breath."
+    }
+   ]
+  },
+  {
+   "id": "hobr-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Spar with me before supper?",
+     "hive": "Spar with this one before supper?"
+    },
+    {
+     "s": "A",
+     "t": "Only if you promise not to break my nose again.",
+     "hive": "Only if you promise not to break this one's nose again."
+    },
+    {
+     "s": "B",
+     "t": "I can't promise that. I can promise to say sorry.",
+     "hive": "This one cannot promise that. It can promise to say sorry."
+    }
+   ]
+  },
+  {
+   "id": "hobr-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That bandit surrendered and you let him go."
+    },
+    {
+     "s": "B",
+     "t": "He fought well. Seemed rude to kill him after."
+    }
+   ]
+  },
+  {
+   "id": "hobr-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Would you ever run from a fight?"
+    },
+    {
+     "s": "A",
+     "t": "If it was the only way to keep a promise. Otherwise no."
+    },
+    {
+     "s": "B",
+     "t": "That's a good answer. Mine's just no.",
+     "hive": "That is a good answer. This one's is just no."
+    }
+   ]
+  },
+  {
+   "id": "hobr-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your sword arm's getting stronger."
+    },
+    {
+     "s": "B",
+     "t": "Yours is getting faster. Let's not tell the others. They'll get jealous."
+    }
+   ]
+  },
+  {
+   "id": "hobr-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When I fall, I always know you'll be there. It's a strange feeling.",
+     "hive": "When this one falls, it always knows you will be there. It is a strange feeling."
+    },
+    {
+     "s": "A",
+     "t": "Strange how?"
+    },
+    {
+     "s": "B",
+     "t": "I've never fought without being alone before. Even in a squad.",
+     "hive": "This one has never fought without being alone before. Even in a squad."
+    }
+   ]
+  },
+  {
+   "id": "hobr-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You patched my armour while I slept."
+    },
+    {
+     "s": "B",
+     "t": "You'd have done the same. You did do the same. Last week."
+    }
+   ]
+  },
+  {
+   "id": "hobr-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's the best thing anyone ever did for you?"
+    },
+    {
+     "s": "A",
+     "t": "Stood beside me when I didn't deserve it.",
+     "hive": "Stood beside this one when it did not deserve it."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll keep doing it until you think you deserve it.",
+     "hive": "Then this one will keep doing it until you think you deserve it."
+    }
+   ]
+  },
+  {
+   "id": "hobr-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You hesitated today. Just for a moment."
+    },
+    {
+     "s": "B",
+     "t": "You were in the way. I didn't want to hit you.",
+     "hive": "You were in the way. This one did not want to hit you."
+    },
+    {
+     "s": "A",
+     "t": "That's the first time you've ever hesitated."
+    },
+    {
+     "s": "B",
+     "t": "It's the first time it mattered."
+    }
+   ]
+  },
+  {
+   "id": "hobr-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Tell me about the oath you broke. The one you never talk about."
+    },
+    {
+     "s": "A",
+     "t": "Someday. Not tonight."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll wait. I'm good at waiting for you.",
+     "hive": "Then this one will wait. It is good at waiting for you."
+    }
+   ]
+  },
+  {
+   "id": "hobr-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've seen you walk into a gorillo's den. Why do you look scared now?",
+     "hive": "This one has seen you walk into a gorillo's den. Why do you look scared now?"
+    },
+    {
+     "s": "B",
+     "t": "Because you're looking at me like that.",
+     "hive": "Because you are looking at this one like that."
+    }
+   ]
+  },
+  {
+   "id": "hobr-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Promise me something. If I die stupidly, tell everyone I died well.",
+     "hive": "Promise this one something. If it dies stupidly, tell everyone it died well."
+    },
+    {
+     "s": "A",
+     "t": "No. I'll tell them the truth, and I'll make it sound good.",
+     "hive": "No. This one will tell them the truth, and make it sound good."
+    }
+   ]
+  },
+  {
+   "id": "hobr-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You whistle before every fight."
+    },
+    {
+     "s": "B",
+     "t": "It's a song my old captain taught me. For luck."
+    },
+    {
+     "s": "A",
+     "t": "Teach it to me.",
+     "hive": "Teach it to this one."
+    }
+   ]
+  },
+  {
+   "id": "hobr-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're the only thing I'd ever retreat for.",
+     "hive": "You are the only thing this one would ever retreat for."
+    },
+    {
+     "s": "A",
+     "t": "You'd retreat?"
+    },
+    {
+     "s": "B",
+     "t": "If you told me to. Once. Don't waste it.",
+     "hive": "If you told this one to. Once. Do not waste it."
+    }
+   ]
+  },
+  {
+   "id": "hobr-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Back to back."
+    },
+    {
+     "s": "B",
+     "t": "Back to back. Even when there's nothing to fight."
+    },
+    {
+     "s": "A",
+     "t": "Especially then."
+    }
+   ]
+  },
+  {
+   "id": "hobr-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here. I carved this. It's a bad bird, but it's yours.",
+     "hive": "Here. This one carved this. It is a bad bird, but it is yours."
+    },
+    {
+     "s": "A",
+     "t": "It's a beautiful bad bird."
+    }
+   ]
+  },
+  {
+   "id": "hobr-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You fell asleep on my shoulder by the fire.",
+     "hive": "You fell asleep on this one's shoulder by the fire."
+    },
+    {
+     "s": "B",
+     "t": "I didn't. I was resting my eyes against you.",
+     "hive": "This one did not. It was resting its eyes against you."
+    }
+   ]
+  },
+  {
+   "id": "hobr-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If they ever write songs about us, I want them to get your part right.",
+     "hive": "If they ever write songs about us, this one wants them to get your part right."
+    },
+    {
+     "s": "A",
+     "t": "My part?"
+    },
+    {
+     "s": "B",
+     "t": "The part where you kept me alive. Every verse.",
+     "hive": "The part where you kept this one alive. Every verse."
+    }
+   ]
+  },
+  {
+   "id": "hobr-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've stopped charging alone."
+    },
+    {
+     "s": "B",
+     "t": "I don't need to. You're always right behind me.",
+     "hive": "This one does not need to. You are always right behind it."
+    }
+   ]
+  },
+  {
+   "id": "hobr-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to want glory. Now I just want you to be there at the end of the day.",
+     "hive": "This one used to want glory. Now it just wants you to be there at the end of the day."
+    },
+    {
+     "s": "A",
+     "t": "I'll be there.",
+     "hive": "This one will be there."
+    }
+   ]
+  },
+  {
+   "id": "hobr-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hold still. You've got blood on your cheek."
+    },
+    {
+     "s": "B",
+     "t": "Yours or mine?"
+    },
+    {
+     "s": "A",
+     "t": "Someone else's."
+    },
+    {
+     "s": "B",
+     "t": "Then leave it. It's a good look."
+    }
+   ]
+  },
+  {
+   "id": "hobr-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Swear on something with me. Anything.",
+     "hive": "Swear on something with this one. Anything."
+    },
+    {
+     "s": "A",
+     "t": "On my blade, then. I'll always come back to you.",
+     "hive": "On this one's blade, then. It will always come back to you."
+    },
+    {
+     "s": "B",
+     "t": "On mine. Same."
+    }
+   ]
+  },
+  {
+   "id": "hobr-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You laughed in the middle of that fight."
+    },
+    {
+     "s": "B",
+     "t": "You made a joke."
+    },
+    {
+     "s": "A",
+     "t": "I said \"duck\"."
+    },
+    {
+     "s": "B",
+     "t": "You said it very funny."
+    }
+   ]
+  },
+  {
+   "id": "hobr-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Is it strange I'm only afraid when you're in danger?",
+     "hive": "Is it strange this one is only afraid when you are in danger?"
+    },
+    {
+     "s": "A",
+     "t": "No. It's the same for me.",
+     "hive": "No. It is the same for this one."
+    }
+   ]
+  },
+  {
+   "id": "hobr-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We should have a crest. Every proper pair does."
+    },
+    {
+     "s": "B",
+     "t": "Two blades crossed over a bad bird."
+    },
+    {
+     "s": "A",
+     "t": "Perfect."
+    }
+   ]
+  },
+  {
+   "id": "hobr-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Whatever comes tomorrow, I'm glad it's us that'll face it.",
+     "hive": "Whatever comes tomorrow, this one is glad it is us who will face it."
+    }
+   ]
+  },
+  {
+   "id": "hobr-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight. Watch the door."
+    },
+    {
+     "s": "B",
+     "t": "I'll watch the door. You watch my back.",
+     "hive": "This one watches the door. You watch its back."
+    },
+    {
+     "s": "A",
+     "t": "Always."
+    }
+   ]
+  }
+ ]
+}

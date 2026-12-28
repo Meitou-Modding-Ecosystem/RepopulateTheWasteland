@@ -1,0 +1,533 @@
+{
+ "pair": [
+  "Honorable",
+  "Traitorous"
+ ],
+ "chats": [
+  {
+   "id": "hotr-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're staring at my pockets again."
+    },
+    {
+     "s": "A",
+     "t": "Your pockets are fuller than they were this morning."
+    },
+    {
+     "s": "B",
+     "t": "I'm a lucky person."
+    }
+   ]
+  },
+  {
+   "id": "hotr-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Where did you get the new boots?"
+    },
+    {
+     "s": "B",
+     "t": "A dead man. He didn't complain."
+    },
+    {
+     "s": "A",
+     "t": "That's not the point."
+    }
+   ]
+  },
+  {
+   "id": "hotr-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever get tired of being right?"
+    },
+    {
+     "s": "A",
+     "t": "No. Do you ever get tired of being caught?"
+    },
+    {
+     "s": "B",
+     "t": "Constantly."
+    }
+   ]
+  },
+  {
+   "id": "hotr-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You told the trader we were tax collectors."
+    },
+    {
+     "s": "B",
+     "t": "And he gave us a discount. You're welcome."
+    },
+    {
+     "s": "A",
+     "t": "I'm not welcome. I'm ashamed.",
+     "hive": "This one is not welcome. It is ashamed."
+    }
+   ]
+  },
+  {
+   "id": "hotr-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Has anyone ever told you you'd make a terrible thief?"
+    },
+    {
+     "s": "A",
+     "t": "Many times. I take it as a compliment.",
+     "hive": "Many times. This one takes it as a compliment."
+    }
+   ]
+  },
+  {
+   "id": "hotr-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Count it in front of me."
+    },
+    {
+     "s": "B",
+     "t": "You don't trust me.",
+     "hive": "You do not trust this one."
+    },
+    {
+     "s": "A",
+     "t": "I don't trust anyone with fingers that fast.",
+     "hive": "This one does not trust anyone with fingers that fast."
+    }
+   ]
+  },
+  {
+   "id": "hotr-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The guard asked who I was and you said \"a friend\". Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because the other words I had in mind would have got you arrested."
+    }
+   ]
+  },
+  {
+   "id": "hotr-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Did you lie to anyone today?"
+    },
+    {
+     "s": "B",
+     "t": "Only once. Twice. It's early."
+    }
+   ]
+  },
+  {
+   "id": "hotr-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You never call me a thief in front of the others.",
+     "hive": "You never call this one a thief in front of the others."
+    },
+    {
+     "s": "A",
+     "t": "That's between us. What they think of you isn't mine to spoil.",
+     "hive": "That is between us. What they think of you is not this one's to spoil."
+    }
+   ]
+  },
+  {
+   "id": "hotr-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You gave that beggar your share of the meat."
+    },
+    {
+     "s": "B",
+     "t": "He looked hungrier than me. Don't make it a whole thing.",
+     "hive": "He looked hungrier than this one. Do not make it a whole thing."
+    }
+   ]
+  },
+  {
+   "id": "hotr-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What would it take for you to trust me?",
+     "hive": "What would it take for you to trust this one?"
+    },
+    {
+     "s": "A",
+     "t": "Time. Lots of it. And no more boots from dead men."
+    }
+   ]
+  },
+  {
+   "id": "hotr-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You told the truth to that captain. Why?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. You were standing there. It felt rude not to.",
+     "hive": "This one does not know. You were standing there. It felt rude not to."
+    }
+   ]
+  },
+  {
+   "id": "hotr-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've stolen from everyone I've ever met. Except you.",
+     "hive": "This one has stolen from everyone it ever met. Except you."
+    },
+    {
+     "s": "A",
+     "t": "Why not me?"
+    },
+    {
+     "s": "B",
+     "t": "I've been asking myself that for days.",
+     "hive": "This one has been asking itself that for days."
+    }
+   ]
+  },
+  {
+   "id": "hotr-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're quiet. You're never quiet."
+    },
+    {
+     "s": "B",
+     "t": "I'm thinking. It's new. I don't like it.",
+     "hive": "This one is thinking. It is new. It does not like it."
+    }
+   ]
+  },
+  {
+   "id": "hotr-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If you ever caught me lying to you, what would you do?",
+     "hive": "If you ever caught this one lying to you, what would you do?"
+    },
+    {
+     "s": "A",
+     "t": "Nothing. I'd just be sad. That would be enough.",
+     "hive": "Nothing. This one would just be sad. That would be enough."
+    },
+    {
+     "s": "B",
+     "t": "That's much worse than shouting."
+    }
+   ]
+  },
+  {
+   "id": "hotr-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're getting better at honest work."
+    },
+    {
+     "s": "B",
+     "t": "I'm getting better at looking like I'm doing honest work.",
+     "hive": "This one is getting better at looking like it does honest work."
+    },
+    {
+     "s": "A",
+     "t": "Sometimes that's how it starts."
+    }
+   ]
+  },
+  {
+   "id": "hotr-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I bought you something. With my own cats. Earned, not borrowed.",
+     "hive": "This one bought you something. With its own cats. Earned, not borrowed."
+    },
+    {
+     "s": "A",
+     "t": "How do I know?",
+     "hive": "How does this one know?"
+    },
+    {
+     "s": "B",
+     "t": "Because I kept the receipt. I've never kept a receipt in my life.",
+     "hive": "Because this one kept the receipt. It has never kept a receipt in its life."
+    }
+   ]
+  },
+  {
+   "id": "hotr-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're the most dishonest person I've ever loved.",
+     "hive": "You are the most dishonest person this one has ever loved."
+    },
+    {
+     "s": "B",
+     "t": "I'm the only dishonest person you've ever loved.",
+     "hive": "This one is the only dishonest person you have ever loved."
+    },
+    {
+     "s": "A",
+     "t": "That too."
+    }
+   ]
+  },
+  {
+   "id": "hotr-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I told the merchant the truth today. Full price. No tricks.",
+     "hive": "This one told the merchant the truth today. Full price. No tricks."
+    },
+    {
+     "s": "A",
+     "t": "How did it feel?"
+    },
+    {
+     "s": "B",
+     "t": "Expensive. But you smiled, so it was worth it."
+    }
+   ]
+  },
+  {
+   "id": "hotr-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Where's your knife? You always sleep with it."
+    },
+    {
+     "s": "B",
+     "t": "I forgot it. First time in years.",
+     "hive": "This one forgot it. First time in years."
+    },
+    {
+     "s": "A",
+     "t": "Should I worry?"
+    },
+    {
+     "s": "B",
+     "t": "No. It means I feel safe.",
+     "hive": "No. It means this one feels safe."
+    }
+   ]
+  },
+  {
+   "id": "hotr-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You know what you are? You're my one honest thing.",
+     "hive": "You know what you are? You are this one's one honest thing."
+    },
+    {
+     "s": "A",
+     "t": "And you're my one dishonest thing.",
+     "hive": "And you are this one's one dishonest thing."
+    },
+    {
+     "s": "B",
+     "t": "Perfect balance."
+    }
+   ]
+  },
+  {
+   "id": "hotr-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'll never understand how your mind works.",
+     "hive": "This one will never understand how your mind works."
+    },
+    {
+     "s": "B",
+     "t": "Good. If you did, you'd never trust me again.",
+     "hive": "Good. If you did, you would never trust this one again."
+    }
+   ]
+  },
+  {
+   "id": "hotr-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If I went straight, properly straight, would you still like me?",
+     "hive": "If this one went straight, properly straight, would you still like it?"
+    },
+    {
+     "s": "A",
+     "t": "I'd like you either way. I'd just sleep better.",
+     "hive": "This one would like you either way. It would just sleep better."
+    }
+   ]
+  },
+  {
+   "id": "hotr-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You held my hand in the market. Why?"
+    },
+    {
+     "s": "B",
+     "t": "So nobody could pick your pocket. And also because I wanted to.",
+     "hive": "So nobody could pick your pocket. And also because this one wanted to."
+    }
+   ]
+  },
+  {
+   "id": "hotr-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Swear something to me. I want to know what it feels like when you do it.",
+     "hive": "Swear something to this one. It wants to know what it feels like when you do it."
+    },
+    {
+     "s": "A",
+     "t": "I swear I'll stay. However many boots you steal.",
+     "hive": "This one swears it will stay. However many boots you steal."
+    }
+   ]
+  },
+  {
+   "id": "hotr-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The purse is full. You've been adding to it."
+    },
+    {
+     "s": "B",
+     "t": "I've been winning at dice. Fairly. Mostly fairly.",
+     "hive": "This one has been winning at dice. Fairly. Mostly fairly."
+    }
+   ]
+  },
+  {
+   "id": "hotr-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to think honest people were fools.",
+     "hive": "This one used to think honest people were fools."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now I think they're very lucky. Like me."
+    }
+   ]
+  },
+  {
+   "id": "hotr-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You'd talk your way out of a cage, wouldn't you?"
+    },
+    {
+     "s": "B",
+     "t": "Out of any cage but this one."
+    },
+    {
+     "s": "A",
+     "t": "What cage?"
+    },
+    {
+     "s": "B",
+     "t": "You."
+    }
+   ]
+  },
+  {
+   "id": "hotr-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've worked out how much I'd sell you for.",
+     "hive": "This one has worked out how much it would sell you for."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "There isn't enough money in the world. I checked.",
+     "hive": "There is not enough money in the world. This one checked."
+    }
+   ]
+  },
+  {
+   "id": "hotr-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight. Keep your hands where I can see them.",
+     "hive": "Goodnight. Keep your hands where this one can see them."
+    },
+    {
+     "s": "B",
+     "t": "Where would you like them?"
+    },
+    {
+     "s": "A",
+     "t": "Right here is fine."
+    }
+   ]
+  }
+ ]
+}

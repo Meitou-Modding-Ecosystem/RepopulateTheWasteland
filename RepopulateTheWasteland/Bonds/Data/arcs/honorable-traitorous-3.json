@@ -1,0 +1,348 @@
+{
+ "pair": [
+  "Honorable",
+  "Traitorous"
+ ],
+ "arc": "the-ledger",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You write down every cat you spend. Every one."
+    },
+    {
+     "s": "A",
+     "t": "I like to know where things go."
+    },
+    {
+     "s": "B",
+     "t": "I like to know where things could go. Different hobby."
+    },
+    {
+     "s": "A",
+     "t": "You mean you steal."
+    },
+    {
+     "s": "B",
+     "t": "I mean I notice. Stealing is just noticing with your hands.",
+     "hive": "This one means it notices. Stealing is just noticing with your hands."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Show me your hands."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because my purse feels light.",
+     "hive": "Because this one's purse feels light."
+    },
+    {
+     "s": "B",
+     "t": "It's under your pillow. I moved it so you'd stop clutching it in your sleep.",
+     "hive": "It is under your pillow. This one moved it so you would stop clutching it in your sleep."
+    },
+    {
+     "s": "A",
+     "t": "That's the strangest kindness I've ever been shown.",
+     "hive": "That is the strangest kindness this one has ever been shown."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Here. A page for your ledger."
+    },
+    {
+     "s": "A",
+     "t": "What is this?"
+    },
+    {
+     "s": "B",
+     "t": "Everything I've lifted since we met. Who from, how much.",
+     "hive": "Everything this one has lifted since we met. Who from, how much."
+    },
+    {
+     "s": "A",
+     "t": "There are forty lines here."
+    },
+    {
+     "s": "B",
+     "t": "Forty two. The last two were from slavers. Those don't count."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I went through your list. I'm paying back the ones I can find.",
+     "hive": "This one went through your list. It is paying back the ones it can find."
+    },
+    {
+     "s": "B",
+     "t": "You're paying back my thefts?"
+    },
+    {
+     "s": "A",
+     "t": "Someone has to balance the ledger."
+    },
+    {
+     "s": "B",
+     "t": "That's my money you're spending."
+    },
+    {
+     "s": "A",
+     "t": "It was never your money. That was rather the point of the list."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That merchant. Third line on the list. Sold me rotten meat.",
+     "hive": "That merchant. Third line on the list. Sold this one rotten meat."
+    },
+    {
+     "s": "A",
+     "t": "And you took his purse."
+    },
+    {
+     "s": "B",
+     "t": "And now you're going to give it back to him."
+    },
+    {
+     "s": "A",
+     "t": "With a word about the meat."
+    },
+    {
+     "s": "B",
+     "t": "I'll hold your coat.",
+     "hive": "This one will hold your coat."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "The next time we're in a town on your list, I mean to settle up.",
+      "hive": "The next time we are in a town on your list, this one means to settle up."
+     },
+     {
+      "s": "B",
+      "t": "You'll go broke."
+     },
+     {
+      "s": "A",
+      "t": "Then I'll go broke honest.",
+      "hive": "Then this one will go broke honest."
+     },
+     {
+      "s": "B",
+      "t": "You say that like it's better.",
+      "hive": "You say that like it is better."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you care so much about a list?"
+    },
+    {
+     "s": "A",
+     "t": "My father kept one. A record of every debt, every favour. He said a man is the sum of his ledger.",
+     "hive": "This one's father kept one. A record of every debt, every favour. He said a man is the sum of his ledger."
+    },
+    {
+     "s": "B",
+     "t": "And what was his sum?"
+    },
+    {
+     "s": "A",
+     "t": "He gave more than he took. That's all I want for mine.",
+     "hive": "He gave more than he took. That is all this one wants for its own."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I lifted his knife in the middle of the fight. Right off his belt.",
+     "hive": "This one lifted his knife in the middle of the fight. Right off his belt."
+    },
+    {
+     "s": "A",
+     "t": "I saw. That probably saved my life.",
+     "hive": "This one saw. That probably saved its life."
+    },
+    {
+     "s": "B",
+     "t": "Does that go in the ledger?"
+    },
+    {
+     "s": "A",
+     "t": "Credit side. In large letters."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "You know what I'd steal for you, in a fight? Anything. Their knife. Their boots. Their breath.",
+      "hive": "You know what this one would steal for you, in a fight? Anything. Their knife. Their boots. Their breath."
+     },
+     {
+      "s": "A",
+      "t": "Just the knife will do."
+     },
+     {
+      "s": "B",
+      "t": "The boots are nice though."
+     },
+     {
+      "s": "A",
+      "t": "Leave the boots."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I did the sums. You owe forty three thousand cats to the world."
+    },
+    {
+     "s": "B",
+     "t": "That much?"
+    },
+    {
+     "s": "A",
+     "t": "I've paid back nine thousand. With your share.",
+     "hive": "This one has paid back nine thousand. With your share."
+    },
+    {
+     "s": "B",
+     "t": "So I'm only thirty four thousand in debt to the world. That's progress.",
+     "hive": "So this one is only thirty four thousand in debt to the world. That is progress."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I didn't take anything this week. Not one cat.",
+     "hive": "This one did not take anything this week. Not one cat."
+    },
+    {
+     "s": "A",
+     "t": "Not one?"
+    },
+    {
+     "s": "B",
+     "t": "I wanted to. Five times. Then I thought about you writing it down and sighing.",
+     "hive": "This one wanted to. Five times. Then it thought about you writing it down and sighing."
+    },
+    {
+     "s": "A",
+     "t": "I don't sigh.",
+     "hive": "This one does not sigh."
+    },
+    {
+     "s": "B",
+     "t": "You sigh like a leaking skimmer."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've started a new page. Our names at the top.",
+     "hive": "This one has started a new page. Our names at the top."
+    },
+    {
+     "s": "B",
+     "t": "What goes on it?"
+    },
+    {
+     "s": "A",
+     "t": "What we've given each other. You can add to it whenever you like."
+    },
+    {
+     "s": "B",
+     "t": "What's the first line?"
+    },
+    {
+     "s": "A",
+     "t": "Moved my purse so I could sleep. Credit to you.",
+     "hive": "Moved this one's purse so it could sleep. Credit to you."
+    },
+    {
+     "s": "B",
+     "t": "And the second?"
+    },
+    {
+     "s": "A",
+     "t": "Hasn't been written yet. We've got time."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

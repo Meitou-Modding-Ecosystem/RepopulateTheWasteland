@@ -1,0 +1,357 @@
+# Repopulate The Wasteland
+
+Pregnancy, children and families. Design and decisions: the design doc linked in the repo's project notes; this file holds what is built.
+
+## Double bed
+
+- Build menu `INTERIOR`, known from the start, inside or outside. Costs and heals as the game's Bed (it copies the Bed's functionality,
+  `construction`, `build materials` and `output rate`).
+- Holds two (`max operators` 2), each on their own half: two use nodes copied from the game Bed's -Z node at the same height (`LieRaise` 0), moved
+  `SideOffset` either way across the bed (`Records/BedRecords.cs`).
+- Look: `Structures/double-bed.glb` (block 0, `900000-RepopulateTheWasteland.mod`), converted from the Meshy OBJ with flat normals and a JPEG
+  texture. The model's head end is its -Z; `double-bed.json` turns it 90° so the head lies at -X, as the game's Bed lies.
+- With no deployed look (a build without the structure import) or no game Bed, the data phase adds nothing and logs why.
+- Every double bed is registered as shared furniture (`ModContext.SetFurnitureUse`, Meitou after 0.35.0, by reflection in
+  `Families/SharedBeds.cs`), so each sleeper takes a use node of their own. On an older Meitou each takes the node nearest itself, so two can
+  end up on one half.
+
+## Family Planning Board
+
+- Research **Family Planning Board** (category Families, level 1, 2 hours, one science book) unlocks three buildings with one function:
+  Family Planning Board (Wasteland), (Independent) and (Spring), 2 building materials each, inside or outside (`Records/BoardRecords.cs`).
+  Looks: `Structures/wasteland-board.glb` (block 1), `Structures/independent-board.glb` (block 2) and `Structures/spring-board.glb`
+  (block 3, an easel 2.56 m wide), textures shrunk to 1024, all 1.9 m tall.
+  The three share the build menu group Family Planning Board: one entry whose left and right arrows cycle the looks.
+- Its panel button **Family planning** opens the board's window (Esc closes), with four tabs (`Ui/BoardWindow.cs`):
+
+  | Tab | Shows | Actions |
+  | --- | --- | --- |
+  | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
+  | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner, any encouragement | **Encourage them** / **Stop encouraging**; **Pair as a couple**, once courting (any level with the setting) |
+  | Couples | each couple: trying, bed animation | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
+  | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
+  | Animations | every couple animation, the mod it comes from, its clips by part | **On/Off** and **Swap parts** for everyone (Settings) |
+
+- Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
+  cousins can. A couple from a save made before bonds keeps its pairing and starts its arc.
+- The character panel keeps a read-only Partner line and a Family line that opens the family window (also a key action, "Families: window",
+  no default key).
+
+## Bonds
+
+- A pair gains at most one bond day a game day. Bonds never fade (`Bonds/BondSystem.cs`, `BondPace`, `BondRules`).
+- Paced triggers: each character is ready to bond on a game day with the setting's chance (2 in 3, rolled per character and day), and a ready
+  character bonds once that day, on the first trigger, using up the day for both of the pair. Within the together distance (setting, 300 m):
+  - paired: first aid, either way, bonds those two;
+  - group: a shared fight (both in it 10 game seconds, or 200 damage dealt and taken, then while it lasts), training at dummies within 20 m,
+    resting or sleeping within talking distance, arriving in a town where the other is. The owner picks one of the others at random, only
+    among those it already has 3 or more bond days with when there are any.
+
+  Paired triggers go before group ones in a check. Nobody bonds twice a day.
+- Not paced, once a day per pair: a soak together in the Bathhouse mod's tubs (its goal 4401) and a meal together within talking distance at
+  Tin-Fist's House of Pancakes (its goal 5305), both read by number.
+- Levels: Strangers, Friendly at a third of Courting's days, Close at two thirds, Courting at the setting (10 days), Partners while a couple. A
+  notice tells the player of Friendly, Close and Courting.
+- Only player characters bond; not animals or growing children. Skeletons and Hive bond like anyone.
+
+## Bond talk
+
+- Lines live in `Bonds/Data/` as JSON, embedded in the DLL (`Bonds/BondLines.cs`): `arcs/<a>-<b>[-<n>].json` (five arcs of ten
+  beats per personality pair), `smalltalk/<a>-<b>.json`, `race/<a>-<b>.json`, names in matrix order (Honorable, Traitorous, Smart, Dumb, Brave, Fearful; Greenlander,
+  Scorchlander, Shek, Hive, Skeleton). Speaker `A` is the first of the pair; for two alike, a side rolled per pair and kept. A line's `hive`
+  text is said by a Hive speaker. A chat's `minLevel` / `maxLevel` limit it to those levels. A file that does not read is logged and skipped.
+- Personality: Kenshi's hidden personality tag; a tag outside the six defaults takes one of the six by lasting id. Race: robots are Skeletons,
+  restricted races Hive, Greenlander, Scorchlander and Shek by name; other races have no race exchanges (`Bonds/BondCast.cs`).
+- A new couple starts one arc of its pair (`BondRules.PickArc`): one neither partner has played, then one no other couple is playing, then
+  one rolled per couple. A couple plays its arc: beat N waits for arc day N (day 1 is the pairing) and the beat before, then plays on its trigger:
+
+  | Trigger | When |
+  | --- | --- |
+  | Paired | both near, conscious, awake and out of combat |
+  | Bed | both asleep within talking distance (a shared Double Bed or beds side by side) |
+  | Together, Bond | both awake, out of combat and within talking distance for 20 game seconds, whatever their orders |
+  | Town | Paired's conditions inside a town |
+  | Fight | Paired's conditions within a game hour after a shared fight that counted |
+  | Downed | the beat's `down` speaker came round, or was treated by the other, within a game hour, the other beside them |
+
+  A Fight, Downed or Town beat still waiting 48 game hours after it could start plays its fallback on the next Together.
+- Small talk and race exchanges play on Together, at least the setting's hours apart (12), drawn without repeats per pair until all that suit
+  have played. Before a pair is a couple only Close or Courting pairs talk, one chat a day each (race exchange on odd days, small talk on
+  even ones), and the squad has at most the setting's chats a day before pairing (3; 0 = none), so most lines wait for couples. A couple has
+  two small talks a day; race exchanges daily for a race pair the matrix marks (liked or distrusted either way), every third day otherwise.
+- Lines play as speech chains in the dialogue log, each speaker facing the other; one chain at a time per character.
+
+## Encouragement
+
+- The board's **Encourage them** marks two characters as encouraged (`Bonds/Encouragement.cs`); a character is encouraged with one other at
+  most, so encouraging a new pair ends either one's old one. **Stop encouraging** ends it.
+- Chat slots are whole spans of the setting's hours between chats (12) since the game's start. In each slot each encouraged character holds
+  the slot for the partner with a 1 in 2 roll, fixed per world, character and slot. While held they chat (small talk or race exchange) with no
+  one but the partner, waiting for a moment with them, and the slot goes unused when none comes. A couple's arc beats are never held.
+- An encouraged pair not yet a couple may chat at any level, one chat a day, outside the squad's chats a day before pairing; lines still suit
+  their level.
+
+## Couples
+
+- Pair, trying and unpairing are on the board (above).
+
+## Double beds
+
+- A bed counts as a double bed when its BUILDING sets `rtw double bed` (the mod's own Double Bed does) or a code mod adds it
+  (`IRepopulateApi.AddDoubleBed`); how: docs/depending-on-repopulate-the-wasteland.md "Beds" (`Families/CoupleAnimations.cs` `BedBook`).
+
+## Bed clothes
+
+- Every double bed a player's clan owns has two buttons: Bed clothes opens its window and Underwear in bed switches the bed's setting
+  (`Ui/BedClothesUi.cs`, `Ui/BedClothesWindow.cs`).
+- The window holds one slot per partner (sire left, birth giver right) for each worn place: hat, shirt, body armour, pants, boots, belt,
+  backpack, and the weapon on the back and on the hip. Each slot is as large as the largest item the game's data has for that place
+  (`BedClothes.Sizes`; any weapon or crossbow for the weapon slots) and takes one item worn there.
+  Each slot's name is centred above it, as wide as its text measures (`Ui/BedClothesLayout.cs`); the slot is placed from its caption widget
+  (`UiItemSlot.Anchor`), because a slot's own coordinates count from the window's outer corner and a caption's from its inside.
+  The bed is a mod container (`BedClothesSystem`, key `rtw.bedclothes:<site id>`, owned by the bed's clan): items move in and out by hand
+  only with the selected character within the engine's trading range of the bed ("Out of trading range." otherwise).
+- Who wears which half follows the couple animation's roles (`Conception.BirthClipFirst`). Only couples of two grown partners change;
+  growing children and toddlers never do.
+- A partner lying in the double bed swaps each worn place the bed has clothes for: their own item goes into the bed's slot and the bed's item
+  is worn. With Underwear in bed on, they also take off what the bed has no clothes for (weapons too), into its empty slot. Items locked on
+  (shackles) never move. Clothes laid in the bed or the switch changed while they sleep apply at the next check (`Refit`): new clothes and
+  the switch turned on change the places not changed yet, the switch turned off puts back on what only came off for it. A weapon goes back to the place it was taken
+  from (`BedClothes.WearWeapon`), not the first free one.
+- Once out of the bed (up, knocked out, carried, dead, in another bed) they change back at the next check; their own gear that can't go back
+  on goes into their inventory, else on the ground at their feet. A sleeper no longer in the world leaves their gear in the bed.
+- A bed taken down or destroyed first changes its sleepers back, then drops what is left on the ground where it stood.
+- Saved in the mod's own save data (`BedClothesSystem`, layout 2 with each item's crafter, which the container text leaves out; layout 1 read):
+  each bed's clothes and switch, and who is changed into which bed.
+
+## Couple animations
+
+- Other mods add pairs of clips (`IRepopulateApi.AddCoupleAnimation`); the player can turn each off or swap its parts for everyone (Settings
+  below). Once any is added, each couple's button on the board's Couples tab opens that couple's list: each animation with On/Off and Swap
+  parts for them alone (`Couple.Off`, `Couple.Swapped`, saved). A new couple has every animation on. One off in the settings stays off.
+  A couple's swap and the settings' swap each trade the parts (both: back again).
+- Each night (noon to noon) a couple lies together with one of their animations that are on, picked by the couple and the night
+  (`AnimationBook.Tonight`); with none on they sleep as the game has them. The button shows tonight's, or the last.
+- The mod ships **Spooning** (`rtw_big_spoon` for the one who sires, `rtw_little_spoon` for the one who births) and the labor clip
+  `rtw_labor`, in `items/animations/rtw_couple_male.skeleton` and `_female`, both roles on each skeleton (`tools/make-couple-clips.sh`;
+  `Families/OwnClips.cs`, `Records/CoupleClipRecords.cs`). Labor is Kenshi Animations' Inkol clip copied under its RTW name
+  (`tools/copy-clips.py`). The spoons hold a pose set by hand on the Double Bed (`tools/spooning-pose.json`, read from a Blender scene posed
+  on the female skeleton) and breathe: one 4 second breath, looped, moving only the spine, collarbones and neck, the little spoon half a breath
+  behind the big one (`tools/pose-clips.py`). Each skeleton keeps its own bone lengths. Its file is marked like an
+  extension's (below), so every race on the human skeletons plays it without Kenshi Animations. Spooning keeps the id `rtw.spooning`. On the
+  Double Bed it plays one variant per role and node, moved from that use node (on the floor beside the bed) to the pose's place on the
+  mattress, picked by which node each partner lies at (`OwnClips.Place`); on other double beds the spoons play at the nodes.
+- An ANIMATION_FILE marked `rtw couple clips` is linked to every race on the game's human skeletons in the late data phase, each body
+  getting the file of the skeleton its mesh uses, so its clips play on every such race whatever the load order (`Records/CoupleClipLinks.cs`;
+  docs/depending-on-repopulate-the-wasteland.md "Animation files").
+- A character holds a clip only by an ANIMATION record of its name; Kenshi Animations names its clips by disabled techniques only, so the late
+  data phase adds an ANIMATION record for each such clip that has none (whole body, looped, never an idle or movement pick:
+  `Records/HeldClipRecords.cs`).
+- While both lie in the same double bed, the one who births (the pregnant one, else by roles) plays the pair's birth clip and the other its
+  sire clip; with roles both ways the couple's first partner sires (`Conception.BirthClipFirst`; `ModClip`, renewed every check, so it ends
+  soon after they get up). A pair with a placement chooses its clips per bed and pair from both partners' spots in the bed's mattress frame;
+  a missing clip, a clip either body can't play or a declined placement leaves both sleeping, and the board's "In bed" shows
+  "(unavailable)" with why (`Families/CoupleStaging.cs`). A body can play a clip when its skeleton and linked animation files have it, as the
+  engine checks (`AnimationSystem.Rigs`, `Families/BodyClips.cs`): the engine drops a clip the body lacks, which would leave it standing in
+  the bed, and an older animation file of the same name in another mod can hide the one with the clip. On a Meitou with the mod clip's shared clock and drawn pose, both clips start together and a placement
+  may anchor each clip's root to the mattress (`CouplePlay.SireRoot`/`BirthRoot`/`Rate`, `Families/ModClips.cs`, by reflection).
+
+## Races
+
+- A race can have children once registered. The data way, for any mod's RACE record in its data phase (`Families/Offspring.cs`):
+
+  | Bool / string key | Default | Meaning |
+  | --- | --- | --- |
+  | `rtw offspring` | false | the race is registered |
+  | `rtw male sires` / `rtw male births` | true / false | men can sire / carry |
+  | `rtw female sires` / `rtw female births` | false / true | women can sire / carry |
+  | `rtw restricted` | false | children only with the Skeletons and Hive setting on |
+  | `rtw child` | `rtw.child.<race>` | CHARACTER record a child of this race spawns from |
+
+- Skeletons and Hive have children only with the setting **Skeletons and Hive can have children** (off by default).
+  A robot RACE (the game's `is robot`: the Skeleton and races copied from it, such as Kenshi Races' beepbot, Kat-Lon, chibot and cat lady)
+  or one with `rtw restricted` counts. This mod sets `rtw restricted` on the base game's Hive races (the `42901-rebirth.mod` group and
+  `RaceRecords.OtherHiveRaces`, so a recruited South Hiver counts too).
+- The base game's playable races are registered by this mod. Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>`
+  in the late data pass: that race, half girls.
+- Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).
+- A per-character override sits on top of the race's flags, set on the board's People tab or in the character editor: it shows **Can sire** and **Can birth** right of its name panel
+  for a living player character, each cycling the race's default, yes and no. The boxes follow the editor's character on Meitou with the
+  editor screen-control fix (Meitou after 0.35.0) and on the newborn the birth pop-up opened it on; on an older Meitou they
+  follow the selected character otherwise.
+
+## Conception
+
+- Once a game day per couple, while both lie in the same double bed and are trying: the rules, room for a child, then the chance
+  (setting, 10%). With "Any bed in the same building" (off) any two beds of one building count too: beds whose fixture floor names the
+  same house (`Conception.SameBuilding`); beds outside any building count only when shared. Only a shared double bed plays the couple animation. The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
+- Refused (a notice in game and a line in the log every night, also when the chance misses): not trying or conception off, a race not
+  registered, nobody can birth for a siring partner, a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
+- A couple lying together on a day already rolled is told once per lying down that the next chance comes after midnight.
+
+## Pregnancy
+
+- 18 days (setting). Status effect "Pregnant" for the first third; from a third, athletics and strength ×0.8; from two thirds ×0.6
+  (setting "Pregnancy penalties" turns the drops off). The character's status line shows the days left.
+
+- **Belly** (setting "Show the belly", on): hidden for the first sixth, then grows in 8 steps to full size at the end, taken off at the birth.
+  Two look bulges from `Bip01 Spine` (`Families/Belly.cs`), fitted so the side view is one smooth curve from under the breasts to the groin:
+  centre 1.15 up and 0.43 back, reach 4.1, full push 1.84; centre 0.83 up and 0.54 forward, reach 4.5, full push 2.02 (model units). At full
+  term the belly comes about 1.5 units forward, the chest and groin about 0.1, measured on the base game's female body. Two more, centred 0.7 inside each breast (0.9 / -0.92 right, 3.85 up, 0.84 forward;
+  reach 1.8, full push 0.8), enlarge the breasts slightly with the belly: up to about 0.23 units. They push the body and worn clothes and armour together, keeping each layer in front of the one under it (a coarse piece of armour can still clip). Needs the engine's look bulges
+  (Meitou 0.34.0), found by reflection: the mod's own layer (`ModContext.AddLookBulges`), set once at full term and grown by the layer's
+  strength in eighths (`Steps` 8), so other mods' bulges add to it; on an older Meitou no belly shows.
+
+## Birth
+
+- Labor comes first (setting "Labor (seconds)", 60 game seconds; 0 skips it): the carrier lies on the
+  ground while
+  "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With `rtw_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
+  it until the labor ends; without it (or when her body can't play it), a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not
+  saved: a labor cut by a load starts again.
+- The baby is a Baby item (see Babies): into an empty Baby Carrier worn on the carrier's back, else their inventory (the main grid, then a
+  worn bag), else on the ground at their feet. A birth gives no carrier. Only when the data has no Baby item is the child born as a character
+  at once, as at an age up, waiting (with one notice) until the carrier's squad
+  and faction have room (the engine's caps for a player squad, server caps included; a squad a code mod keeps out of the faction count has
+  only the squad cap).
+- Both parents wait 6 days (setting) before another conception.
+
+## Babies
+
+- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`, `Ui/CribDrawing.cs`. The Baby
+  (`32-RepopulateTheWasteland.mod`) is an item with only the game Bread's look (`1946-gamedata.base`: meshes, material, size, weight), no food,
+  worth 0, one to a stack (placeholder look). The Baby Carrier (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`,
+  rebirth.mod) worth 0 cats (placeholder look), its storage the Bread's footprint. The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
+  (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost, unlocked from the start; without the look it is
+  the game Bed. Nobody sleeps in it: its work (`33-RepopulateTheWasteland.mod`, the game's General storage made a resource storage, function 2)
+  gives it an inventory whose `limit inventory` is the Baby, so it takes one baby and nothing else (the grid is the Baby's footprint).
+- The carrier is made at the Clothing Bench (`backpack crafts` of `2931-gamedata.base`) once Clothing Manufacture (`2932-gamedata.base`,
+  `enable backpack`) is researched, from the bench's own fabric. It holds one baby and nothing else: the engine has no per-bag filter, so at
+  each check anything else in a carrier a player character has goes to their main grid, else their feet, with a notice.
+- A baby has no character until it is aged up: it is an entry in the family book (parents, birth time, the birth parent's race) and a Baby
+  item whose mod tag is `rtw.baby:<key>`, carried anywhere in a player character's inventory or lying on the ground. The tooltip names the
+  parents and the days until the baby is ready to age up. A baby in a crib is the Baby item in the crib's inventory.
+- Games saved before 0.31.0 have the carrier itself tagged as the baby: at the next check its tag is cleared and the baby becomes a Baby item,
+  in the emptied carrier when it is worn (else as at a birth), or on the ground beside a carrier lying there.
+- Ready to age up after 4 game days (setting "Baby in the carrier (days)"), carried or in a crib, with a notice.
+- The baby goes in and out of a crib through the crib's inventory window, as with any storage, ready or not; the game's haulers may also
+  bring a baby lying on the ground to a crib. A finished crib with a baby has one right-click row, **Age up the baby** (greyed with the days
+  left until ready): the character walks to the crib first (within 4 m) and the row is done on arrival; a walk not finished in 5 game
+  minutes is dropped.
+- A crib with a baby shows bars under its Condition: whose baby it is, the race it will grow up as, its age in days and whether it is ready
+  to age up (both filling as it gets ready), each text in the bar's name. The baby is drawn lying on the crib's mattress (the Baby's own mesh,
+  the Bread's for now), except in a crib on a floor above the one the interior view shows.
+- A crib taken down drops its baby on the ground where it stood, as the game drops any building's storage.
+- Games saved before 0.35.0 kept a baby in a crib as the book's entry alone: at the next check it becomes a Baby item in that crib's
+  inventory, or on the ground where the crib stood when it is gone, with a notice.
+- Age up: the child stands up beside the crib in the squad of the character who chose the row, of the baby's race, from the race's child
+  record; with no room it stays in the crib, with a notice. Then growing up starts.
+
+## Standing up
+
+- When a child stands up (at an age up, or at the birth without the carrier):
+- Skills: 20% of each parent's stored level (a parent gone counts 0).
+- Looks (`Families/Inheritance.cs`): the child favours one parent, rolled evenly. Half its sliders and colours (picked per child) sit 80% of
+  the way toward that parent, the rest between 40% and 60%; the one parent's value where only one has it. Hair hue blends the short way round
+  the colour wheel. Head and hair style are the favoured parent's, else the other's, when the engine's look check keeps them for the child's
+  race and sex (an unset one is passed over); else the child's own roll. A child has no beard while it grows (each growth step clears one);
+  grown, it may be given one in the editor. Applied as the editor would, so the race's limits hold.
+- A pop-up names the child: **Name the child** opens the character editor on it.
+- Its body-part health starts at 50% of an adult's (setting "Newborn health") and rises to full while it grows.
+
+## Postpartum
+
+- The birth parent has the Postpartum effect (`rtw.postpartum`, Bad) for 24 game hours after the birth (setting "Postpartum (hours)"; 0: none),
+  counted from the birth in the family book (a baby's birth, or a child's delivery time, kept apart from its age up), so it needs no save
+  data of its own (`Families/Postpartum.cs`).
+- Speed: a fifth of the top speed. Out of a fight a speed cap (`SpeedCaps`, key `repopulate.the.wasteland.postpartum`) holds walks at 0.2 of the
+  character's top speed, set again each check; in a fight the effect multiplies the race's combat move speed by 0.2.
+- Work: half speed at machines (production, crafting, research, farming), building, repairing doors and dismantling. The engine has no work
+  speed for mods, so Harmony prefixes on `ProductionSystem.WorkStep` and `ConstructionSystem.BuildStep`/`DoorStep`/`DismantleStep` halve the
+  frame they are handed (`Families/PostpartumWork.cs`); a game without one logs it and that work goes at the usual speed.
+- Fights: half the attack, block and reload rate (`ICombatSpeedFilter`); a bolt's flight is unchanged.
+- A bathhouse soak or massage clears every Bad effect; the family check puts Postpartum back with the hours left unless the setting "Baths clear
+  postpartum" (off) allows it.
+
+## Growing up
+
+- 30 days (setting) from standing up. The child stands up with a toddler's body (`Families/ToddlerBody.cs`; decided: look 3, "Chubby", of
+  the toddler pictures) and grows each of its sliders evenly to its blended adult look in twentieths: Height 55, Leg length 88, Frame 80,
+  Shoulders 75, Arm bulk 120, Legs bulk 120, Stomach 135, Waist 115, Hands 70, Feet 70, Neck length 70, Breast size 0 (100 neutral). Head,
+  face, hair and colours are the adult look's from the start. Several are below the races' editor limits, so while it grows the look is
+  built past them through the engine's internal look builder (`CharacterAssembly.ApplyLook`, found by reflection); on an engine without it,
+  or once grown, it is an edit within the limits. A look confirmed in the character editor while it grows is held to the limits until the
+  next growth step. A child that stood up before 0.36.0 keeps growing only in height, from its race's least.
+- Until grown: +50% experience in every skill while a living parent stands within 400 m; it can't pair.
+- Until grown it has the Toddler effect (`rtw.toddler`, plain) and works at 20% of the usual speed (setting "Toddler work speed (%)") at machines,
+  building, repairing doors and dismantling, through the postpartum prefixes (`Families/PostpartumWork.cs`; with Postpartum too, both apply).
+- First steps (`Families/Toddler.cs`), counted from standing up, with the First steps effect (`rtw.first.steps`, plain) while either lasts:
+  - Speed: a speed cap (key `repopulate.the.wasteland.first.steps`) starting at 3 of the game's mph and rising evenly to the child's own top
+    speed over 5 game days (setting "Walking up to speed (days)"; 0: none); never above its own top speed.
+  - Stumbles: every 10 to 30 seconds while it walks on its own feet (not in a bed, cage or seat, carried or fighting), for 2 game days (setting
+    "First steps (days)"; 0: none) or until its Athletics reaches 10, whichever comes first. A stumble is the engine's light hit reaction from
+    the front (`CombatSystem.StumbleChooser`, for a body part rolled per stumble), played as a mod clip for its length while the cap stops it.
+    A stumble due while it stands still waits until it walks. The stumble clock is not saved: a load rolls it again.
+
+## Settings
+
+Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, toddler work speed, first steps, walking up to speed, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
+baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing (`Families/FamilySettings.cs`).
+"Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
+`Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its
+parts. Text too long for its cell is cut with "..."; hovering any cell of a row shows the whole name, the mod, the id and each part's clip. The choices are
+kept in the hidden setting `AnimationChoices` (`off=id,id;swap=id`, `Families/CoupleAnimations.cs` `AnimationChoices`). An animation that is
+off is never picked for any couple.
+A swapped pair gives its sire clip to the partner who births and its birth clip to the one who sires, its placement's clips too.
+
+## Debug rows
+
+F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected characters and posts what happened.
+
+| Row | Does |
+| --- | --- |
+| Families: couples and pregnancies | lists couples, pregnancies and growing children |
+| Families: bed clothes | lists each bed's clothes and switch and who is changed into which bed, as of the last check |
+| Families: make pregnant | starts a pregnancy for the selected character's couple now: no bed, chance, trying or wait after a birth; who carries follows the usual rules (roles, race, kin, children) |
+| Families: new night now | gives the selected character's couple today's chance again: they roll at the next check in bed (the engine's time of day row only sets the hour, never a new day) |
+| Families: advance pregnancy (days) | moves the pregnancy of the selected character or their partner on by the field's days (empty: 1); due ones give birth at the next check |
+| Families: give birth now | makes that pregnancy due: labor starts at the next check, then the birth |
+| Families: baby ready for a crib | the selected character's babies (as either parent) are ready for a crib now |
+| Families: grow child (days) | moves a selected growing child on by the field's days (empty: 1) |
+| Families: end wait after birth | the selected character's couple can conceive again |
+| Families: show full belly (test) | shows a full-term belly on the selected character to check the engine draws it; a pregnancy sets its own size again at the next check |
+| Bonds: add points (points name) | adds the points as bond days between the selected character and the first squadmate by squad order with that name ("3 Ana" or "Ana 3"; negative takes away), posting a new level as usual |
+
+## Languages
+
+The mod shows its text in every language Kenshi ships (de_DE, es_ES, fr_FR, it_IT, ja_JP, ko_KR, pt_BR, ru_RU, zh_CN;
+[GutenStructure docs/translations.md](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/translations.md)):
+`RepopulateTheWasteland/Locale/<code>.json` maps each English menu, setting, notice and record text to its translation (`ModText`), checked
+by the shared `ModTextTests`. Notices and the staging notes the board shows are made on the host, in its language. Translations have no
+dashes or semicolons.
+
+The bond talk has its own catalogues, `RepopulateTheWasteland/Bonds/Locale/<code>.json` (English line to translation, `Bonds/BondText.cs`);
+a line without one is said in English. After writing or changing lines, fill them with Claude's Message Batches API (Python 3.10+,
+`pip install anthropic`, signed in with `ant auth login` or with `ANTHROPIC_API_KEY` set):
+
+```powershell
+python tools\translate-bond-lines.py estimate
+python tools\translate-bond-lines.py run
+```
+
+`estimate` counts the lines each language lacks and a rough cost; `run` sends only those, waits for the batch (usually under an hour) and
+writes the files, dropping translations of lines the mod no longer has. If `run` is stopped while it waits, `collect` finishes that batch.
+Then commit the files. `BondTextTests` checks every key is a shipped line and no translation has a dash or semicolon.
+
+## Saving
+
+Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
+save data (`FamilyBook`, version 5 with each growing child's toddler sliders; versions 1 to 4 read); bonds, what
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib and the talk's timers are not
+saved. The status effects save with the character and are put right on load.
+
+## What's new
+
+Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
+docs/whats-new.md) lists each release since from `RepopulateTheWasteland/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top.

@@ -1,0 +1,184 @@
+{
+ "races": [
+  "Greenlander",
+  "Skeleton"
+ ],
+ "exchanges": [
+  {
+   "id": "grsk-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you ever stop staring?"
+    },
+    {
+     "s": "B",
+     "t": "My optics do not close. You are simply always in front of them."
+    },
+    {
+     "s": "A",
+     "t": "That's somehow worse."
+    }
+   ]
+  },
+  {
+   "id": "grsk-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The Holy Nation melts my kind down for scrap and calls it holy work."
+    },
+    {
+     "s": "A",
+     "t": "I don't."
+    },
+    {
+     "s": "B",
+     "t": "I will believe that after a few more years of watching you."
+    }
+   ]
+  },
+  {
+   "id": "grsk-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You don't eat. You don't bleed. What do you even want?"
+    },
+    {
+     "s": "B",
+     "t": "Repair kits. Quiet. People who do not pray at me."
+    },
+    {
+     "s": "A",
+     "t": "Two out of three, then."
+    }
+   ]
+  },
+  {
+   "id": "grsk-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your skin is very fragile. It worries me in combat."
+    },
+    {
+     "s": "A",
+     "t": "Your joints squeal like a rusty gate."
+    },
+    {
+     "s": "B",
+     "t": "Then we are both flawed machines."
+    }
+   ]
+  },
+  {
+   "id": "grsk-05",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "How old are you?"
+    },
+    {
+     "s": "B",
+     "t": "Older than your nation. Older than your god's first temple."
+    },
+    {
+     "s": "A",
+     "t": "And you're still here, putting up with me."
+    }
+   ]
+  },
+  {
+   "id": "grsk-06",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You oiled my knee joint while I was offline."
+    },
+    {
+     "s": "A",
+     "t": "It was making that noise again."
+    },
+    {
+     "s": "B",
+     "t": "No Greenlander has ever done that. I logged it."
+    }
+   ]
+  },
+  {
+   "id": "grsk-07",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you remember the old empire?"
+    },
+    {
+     "s": "B",
+     "t": "Pieces. A city. Rain on metal. The rest is corrupted."
+    },
+    {
+     "s": "A",
+     "t": "I'll help you remember new things, then."
+    }
+   ]
+  },
+  {
+   "id": "grsk-08",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to file every human under threat."
+    },
+    {
+     "s": "A",
+     "t": "And me?"
+    },
+    {
+     "s": "B",
+     "t": "I made you a file of your own. It is very long."
+    }
+   ]
+  },
+  {
+   "id": "grsk-09",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your hand is cold."
+    },
+    {
+     "s": "B",
+     "t": "I have no warmth to give."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll hold it until it borrows some of mine."
+    }
+   ]
+  },
+  {
+   "id": "grsk-10",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your kind lives so briefly."
+    },
+    {
+     "s": "A",
+     "t": "Then I'd better spend it well."
+    },
+    {
+     "s": "B",
+     "t": "Spend it here. I will remember all of it."
+    }
+   ]
+  }
+ ]
+}

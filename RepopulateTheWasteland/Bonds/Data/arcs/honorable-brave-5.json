@@ -1,0 +1,339 @@
+{
+ "pair": [
+  "Honorable",
+  "Brave"
+ ],
+ "arc": "the-banner",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You carried that banner through the whole fight. Why?"
+    },
+    {
+     "s": "B",
+     "t": "It's the squad's banner. Someone has to carry it."
+    },
+    {
+     "s": "A",
+     "t": "It nearly got you killed."
+    },
+    {
+     "s": "B",
+     "t": "That's why it matters. Banners that don't nearly get you killed aren't worth carrying.",
+     "hive": "That is why it matters. Banners that do not nearly get you killed are not worth carrying."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Who made it?"
+    },
+    {
+     "s": "B",
+     "t": "Nobody knows. It was on a dead man's pack when we found him. I just picked it up.",
+     "hive": "Nobody knows. It was on a dead man's pack when we found him. This one just picked it up."
+    },
+    {
+     "s": "A",
+     "t": "So it's an orphan."
+    },
+    {
+     "s": "B",
+     "t": "It's ours now. Like everything out here."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been mending it. The tear in the corner.",
+     "hive": "This one has been mending it. The tear in the corner."
+    },
+    {
+     "s": "B",
+     "t": "You can sew?"
+    },
+    {
+     "s": "A",
+     "t": "Every soldier can sew. We just don't admit it."
+    },
+    {
+     "s": "B",
+     "t": "Show me. If it tears again, I want to fix it.",
+     "hive": "Show this one. If it tears again, it wants to fix it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The banner fell! I went back for it.",
+     "hive": "The banner fell! This one went back for it."
+    },
+    {
+     "s": "A",
+     "t": "You went back through six men for a piece of cloth."
+    },
+    {
+     "s": "B",
+     "t": "It's not a piece of cloth. It's us."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll go back for it with you next time. Not alone.",
+     "hive": "Then this one will go back for it with you next time. Not alone."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If the banner ever falls in a fight, I'm going back for it.",
+      "hive": "If the banner ever falls in a fight, this one is going back for it."
+     },
+     {
+      "s": "A",
+      "t": "And if I tell you not to?",
+      "hive": "And if this one tells you not to?"
+     },
+     {
+      "s": "B",
+      "t": "Then I'll go back for it slightly slower.",
+      "hive": "Then this one will go back for it slightly slower."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The tailor here could make us a new banner. Proper cloth. A symbol."
+    },
+    {
+     "s": "B",
+     "t": "What symbol?"
+    },
+    {
+     "s": "A",
+     "t": "You choose. You've carried it."
+    },
+    {
+     "s": "B",
+     "t": "Two swords crossed. One straight, one a bit bent."
+    },
+    {
+     "s": "A",
+     "t": "Why bent?"
+    },
+    {
+     "s": "B",
+     "t": "Because one of us is a bit bent. I'm not saying which.",
+     "hive": "Because one of us is a bit bent. This one is not saying which."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "One day I want a real banner. Our own. Not a dead man's.",
+      "hive": "One day this one wants a real banner. Our own. Not a dead man's."
+     },
+     {
+      "s": "A",
+      "t": "We'll get one made. You choose the symbol."
+     },
+     {
+      "s": "B",
+      "t": "I've already chosen. You'll laugh.",
+      "hive": "This one has already chosen. You will laugh."
+     },
+     {
+      "s": "A",
+      "t": "I won't laugh.",
+      "hive": "This one will not laugh."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My old squad had a banner. Red, with a sun. I watched it burn when they were killed.",
+     "hive": "This one's old squad had a banner. Red, with a sun. It watched it burn when they were killed."
+    },
+    {
+     "s": "A",
+     "t": "Is that why you carry this one?"
+    },
+    {
+     "s": "B",
+     "t": "It's why I'll never let one burn again.",
+     "hive": "It is why this one will never let one burn again."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You went down holding the banner. You wouldn't let go."
+    },
+    {
+     "s": "A",
+     "t": "You told me it was us.",
+     "hive": "You told this one it was us."
+    },
+    {
+     "s": "B",
+     "t": "It is. But you're more us than a bit of cloth."
+    },
+    {
+     "s": "A",
+     "t": "I'll remember that next time.",
+     "hive": "This one will remember that next time."
+    },
+    {
+     "s": "B",
+     "t": "Don't remember it too well. I like that you held on.",
+     "hive": "Do not remember it too well. This one likes that you held on."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I fall and the banner falls with me, save me first.",
+      "hive": "If this one falls and the banner falls with it, save it first."
+     },
+     {
+      "s": "B",
+      "t": "You first, banner second. I'll write it on the pole.",
+      "hive": "You first, banner second. This one will write it on the pole."
+     },
+     {
+      "s": "A",
+      "t": "Can you write?"
+     },
+     {
+      "s": "B",
+      "t": "No. I'll draw it.",
+      "hive": "No. This one will draw it."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I stitched something on the back of the banner. Small. Where only we'd see.",
+     "hive": "This one stitched something on the back of the banner. Small. Where only we would see."
+    },
+    {
+     "s": "B",
+     "t": "What is it?"
+    },
+    {
+     "s": "A",
+     "t": "Two names. Ours."
+    },
+    {
+     "s": "B",
+     "t": "That's the best thing anyone's ever sewn.",
+     "hive": "That is the best thing anyone has ever sewn."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The new recruits look at the banner like it's something holy."
+    },
+    {
+     "s": "A",
+     "t": "To them, it is. It means someone's got their back."
+    },
+    {
+     "s": "B",
+     "t": "We do. You and me."
+    },
+    {
+     "s": "A",
+     "t": "That's what it's always meant."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When I carry it now, I think about you. Not the old squad. Not the fire. You.",
+     "hive": "When this one carries it now, it thinks about you. Not the old squad. Not the fire. You."
+    },
+    {
+     "s": "A",
+     "t": "Then carry it high."
+    },
+    {
+     "s": "B",
+     "t": "I will. And you'll walk beside it. Always.",
+     "hive": "This one will. And you will walk beside it. Always."
+    },
+    {
+     "s": "A",
+     "t": "Always. Wherever it goes."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

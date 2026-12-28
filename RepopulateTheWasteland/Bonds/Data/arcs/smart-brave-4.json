@@ -1,0 +1,368 @@
+{
+ "pair": [
+  "Smart",
+  "Brave"
+ ],
+ "arc": "the-trap",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've designed a trap. For the bandits who keep raiding us.",
+     "hive": "This one has designed a trap. For the bandits who keep raiding us."
+    },
+    {
+     "s": "B",
+     "t": "What kind of trap?"
+    },
+    {
+     "s": "A",
+     "t": "A pit. With stakes. And a bait."
+    },
+    {
+     "s": "B",
+     "t": "What's the bait?"
+    },
+    {
+     "s": "A",
+     "t": "That's where you come in."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm the bait?",
+     "hive": "This one is the bait?"
+    },
+    {
+     "s": "A",
+     "t": "You stand on the far side. Looking tough. They charge you. They fall in."
+    },
+    {
+     "s": "B",
+     "t": "What if they don't fall in?"
+    },
+    {
+     "s": "A",
+     "t": "Then you fight them. Which you were going to do anyway."
+    },
+    {
+     "s": "B",
+     "t": "That's actually perfect.",
+     "hive": "That is actually perfect."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I dug the pit. It's very deep.",
+     "hive": "This one dug the pit. It is very deep."
+    },
+    {
+     "s": "A",
+     "t": "How deep?"
+    },
+    {
+     "s": "B",
+     "t": "I fell in twice. Had to climb out.",
+     "hive": "This one fell in twice. Had to climb out."
+    },
+    {
+     "s": "A",
+     "t": "That's deep enough.",
+     "hive": "That is deep enough."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Four of them fell in! Four!"
+    },
+    {
+     "s": "A",
+     "t": "And the fifth?"
+    },
+    {
+     "s": "B",
+     "t": "I hit him. He fell in too.",
+     "hive": "This one hit him. He fell in too."
+    },
+    {
+     "s": "A",
+     "t": "The trap worked better than I planned.",
+     "hive": "The trap worked better than this one planned."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When are the bandits coming? I'm ready to be bait.",
+      "hive": "When are the bandits coming? This one is ready to be bait."
+     },
+     {
+      "s": "A",
+      "t": "Soon. They come every few days."
+     },
+     {
+      "s": "B",
+      "t": "I've been practising my tough face.",
+      "hive": "This one has been practising its tough face."
+     },
+     {
+      "s": "A",
+      "t": "Show me.",
+      "hive": "Show this one."
+     },
+     {
+      "s": "B",
+      "t": "That was it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've sold the trap design. To the town guard here.",
+     "hive": "This one has sold the trap design. To the town guard here."
+    },
+    {
+     "s": "B",
+     "t": "For how much?"
+    },
+    {
+     "s": "A",
+     "t": "Two hundred. And they want to hire the bait."
+    },
+    {
+     "s": "B",
+     "t": "Me?",
+     "hive": "This one?"
+    },
+    {
+     "s": "A",
+     "t": "You're famous now. The bait with the tough face."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Other towns could use our trap. I could sell the design.",
+      "hive": "Other towns could use our trap. This one could sell the design."
+     },
+     {
+      "s": "B",
+      "t": "And the bait?"
+     },
+     {
+      "s": "A",
+      "t": "They'd have to find their own. You're not for sale."
+     },
+     {
+      "s": "B",
+      "t": "Good. I'm very loyal bait.",
+      "hive": "Good. This one is very loyal bait."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why traps? You could fight."
+    },
+    {
+     "s": "A",
+     "t": "I can't fight. Not like you.",
+     "hive": "This one cannot fight. Not like you."
+    },
+    {
+     "s": "B",
+     "t": "Then why come on the road at all?"
+    },
+    {
+     "s": "A",
+     "t": "Because you're on the road. And somebody needs to think while you swing.",
+     "hive": "Because you are on the road. And somebody needs to think while you swing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. The trap didn't work this time. They went around.",
+     "hive": "You are awake. The trap did not work this time. They went around."
+    },
+    {
+     "s": "B",
+     "t": "Did I fall in?"
+    },
+    {
+     "s": "A",
+     "t": "No. They pushed you in. I pulled you out.",
+     "hive": "No. They pushed you in. This one pulled you out."
+    },
+    {
+     "s": "B",
+     "t": "You fought?"
+    },
+    {
+     "s": "A",
+     "t": "I hit one with a shovel. Badly.",
+     "hive": "This one hit one with a shovel. Badly."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if a trap fails? With me standing there?",
+      "hive": "What if a trap fails? With this one standing there?"
+     },
+     {
+      "s": "A",
+      "t": "Then I'll come out with a shovel.",
+      "hive": "Then this one will come out with a shovel."
+     },
+     {
+      "s": "B",
+      "t": "You can't fight."
+     },
+     {
+      "s": "A",
+      "t": "I can hit things with a shovel. Badly. But with feeling.",
+      "hive": "This one can hit things with a shovel. Badly. But with feeling."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm teaching you to fight. Properly. Not with a shovel.",
+     "hive": "This one is teaching you to fight. Properly. Not with a shovel."
+    },
+    {
+     "s": "A",
+     "t": "I don't want to fight.",
+     "hive": "This one does not want to fight."
+    },
+    {
+     "s": "B",
+     "t": "I know. But I want you safe when the trap fails.",
+     "hive": "This one knows. But it wants you safe when the trap fails."
+    },
+    {
+     "s": "A",
+     "t": "Fine. One lesson a day."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've designed something new. Not a trap. A wall. Around our camp.",
+     "hive": "This one has designed something new. Not a trap. A wall. Around our camp."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "So we're not always bait. So we can rest."
+    },
+    {
+     "s": "B",
+     "t": "Rest? I've never rested.",
+     "hive": "Rest? This one has never rested."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll design that too.",
+     "hive": "Then this one will design that too."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You keep me safe with traps. I keep you safe with swords.",
+     "hive": "You keep this one safe with traps. It keeps you safe with swords."
+    },
+    {
+     "s": "A",
+     "t": "And the shovel."
+    },
+    {
+     "s": "B",
+     "t": "And the shovel. You're getting good with it."
+    },
+    {
+     "s": "A",
+     "t": "Together we're unbeatable."
+    },
+    {
+     "s": "B",
+     "t": "Together we're very hard to kill. That's better."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

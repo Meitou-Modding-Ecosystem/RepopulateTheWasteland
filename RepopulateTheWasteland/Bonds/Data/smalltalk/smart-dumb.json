@@ -1,0 +1,590 @@
+{
+ "pair": [
+  "Smart",
+  "Dumb"
+ ],
+ "chats": [
+  {
+   "id": "smdu-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do birds fly?"
+    },
+    {
+     "s": "A",
+     "t": "Hollow bones, strong chests, and a lot of flapping."
+    },
+    {
+     "s": "B",
+     "t": "I've got a strong chest.",
+     "hive": "This one has a strong chest."
+    },
+    {
+     "s": "A",
+     "t": "Don't jump off anything."
+    }
+   ]
+  },
+  {
+   "id": "smdu-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You put the salt in the water barrel."
+    },
+    {
+     "s": "B",
+     "t": "It looked like sugar."
+    },
+    {
+     "s": "A",
+     "t": "It's labelled salt."
+    },
+    {
+     "s": "B",
+     "t": "Oh. Is that what that word is?"
+    }
+   ]
+  },
+  {
+   "id": "smdu-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How do you know so much?"
+    },
+    {
+     "s": "A",
+     "t": "Books. Years of them."
+    },
+    {
+     "s": "B",
+     "t": "I tried a book once. It was mostly letters.",
+     "hive": "This one tried a book once. It was mostly letters."
+    }
+   ]
+  },
+  {
+   "id": "smdu-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Stop poking the fire."
+    },
+    {
+     "s": "B",
+     "t": "It likes it."
+    },
+    {
+     "s": "A",
+     "t": "Fires don't like things."
+    },
+    {
+     "s": "B",
+     "t": "This one does. Look how happy it is."
+    }
+   ]
+  },
+  {
+   "id": "smdu-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's two and two?"
+    },
+    {
+     "s": "A",
+     "t": "Four."
+    },
+    {
+     "s": "B",
+     "t": "I said five. The trader said I was right.",
+     "hive": "This one said five. The trader said it was right."
+    },
+    {
+     "s": "A",
+     "t": "The trader was cheating you."
+    }
+   ]
+  },
+  {
+   "id": "smdu-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why are you talking to the bull?"
+    },
+    {
+     "s": "B",
+     "t": "He looked lonely."
+    },
+    {
+     "s": "A",
+     "t": "He's a bull."
+    },
+    {
+     "s": "B",
+     "t": "Bulls get lonely too. Ask him."
+    }
+   ]
+  },
+  {
+   "id": "smdu-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Is the world round or flat?"
+    },
+    {
+     "s": "A",
+     "t": "Round."
+    },
+    {
+     "s": "B",
+     "t": "Then why don't we fall off the bottom?"
+    },
+    {
+     "s": "A",
+     "t": "That's actually a good question. It's complicated."
+    }
+   ]
+  },
+  {
+   "id": "smdu-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your pack's open. Again."
+    },
+    {
+     "s": "B",
+     "t": "It lets the air in. Things need air."
+    }
+   ]
+  },
+  {
+   "id": "smdu-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You explained the map to me today without getting cross.",
+     "hive": "You explained the map to this one today without getting cross."
+    },
+    {
+     "s": "A",
+     "t": "I'm trying.",
+     "hive": "This one is trying."
+    },
+    {
+     "s": "B",
+     "t": "I noticed. Thank you.",
+     "hive": "This one noticed. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "smdu-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "How did you know that merchant was lying? I didn't see it.",
+     "hive": "How did you know that merchant was lying? This one did not see it."
+    },
+    {
+     "s": "B",
+     "t": "He scratched his nose every time he said a price."
+    },
+    {
+     "s": "A",
+     "t": "I'd never have noticed that.",
+     "hive": "This one would never have noticed that."
+    }
+   ]
+  },
+  {
+   "id": "smdu-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Teach me a word. A big one.",
+     "hive": "Teach this one a word. A big one."
+    },
+    {
+     "s": "A",
+     "t": "Magnanimous."
+    },
+    {
+     "s": "B",
+     "t": "What does it mean?"
+    },
+    {
+     "s": "A",
+     "t": "Being generous when you don't have to be. Like you."
+    }
+   ]
+  },
+  {
+   "id": "smdu-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I was rude to you on the first day. And the second. And the third.",
+     "hive": "This one was rude to you on the first day. And the second. And the third."
+    },
+    {
+     "s": "B",
+     "t": "And the fourth."
+    },
+    {
+     "s": "A",
+     "t": "Yes. Thank you. And the fourth."
+    }
+   ]
+  },
+  {
+   "id": "smdu-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you sigh when I talk?",
+     "hive": "Why do you sigh when this one talks?"
+    },
+    {
+     "s": "A",
+     "t": "I don't anymore. Have you noticed?",
+     "hive": "This one does not anymore. Have you noticed?"
+    },
+    {
+     "s": "B",
+     "t": "I have. It's nice.",
+     "hive": "This one has. It is nice."
+    }
+   ]
+  },
+  {
+   "id": "smdu-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You were right about the shortcut. It was faster."
+    },
+    {
+     "s": "B",
+     "t": "I just walked where it looked easy."
+    },
+    {
+     "s": "A",
+     "t": "That's apparently a valid method."
+    }
+   ]
+  },
+  {
+   "id": "smdu-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Am I stupid? Really?",
+     "hive": "Is this one stupid? Really?"
+    },
+    {
+     "s": "A",
+     "t": "No. You see different things from me. Important things.",
+     "hive": "No. You see different things from this one. Important things."
+    }
+   ]
+  },
+  {
+   "id": "smdu-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What's that you're drawing?"
+    },
+    {
+     "s": "B",
+     "t": "You. Doing your thinking face."
+    },
+    {
+     "s": "A",
+     "t": "It's very... round."
+    },
+    {
+     "s": "B",
+     "t": "Your face is round when you think. It's lovely."
+    }
+   ]
+  },
+  {
+   "id": "smdu-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Magnanimous. I used it today.",
+     "hive": "Magnanimous. This one used it today."
+    },
+    {
+     "s": "A",
+     "t": "On whom?"
+    },
+    {
+     "s": "B",
+     "t": "The cook. I said he was magnanimous with the gravy. He gave me more.",
+     "hive": "The cook. This one said he was magnanimous with the gravy. He gave it more."
+    }
+   ]
+  },
+  {
+   "id": "smdu-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You make me laugh. Nobody makes me laugh.",
+     "hive": "You make this one laugh. Nobody makes it laugh."
+    },
+    {
+     "s": "B",
+     "t": "I'm not trying to.",
+     "hive": "This one is not trying to."
+    },
+    {
+     "s": "A",
+     "t": "That's why it works."
+    }
+   ]
+  },
+  {
+   "id": "smdu-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's the cleverest thing you've ever done?"
+    },
+    {
+     "s": "A",
+     "t": "Asked you what you thought. Probably."
+    }
+   ]
+  },
+  {
+   "id": "smdu-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Tell me a story. Any story.",
+     "hive": "Tell this one a story. Any story."
+    },
+    {
+     "s": "B",
+     "t": "There was a rock. It was a good rock. The end."
+    },
+    {
+     "s": "A",
+     "t": "That's the best story I've heard all year.",
+     "hive": "That is the best story this one has heard all year."
+    }
+   ]
+  },
+  {
+   "id": "smdu-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Your hands are always cold."
+    },
+    {
+     "s": "A",
+     "t": "Poor circulation. Too much thinking, not enough moving."
+    },
+    {
+     "s": "B",
+     "t": "Give them here. I've got warm hands. Too much moving, not enough thinking.",
+     "hive": "Give them here. This one has warm hands. Too much moving, not enough thinking."
+    }
+   ]
+  },
+  {
+   "id": "smdu-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I used to think cleverness was the most important thing in the world.",
+     "hive": "This one used to think cleverness was the most important thing in the world."
+    },
+    {
+     "s": "B",
+     "t": "And now?"
+    },
+    {
+     "s": "A",
+     "t": "Now I think kindness is. You taught me that.",
+     "hive": "Now this one thinks kindness is. You taught it that."
+    }
+   ]
+  },
+  {
+   "id": "smdu-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Ask me something hard.",
+     "hive": "Ask this one something hard."
+    },
+    {
+     "s": "A",
+     "t": "What's the best thing in the world?"
+    },
+    {
+     "s": "B",
+     "t": "Easy. You. That wasn't hard."
+    }
+   ]
+  },
+  {
+   "id": "smdu-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're stroking my hair.",
+     "hive": "You are stroking this one's hair."
+    },
+    {
+     "s": "B",
+     "t": "Your head was thinking too loud. I'm quieting it.",
+     "hive": "Your head was thinking too loud. This one is quieting it."
+    }
+   ]
+  },
+  {
+   "id": "smdu-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I learned three letters today. All by myself.",
+     "hive": "This one learned three letters today. All by itself."
+    },
+    {
+     "s": "A",
+     "t": "Which three?"
+    },
+    {
+     "s": "B",
+     "t": "The ones in your name."
+    },
+    {
+     "s": "A",
+     "t": "You learned my name?",
+     "hive": "You learned this one's name?"
+    }
+   ]
+  },
+  {
+   "id": "smdu-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The map's finished. Look. The rivers are right this time."
+    },
+    {
+     "s": "B",
+     "t": "Because it's the right way up."
+    },
+    {
+     "s": "A",
+     "t": "Because it's the right way up. Thanks to you."
+    }
+   ]
+  },
+  {
+   "id": "smdu-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you look at me when I'm talking now?",
+     "hive": "Why do you look at this one when it talks now?"
+    },
+    {
+     "s": "A",
+     "t": "Because you say things worth listening to. I just didn't know how to hear them.",
+     "hive": "Because you say things worth listening to. This one just did not know how to hear them."
+    }
+   ]
+  },
+  {
+   "id": "smdu-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Where's the big rock you liked?"
+    },
+    {
+     "s": "B",
+     "t": "We're sitting on it."
+    },
+    {
+     "s": "A",
+     "t": "Oh. It is very friendly."
+    }
+   ]
+  },
+  {
+   "id": "smdu-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I love you more than gravy.",
+     "hive": "This one loves you more than gravy."
+    },
+    {
+     "s": "A",
+     "t": "That's a great deal."
+    },
+    {
+     "s": "B",
+     "t": "It's the most I've ever loved anything.",
+     "hive": "It is the most this one has ever loved anything."
+    }
+   ]
+  },
+  {
+   "id": "smdu-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight. Ask me questions tomorrow. As many as you like.",
+     "hive": "Goodnight. Ask this one questions tomorrow. As many as you like."
+    },
+    {
+     "s": "B",
+     "t": "Even the silly ones?"
+    },
+    {
+     "s": "A",
+     "t": "Especially the silly ones."
+    }
+   ]
+  }
+ ]
+}

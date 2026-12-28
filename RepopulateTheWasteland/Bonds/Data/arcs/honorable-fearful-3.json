@@ -1,0 +1,351 @@
+{
+ "pair": [
+  "Honorable",
+  "Fearful"
+ ],
+ "arc": "the-bridge",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We have to cross that rope bridge?"
+    },
+    {
+     "s": "A",
+     "t": "It's the only way over the gorge."
+    },
+    {
+     "s": "B",
+     "t": "I can't. I can't do heights.",
+     "hive": "This one cannot. It cannot do heights."
+    },
+    {
+     "s": "A",
+     "t": "Then we go around. It's three days, but we go around."
+    },
+    {
+     "s": "B",
+     "t": "You'd walk three extra days for me?",
+     "hive": "You would walk three extra days for this one?"
+    },
+    {
+     "s": "A",
+     "t": "I've walked further for worse reasons.",
+     "hive": "This one has walked further for worse reasons."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The squad's angry about the detour."
+    },
+    {
+     "s": "A",
+     "t": "Let them be angry. They'll get over it."
+    },
+    {
+     "s": "B",
+     "t": "They're angry at me.",
+     "hive": "They are angry at this one."
+    },
+    {
+     "s": "A",
+     "t": "They're angry at the gorge. I'll make sure they know that.",
+     "hive": "They are angry at the gorge. This one will make sure they know that."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why are you scared of nothing?"
+    },
+    {
+     "s": "A",
+     "t": "I'm scared of plenty. I'm just more scared of letting people down.",
+     "hive": "This one is scared of plenty. It is just more scared of letting people down."
+    },
+    {
+     "s": "B",
+     "t": "That's a fear too."
+    },
+    {
+     "s": "A",
+     "t": "It's the one I picked. It keeps the others quiet."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I froze. On the ledge. They were coming and I couldn't move.",
+     "hive": "This one froze. On the ledge. They were coming and it could not move."
+    },
+    {
+     "s": "A",
+     "t": "You didn't freeze. You held the ledge."
+    },
+    {
+     "s": "B",
+     "t": "That's a kind way of saying it.",
+     "hive": "That is a kind way of saying it."
+    },
+    {
+     "s": "A",
+     "t": "It's an honest way. They couldn't get past you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if we fight somewhere high and I freeze?",
+      "hive": "What if we fight somewhere high and this one freezes?"
+     },
+     {
+      "s": "A",
+      "t": "Then you'll stand still and I'll fight around you. Still things are hard to knock down.",
+      "hive": "Then you will stand still and this one will fight around you. Still things are hard to knock down."
+     },
+     {
+      "s": "B",
+      "t": "That's not how it works."
+     },
+     {
+      "s": "A",
+      "t": "It's how it'll work for us."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The town's built on a cliff. All walkways. Will you be alright?"
+    },
+    {
+     "s": "B",
+     "t": "If you walk on the outside."
+    },
+    {
+     "s": "A",
+     "t": "Always."
+    },
+    {
+     "s": "B",
+     "t": "And hold my sleeve?",
+     "hive": "And hold this one's sleeve?"
+    },
+    {
+     "s": "A",
+     "t": "The whole way."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "There's a town I've always wanted to see. It's on stilts, over water.",
+      "hive": "There is a town this one has always wanted to see. It is on stilts, over water."
+     },
+     {
+      "s": "A",
+      "t": "Shark? In the Swamps?"
+     },
+     {
+      "s": "B",
+      "t": "That one. I'll never go.",
+      "hive": "That one. This one will never go."
+     },
+     {
+      "s": "A",
+      "t": "You will. I'll walk on the outside the whole time.",
+      "hive": "You will. This one will walk on the outside the whole time."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I fell off a roof when I was six. Broke both legs. My father laughed.",
+     "hive": "This one fell off a roof when it was six. Broke both legs. Its father laughed."
+    },
+    {
+     "s": "A",
+     "t": "Laughed?"
+    },
+    {
+     "s": "B",
+     "t": "He said I was a coward for crying. I've been scared of heights and him ever since.",
+     "hive": "He said this one was a coward for crying. It has been scared of heights and him ever since."
+    },
+    {
+     "s": "A",
+     "t": "Crying with two broken legs isn't cowardice. Laughing at it is."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fell off the ridge. In the fight. I climbed down to you.",
+     "hive": "You fell off the ridge. In the fight. This one climbed down to you."
+    },
+    {
+     "s": "A",
+     "t": "You climbed? Down the cliff?"
+    },
+    {
+     "s": "B",
+     "t": "I didn't think about it. I just went.",
+     "hive": "This one did not think about it. It just went."
+    },
+    {
+     "s": "A",
+     "t": "That's the bravest thing I've ever seen.",
+     "hive": "That is the bravest thing this one has ever seen."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If you ever fell somewhere high, I don't know if I could reach you.",
+      "hive": "If you ever fell somewhere high, this one does not know if it could reach you."
+     },
+     {
+      "s": "A",
+      "t": "I think you could.",
+      "hive": "This one thinks you could."
+     },
+     {
+      "s": "B",
+      "t": "I think I'd have to.",
+      "hive": "This one thinks it would have to."
+     },
+     {
+      "s": "A",
+      "t": "That's the same thing, really."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I want to try the rope bridge. The one we went around.",
+     "hive": "This one wants to try the rope bridge. The one we went around."
+    },
+    {
+     "s": "A",
+     "t": "You don't have to."
+    },
+    {
+     "s": "B",
+     "t": "I know. But I want to. If you walk behind me.",
+     "hive": "This one knows. But it wants to. If you walk behind it."
+    },
+    {
+     "s": "A",
+     "t": "Behind you, with a hand on your shoulder."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I did it. I crossed it. I nearly cried.",
+     "hive": "This one did it. It crossed it. It nearly cried."
+    },
+    {
+     "s": "A",
+     "t": "You did cry."
+    },
+    {
+     "s": "B",
+     "t": "A little. Don't tell the others."
+    },
+    {
+     "s": "A",
+     "t": "I'll tell them you crossed. That's all they need to know.",
+     "hive": "This one will tell them you crossed. That is all they need to know."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You made me brave. I don't know how.",
+     "hive": "You made this one brave. It does not know how."
+    },
+    {
+     "s": "A",
+     "t": "I didn't. I just walked behind you. You did the rest.",
+     "hive": "This one did not. It just walked behind you. You did the rest."
+    },
+    {
+     "s": "B",
+     "t": "Will you always walk behind me?",
+     "hive": "Will you always walk behind this one?"
+    },
+    {
+     "s": "A",
+     "t": "Behind you, beside you, ahead of you. Wherever you need."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

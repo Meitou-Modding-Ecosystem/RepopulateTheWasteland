@@ -1,0 +1,403 @@
+{
+ "pair": [
+  "Dumb",
+  "Dumb"
+ ],
+ "arc": "best-idea",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We're working together! I think we're the two cleverest people in this squad.",
+     "hive": "We work together! This one thinks we are the two cleverest people in this squad."
+    },
+    {
+     "s": "B",
+     "t": "Me too! Everyone else is always thinking. We just do things.",
+     "hive": "This one too! Everyone else is always thinking. We just do things."
+    },
+    {
+     "s": "A",
+     "t": "Doing things is better than thinking things."
+    },
+    {
+     "s": "B",
+     "t": "Way better. Thinking takes ages."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You know the moon? I think it's a hole in the sky. And the light is the outside coming in.",
+     "hive": "You know the moon? This one thinks it is a hole in the sky. And the light is the outside coming in."
+    },
+    {
+     "s": "B",
+     "t": "Then why does it change shape?"
+    },
+    {
+     "s": "A",
+     "t": "Someone's patching it."
+    },
+    {
+     "s": "B",
+     "t": "Who'd patch the sky?"
+    },
+    {
+     "s": "A",
+     "t": "Someone tall."
+    },
+    {
+     "s": "B",
+     "t": "That makes sense."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "New game. You throw a stone, and if it hits the barrel you get a point."
+    },
+    {
+     "s": "B",
+     "t": "And if it hits the bull?"
+    },
+    {
+     "s": "A",
+     "t": "Two points."
+    },
+    {
+     "s": "B",
+     "t": "And if it hits the cook?"
+    },
+    {
+     "s": "A",
+     "t": "Then we run, and whoever runs fastest wins."
+    },
+    {
+     "s": "B",
+     "t": "This is the best game anyone's ever made."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Did you see me? I hit him with my shield, and then I hit him with my other shield.",
+     "hive": "Did you see? This one hit him with its shield, and then with its other shield."
+    },
+    {
+     "s": "B",
+     "t": "You've only got one shield."
+    },
+    {
+     "s": "A",
+     "t": "I picked his up."
+    },
+    {
+     "s": "B",
+     "t": "I headbutted a man in a helmet. It hurt me more than him, but he fell over laughing, so I hit him.",
+     "hive": "This one headbutted a man in a helmet. It hurt this one more, but he fell over laughing, so this one hit him."
+    },
+    {
+     "s": "A",
+     "t": "We're heroes."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "In the next fight, let's do something nobody's ever done.",
+      "hive": "In the next fight, we should do something nobody has ever done."
+     },
+     {
+      "s": "B",
+      "t": "Like what?"
+     },
+     {
+      "s": "A",
+      "t": "Both scream at once. Really loud. They won't know what to do."
+     },
+     {
+      "s": "B",
+      "t": "Neither will we."
+     },
+     {
+      "s": "A",
+      "t": "That's the beauty of it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The trader said fifty cats and I said sixty, and he said fine!",
+     "hive": "The trader said fifty cats and this one said sixty, and he said fine!"
+    },
+    {
+     "s": "B",
+     "t": "That's more than fifty."
+    },
+    {
+     "s": "A",
+     "t": "I know. I won.",
+     "hive": "This one knows. It won."
+    },
+    {
+     "s": "B",
+     "t": "Did you?"
+    },
+    {
+     "s": "A",
+     "t": "He looked very happy. And people look happy when they lose, don't they?"
+    },
+    {
+     "s": "B",
+     "t": "Not usually."
+    },
+    {
+     "s": "A",
+     "t": "Oh."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I'm going to haggle next time we're in town. I've been practising.",
+      "hive": "This one is going to haggle next time we are in town. It has been practising."
+     },
+     {
+      "s": "B",
+      "t": "How do you haggle?"
+     },
+     {
+      "s": "A",
+      "t": "You say a number, and then you say a bigger number."
+     },
+     {
+      "s": "B",
+      "t": "Is that how it goes?"
+     },
+     {
+      "s": "A",
+      "t": "I think so. It sounds right.",
+      "hive": "This one thinks so. It sounds right."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "People call me stupid. Behind my back. Sometimes in front of it.",
+     "hive": "People call this one stupid. Behind its back. Sometimes in front."
+    },
+    {
+     "s": "B",
+     "t": "They're wrong."
+    },
+    {
+     "s": "A",
+     "t": "How do you know?"
+    },
+    {
+     "s": "B",
+     "t": "Because you know where all the best places to sit are, and you always know when someone's sad, and you remember everyone's name. Stupid people don't do that."
+    },
+    {
+     "s": "A",
+     "t": "Nobody's ever said that to me.",
+     "hive": "Nobody has ever said that to this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've got the best idea. Let's catch a beak thing. As a pet.",
+     "hive": "This one has the best idea. We catch a beak thing. As a pet."
+    },
+    {
+     "s": "B",
+     "t": "A beak thing? They eat people."
+    },
+    {
+     "s": "A",
+     "t": "Only people they don't know. We'd get to know it first."
+    },
+    {
+     "s": "B",
+     "t": "How?"
+    },
+    {
+     "s": "A",
+     "t": "Feed it. Lots. So it's never hungry enough to eat us."
+    },
+    {
+     "s": "B",
+     "t": "That's actually clever."
+    },
+    {
+     "s": "A",
+     "t": "I told you. We're the cleverest ones here.",
+     "hive": "This one told you. We are the cleverest ones here."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake! I was so scared I ran in circles. Then I remembered the bandages.",
+     "hive": "You are awake! This one was so scared it ran in circles. Then it remembered the bandages."
+    },
+    {
+     "s": "B",
+     "t": "You tied them on really tight."
+    },
+    {
+     "s": "A",
+     "t": "Too tight?"
+    },
+    {
+     "s": "B",
+     "t": "Just right. Mostly."
+    },
+    {
+     "s": "A",
+     "t": "I did it right. I actually did it right.",
+     "hive": "This one did it right. It actually did it right."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Stop! Don't touch that! That's the hungry kind of spider, not the friendly kind!",
+      "hive": "Stop! Do not touch that! That is the hungry kind of spider, not the friendly kind!"
+     },
+     {
+      "s": "A",
+      "t": "How can you tell?"
+     },
+     {
+      "s": "B",
+      "t": "The friendly ones don't have teeth on the outside."
+     },
+     {
+      "s": "A",
+      "t": "You saved my hand.",
+      "hive": "You saved this one's hand."
+     },
+     {
+      "s": "B",
+      "t": "You'd have done the same. You saved my foot from that crab.",
+      "hive": "You would have done the same. You saved this one's foot from that crab."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been thinking. Which we don't usually do.",
+     "hive": "This one has been thinking. Which we do not usually do."
+    },
+    {
+     "s": "A",
+     "t": "Is it bad?"
+    },
+    {
+     "s": "B",
+     "t": "We're not stupid. We're just not finished yet."
+    },
+    {
+     "s": "A",
+     "t": "Not finished. I like that.",
+     "hive": "Not finished. This one likes that."
+    },
+    {
+     "s": "B",
+     "t": "Someday we'll be finished, and we'll be the cleverest people anyone ever met."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Best friends?"
+    },
+    {
+     "s": "B",
+     "t": "Best friends. Forever. And a beak thing someday."
+    },
+    {
+     "s": "A",
+     "t": "And a beak thing someday."
+    },
+    {
+     "s": "B",
+     "t": "We'll call it Biscuit."
+    },
+    {
+     "s": "A",
+     "t": "Biscuit. Perfect."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

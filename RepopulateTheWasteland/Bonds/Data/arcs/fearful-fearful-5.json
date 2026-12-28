@@ -1,0 +1,362 @@
+{
+ "pair": [
+  "Fearful",
+  "Fearful"
+ ],
+ "arc": "the-small-joys",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you see the sunrise? This morning?"
+    },
+    {
+     "s": "A",
+     "t": "I was too busy worrying.",
+     "hive": "This one was too busy worrying."
+    },
+    {
+     "s": "B",
+     "t": "About what?"
+    },
+    {
+     "s": "A",
+     "t": "About the day. What might go wrong."
+    },
+    {
+     "s": "B",
+     "t": "Tomorrow, look at the sunrise first. Then worry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I looked at the sunrise. Like you said.",
+     "hive": "This one looked at the sunrise. Like you said."
+    },
+    {
+     "s": "B",
+     "t": "And?"
+    },
+    {
+     "s": "A",
+     "t": "It was orange. And pink. For a minute I forgot to be scared.",
+     "hive": "It was orange. And pink. For a minute this one forgot to be scared."
+    },
+    {
+     "s": "B",
+     "t": "That's the trick. Small things."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I keep a list. Small good things. Every day.",
+     "hive": "This one keeps a list. Small good things. Every day."
+    },
+    {
+     "s": "A",
+     "t": "What's on it today?"
+    },
+    {
+     "s": "B",
+     "t": "The sunrise. The water was cold. A lizard waved at me.",
+     "hive": "The sunrise. The water was cold. A lizard waved at this one."
+    },
+    {
+     "s": "A",
+     "t": "Lizards don't wave."
+    },
+    {
+     "s": "B",
+     "t": "This one did. I'm writing it down.",
+     "hive": "That one did. This one is writing it down."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That was horrible. That whole fight."
+    },
+    {
+     "s": "B",
+     "t": "I know. But tell me one small good thing."
+    },
+    {
+     "s": "A",
+     "t": "I can't think of one.",
+     "hive": "This one cannot think of one."
+    },
+    {
+     "s": "B",
+     "t": "Try."
+    },
+    {
+     "s": "A",
+     "t": "You're alive. That's not small. But it's good.",
+     "hive": "You are alive. That is not small. But it is good."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "After a bad fight, let's always say one good thing."
+     },
+     {
+      "s": "A",
+      "t": "What if there isn't one?"
+     },
+     {
+      "s": "B",
+      "t": "There's always one. Even if it's tiny.",
+      "hive": "There is always one. Even if it is tiny."
+     },
+     {
+      "s": "A",
+      "t": "Like what?"
+     },
+     {
+      "s": "B",
+      "t": "Like the fight being over."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I bought you a little notebook. For your list.",
+     "hive": "This one bought you a little notebook. For your list."
+    },
+    {
+     "s": "B",
+     "t": "For my small good things?",
+     "hive": "For this one's small good things?"
+    },
+    {
+     "s": "A",
+     "t": "It's a small good thing itself. So you can write it down first."
+    },
+    {
+     "s": "B",
+     "t": "You're the best thing on my list.",
+     "hive": "You are the best thing on this one's list."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "You should have a proper book. For your list."
+     },
+     {
+      "s": "B",
+      "t": "Paper's expensive."
+     },
+     {
+      "s": "A",
+      "t": "I'll find some. That can go on the list too.",
+      "hive": "This one will find some. That can go on the list too."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I started the list after my mother died. I couldn't see anything good. So I made myself look.",
+     "hive": "This one started the list after its mother died. It could not see anything good. So it made itself look."
+    },
+    {
+     "s": "A",
+     "t": "Did it work?"
+    },
+    {
+     "s": "B",
+     "t": "Slowly. Some days I only found one thing.",
+     "hive": "Slowly. Some days this one only found one thing."
+    },
+    {
+     "s": "A",
+     "t": "One's enough."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I've been writing your list. While you slept.",
+     "hive": "You are awake. This one has been writing your list. While you slept."
+    },
+    {
+     "s": "B",
+     "t": "What did you write?"
+    },
+    {
+     "s": "A",
+     "t": "The medic was kind. The bandage was clean. You squeezed my hand in your sleep.",
+     "hive": "The medic was kind. The bandage was clean. You squeezed this one's hand in your sleep."
+    },
+    {
+     "s": "B",
+     "t": "Did I?",
+     "hive": "Did this one?"
+    },
+    {
+     "s": "A",
+     "t": "Twice. Both are on the list."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you're ever hurt, I'll keep your list for you. Till you can.",
+      "hive": "If you are ever hurt, this one will keep your list for you. Till you can."
+     },
+     {
+      "s": "B",
+      "t": "You'll find good things? On a bad day?"
+     },
+     {
+      "s": "A",
+      "t": "I'll find you. That's a good thing.",
+      "hive": "This one will find you. That is a good thing."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've started my own list.",
+     "hive": "This one has started its own list."
+    },
+    {
+     "s": "B",
+     "t": "What's on it?"
+    },
+    {
+     "s": "A",
+     "t": "Mostly you."
+    },
+    {
+     "s": "B",
+     "t": "That's not a list. That's a book about me.",
+     "hive": "That is not a list. That is a book about this one."
+    },
+    {
+     "s": "A",
+     "t": "It's a very good book.",
+     "hive": "It is a very good book."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I counted. My list has three hundred things now.",
+     "hive": "This one counted. Its list has three hundred things now."
+    },
+    {
+     "s": "A",
+     "t": "Three hundred small good things."
+    },
+    {
+     "s": "B",
+     "t": "And over half of them are you."
+    },
+    {
+     "s": "A",
+     "t": "Only half?"
+    },
+    {
+     "s": "B",
+     "t": "The lizard's on there a lot."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm still scared. Of almost everything.",
+     "hive": "This one is still scared. Of almost everything."
+    },
+    {
+     "s": "B",
+     "t": "So am I.",
+     "hive": "So is this one."
+    },
+    {
+     "s": "A",
+     "t": "But I've got three hundred good things now. And you.",
+     "hive": "But this one has got three hundred good things now. And you."
+    },
+    {
+     "s": "B",
+     "t": "And tomorrow there'll be one more.",
+     "hive": "And tomorrow there will be one more."
+    },
+    {
+     "s": "A",
+     "t": "There always is. With you."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

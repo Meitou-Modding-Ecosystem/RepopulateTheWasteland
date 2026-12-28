@@ -1,0 +1,556 @@
+{
+ "pair": [
+  "Honorable",
+  "Dumb"
+ ],
+ "chats": [
+  {
+   "id": "hodu-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Is it honourable to eat the last dumpling?"
+    },
+    {
+     "s": "A",
+     "t": "Only if you offered it first."
+    },
+    {
+     "s": "B",
+     "t": "I offered it to myself. I said yes.",
+     "hive": "This one offered it to itself. It said yes."
+    }
+   ]
+  },
+  {
+   "id": "hodu-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You put your boots on the wrong feet again."
+    },
+    {
+     "s": "B",
+     "t": "They feel fine."
+    },
+    {
+     "s": "A",
+     "t": "You're walking in circles."
+    }
+   ]
+  },
+  {
+   "id": "hodu-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you always say thank you to shopkeepers?"
+    },
+    {
+     "s": "A",
+     "t": "Because they did something for us."
+    },
+    {
+     "s": "B",
+     "t": "They took our money."
+    },
+    {
+     "s": "A",
+     "t": "And gave us bread. Both things happened."
+    }
+   ]
+  },
+  {
+   "id": "hodu-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Did you clean your blade?"
+    },
+    {
+     "s": "B",
+     "t": "I licked it. Is that the same?",
+     "hive": "This one licked it. Is that the same?"
+    },
+    {
+     "s": "A",
+     "t": "It is not the same."
+    }
+   ]
+  },
+  {
+   "id": "hodu-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I counted the stars last night. There are eleven."
+    },
+    {
+     "s": "A",
+     "t": "There are thousands."
+    },
+    {
+     "s": "B",
+     "t": "I got to eleven and fell asleep. It felt like enough.",
+     "hive": "This one got to eleven and fell asleep. It felt like enough."
+    }
+   ]
+  },
+  {
+   "id": "hodu-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You gave the guard a flower."
+    },
+    {
+     "s": "B",
+     "t": "He looked sad. Sad people should have flowers."
+    },
+    {
+     "s": "A",
+     "t": "He arrested a man an hour ago."
+    },
+    {
+     "s": "B",
+     "t": "Then he needed it more."
+    }
+   ]
+  },
+  {
+   "id": "hodu-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's honour?"
+    },
+    {
+     "s": "A",
+     "t": "Doing the right thing when nobody's watching."
+    },
+    {
+     "s": "B",
+     "t": "What if a bird's watching?"
+    },
+    {
+     "s": "A",
+     "t": "Still counts."
+    }
+   ]
+  },
+  {
+   "id": "hodu-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're very good with the animals."
+    },
+    {
+     "s": "B",
+     "t": "Animals don't use long words. We understand each other.",
+     "hive": "Animals do not use long words. This one understands them."
+    }
+   ]
+  },
+  {
+   "id": "hodu-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I wrote the rules on my arm so I'd remember. Look.",
+     "hive": "This one wrote the rules on its arm so it would remember. Look."
+    },
+    {
+     "s": "A",
+     "t": "You wrote \"pay the crow\"."
+    },
+    {
+     "s": "B",
+     "t": "I know. I'm keeping it. It makes me laugh.",
+     "hive": "This one knows. It is keeping it. It makes this one laugh."
+    }
+   ]
+  },
+  {
+   "id": "hodu-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You stood up for that kid in the bar today."
+    },
+    {
+     "s": "B",
+     "t": "Rule two. He was the weakest thing there. Apart from the beer."
+    }
+   ]
+  },
+  {
+   "id": "hodu-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can I tell you a secret? I'm not as dumb as people think.",
+     "hive": "Can this one tell you a secret? It is not as dumb as people think."
+    },
+    {
+     "s": "A",
+     "t": "I know. I've known for a while.",
+     "hive": "This one knows. It has known for a while."
+    }
+   ]
+  },
+  {
+   "id": "hodu-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You asked the doctor how he stitches. Why?"
+    },
+    {
+     "s": "B",
+     "t": "So next time you get cut, I can do it. I'm practising on a pillow.",
+     "hive": "So next time you get cut, this one can do it. It is practising on a pillow."
+    }
+   ]
+  },
+  {
+   "id": "hodu-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do knights get tired?"
+    },
+    {
+     "s": "A",
+     "t": "All the time."
+    },
+    {
+     "s": "B",
+     "t": "Then you should sit down. I'll stand guard. I'm good at standing.",
+     "hive": "Then you should sit down. This one will stand guard. It is good at standing."
+    }
+   ]
+  },
+  {
+   "id": "hodu-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The others were teasing you."
+    },
+    {
+     "s": "B",
+     "t": "I know. I don't mind. You didn't laugh.",
+     "hive": "This one knows. It does not mind. You did not laugh."
+    },
+    {
+     "s": "A",
+     "t": "I'll never laugh at you.",
+     "hive": "This one will never laugh at you."
+    }
+   ]
+  },
+  {
+   "id": "hodu-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When I grow up I want to be like you.",
+     "hive": "When this one grows up it wants to be like you."
+    },
+    {
+     "s": "A",
+     "t": "You are grown up."
+    },
+    {
+     "s": "B",
+     "t": "Then I'm a bit behind.",
+     "hive": "Then this one is a bit behind."
+    }
+   ]
+  },
+  {
+   "id": "hodu-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You found my lost whetstone."
+    },
+    {
+     "s": "B",
+     "t": "It was in the soup. I don't know how. I didn't ask.",
+     "hive": "It was in the soup. This one does not know how. It did not ask."
+    }
+   ]
+  },
+  {
+   "id": "hodu-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made up a fifth rule. Hold hands when it's cold.",
+     "hive": "This one made up a fifth rule. Hold hands when it is cold."
+    },
+    {
+     "s": "A",
+     "t": "It's not cold."
+    },
+    {
+     "s": "B",
+     "t": "It might get cold. Rules should be ready."
+    }
+   ]
+  },
+  {
+   "id": "hodu-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What are you looking at?"
+    },
+    {
+     "s": "B",
+     "t": "You. You've got a nice face when you're thinking about the right thing.",
+     "hive": "You. You have a nice face when you are thinking about the right thing."
+    }
+   ]
+  },
+  {
+   "id": "hodu-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Are we married now?"
+    },
+    {
+     "s": "A",
+     "t": "Not quite."
+    },
+    {
+     "s": "B",
+     "t": "Close enough for me.",
+     "hive": "Close enough for this one."
+    }
+   ]
+  },
+  {
+   "id": "hodu-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You brought me breakfast.",
+     "hive": "You brought this one breakfast."
+    },
+    {
+     "s": "B",
+     "t": "I burned it. But I brought it. That's the important part.",
+     "hive": "This one burned it. But it brought it. That is the important part."
+    }
+   ]
+  },
+  {
+   "id": "hodu-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When you're sad, you go very straight. Like a stick."
+    },
+    {
+     "s": "A",
+     "t": "Do I?"
+    },
+    {
+     "s": "B",
+     "t": "Yes. I'm going to bend you. Come here.",
+     "hive": "Yes. This one is going to bend you. Come here."
+    }
+   ]
+  },
+  {
+   "id": "hodu-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've never had anyone look at me the way you do.",
+     "hive": "No one has ever looked at this one the way you do."
+    },
+    {
+     "s": "B",
+     "t": "How do I look at you?",
+     "hive": "How does this one look at you?"
+    },
+    {
+     "s": "A",
+     "t": "Like I'm the best thing you've ever seen.",
+     "hive": "Like this one is the best thing you have ever seen."
+    },
+    {
+     "s": "B",
+     "t": "You are, though."
+    }
+   ]
+  },
+  {
+   "id": "hodu-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I learned a new word. Devoted.",
+     "hive": "This one learned a new word. Devoted."
+    },
+    {
+     "s": "A",
+     "t": "What does it mean?"
+    },
+    {
+     "s": "B",
+     "t": "It means me, about you.",
+     "hive": "It means this one, about you."
+    }
+   ]
+  },
+  {
+   "id": "hodu-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You remembered all four rules today. Without your arm."
+    },
+    {
+     "s": "B",
+     "t": "I don't need my arm anymore. They're in here now. Next to you.",
+     "hive": "This one does not need its arm anymore. They are in here now. Next to you."
+    }
+   ]
+  },
+  {
+   "id": "hodu-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If anybody hurts you, I'll protect you. Rule two.",
+     "hive": "If anybody hurts you, this one will protect you. Rule two."
+    },
+    {
+     "s": "A",
+     "t": "I'm not the weak one.",
+     "hive": "This one is not the weak one."
+    },
+    {
+     "s": "B",
+     "t": "You are when you're asleep. So I'll watch.",
+     "hive": "You are when you are asleep. So this one will watch."
+    }
+   ]
+  },
+  {
+   "id": "hodu-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're humming."
+    },
+    {
+     "s": "B",
+     "t": "I'm happy. It comes out of my mouth.",
+     "hive": "This one is happy. It comes out of its mouth."
+    }
+   ]
+  },
+  {
+   "id": "hodu-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Knights get a reward at the end. In stories."
+    },
+    {
+     "s": "A",
+     "t": "What reward?"
+    },
+    {
+     "s": "B",
+     "t": "Me. I'm the reward.",
+     "hive": "This one. This one is the reward."
+    }
+   ]
+  },
+  {
+   "id": "hodu-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Stay close today. The road's bad."
+    },
+    {
+     "s": "B",
+     "t": "I'm always close. I'm close right now. Look.",
+     "hive": "This one is always close. It is close right now. Look."
+    },
+    {
+     "s": "A",
+     "t": "You're standing on my foot."
+    },
+    {
+     "s": "B",
+     "t": "That's how close."
+    }
+   ]
+  },
+  {
+   "id": "hodu-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you think I'm clever?",
+     "hive": "Do you think this one is clever?"
+    },
+    {
+     "s": "A",
+     "t": "I think you're the wisest person I know about the things that matter.",
+     "hive": "This one thinks you are the wisest person it knows about the things that matter."
+    },
+    {
+     "s": "B",
+     "t": "That's a long way of saying yes."
+    }
+   ]
+  },
+  {
+   "id": "hodu-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight."
+    },
+    {
+     "s": "B",
+     "t": "Goodnight, knight. I've been waiting all day to say that.",
+     "hive": "Goodnight, knight. This one has been waiting all day to say that."
+    }
+   ]
+  }
+ ]
+}

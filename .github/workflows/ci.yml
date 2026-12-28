@@ -1,3 +1,4 @@
+# Until the repository is in Meitou-Modding-Ecosystem (public, so Actions minutes are free) pushes and PRs skip every job; a manual run builds.
 name: CI
 'on':
   workflow_dispatch: null
@@ -18,9 +19,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: ${{ github.repository_owner == 'Meitou-Modding-Ecosystem' || github.event_name == 'workflow_dispatch' }}
     uses: TheIvoryDisaster/GutenStructure/.github/workflows/build-dotnet.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
   play:
     name: Play deploy
+    if: ${{ github.repository_owner == 'Meitou-Modding-Ecosystem' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -43,6 +46,7 @@ jobs:
         \ \"missing $mods/$name/$file\"; ls -R \"$mods\"; exit 1; }\n  done\ndone\n"
   engine-references:
     name: Engine references
+    if: ${{ github.repository_owner == 'Meitou-Modding-Ecosystem' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -57,7 +61,7 @@ jobs:
       run: tools/refcheck.sh
   development-readiness:
     name: Development readiness
-    if: always()
+    if: ${{ always() && (github.repository_owner == 'Meitou-Modding-Ecosystem' || github.event_name == 'workflow_dispatch') }}
     needs:
     - build
     - play
@@ -72,15 +76,17 @@ jobs:
         if not required or any(results[key]['result'] != 'success' for key in required):\n    raise SystemExit('A prerequisite\
         \ failed, was cancelled, or was skipped')\nPYCODE\n"
   upstream-compatibility:
+    if: ${{ github.repository_owner == 'Meitou-Modding-Ecosystem' || github.event_name == 'workflow_dispatch' }}
     uses: TheIvoryDisaster/GutenStructure/.github/workflows/upstream-compatibility.yml@94ed9f86416632a307269bf29bc877c9a6190feb
   package-validation:
+    if: ${{ github.repository_owner == 'Meitou-Modding-Ecosystem' || github.event_name == 'workflow_dispatch' }}
     uses: TheIvoryDisaster/GutenStructure/.github/workflows/package-validation.yml@5dc76952e11014b8c75699f474734c4e444eb5ea
     with:
-      mod-folder: ExampleMod
+      mod-folder: RepopulateTheWasteland
       empty-data-mod: true
   release-readiness:
     name: Release readiness
-    if: always()
+    if: ${{ always() && (github.repository_owner == 'Meitou-Modding-Ecosystem' || github.event_name == 'workflow_dispatch') }}
     needs:
     - development-readiness
     - upstream-compatibility

@@ -1,0 +1,350 @@
+{
+ "pair": [
+  "Honorable",
+  "Smart"
+ ],
+ "arc": "the-loophole",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "So you're the one who keeps the night watch to the minute. What rules do you live by?"
+    },
+    {
+     "s": "A",
+     "t": "Simple ones. Keep your word. Pay your debts. Don't strike first."
+    },
+    {
+     "s": "B",
+     "t": "Simple rules break in complicated places."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll go around the complicated places.",
+     "hive": "Then this one will go around the complicated places."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "A deal is a deal. Once you shake on it, it's done."
+    },
+    {
+     "s": "B",
+     "t": "Every deal has a crack in it. I've never read one that didn't.",
+     "hive": "Every deal has a crack in it. This one has never read one that did not."
+    },
+    {
+     "s": "A",
+     "t": "Cracks are for people who meant to cheat from the start."
+    },
+    {
+     "s": "B",
+     "t": "Cracks are for people who read the whole thing before shaking."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Look at this bounty. It says the target must be brought in. It doesn't say alive, and it doesn't say whole."
+    },
+    {
+     "s": "A",
+     "t": "Everyone knows what it means."
+    },
+    {
+     "s": "B",
+     "t": "Everyone knows what it means. Nobody knows what it says. We could collect twice."
+    },
+    {
+     "s": "A",
+     "t": "We won't. I'll take the cats they meant to pay and not one more.",
+     "hive": "We will not. This one takes the cats they meant to pay and not one more."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You let him get up. Twice. You could have finished it the first time."
+    },
+    {
+     "s": "A",
+     "t": "He'd dropped his blade."
+    },
+    {
+     "s": "B",
+     "t": "He picked it up again. That's what blades are for."
+    },
+    {
+     "s": "A",
+     "t": "I fought fair. I'll answer for that and nothing else.",
+     "hive": "This one fought fair. It will answer for that and nothing else."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we next fight, will you let a man pick his blade back up?"
+     },
+     {
+      "s": "A",
+      "t": "If he drops it, yes."
+     },
+     {
+      "s": "B",
+      "t": "That's how people die."
+     },
+     {
+      "s": "A",
+      "t": "It's also how people stay people."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That merchant has priced his iron plates at half what they're worth. We could buy his whole stock."
+    },
+    {
+     "s": "A",
+     "t": "Or we could tell him."
+    },
+    {
+     "s": "B",
+     "t": "Tell him? He'll double the price."
+    },
+    {
+     "s": "A",
+     "t": "Then he'll be charging what's fair. Go on, I'll tell him myself.",
+     "hive": "Then he will charge what is fair. Go on, this one will tell him."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next market we find, look for the trader who can't count. There's always one.",
+      "hive": "Next market we find, look for the trader who cannot count. There is always one."
+     },
+     {
+      "s": "A",
+      "t": "And then what?"
+     },
+     {
+      "s": "B",
+      "t": "And then we buy everything he's underpriced."
+     },
+     {
+      "s": "A",
+      "t": "And then I tell him, and you sulk.",
+      "hive": "And then this one tells him, and you sulk."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Can I ask you something and you won't laugh?",
+     "hive": "Can this one ask you something without you laughing?"
+    },
+    {
+     "s": "B",
+     "t": "Probably."
+    },
+    {
+     "s": "A",
+     "t": "I can't read. Not well. I sign contracts I can't follow.",
+     "hive": "This one cannot read. Not well. It signs contracts it cannot follow."
+    },
+    {
+     "s": "B",
+     "t": "That's how you get cheated."
+    },
+    {
+     "s": "A",
+     "t": "I know. Will you teach me?",
+     "hive": "This one knows. Will you teach it?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That letter is a K. Not an R. Look at the leg."
+    },
+    {
+     "s": "A",
+     "t": "They're the same letter with different hats on."
+    },
+    {
+     "s": "B",
+     "t": "They are not. Again, from the top."
+    },
+    {
+     "s": "A",
+     "t": "I've fought beak things that were kinder teachers than you.",
+     "hive": "This one has fought beak things that were kinder teachers than you."
+    },
+    {
+     "s": "B",
+     "t": "Beak things never taught you anything."
+    },
+    {
+     "s": "A",
+     "t": "They taught me to run.",
+     "hive": "They taught this one to run."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You said they'd come from the left. They came from the right.",
+     "hive": "You said they would come from the left. They came from the right."
+    },
+    {
+     "s": "B",
+     "t": "I know."
+    },
+    {
+     "s": "A",
+     "t": "Did you know before we went in?"
+    },
+    {
+     "s": "B",
+     "t": "I suspected. I thought my plan was good enough anyway. I'm sorry.",
+     "hive": "This one suspected. It thought its plan was good enough anyway. This one is sorry."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "There's something I've never told anyone.",
+      "hive": "There is something this one has never told anyone."
+     },
+     {
+      "s": "A",
+      "t": "Then tell me.",
+      "hive": "Then tell this one."
+     },
+     {
+      "s": "B",
+      "t": "Years ago I planned a job down to the last step. I was wrong about one guard. A friend paid for it.",
+      "hive": "Years ago this one planned a job down to the last step. It was wrong about one guard. A friend paid for it."
+     },
+     {
+      "s": "A",
+      "t": "You've been carrying that a long time."
+     },
+     {
+      "s": "B",
+      "t": "Every plan since. You asked straight, so I'm telling you straight.",
+      "hive": "Every plan since. You asked straight, so this one tells you straight."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Listen. The road east was old before the cities were built. Travellers paid a toll in water at the bridge."
+    },
+    {
+     "s": "B",
+     "t": "You read that. All of it."
+    },
+    {
+     "s": "A",
+     "t": "Every word. Did I say the bridge part right?",
+     "hive": "Every word. Did this one say the bridge part right?"
+    },
+    {
+     "s": "B",
+     "t": "You said it perfectly.",
+     "hive": "You said it perfectly. This one is proud of you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found a way through that contract dispute. No loopholes. We do the job twice as fast and ask for the bonus they offered and forgot to write down."
+    },
+    {
+     "s": "A",
+     "t": "That's honest."
+    },
+    {
+     "s": "B",
+     "t": "It is. Turns out honest is clever, if you're clever enough about it."
+    },
+    {
+     "s": "A",
+     "t": "Where did you learn that?"
+    },
+    {
+     "s": "B",
+     "t": "From someone who goes around the complicated places."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

@@ -1,0 +1,573 @@
+{
+ "pair": [
+  "Traitorous",
+  "Fearful"
+ ],
+ "chats": [
+  {
+   "id": "trfe-01",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How many ways out of this camp?"
+    },
+    {
+     "s": "A",
+     "t": "Five. Six if you count the latrine."
+    },
+    {
+     "s": "B",
+     "t": "I don't want to count the latrine.",
+     "hive": "This one does not want to count the latrine."
+    }
+   ]
+  },
+  {
+   "id": "trfe-02",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Relax. Nobody's looking at you."
+    },
+    {
+     "s": "B",
+     "t": "That's what they want you to think."
+    },
+    {
+     "s": "A",
+     "t": "You'd make a wonderful thief. You're already paranoid."
+    }
+   ]
+  },
+  {
+   "id": "trfe-03",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How do you lie so easily?"
+    },
+    {
+     "s": "A",
+     "t": "Practice. And not caring whether anyone believes me.",
+     "hive": "Practice. And not caring whether anyone believes this one."
+    },
+    {
+     "s": "B",
+     "t": "I care too much.",
+     "hive": "This one cares too much."
+    }
+   ]
+  },
+  {
+   "id": "trfe-04",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Hide this for me.",
+     "hive": "Hide this for this one."
+    },
+    {
+     "s": "B",
+     "t": "What is it?"
+    },
+    {
+     "s": "A",
+     "t": "Better you don't know."
+    },
+    {
+     "s": "B",
+     "t": "That makes me more scared, not less.",
+     "hive": "That makes this one more scared, not less."
+    }
+   ]
+  },
+  {
+   "id": "trfe-05",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The guards in this town look meaner than the last."
+    },
+    {
+     "s": "A",
+     "t": "They're the same guards. Different hats. I'd know.",
+     "hive": "They are the same guards. Different hats. This one would know."
+    }
+   ]
+  },
+  {
+   "id": "trfe-06",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You jumped a foot when the cook dropped the pot."
+    },
+    {
+     "s": "B",
+     "t": "It sounded like an arrow."
+    },
+    {
+     "s": "A",
+     "t": "Arrows don't go clang."
+    }
+   ]
+  },
+  {
+   "id": "trfe-07",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If we got caught doing something bad, what would you say?"
+    },
+    {
+     "s": "A",
+     "t": "That it was someone else. Someone tall with a beard. They always go looking for someone tall with a beard."
+    }
+   ]
+  },
+  {
+   "id": "trfe-08",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've packed a bag already. We're not leaving for two days."
+    },
+    {
+     "s": "B",
+     "t": "In case."
+    },
+    {
+     "s": "A",
+     "t": "I like you. In case is how I live.",
+     "hive": "This one likes you. In case is how it lives."
+    }
+   ]
+  },
+  {
+   "id": "trfe-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You covered for me when I froze at the gate.",
+     "hive": "You covered for this one when it froze at the gate."
+    },
+    {
+     "s": "A",
+     "t": "I told the guard you were mute. It worked beautifully.",
+     "hive": "This one told the guard you were mute. It worked beautifully."
+    },
+    {
+     "s": "B",
+     "t": "I wasn't mute. I was terrified."
+    },
+    {
+     "s": "A",
+     "t": "Same thing to a guard."
+    }
+   ]
+  },
+  {
+   "id": "trfe-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Have you ever wanted to just vanish? Start over somewhere nobody knows you?"
+    },
+    {
+     "s": "B",
+     "t": "Every day."
+    },
+    {
+     "s": "A",
+     "t": "Me too. It's nice to say it to someone.",
+     "hive": "This one too. It is nice to say it to someone."
+    }
+   ]
+  },
+  {
+   "id": "trfe-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Are the slavers still looking for you?"
+    },
+    {
+     "s": "A",
+     "t": "Probably. I try not to think about it.",
+     "hive": "Probably. This one tries not to think about it."
+    },
+    {
+     "s": "B",
+     "t": "I'll think about it for you. I'm good at worrying.",
+     "hive": "This one will think about it for you. It is good at worrying."
+    }
+   ]
+  },
+  {
+   "id": "trfe-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You told the truth to that trader. Even though a lie would have saved us twenty cats."
+    },
+    {
+     "s": "B",
+     "t": "I'm a bad liar. You said so.",
+     "hive": "This one is a bad liar. You said so."
+    },
+    {
+     "s": "A",
+     "t": "I did. I'm starting to think it's a nice thing to be.",
+     "hive": "This one did. It is starting to think it is a nice thing to be."
+    }
+   ]
+  },
+  {
+   "id": "trfe-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you ever feel safe?"
+    },
+    {
+     "s": "A",
+     "t": "No. Do you?"
+    },
+    {
+     "s": "B",
+     "t": "Sometimes. Lately. When you're around."
+    },
+    {
+     "s": "A",
+     "t": "That's strange. I was going to say the same.",
+     "hive": "That is strange. This one was going to say the same."
+    }
+   ]
+  },
+  {
+   "id": "trfe-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Practise with me. A guard stops you. Why are you here?",
+     "hive": "Practise with this one. A guard stops you. Why are you here?"
+    },
+    {
+     "s": "B",
+     "t": "Looking for my cousin. He's always wandering off.",
+     "hive": "Looking for this one's cousin. He is always wandering off."
+    },
+    {
+     "s": "A",
+     "t": "Perfect. You didn't blink once."
+    }
+   ]
+  },
+  {
+   "id": "trfe-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I worry you'll leave one night. Without saying anything.",
+     "hive": "This one worries you will leave one night. Without saying anything."
+    },
+    {
+     "s": "A",
+     "t": "If I leave, I'll take you with me. That's a promise. I don't make many.",
+     "hive": "If this one leaves, it takes you with it. That is a promise. It does not make many."
+    }
+   ]
+  },
+  {
+   "id": "trfe-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You saved half your dinner for me.",
+     "hive": "You saved half your dinner for this one."
+    },
+    {
+     "s": "B",
+     "t": "You looked hungry. You always look hungry."
+    },
+    {
+     "s": "A",
+     "t": "I always am. Nobody's ever noticed before.",
+     "hive": "This one always is. Nobody has ever noticed before."
+    }
+   ]
+  },
+  {
+   "id": "trfe-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've stopped checking the exits when you're in the room.",
+     "hive": "This one has stopped checking the exits when you are in the room."
+    },
+    {
+     "s": "A",
+     "t": "That's either very romantic or very dangerous."
+    },
+    {
+     "s": "B",
+     "t": "Both. Like you."
+    }
+   ]
+  },
+  {
+   "id": "trfe-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here. I stole you a present. From a very rich, very rude man.",
+     "hive": "Here. This one stole you a present. From a very rich, very rude man."
+    },
+    {
+     "s": "B",
+     "t": "You shouldn't have."
+    },
+    {
+     "s": "A",
+     "t": "I really shouldn't have. But look how it shines."
+    }
+   ]
+  },
+  {
+   "id": "trfe-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Where would we go? If we ran?"
+    },
+    {
+     "s": "A",
+     "t": "South. Somewhere warm with a back door."
+    },
+    {
+     "s": "B",
+     "t": "And we'd stay together?"
+    },
+    {
+     "s": "A",
+     "t": "That's the only part of the plan I'm sure of.",
+     "hive": "That is the only part of the plan this one is sure of."
+    }
+   ]
+  },
+  {
+   "id": "trfe-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You held my hand while I slept. I felt it.",
+     "hive": "You held this one's hand while it slept. It felt it."
+    },
+    {
+     "s": "B",
+     "t": "You were dreaming about slavers. You kept saying \"not today\"."
+    },
+    {
+     "s": "A",
+     "t": "Well. It wasn't today. Thanks to you.",
+     "hive": "Well. It was not today. Thanks to you."
+    }
+   ]
+  },
+  {
+   "id": "trfe-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If the slavers ever come, I'll lie for you. Badly. But loudly.",
+     "hive": "If the slavers ever come, this one will lie for you. Badly. But loudly."
+    },
+    {
+     "s": "A",
+     "t": "That's the bravest thing anyone's offered me.",
+     "hive": "That is the bravest thing anyone has offered this one."
+    }
+   ]
+  },
+  {
+   "id": "trfe-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've never told anyone my real name.",
+     "hive": "This one has never told anyone its real name."
+    },
+    {
+     "s": "B",
+     "t": "You don't have to tell me.",
+     "hive": "You do not have to tell this one."
+    },
+    {
+     "s": "A",
+     "t": "I know. That's why I want to.",
+     "hive": "This one knows. That is why it wants to."
+    }
+   ]
+  },
+  {
+   "id": "trfe-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You make me less scared. Even though you're the most dangerous person here.",
+     "hive": "You make this one less scared. Even though you are the most dangerous person here."
+    },
+    {
+     "s": "A",
+     "t": "Only dangerous to other people."
+    }
+   ]
+  },
+  {
+   "id": "trfe-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Look at us. Two runners standing still."
+    },
+    {
+     "s": "B",
+     "t": "It's nice. Standing still."
+    },
+    {
+     "s": "A",
+     "t": "Don't get used to it. We might have to run any minute."
+    },
+    {
+     "s": "B",
+     "t": "Then we'll run together. Like you said."
+    }
+   ]
+  },
+  {
+   "id": "trfe-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've decided I'm not scared of you.",
+     "hive": "This one has decided it is not scared of you."
+    },
+    {
+     "s": "A",
+     "t": "Were you ever?"
+    },
+    {
+     "s": "B",
+     "t": "A bit. At first. You smile like you're hiding a knife."
+    },
+    {
+     "s": "A",
+     "t": "I usually am.",
+     "hive": "This one usually is."
+    }
+   ]
+  },
+  {
+   "id": "trfe-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The slavers would pay a lot for me.",
+     "hive": "The slavers would pay a lot for this one."
+    },
+    {
+     "s": "B",
+     "t": "They can't have you.",
+     "hive": "They cannot have you."
+    },
+    {
+     "s": "A",
+     "t": "That's what I like to hear.",
+     "hive": "That is what this one likes to hear."
+    }
+   ]
+  },
+  {
+   "id": "trfe-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can we stay here? With the squad? For a while?"
+    },
+    {
+     "s": "A",
+     "t": "For a while. Maybe for a long while. I'm learning to like it.",
+     "hive": "For a while. Maybe for a long while. This one is learning to like it."
+    }
+   ]
+  },
+  {
+   "id": "trfe-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're shaking."
+    },
+    {
+     "s": "B",
+     "t": "The wind's cold."
+    },
+    {
+     "s": "A",
+     "t": "Come here. I'm good at keeping warm. Professional secret.",
+     "hive": "Come here. This one is good at keeping warm. Professional secret."
+    }
+   ]
+  },
+  {
+   "id": "trfe-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What's the one thing you'd never lie about?"
+    },
+    {
+     "s": "A",
+     "t": "You. I've tried. It won't come out.",
+     "hive": "You. This one has tried. It will not come out."
+    }
+   ]
+  },
+  {
+   "id": "trfe-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Goodnight. Back door's unlocked, in case."
+    },
+    {
+     "s": "B",
+     "t": "In case. Goodnight. I'm not going anywhere.",
+     "hive": "In case. Goodnight. This one is not going anywhere."
+    }
+   ]
+  }
+ ]
+}

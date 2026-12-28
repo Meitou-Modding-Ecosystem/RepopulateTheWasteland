@@ -1,0 +1,359 @@
+{
+ "pair": [
+  "Dumb",
+  "Dumb"
+ ],
+ "arc": "the-name",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What's your name mean?",
+     "hive": "What does your name mean?"
+    },
+    {
+     "s": "B",
+     "t": "Mean?"
+    },
+    {
+     "s": "A",
+     "t": "My name means strong. My mum said.",
+     "hive": "This one's name means strong. Its mum said."
+    },
+    {
+     "s": "B",
+     "t": "I don't know what mine means.",
+     "hive": "This one does not know what its own means."
+    },
+    {
+     "s": "A",
+     "t": "Let's find out!"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I asked the cook. He said names don't always mean things.",
+     "hive": "This one asked the cook. He said names do not always mean things."
+    },
+    {
+     "s": "A",
+     "t": "Mine does."
+    },
+    {
+     "s": "B",
+     "t": "Maybe yours is special."
+    },
+    {
+     "s": "A",
+     "t": "Maybe yours means something secret."
+    },
+    {
+     "s": "B",
+     "t": "A secret name!"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking. Your name could mean brave.",
+     "hive": "This one has been thinking. Your name could mean brave."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because you are. You jumped in the river to get the squad's pot."
+    },
+    {
+     "s": "B",
+     "t": "The pot was floating away."
+    },
+    {
+     "s": "A",
+     "t": "That's brave.",
+     "hive": "That is brave."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You fought so hard! Your name really does mean strong!"
+    },
+    {
+     "s": "A",
+     "t": "I think it means hit everything.",
+     "hive": "This one thinks it means hit everything."
+    },
+    {
+     "s": "B",
+     "t": "That's close to strong.",
+     "hive": "That is close to strong."
+    },
+    {
+     "s": "A",
+     "t": "It's next to strong. On the map of words."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "In the next fight I'll shout your name. So you remember you're strong.",
+      "hive": "In the next fight this one will shout your name. So you remember you are strong."
+     },
+     {
+      "s": "A",
+      "t": "And I'll shout yours.",
+      "hive": "And this one will shout yours."
+     },
+     {
+      "s": "B",
+      "t": "But we don't know what mine means."
+     },
+     {
+      "s": "A",
+      "t": "It'll mean whatever you do next.",
+      "hive": "It will mean whatever you do next."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a name scholar here. He knows old words.",
+     "hive": "There is a name scholar here. He knows old words."
+    },
+    {
+     "s": "B",
+     "t": "Will he tell me mine?",
+     "hive": "Will he tell this one its own?"
+    },
+    {
+     "s": "A",
+     "t": "For two cats."
+    },
+    {
+     "s": "B",
+     "t": "That's a lot for a name.",
+     "hive": "That is a lot for a name."
+    },
+    {
+     "s": "A",
+     "t": "I'll pay. I want to know too.",
+     "hive": "This one will pay. It wants to know too."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Somebody somewhere must know what your name means."
+     },
+     {
+      "s": "B",
+      "t": "Maybe an old person. Old people know everything."
+     },
+     {
+      "s": "A",
+      "t": "Then we'll find an old person. And ask nicely."
+     },
+     {
+      "s": "B",
+      "t": "With bread. Old people like bread."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The scholar said my name means little bird.",
+     "hive": "The scholar said this one's name means little bird."
+    },
+    {
+     "s": "A",
+     "t": "Little bird?"
+    },
+    {
+     "s": "B",
+     "t": "Little bird. I'm the biggest one in the squad.",
+     "hive": "Little bird. This one is the biggest one in the squad."
+    },
+    {
+     "s": "A",
+     "t": "I like it. It's soft. Like you are, inside.",
+     "hive": "This one likes it. It is soft. Like you are, inside."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Little bird. You're awake.",
+     "hive": "Little bird. You are awake."
+    },
+    {
+     "s": "B",
+     "t": "You called me little bird.",
+     "hive": "You called this one little bird."
+    },
+    {
+     "s": "A",
+     "t": "I did it all night. While they fixed you. I thought it would help.",
+     "hive": "This one did it all night. While they fixed you. It thought it would help."
+    },
+    {
+     "s": "B",
+     "t": "It did. I heard it.",
+     "hive": "It did. This one heard it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you're ever hurt, I'll call you little bird. Till you wake.",
+      "hive": "If you are ever hurt, this one will call you little bird. Till you wake."
+     },
+     {
+      "s": "B",
+      "t": "Even in front of the squad?"
+     },
+     {
+      "s": "A",
+      "t": "Especially in front of the squad."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've got a name for you. A new one. Just from me.",
+     "hive": "This one has got a name for you. A new one. Just from it."
+    },
+    {
+     "s": "A",
+     "t": "What is it?"
+    },
+    {
+     "s": "B",
+     "t": "Big stone. Because you're strong and you stay.",
+     "hive": "Big stone. Because you are strong and you stay."
+    },
+    {
+     "s": "A",
+     "t": "Big stone. I like it.",
+     "hive": "Big stone. This one likes it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Big stone and little bird."
+    },
+    {
+     "s": "B",
+     "t": "It sounds like a story."
+    },
+    {
+     "s": "A",
+     "t": "It is a story. Ours."
+    },
+    {
+     "s": "B",
+     "t": "Who wins?"
+    },
+    {
+     "s": "A",
+     "t": "Both. It's that kind of story.",
+     "hive": "Both. It is that kind of story."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I don't care what my name means any more.",
+     "hive": "This one does not care what its name means any more."
+    },
+    {
+     "s": "A",
+     "t": "Why not?"
+    },
+    {
+     "s": "B",
+     "t": "Because when you say it, it means loved. That's enough.",
+     "hive": "Because when you say it, it means loved. That is enough."
+    },
+    {
+     "s": "A",
+     "t": "Little bird."
+    },
+    {
+     "s": "B",
+     "t": "Big stone."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

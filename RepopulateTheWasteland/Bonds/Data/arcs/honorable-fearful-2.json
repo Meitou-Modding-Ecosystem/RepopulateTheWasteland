@@ -1,0 +1,355 @@
+{
+ "pair": [
+  "Honorable",
+  "Fearful"
+ ],
+ "arc": "the-lamp",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you mind if I keep the lamp lit? At night?",
+     "hive": "Do you mind if this one keeps the lamp lit? At night?"
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "I don't like waking in the dark. I don't know where I am.",
+     "hive": "This one does not like waking in the dark. It does not know where it is."
+    },
+    {
+     "s": "A",
+     "t": "Then keep it lit. I sleep through anything.",
+     "hive": "Then keep it lit. This one sleeps through anything."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. Did the lamp bother you?"
+    },
+    {
+     "s": "A",
+     "t": "No. I was watching you sleep. You looked peaceful, for once.",
+     "hive": "No. This one was watching you sleep. You looked peaceful, for once."
+    },
+    {
+     "s": "B",
+     "t": "That's strange to hear.",
+     "hive": "That is strange to hear."
+    },
+    {
+     "s": "A",
+     "t": "It's a good thing. I'll keep the lamp trimmed for you.",
+     "hive": "It is a good thing. This one will keep the lamp trimmed for you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I bought more lamp oil. Two flasks.",
+     "hive": "This one bought more lamp oil. Two flasks."
+    },
+    {
+     "s": "B",
+     "t": "That's expensive."
+    },
+    {
+     "s": "A",
+     "t": "It's cheaper than you not sleeping."
+    },
+    {
+     "s": "B",
+     "t": "You don't have to do that.",
+     "hive": "You do not have to do that."
+    },
+    {
+     "s": "A",
+     "t": "I know. I want to.",
+     "hive": "This one knows. It wants to."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The lamp broke in the fight. Someone kicked it."
+    },
+    {
+     "s": "A",
+     "t": "We'll get another."
+    },
+    {
+     "s": "B",
+     "t": "What if we don't? What if it's dark tonight?"
+    },
+    {
+     "s": "A",
+     "t": "Then I'll stay awake and talk to you till dawn. You'll know where you are.",
+     "hive": "Then this one will stay awake and talk to you till dawn. You will know where you are."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if the lamp goes out in a fight? Or in the night?"
+     },
+     {
+      "s": "A",
+      "t": "Then you'll have my voice instead.",
+      "hive": "Then you will have this one's voice instead."
+     },
+     {
+      "s": "B",
+      "t": "That's not the same.",
+      "hive": "That is not the same."
+     },
+     {
+      "s": "A",
+      "t": "No. It's better. A lamp can't tell you it's alright.",
+      "hive": "No. It is better. A lamp cannot tell you it is alright."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a glassblower here. He makes lamps that don't break easily."
+    },
+    {
+     "s": "B",
+     "t": "Those cost a lot."
+    },
+    {
+     "s": "A",
+     "t": "I've been saving.",
+     "hive": "This one has been saving."
+    },
+    {
+     "s": "B",
+     "t": "For a lamp?"
+    },
+    {
+     "s": "A",
+     "t": "For your lamp."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I used to think lamps were silly. Then I spent a year in the dark.",
+      "hive": "This one used to think lamps were silly. Then it spent a year in the dark."
+     },
+     {
+      "s": "A",
+      "t": "Where?"
+     },
+     {
+      "s": "B",
+      "t": "A cell. In the Holy Nation. For a crime I didn't do.",
+      "hive": "A cell. In the Holy Nation. For a crime this one did not do."
+     },
+     {
+      "s": "A",
+      "t": "Then you'll always have a light, as long as I'm here.",
+      "hive": "Then you will always have a light, as long as this one is here."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The cell. I never told you how long. Fourteen months.",
+     "hive": "The cell. This one never told you how long. Fourteen months."
+    },
+    {
+     "s": "A",
+     "t": "Fourteen months in the dark."
+    },
+    {
+     "s": "B",
+     "t": "They said I'd blasphemed. I hadn't. I'd just sneezed in a temple.",
+     "hive": "They said this one had blasphemed. It had not. It had just sneezed in a temple."
+    },
+    {
+     "s": "A",
+     "t": "That isn't justice."
+    },
+    {
+     "s": "B",
+     "t": "No. But it's why I need the lamp.",
+     "hive": "No. But it is why this one needs the lamp."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I lit the lamp the moment we got you to the tent.",
+     "hive": "You are awake. This one lit the lamp the moment we got you to the tent."
+    },
+    {
+     "s": "B",
+     "t": "I knew where I was. The first thing I saw was the light.",
+     "hive": "This one knew where it was. The first thing it saw was the light."
+    },
+    {
+     "s": "A",
+     "t": "And the second?"
+    },
+    {
+     "s": "B",
+     "t": "You."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm ever hurt and I wake up confused, will you light the lamp first?",
+      "hive": "If this one is ever hurt and wakes up confused, will you light the lamp first?"
+     },
+     {
+      "s": "A",
+      "t": "Before anything else. Before I even bandage you.",
+      "hive": "Before anything else. Before this one even bandages you."
+     },
+     {
+      "s": "B",
+      "t": "Bandage first, maybe."
+     },
+     {
+      "s": "A",
+      "t": "Fine. Lamp second. A close second."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I slept without the lamp last night. Did you notice?",
+     "hive": "This one slept without the lamp last night. Did you notice?"
+    },
+    {
+     "s": "A",
+     "t": "I noticed. I lit it at midnight anyway, just in case.",
+     "hive": "This one noticed. It lit it at midnight anyway, just in case."
+    },
+    {
+     "s": "B",
+     "t": "I woke and it was lit. I wasn't scared at all.",
+     "hive": "This one woke and it was lit. It was not scared at all."
+    },
+    {
+     "s": "A",
+     "t": "That's the point. You don't have to need it. It's just there."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You've stopped jumping at shadows."
+    },
+    {
+     "s": "B",
+     "t": "I have. I think it's because someone's always holding the light.",
+     "hive": "This one has. It thinks it is because someone is always holding the light."
+    },
+    {
+     "s": "A",
+     "t": "You hold it too now. I've seen you light it for the new one."
+    },
+    {
+     "s": "B",
+     "t": "He was scared. I knew how he felt.",
+     "hive": "He was scared. This one knew how he felt."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I want to give you something. My first lamp. The broken one. I kept the glass.",
+     "hive": "This one wants to give you something. Its first lamp. The broken one. It kept the glass."
+    },
+    {
+     "s": "A",
+     "t": "Why give it to me?",
+     "hive": "Why give it to this one?"
+    },
+    {
+     "s": "B",
+     "t": "Because you're my light now. The glass is just a reminder.",
+     "hive": "Because you are this one's light now. The glass is just a reminder."
+    },
+    {
+     "s": "A",
+     "t": "I'll keep it with me. Always.",
+     "hive": "This one will keep it close. Always."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

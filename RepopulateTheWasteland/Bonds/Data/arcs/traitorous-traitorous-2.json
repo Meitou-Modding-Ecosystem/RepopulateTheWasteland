@@ -1,0 +1,350 @@
+{
+ "pair": [
+  "Traitorous",
+  "Traitorous"
+ ],
+ "arc": "the-cut",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That job in Stack. The noble's silver. You were there."
+    },
+    {
+     "s": "B",
+     "t": "So were you. In the other window."
+    },
+    {
+     "s": "A",
+     "t": "We nearly stole the same spoons."
+    },
+    {
+     "s": "B",
+     "t": "You nearly stole my spoons.",
+     "hive": "You nearly stole this one's spoons."
+    },
+    {
+     "s": "A",
+     "t": "Let's split the next job. Fifty fifty."
+    },
+    {
+     "s": "B",
+     "t": "Sixty forty. I saw it first.",
+     "hive": "Sixty forty. This one saw it first."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You haven't counted your purse once tonight."
+    },
+    {
+     "s": "B",
+     "t": "I counted it when you weren't looking.",
+     "hive": "This one counted it when you were not looking."
+    },
+    {
+     "s": "A",
+     "t": "So did I. Yours, I mean.",
+     "hive": "So did this one. Yours, it means."
+    },
+    {
+     "s": "B",
+     "t": "How much was in it?"
+    },
+    {
+     "s": "A",
+     "t": "Forty two cats. Exactly what I'd guessed.",
+     "hive": "Forty two cats. Exactly what this one had guessed."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've got a mark. A trader in the next town who waters his sake.",
+     "hive": "This one has a mark. A trader in the next town who waters his sake."
+    },
+    {
+     "s": "A",
+     "t": "How much does he keep?"
+    },
+    {
+     "s": "B",
+     "t": "Enough for both of us. If you can keep him talking."
+    },
+    {
+     "s": "A",
+     "t": "I can talk anyone into anything.",
+     "hive": "This one can talk anyone into anything."
+    },
+    {
+     "s": "B",
+     "t": "Then you talk. I'll lift.",
+     "hive": "Then you talk. This one will lift."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That's him. The sake seller."
+    },
+    {
+     "s": "B",
+     "t": "Go. Ask him about the weather. He loves the weather."
+    },
+    {
+     "s": "A",
+     "t": "How do you know that?"
+    },
+    {
+     "s": "B",
+     "t": "I've been watching him for a week.",
+     "hive": "This one has been watching him for a week."
+    },
+    {
+     "s": "A",
+     "t": "You're good."
+    },
+    {
+     "s": "B",
+     "t": "I'm thorough. It's sexier.",
+     "hive": "This one is thorough. It is sexier."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When we find a good mark, who talks and who lifts?"
+     },
+     {
+      "s": "B",
+      "t": "You talk. You've got an honest face."
+     },
+     {
+      "s": "A",
+      "t": "I've never had an honest face.",
+      "hive": "This one has never had an honest face."
+     },
+     {
+      "s": "B",
+      "t": "You've got the face of someone pretending to be honest. That's better."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "How much did you get?"
+    },
+    {
+     "s": "B",
+     "t": "Three hundred. I'm giving you a hundred and fifty.",
+     "hive": "Three hundred. This one is giving you a hundred and fifty."
+    },
+    {
+     "s": "A",
+     "t": "Fifty fifty? You said sixty forty."
+    },
+    {
+     "s": "B",
+     "t": "I changed my mind. Don't make it strange.",
+     "hive": "This one changed its mind. Do not make it strange."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why'd you change the split?"
+    },
+    {
+     "s": "B",
+     "t": "Because you're the first partner I've had who didn't try to cheat me.",
+     "hive": "Because you are the first partner this one has had who did not try to cheat it."
+    },
+    {
+     "s": "A",
+     "t": "I thought about it.",
+     "hive": "This one thought about it."
+    },
+    {
+     "s": "B",
+     "t": "But you didn't."
+    },
+    {
+     "s": "A",
+     "t": "No. Strange, isn't it?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The sake seller sent men after us."
+    },
+    {
+     "s": "B",
+     "t": "Badly trained men. We handled them."
+    },
+    {
+     "s": "A",
+     "t": "You handled them. I hid behind a barrel.",
+     "hive": "You handled them. This one hid behind a barrel."
+    },
+    {
+     "s": "B",
+     "t": "You hid behind a barrel and threw the barrel. I saw.",
+     "hive": "You hid behind a barrel and threw the barrel. This one saw."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "One of our marks is going to come after us someday."
+     },
+     {
+      "s": "A",
+      "t": "Then we'll do what we always do."
+     },
+     {
+      "s": "B",
+      "t": "Run?"
+     },
+     {
+      "s": "A",
+      "t": "Run together. That's new."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've never trusted anyone with my share before.",
+     "hive": "This one has never trusted anyone with its share before."
+    },
+    {
+     "s": "A",
+     "t": "You still don't."
+    },
+    {
+     "s": "B",
+     "t": "I let you carry it today. All of it. Did you notice?",
+     "hive": "This one let you carry it today. All of it. Did you notice?"
+    },
+    {
+     "s": "A",
+     "t": "I noticed. I didn't take a single coin.",
+     "hive": "This one noticed. It did not take a single coin."
+    },
+    {
+     "s": "B",
+     "t": "I know. I counted.",
+     "hive": "This one knows. It counted."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What if we stopped splitting it? Just kept one purse?"
+    },
+    {
+     "s": "B",
+     "t": "That's either very romantic or the best con anyone's ever tried on me.",
+     "hive": "That is either very romantic or the best con anyone has ever tried on this one."
+    },
+    {
+     "s": "A",
+     "t": "Which do you think?"
+    },
+    {
+     "s": "B",
+     "t": "Both. I'm in.",
+     "hive": "Both. This one is in."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "One purse. Our names on it."
+    },
+    {
+     "s": "B",
+     "t": "You stitched our names on a purse."
+    },
+    {
+     "s": "A",
+     "t": "I stole the thread.",
+     "hive": "This one stole the thread."
+    },
+    {
+     "s": "B",
+     "t": "Of course you did."
+    },
+    {
+     "s": "A",
+     "t": "It's the most honest thing I've ever stolen for.",
+     "hive": "It is the most honest thing this one has ever stolen for."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

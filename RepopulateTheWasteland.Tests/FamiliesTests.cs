@@ -1,0 +1,696 @@
+using Meitou.Data;
+using Meitou.Data.Fcs;
+using Meitou.Simulation;
+using RepopulateTheWasteland.Families;
+using RepopulateTheWasteland.Records;
+
+namespace RepopulateTheWasteland.Tests;
+
+/// <summary>
+/// The family rules without a world: conception, stages, inheritance, kinship, the save and the race registration.
+/// </summary>
+public sealed class FamiliesTests
+{
+    /// <summary>
+    /// Lasting ids for the tests.
+    /// </summary>
+    static readonly LastingId Mum = new(1), Dad = new(2), Kid = new(3), Kid2 = new(4), Stranger = new(5);
+
+    /// <summary>
+    /// A book of races where men sire and women birth ("human"), and one where everyone can do both ("both").
+    /// </summary>
+    static RaceBook Races()
+    {
+        var races = new RaceBook();
+        races.Register(new RaceOffspring("human", OffspringRole.Sire, OffspringRole.Birth));
+        races.Register(new RaceOffspring("both", OffspringRole.Sire | OffspringRole.Birth, OffspringRole.Sire | OffspringRole.Birth));
+        return races;
+    }
+
+    /// <summary>
+    /// A couple of <paramref name="a"/> and <paramref name="b"/> trying for a child.
+    /// </summary>
+    static Couple Trying(FamilyBook book, LastingId a, LastingId b)
+    {
+        Assert.True(book.Pair(a, b));
+        var couple = book.CoupleOf(a)!;
+        couple.Trying = true;
+        return couple;
+    }
+
+    #region Conception
+
+    /// <summary>
+    /// The couple animation's birth clip goes to the one who can birth, either way round; the pregnant one always takes it; with roles both ways
+    /// or none registered, the first partner sires.
+    /// </summary>
+    [Fact]
+    public void BirthClipGoesToTheOneWhoBirths()
+    {
+        var book = new FamilyBook();
+        var races = Races();
+        Partner mum = new(Mum, "human", true), dad = new(Dad, "human", false);
+
+        Assert.True(Conception.BirthClipFirst(book, races, mum, dad));
+        Assert.False(Conception.BirthClipFirst(book, races, dad, mum));
+
+        Partner a = new(Mum, "both", true), b = new(Dad, "both", false);
+        Assert.False(Conception.BirthClipFirst(book, races, a, b));
+        Assert.False(Conception.BirthClipFirst(book, races, a with { Race = "unknown" }, b));
+
+        book.Pregnancies[Dad] = new Expecting(Dad, Mum, 0);
+        Assert.False(Conception.BirthClipFirst(book, races, a, b));
+        Assert.True(Conception.BirthClipFirst(book, races, b, a));
+    }
+
+    /// <summary>
+    /// A man and a woman: the woman carries whatever the coin says.
+    /// </summary>
+    [Theory]
+    [InlineData(0.1)]
+    [InlineData(0.9)]
+    public void WomanCarriesForManAndWoman(double coin)
+    {
+        var book = new FamilyBook();
+        var couple = Trying(book, Mum, Dad);
+        var result = Conception.Check(book, Races(), couple, new(Dad, "human", false), new(Mum, "human", true), 0, coin, true);
+
+        Assert.Equal(Refusal.None, result.Refusal);
+        Assert.Equal(Mum, result.Carrier.Id);
+        Assert.Equal(Dad, result.Other.Id);
+    }
+
+    /// <summary>
+    /// The debug row's new night gives either partner's couple today's chance again, and does nothing for someone with no couple.
+    /// </summary>
+    [Fact]
+    public void ANewNightGivesTodaysChanceBack()
+    {
+        var book = new FamilyBook();
+        var couple = Trying(book, Mum, Dad);
+        couple.RolledDay = Conception.Day(22 * 24 + 3.2);
+
+        Assert.True(FamilySystem.NewNight(book, Dad));
+        Assert.NotEqual(Conception.Day(22 * 24 + 3.2), couple.RolledDay);
+        Assert.False(FamilySystem.NewNight(book, Stranger));
+    }
+
+    /// <summary>
+    /// The notice for a day already rolled names both partners and says when the next chance comes, without dashes or semicolons.
+    /// </summary>
+    [Fact]
+    public void ADayAlreadyRolledSaysWhenTheNextChanceComes()
+    {
+        Assert.Contains("{1}", FamilySystem.TriedToday);
+        Assert.Contains("{2}", FamilySystem.TriedToday);
+        Assert.Contains("midnight", FamilySystem.TriedToday);
+        Assert.DoesNotContain(";", FamilySystem.TriedToday);
+    }
+
+    /// <summary>
+    /// Every way a night brings no child has a notice of its own naming both partners, the chance missing included, in player text without
+    /// dashes or semicolons.
+    /// </summary>
+    [Fact]
+    public void EachNightWithoutAChildSaysWhy()
+    {
+        var texts = Enum.GetValues<Refusal>().Select(Conception.NoChild).ToList();
+
+        Assert.Equal(texts.Count, texts.Distinct().Count());
+        Assert.All(texts, t => Assert.Contains("{1}", t));
+        Assert.All(texts, t => Assert.Contains("{2}", t));
+        Assert.All(texts, t => Assert.DoesNotContain(";", t));
+        Assert.All(texts, t => Assert.DoesNotContain(" - ", t));
+    }
+
+    /// <summary>
+    /// Two men of a race where men only sire share the bed but have no child.
+    /// </summary>
+    [Fact]
+    public void SameSexCoupleWithoutBirthIsRefused()
+    {
+        var book = new FamilyBook();
+        var couple = Trying(book, Mum, Dad);
+        var result = Conception.Check(book, Races(), couple, new(Mum, "human", false), new(Dad, "human", false), 0, 0, true);
+
+        Assert.Equal(Refusal.Roles, result.Refusal);
+    }
+
+    /// <summary>
+    /// When both can carry, the coin picks.
+    /// </summary>
+    [Fact]
+    public void CoinPicksCarrierWhenBothCan()
+    {
+        var book = new FamilyBook();
+        var couple = Trying(book, Mum, Dad);
+        Partner a = new(Mum, "both", true), b = new(Dad, "both", false);
+
+        Assert.Equal(Mum, Conception.Check(book, Races(), couple, a, b, 0, 0.2, true).Carrier.Id);
+        Assert.Equal(Dad, Conception.Check(book, Races(), couple, a, b, 0, 0.7, true).Carrier.Id);
+    }
+
+    /// <summary>
+    /// The editor's override lets a man of a sire-only race birth.
+    /// </summary>
+    [Fact]
+    public void OverrideGivesBirth()
+    {
+        var book = new FamilyBook();
+        var couple = Trying(book, Mum, Dad);
+        book.Overrides[Mum] = new RoleOverride(false, true);
+        var result = Conception.Check(book, Races(), couple, new(Mum, "human", false), new(Dad, "human", false), 0, 0, true);
+
+        Assert.Equal(Refusal.None, result.Refusal);
+        Assert.Equal(Mum, result.Carrier.Id);
+    }
+
+    /// <summary>
+    /// Each rule refuses on its own.
+    /// </summary>
+    [Fact]
+    public void RulesRefuse()
+    {
+        var races = Races();
+        var book = new FamilyBook();
+        var couple = Trying(book, Mum, Dad);
+        Partner mum = new(Mum, "human", true), dad = new(Dad, "human", false);
+
+        Assert.Equal(Refusal.NotTrying, Conception.Check(book, races, couple, mum, dad, 0, 0, false).Refusal);
+        Assert.Equal(Refusal.Race, Conception.Check(book, races, couple, mum with { Race = "unknown" }, dad, 0, 0, true).Refusal);
+
+        book.RestUntil[Mum] = 100;
+        Assert.Equal(Refusal.Resting, Conception.Check(book, races, couple, mum, dad, 50, 0, true).Refusal);
+        Assert.Equal(Refusal.None, Conception.Check(book, races, couple, mum, dad, 100, 0, true).Refusal);
+
+        book.Pregnancies[Mum] = new Expecting(Mum, Dad, 0);
+        Assert.Equal(Refusal.Pregnant, Conception.Check(book, races, couple, mum, dad, 100, 0, true).Refusal);
+
+        couple.Trying = false;
+        Assert.Equal(Refusal.NotTrying, Conception.Check(book, races, couple, mum, dad, 100, 0, true).Refusal);
+    }
+
+    /// <summary>
+    /// A growing child can't be paired, and a grown one can (but not with a parent or sibling).
+    /// </summary>
+    [Fact]
+    public void ChildrenAndKinCantPair()
+    {
+        var book = new FamilyBook();
+        book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 0);
+        book.Lineages[Kid2] = new Lineage(Kid2, Mum, Stranger, 10) { Grown = true };
+
+        Assert.False(book.Pair(Kid, Stranger));
+        Assert.False(book.Pair(Kid2, Mum));
+        book.Lineages[Kid].Grown = true;
+        Assert.False(book.Pair(Kid, Kid2));
+        Assert.False(book.Pair(Kid, Dad));
+        Assert.True(book.Pair(Kid2, Dad));
+    }
+
+    /// <summary>
+    /// Pairing someone already paired ends their old couple.
+    /// </summary>
+    [Fact]
+    public void PairingReplacesOldCouple()
+    {
+        var book = new FamilyBook();
+        Assert.True(book.Pair(Mum, Dad));
+        Assert.True(book.Pair(Mum, Stranger));
+
+        Assert.Single(book.Couples);
+        Assert.Equal(Stranger, book.PartnerOf(Mum));
+        Assert.True(book.PartnerOf(Dad).IsNone);
+    }
+
+    /// <summary>
+    /// One roll per game day.
+    /// </summary>
+    [Fact]
+    public void DayCountsWholeDays()
+    {
+        Assert.Equal(0, Conception.Day(23.9));
+        Assert.Equal(1, Conception.Day(24));
+        Assert.Equal(2, Conception.Day(71));
+    }
+
+    /// <summary>
+    /// With "Any bed in the same building", two beds count when they are the same bed or stand in one house; beds outside any building only
+    /// when shared.
+    /// </summary>
+    [Theory]
+    [InlineData("house@bed0", "house", "house@bed1", "house", true)]
+    [InlineData("bed1@bed0", "house", "bed2@bed0", "house", true)]
+    [InlineData("bed1@bed0", "house", "bed2@bed0", "shack", false)]
+    [InlineData("roll1@bed0", null, "roll2@bed0", null, false)]
+    [InlineData("roll1@bed0", null, "roll1@bed0", null, true)]
+    [InlineData("bed1@bed0", "house", "roll2@bed0", null, false)]
+    public void SameBuildingNeedsOneHouseOrOneBed(string bedA, string? houseA, string bedB, string? houseB, bool expected) =>
+        Assert.Equal(expected, Conception.SameBuilding(bedA, houseA, bedB, houseB));
+
+    /// <summary>
+    /// Conception needs a shared double bed unless the player turns on any bed in the same building.
+    /// </summary>
+    [Fact]
+    public void AnyBedInBuildingIsOffByDefault() => Assert.False(new FamilySettings().AnyBedInBuilding);
+
+    #endregion
+
+    #region Kinship
+
+    /// <summary>
+    /// Siblings share a parent; cousins are not kin.
+    /// </summary>
+    [Fact]
+    public void KinshipIsSiblingsAndParents()
+    {
+        var book = new FamilyBook();
+        var cousinParent = new LastingId(10);
+        var cousin = new LastingId(11);
+        book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 0);
+        book.Lineages[Kid2] = new Lineage(Kid2, Mum, Stranger, 5);
+        book.Lineages[cousinParent] = new Lineage(cousinParent, new LastingId(20), default, 0);
+        book.Lineages[cousin] = new Lineage(cousin, cousinParent, default, 0);
+
+        Assert.True(Kinship.Close(book, Kid, Kid2));
+        Assert.True(Kinship.Close(book, Mum, Kid));
+        Assert.True(Kinship.Close(book, Kid2, Stranger));
+        Assert.False(Kinship.Close(book, Kid, Stranger));
+        Assert.False(Kinship.Close(book, Kid, cousin));
+        Assert.Equal([Kid, Kid2], Kinship.Children(book, Mum));
+        Assert.Equal([Kid2], Kinship.Siblings(book, Kid));
+        Assert.Equal((Mum, Dad), Kinship.Parents(book, Kid));
+    }
+
+    /// <summary>
+    /// Children with an unknown other parent are not siblings through that missing parent.
+    /// </summary>
+    [Fact]
+    public void UnknownParentMakesNoSiblings()
+    {
+        var book = new FamilyBook();
+        book.Lineages[Kid] = new Lineage(Kid, Mum, default, 0);
+        book.Lineages[Kid2] = new Lineage(Kid2, Dad, default, 0);
+
+        Assert.False(Kinship.Close(book, Kid, Kid2));
+        Assert.Empty(Kinship.Siblings(book, Kid));
+    }
+
+    #endregion
+
+    #region Stages and inheritance
+
+    /// <summary>
+    /// The stages turn at a third and two thirds, and the penalties follow them.
+    /// </summary>
+    [Fact]
+    public void StagesAndPenalties()
+    {
+        Assert.Equal(Stage.Early, Stages.StageAt(0.3));
+        Assert.Equal(Stage.Middle, Stages.StageAt(1.0 / 3));
+        Assert.Equal(Stage.Late, Stages.StageAt(0.7));
+        Assert.Equal(1, Stages.Factor(Stage.Early));
+        Assert.Equal(0.8f, Stages.Factor(Stage.Middle));
+        Assert.Equal(0.6f, Stages.Factor(Stage.Late));
+    }
+
+    /// <summary>
+    /// An 18-day pregnancy is due at 18 days, not before.
+    /// </summary>
+    [Fact]
+    public void PregnancyIsDueAtItsLength()
+    {
+        Assert.False(Stages.Due(10, 10 + 18 * 24 - 0.5, 18));
+        Assert.True(Stages.Due(10, 10 + 18 * 24, 18));
+        Assert.Equal(18, Stages.DaysLeft(10, 10, 18));
+        Assert.Equal(0.5, Stages.Progress(0, 9 * 24, 18), 6);
+    }
+
+    /// <summary>
+    /// A skill is 20% of each parent's.
+    /// </summary>
+    [Fact]
+    public void SkillIsFifthOfEachParent()
+    {
+        Assert.Equal(20f + 10f, Inheritance.Skill(100, 50), 3);
+        Assert.Equal(0f, Inheritance.Skill(0, 0));
+    }
+
+    /// <summary>
+    /// The look takes values between the parents', the one parent's where only one has a key, and the child's own otherwise.
+    /// </summary>
+    [Fact]
+    public void LookBlendsParents()
+    {
+        var child = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
+        child.Floats["a"] = 0;
+        child.Floats["b"] = 0;
+        child.Floats["c"] = 7;
+        var mum = new FcsRecord { StringId = "m", RecordType = FcsRecordType.Character };
+        mum.Floats["a"] = 10;
+        mum.Floats["b"] = 4;
+        var dad = new FcsRecord { StringId = "d", RecordType = FcsRecordType.Character };
+        dad.Floats["a"] = 20;
+
+        var look = Inheritance.Blend(child, mum, dad, _ => 0.5f);
+
+        Assert.Equal(15, look.Floats["a"]);
+        Assert.Equal(4, look.Floats["b"]);
+        Assert.Equal(7, look.Floats["c"]);
+    }
+
+    /// <summary>
+    /// A leaning slider sits 80% toward the favoured parent; the others land between 40% and 60%.
+    /// </summary>
+    [Fact]
+    public void SlidersLeanTowardTheFavouredParent()
+    {
+        Assert.Equal(0.8f, Inheritance.Mix(Parent.Other, true, 0.9f), 4);
+        Assert.Equal(0.2f, Inheritance.Mix(Parent.Birth, true, 0.9f), 4);
+        Assert.Equal(0.4f, Inheritance.Mix(Parent.Birth, false, 0), 4);
+        Assert.Equal(0.5f, Inheritance.Mix(Parent.Other, false, 0.5f), 4);
+        Assert.InRange(Inheritance.Mix(Parent.Other, false, 0.999f), 0.4f, 0.6f);
+    }
+
+    /// <summary>
+    /// Exactly half the sliders lean (rounded), those with the lowest rolls.
+    /// </summary>
+    [Fact]
+    public void HalfTheSlidersLean()
+    {
+        float[] rolls = [0.9f, 0.1f, 0.5f, 0.3f, 0.7f, 0.2f];
+
+        Assert.Equal([1, 3, 5], Inheritance.Leaning(6, i => rolls[i]).Order());
+        Assert.Equal(3, Inheritance.Leaning(5, i => rolls[i]).Count);
+        Assert.Empty(Inheritance.Leaning(0, _ => 0));
+    }
+
+    /// <summary>
+    /// Head and hair come from the favoured parent when they fit the child, else from the other, else stay the child's own; an unset pick is
+    /// passed over. A parent's beard is never picked.
+    /// </summary>
+    [Fact]
+    public void PickersComeFromTheFavouredParent()
+    {
+        var child = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
+        child.Strings["head"] = "own head";
+        child.Strings["hair style"] = "own hair";
+        child.Strings["beard"] = "own beard";
+        var mum = new FcsRecord { StringId = "m", RecordType = FcsRecordType.Character };
+        mum.Strings["head"] = "mum head";
+        mum.Strings["hair style"] = "mum hair";
+        mum.Strings["beard"] = "";
+        var dad = new FcsRecord { StringId = "d", RecordType = FcsRecordType.Character };
+        dad.Strings["head"] = "dad head";
+        dad.Strings["hair style"] = "dad hair";
+        dad.Strings["beard"] = "dad beard";
+        bool Fits(FcsRecord look, string key, string id) => id != "mum head";
+
+        var toMum = Inheritance.Pick(child, mum, dad, Parent.Birth, Fits);
+        var toDad = Inheritance.Pick(child, mum, dad, Parent.Other, Fits);
+        var none = Inheritance.Pick(child, mum, dad, Parent.Birth, (_, _, _) => false);
+
+        Assert.Equal(["dad head", "mum hair"], Inheritance.PickedKeys.Select(k => toMum.Strings[k]));
+        Assert.Equal(["dad head", "dad hair"], Inheritance.PickedKeys.Select(k => toDad.Strings[k]));
+        Assert.Equal(["own head", "own hair"], Inheritance.PickedKeys.Select(k => none.Strings[k]));
+        Assert.DoesNotContain(Inheritance.BeardKey, Inheritance.PickedKeys);
+    }
+
+    /// <summary>
+    /// A growing child's look has no beard, whatever it rolled or its parents wear.
+    /// </summary>
+    [Fact]
+    public void AChildHasNoBeard()
+    {
+        var look = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
+        look.Strings["beard"] = "own beard";
+        look.Strings["hair style"] = "own hair";
+
+        var child = Inheritance.Beardless(look);
+
+        Assert.Equal("", child.Strings["beard"]);
+        Assert.Equal("own hair", child.Strings["hair style"]);
+    }
+
+    /// <summary>
+    /// Hair hue blends the short way round the wheel: red and blue never meet at green, and the result stays in 0..100.
+    /// </summary>
+    [Fact]
+    public void HairHueBlendsTheShortWay()
+    {
+        Assert.Equal(50, Inheritance.Hue(40, 60, 0.5f), 4);
+        Assert.Equal(1, Inheritance.Hue(90, 10, 0.55f), 4);
+        Assert.Equal(95, Inheritance.Hue(90, 10, 0.25f), 4);
+        Assert.Equal(83, Inheritance.Hue(0, 66, 0.5f), 4);
+
+        var child = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
+        child.Floats[Inheritance.HueSlider] = 30;
+        var mum = new FcsRecord { StringId = "m", RecordType = FcsRecordType.Character };
+        mum.Floats[Inheritance.HueSlider] = 0;
+        var dad = new FcsRecord { StringId = "d", RecordType = FcsRecordType.Character };
+        dad.Floats[Inheritance.HueSlider] = 66;
+
+        Assert.Equal(83, Inheritance.Blend(child, mum, dad, _ => 0.5f).Floats[Inheritance.HueSlider], 4);
+    }
+
+    /// <summary>
+    /// A version 4 book (before the toddler body) reads, its children growing only in height.
+    /// </summary>
+    [Fact]
+    public void AnOlderBookReadsWithNoToddlerBody()
+    {
+        var book = new FamilyBook();
+        book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 3) { StartHeight = 80, AdultHeight = 100 };
+        book.Lineages[Kid].Body["Stomach"] = (135, 95);
+        using var stream = new MemoryStream();
+        book.Write(stream);
+        var bytes = stream.ToArray();
+        BitConverter.GetBytes(4).CopyTo(bytes, 0);
+
+        var loaded = new FamilyBook();
+        loaded.Read(new MemoryStream(bytes));
+
+        Assert.Equal(80, loaded.Lineages[Kid].StartHeight);
+        Assert.Empty(loaded.Lineages[Kid].Body);
+    }
+
+    /// <summary>
+    /// A child stands up with the chosen toddler body (look 3, "Chubby"): short and short-legged, round-bellied, soft-limbed, flat-chested.
+    /// </summary>
+    [Fact]
+    public void AChildStandsUpWithTheToddlerBody()
+    {
+        Assert.Equal(new Dictionary<string, float>
+        {
+            ["Height"] = 55, ["Leg length"] = 88, ["Frame"] = 80, ["Shoulders"] = 75, ["Arm bulk"] = 120, ["Legs bulk"] = 120, ["Stomach"] = 135,
+            ["Waist"] = 115, ["Hands"] = 70, ["Feet"] = 70, ["Neck length"] = 70, ["Breast size"] = 0,
+        }, ToddlerBody.Start.OrderBy(s => s.Key).ToDictionary());
+
+        var look = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
+        look.Floats["Stomach"] = 90;
+        look.Floats["Head size"] = 104;
+        var toddler = ToddlerBody.Toddler(look);
+        Assert.Equal(135, toddler.Floats["Stomach"]);
+        Assert.Equal(104, toddler.Floats["Head size"]);
+    }
+
+    /// <summary>
+    /// Each toddler slider grows evenly to the adult's and stops there.
+    /// </summary>
+    [Fact]
+    public void TheToddlerBodyGrowsIntoTheAdults()
+    {
+        Assert.Equal(135, ToddlerBody.At(135, 95, 0));
+        Assert.Equal(115, ToddlerBody.At(135, 95, 0.5f), 4);
+        Assert.Equal(95, ToddlerBody.At(135, 95, 1.5f));
+    }
+
+    /// <summary>
+    /// The pinned engine has the look builder that goes past the editor's limits (a toddler is smaller than they allow).
+    /// </summary>
+    [Fact]
+    public void TheEngineCanBuildALookPastTheEditorsLimits()
+    {
+        var assembly = typeof(Meitou.Simulation.CharacterCold).Assembly;
+        var type = assembly.GetType("Meitou.Simulation.Bodies.CharacterAssembly");
+        Assert.True(type is not null, "The engine no longer has Meitou.Simulation.Bodies.CharacterAssembly: toddlers would be held to the editor's limits.");
+
+        var found = type!.GetMethods(System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).Where(m => m.Name == "ApplyLook")
+            .Select(m => $"{m.ReturnType.Name} ApplyLook({string.Join(", ", m.GetParameters().Select(p => p.ParameterType.Name))})");
+        Assert.True(ToddlerBody.PastLimits, "The engine's internal CharacterAssembly.ApplyLook changed: ToddlerBody expects static bool "
+            + "ApplyLook(PopulationData, CharacterCold, FcsRecord, GameRecord) and found: " + string.Join("; ", found.DefaultIfEmpty("none"))
+            + ". Toddlers would be held to the editor's limits until ToddlerBody follows it.");
+    }
+
+    /// <summary>
+    /// Height grows from the start to the adult value and stops there.
+    /// </summary>
+    [Fact]
+    public void HeightGrows()
+    {
+        Assert.Equal(0.2f, Inheritance.Height(0.2f, 1, 0));
+        Assert.Equal(0.6f, Inheritance.Height(0.2f, 1, 0.5f), 4);
+        Assert.Equal(1f, Inheritance.Height(0.2f, 1, 2));
+    }
+
+    #endregion
+
+    #region Save
+
+    /// <summary>
+    /// Everything in the book survives a save and load.
+    /// </summary>
+    [Fact]
+    public void BookRoundTrips()
+    {
+        var book = new FamilyBook();
+        var couple = Trying(book, Mum, Dad);
+        couple.RolledDay = 4;
+        couple.Animation = "cuddle";
+        couple.Off.Add("hug");
+        couple.Swapped.UnionWith(["cuddle", "spoon"]);
+        book.Pregnancies[Mum] = new Expecting(Mum, Dad, 12.5);
+        book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 3) { StartHeight = 0.1f, AdultHeight = 0.9f, Shown = 0.4f };
+        book.Lineages[Kid].Body["Leg length"] = (88, 104);
+        book.Lineages[Kid].Body["Stomach"] = (135, 95);
+        book.Lineages[Kid2] = new Lineage(Kid2, Mum, default, 4) { Grown = true };
+        book.RestUntil[Dad] = 99;
+        book.Overrides[Stranger] = new RoleOverride(null, true);
+
+        using var stream = new MemoryStream();
+        book.Write(stream);
+        stream.Position = 0;
+        var loaded = new FamilyBook();
+        loaded.Read(stream);
+
+        var c = Assert.Single(loaded.Couples);
+        Assert.Equal((Mum, Dad, true, 4L, "cuddle"), (c.A, c.B, c.Trying, c.RolledDay, c.Animation));
+        Assert.Equal(["hug"], c.Off);
+        Assert.Equal(["cuddle", "spoon"], c.Swapped.Order());
+        Assert.Equal(book.Pregnancies[Mum], loaded.Pregnancies[Mum]);
+        var kid = loaded.Lineages[Kid];
+        Assert.Equal((Mum, Dad, 3.0, false, 0.1f, 0.9f, 0.4f), (kid.BirthParent, kid.OtherParent, kid.Born, kid.Grown, kid.StartHeight, kid.AdultHeight, kid.Shown));
+        Assert.Equal([("Leg length", (88f, 104f)), ("Stomach", (135f, 95f))], kid.Body.OrderBy(b => b.Key).Select(b => (b.Key, b.Value)));
+        Assert.Empty(loaded.Lineages[Kid2].Body);
+        Assert.True(loaded.Lineages[Kid2].Grown);
+        Assert.True(loaded.Lineages[Kid2].OtherParent.IsNone);
+        Assert.Equal(99, loaded.RestUntil[Dad]);
+        Assert.Equal(new RoleOverride(null, true), loaded.Overrides[Stranger]);
+    }
+
+    #endregion
+
+    #region Races
+
+    /// <summary>
+    /// A database with three RACE records: one registered with women siring too, one not, and a robot race that sets the key anyway.
+    /// </summary>
+    static GameDatabase RaceData()
+    {
+        var registered = new FcsRecord { StringId = "1-race", Flags = 0x10, Name = "Wolf", RecordType = FcsRecordType.Race };
+        registered.Bools[OffspringKeys.Registered] = true;
+        registered.Bools[OffspringKeys.FemaleSires] = true;
+        var plain = new FcsRecord { StringId = "2-race", Flags = 0x10, Name = "Plain", RecordType = FcsRecordType.Race };
+        var robot = new FcsRecord { StringId = "3-race", Flags = 0x10, Name = "Robot", RecordType = FcsRecordType.Race };
+        robot.Bools[OffspringKeys.Registered] = true;
+        robot.Bools[OffspringKeys.Robot] = true;
+        var file = new FcsFile();
+        file.Records.AddRange([registered, plain, robot]);
+        var db = new GameDatabase();
+        db.Apply(file, "test.mod");
+        return db;
+    }
+
+    /// <summary>
+    /// The RACE keys register a race, with men siring and women birthing unless a key says otherwise.
+    /// </summary>
+    [Fact]
+    public void RaceKeysRegister()
+    {
+        var races = RaceBook.FromData(RaceData());
+
+        var wolf = Assert.Single(races.All, r => !races.IsRestricted(r.Race));
+        Assert.Equal("1-race", wolf.Race);
+        Assert.Equal(OffspringRole.Sire, wolf.Male);
+        Assert.Equal(OffspringRole.Sire | OffspringRole.Birth, wolf.Female);
+        Assert.Equal(RaceBook.ChildPrefix + "1-race", races.ChildRecordOf("1-race"));
+    }
+
+    /// <summary>
+    /// A robot race has children only with the Skeletons and Hive setting on, whether its keys or a code mod register it; its child record
+    /// is made either way.
+    /// </summary>
+    [Fact]
+    public void RobotsNeedTheSetting()
+    {
+        var races = RaceBook.FromData(RaceData());
+        races.Register(new RaceOffspring("3-race", OffspringRole.Sire, OffspringRole.Birth));
+
+        Assert.True(races.IsRestricted("3-race"));
+        Assert.Null(races.Find("3-race"));
+        Assert.Contains(RaceRecords.Children(RaceData()), c => c.StringId == RaceBook.ChildPrefix + "3-race");
+
+        FamilySettings.Current.SkeletonsAndHive = true;
+        try
+        {
+            Assert.NotNull(races.Find("3-race"));
+        }
+        finally
+        {
+            FamilySettings.Current.SkeletonsAndHive = false;
+        }
+    }
+
+    /// <summary>
+    /// The base game's Hive races are registered and marked restricted, so they too wait for the setting.
+    /// </summary>
+    [Fact]
+    public void HiveRacesAreRestricted()
+    {
+        var hive = new FcsRecord { StringId = RaceRecords.OtherHiveRaces[0], Flags = 0x10, Name = "Hive Queen", RecordType = FcsRecordType.Race };
+        var file = new FcsFile();
+        file.Records.Add(hive);
+        var db = new GameDatabase();
+        db.Apply(file, "Newwworld.mod");
+
+        var change = Assert.Single(RaceRecords.RegisterVanilla(db));
+        Assert.True(change.Bools[OffspringKeys.Registered]);
+        Assert.True(change.Bools[OffspringKeys.Restricted]);
+
+        var after = new FcsFile();
+        after.Records.Add(change);
+        db.Apply(after, "repopulate.mod");
+        var races = RaceBook.FromData(db);
+        Assert.True(races.IsRestricted(hive.StringId));
+        Assert.Null(races.Find(hive.StringId));
+    }
+
+    /// <summary>
+    /// Each registered race gets a child record of that race, half girls.
+    /// </summary>
+    [Fact]
+    public void ChildRecordPerRegisteredRace()
+    {
+        var child = Assert.Single(RaceRecords.Children(RaceData()), c => c.StringId == RaceBook.ChildPrefix + "1-race");
+
+        Assert.Equal(RaceBook.ChildPrefix + "1-race", child.StringId);
+        Assert.Equal(FcsRecordType.Character, child.RecordType);
+        Assert.Equal("1-race", Assert.Single(child.References["race"]).TargetStringId);
+        Assert.Equal(50, child.Ints["female chance"]);
+    }
+
+    /// <summary>
+    /// A code mod's registration replaces the data's.
+    /// </summary>
+    [Fact]
+    public void CodeRegistrationReplacesData()
+    {
+        var races = RaceBook.FromData(RaceData());
+        races.Register(new RaceOffspring("1-race", OffspringRole.None, OffspringRole.Birth, "my-child"));
+
+        Assert.Equal(OffspringRole.None, races.Find("1-race")!.Male);
+        Assert.Equal("my-child", races.ChildRecordOf("1-race"));
+    }
+
+    #endregion
+}

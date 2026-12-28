@@ -1,0 +1,331 @@
+{
+ "pair": [
+  "Honorable",
+  "Brave"
+ ],
+ "arc": "the-hunt",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a beak thing that's killed four caravans on the east road."
+    },
+    {
+     "s": "A",
+     "t": "I heard. The town put a price on it."
+    },
+    {
+     "s": "B",
+     "t": "I want to kill it.",
+     "hive": "This one wants to kill it."
+    },
+    {
+     "s": "A",
+     "t": "For the money?"
+    },
+    {
+     "s": "B",
+     "t": "For the caravans. The money's a bonus."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "A beak thing isn't a bandit. It doesn't stop when it's hurt."
+    },
+    {
+     "s": "B",
+     "t": "Neither do I.",
+     "hive": "Neither does this one."
+    },
+    {
+     "s": "A",
+     "t": "That's not reassuring."
+    },
+    {
+     "s": "B",
+     "t": "It's not meant to be. It's meant to be true.",
+     "hive": "It is not meant to be. It is meant to be true."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "If we hunt it, we do it properly. We find its nest. We wait for daylight."
+    },
+    {
+     "s": "B",
+     "t": "Or we walk up and hit it."
+    },
+    {
+     "s": "A",
+     "t": "That's how the four caravans died."
+    },
+    {
+     "s": "B",
+     "t": "Fine. Your way. But I get the first swing.",
+     "hive": "Fine. Your way. But this one gets the first swing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found tracks. Big ones. Near the dry riverbed.",
+     "hive": "This one found tracks. Big ones. Near the dry riverbed."
+    },
+    {
+     "s": "A",
+     "t": "Fresh?"
+    },
+    {
+     "s": "B",
+     "t": "Fresh enough that I came straight back instead of following them.",
+     "hive": "Fresh enough that this one came straight back instead of following them."
+    },
+    {
+     "s": "A",
+     "t": "You came back? You didn't follow?"
+    },
+    {
+     "s": "B",
+     "t": "You'd have been angry. I didn't want you angry.",
+     "hive": "You would have been angry. This one did not want you angry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Is it dead? Tell me it's dead."
+    },
+    {
+     "s": "A",
+     "t": "It's dead. You took the first swing. Like you wanted."
+    },
+    {
+     "s": "B",
+     "t": "And you took the last."
+    },
+    {
+     "s": "A",
+     "t": "Your way and my way. Both."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we find that beast, I'm charging. No talking me out of it.",
+      "hive": "When we find that beast, this one is charging. No talking it out of it."
+     },
+     {
+      "s": "A",
+      "t": "I'll charge with you then. A step behind.",
+      "hive": "This one will charge with you then. A step behind."
+     },
+     {
+      "s": "B",
+      "t": "A step behind?"
+     },
+     {
+      "s": "A",
+      "t": "So I can see what you're about to do wrong.",
+      "hive": "So this one can see what you are about to do wrong."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you hunt things? Really."
+    },
+    {
+     "s": "B",
+     "t": "My father was a hunter. He went after a leviathan once. Alone.",
+     "hive": "This one's father was a hunter. He went after a leviathan once. Alone."
+    },
+    {
+     "s": "A",
+     "t": "What happened?"
+    },
+    {
+     "s": "B",
+     "t": "Nobody knows. I think I'm still looking for whatever ate him.",
+     "hive": "Nobody knows. This one thinks it is still looking for whatever ate him."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The town paid. Three thousand cats."
+    },
+    {
+     "s": "B",
+     "t": "Let's send it to the caravan families."
+    },
+    {
+     "s": "A",
+     "t": "All of it?"
+    },
+    {
+     "s": "B",
+     "t": "You'd have said that if I didn't. I'm saving you the speech.",
+     "hive": "You would have said that if this one did not. It is saving you the speech."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "The bounty money. I think it should go to the caravan families.",
+      "hive": "The bounty money. This one thinks it should go to the caravan families."
+     },
+     {
+      "s": "B",
+      "t": "I was going to say that.",
+      "hive": "This one was going to say that."
+     },
+     {
+      "s": "A",
+      "t": "Were you?"
+     },
+     {
+      "s": "B",
+      "t": "I was going to say it after a drink. You beat me to it.",
+      "hive": "This one was going to say it after a drink. You beat it to it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's word of a leviathan near the coast. A big one."
+    },
+    {
+     "s": "A",
+     "t": "You want to hunt it."
+    },
+    {
+     "s": "B",
+     "t": "I want to see it. Just see it. I'm not stupid.",
+     "hive": "This one wants to see it. Just see it. It is not stupid."
+    },
+    {
+     "s": "A",
+     "t": "You're a little stupid."
+    },
+    {
+     "s": "B",
+     "t": "A little. Come with me anyway.",
+     "hive": "A little. Come with this one anyway."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "We saw it. The leviathan. It didn't even notice us."
+    },
+    {
+     "s": "B",
+     "t": "It was beautiful. My father must have seen that.",
+     "hive": "It was beautiful. This one's father must have seen that."
+    },
+    {
+     "s": "A",
+     "t": "You didn't charge."
+    },
+    {
+     "s": "B",
+     "t": "No. I just wanted to look. For him.",
+     "hive": "No. This one just wanted to look. For him."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm done hunting for him. I think I'll hunt with you now. For us.",
+     "hive": "This one is done hunting for him. It thinks it will hunt with you now. For us."
+    },
+    {
+     "s": "A",
+     "t": "For us. Not for anger."
+    },
+    {
+     "s": "B",
+     "t": "Not for anger. For caravans. For towns. For us."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll be at your side for every hunt.",
+     "hive": "Then this one will be at your side for every hunt."
+    },
+    {
+     "s": "B",
+     "t": "A step behind?"
+    },
+    {
+     "s": "A",
+     "t": "Right beside you."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

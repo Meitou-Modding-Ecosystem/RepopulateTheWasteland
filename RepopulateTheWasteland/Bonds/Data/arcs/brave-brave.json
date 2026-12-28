@@ -1,0 +1,366 @@
+{
+ "pair": [
+  "Brave",
+  "Brave"
+ ],
+ "arc": "whos-braver",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "So you're the other one who goes in first. There's only room for one at the front, you know."
+    },
+    {
+     "s": "B",
+     "t": "Then you'd better learn to go in second."
+    },
+    {
+     "s": "A",
+     "t": "I've never gone in second in my life.",
+     "hive": "This one has never gone in second."
+    },
+    {
+     "s": "B",
+     "t": "There's a first time for everything. Usually right before you die."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I once walked through the Ashlands at noon without a hat.",
+     "hive": "This one once walked through the Ashlands at noon without a hat."
+    },
+    {
+     "s": "B",
+     "t": "I once punched a Skin Spider.",
+     "hive": "This one once punched a Skin Spider."
+    },
+    {
+     "s": "A",
+     "t": "I once arm wrestled a Shek and won."
+    },
+    {
+     "s": "B",
+     "t": "I once arm wrestled a Shek and she let me win, which is braver, because I knew and I kept going.",
+     "hive": "This one once arm wrestled a Shek and she let it win, which is braver, because it knew and kept going."
+    },
+    {
+     "s": "A",
+     "t": "That makes no sense."
+    },
+    {
+     "s": "B",
+     "t": "Go to sleep, you lost."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Ha! Down you go."
+    },
+    {
+     "s": "B",
+     "t": "I slipped.",
+     "hive": "This one slipped."
+    },
+    {
+     "s": "A",
+     "t": "You slipped onto your back, with my foot on your chest.",
+     "hive": "You slipped onto your back, with this one's foot on your chest."
+    },
+    {
+     "s": "B",
+     "t": "Again. I won't slip this time.",
+     "hive": "Again. This one will not slip this time."
+    },
+    {
+     "s": "A",
+     "t": "Best of three, then. And I'm still winning.",
+     "hive": "Best of three, then. And this one is still winning."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Seven. I got seven."
+    },
+    {
+     "s": "B",
+     "t": "You got five. Two of those were mine and you just finished them."
+    },
+    {
+     "s": "A",
+     "t": "Finishing them is the whole point."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll leave you nothing to finish next time.",
+     "hive": "Then this one will leave you nothing to finish next time."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Next fight, we count. Every one."
+     },
+     {
+      "s": "B",
+      "t": "And the loser buys the rum."
+     },
+     {
+      "s": "A",
+      "t": "And the loser carries the winner's pack for a day."
+     },
+     {
+      "s": "B",
+      "t": "Done. I hope you like carrying.",
+      "hive": "Done. This one hopes you like carrying."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My arm's fine. It's just resting at that angle.",
+     "hive": "This one's arm is fine. It is just resting at that angle."
+    },
+    {
+     "s": "B",
+     "t": "You lost. To me. In front of the whole bar."
+    },
+    {
+     "s": "A",
+     "t": "Rematch. Rum this time. Whoever falls off the stool first."
+    },
+    {
+     "s": "B",
+     "t": "You'll be on the floor by the third cup."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll fight you from the floor.",
+     "hive": "Then this one will fight you from the floor."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When we next find a bar, I'm going to beat you at arm wrestling in front of everyone.",
+      "hive": "When we next find a bar, this one is going to beat you at arm wrestling in front of everyone."
+     },
+     {
+      "s": "B",
+      "t": "You can try."
+     },
+     {
+      "s": "A",
+      "t": "And then at drinking."
+     },
+     {
+      "s": "B",
+      "t": "You're going to have a terrible morning."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You want to know something? I'm scared of deep water. Not swimming. Just looking down into it.",
+     "hive": "You want to know something? This one is scared of deep water. Not swimming. Just looking down into it."
+    },
+    {
+     "s": "B",
+     "t": "You? You charged a gorillo last week."
+    },
+    {
+     "s": "A",
+     "t": "Gorillos don't have a bottom you can't see."
+    },
+    {
+     "s": "B",
+     "t": "Mine's being forgotten. Falling somewhere nobody finds me.",
+     "hive": "This one's is being forgotten. Falling somewhere nobody finds it."
+    },
+    {
+     "s": "A",
+     "t": "Then we've both got one. Don't tell anyone."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That last fight. You went in on your own because I'd got ahead of you.",
+     "hive": "That last fight. You went in alone because this one had got ahead of you."
+    },
+    {
+     "s": "A",
+     "t": "Someone had to keep up."
+    },
+    {
+     "s": "B",
+     "t": "You nearly lost an arm keeping up. We're going to get each other killed doing this."
+    },
+    {
+     "s": "A",
+     "t": "You're saying we should stop?"
+    },
+    {
+     "s": "B",
+     "t": "I'm saying I'd rather lose the count than lose you.",
+     "hive": "This one is saying it would rather lose the count than lose you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're back. You stopped moving and I stopped counting. I don't know how many there were.",
+     "hive": "You are back. You stopped moving and this one stopped counting. It does not know how many there were."
+    },
+    {
+     "s": "B",
+     "t": "You don't know the count?"
+    },
+    {
+     "s": "A",
+     "t": "I didn't care. I just wanted them away from you.",
+     "hive": "This one did not care. It just wanted them away from you."
+    },
+    {
+     "s": "B",
+     "t": "That's the first fight you've ever not counted."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I've stopped counting. Kills, I mean.",
+      "hive": "This one has stopped counting. Kills, that is."
+     },
+     {
+      "s": "B",
+      "t": "Me too. Two days ago.",
+      "hive": "This one too. Two days ago."
+     },
+     {
+      "s": "A",
+      "t": "Why?"
+     },
+     {
+      "s": "B",
+      "t": "Because the number doesn't matter. Who comes home does."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you fight? Really."
+    },
+    {
+     "s": "A",
+     "t": "I used to say for glory. Now I think it's so the people behind me get to go home."
+    },
+    {
+     "s": "B",
+     "t": "That's my answer too. I didn't know until you said it.",
+     "hive": "That is this one's answer too. It did not know until you said it."
+    },
+    {
+     "s": "A",
+     "t": "Funny. We spent a week trying to beat each other and we were fighting for the same thing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "So who's braver?"
+    },
+    {
+     "s": "B",
+     "t": "I've thought about it a lot.",
+     "hive": "This one has thought about it a lot."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "Neither of us. Both of us. Braver together."
+    },
+    {
+     "s": "A",
+     "t": "Braver together. I'll drink to that.",
+     "hive": "Braver together. This one will drink to that."
+    },
+    {
+     "s": "B",
+     "t": "You'll lose."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

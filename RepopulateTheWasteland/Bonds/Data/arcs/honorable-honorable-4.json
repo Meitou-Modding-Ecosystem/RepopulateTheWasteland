@@ -1,0 +1,374 @@
+{
+ "pair": [
+  "Honorable",
+  "Honorable"
+ ],
+ "arc": "the-old-order",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You pray at dawn. I've seen you.",
+     "hive": "You pray at dawn. This one has seen you."
+    },
+    {
+     "s": "A",
+     "t": "Old habit. I was raised in the Holy Nation.",
+     "hive": "Old habit. This one was raised in the Holy Nation."
+    },
+    {
+     "s": "B",
+     "t": "And you left."
+    },
+    {
+     "s": "A",
+     "t": "I left the Nation. Not everything it taught me.",
+     "hive": "This one left the Nation. Not everything it taught."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you believe in anything? Okran, the Narko, any of it?"
+    },
+    {
+     "s": "B",
+     "t": "I believe in keeping my word. That's as close to a god as I've got.",
+     "hive": "This one believes in keeping its word. That is as close to a god as it has."
+    },
+    {
+     "s": "A",
+     "t": "That's a better god than most I've met.",
+     "hive": "That is a better god than most this one has met."
+    },
+    {
+     "s": "B",
+     "t": "It's never asked me to burn anyone. So it's doing well.",
+     "hive": "It has never asked this one to burn anyone. So it is doing well."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The paladins taught us to stand straight, speak plain and never run from a fair fight."
+    },
+    {
+     "s": "B",
+     "t": "Those are good things."
+    },
+    {
+     "s": "A",
+     "t": "They also taught us women were the Narko's servants and skeletons were demons."
+    },
+    {
+     "s": "B",
+     "t": "Those are less good."
+    },
+    {
+     "s": "A",
+     "t": "So I kept the first three and threw out the rest. Do you think that's allowed?",
+     "hive": "So this one kept the first three and threw out the rest. Do you think that is allowed?"
+    },
+    {
+     "s": "B",
+     "t": "I think that's the only way anyone grows up.",
+     "hive": "This one thinks that is the only way anyone grows up."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Those were Holy Nation soldiers."
+    },
+    {
+     "s": "B",
+     "t": "You didn't hesitate."
+    },
+    {
+     "s": "A",
+     "t": "I did. For one breath. Then I saw what they were doing to that hiver.",
+     "hive": "This one did. For one breath. Then it saw what they were doing to that hiver."
+    },
+    {
+     "s": "B",
+     "t": "You fought your own people."
+    },
+    {
+     "s": "A",
+     "t": "They stopped being my people when they started doing that."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we meet paladins on the road, will you fight them?"
+     },
+     {
+      "s": "A",
+      "t": "If they're hurting someone, yes."
+     },
+     {
+      "s": "B",
+      "t": "And if they're just walking?"
+     },
+     {
+      "s": "A",
+      "t": "Then I'll nod and keep walking. They're not all cruel. Most are just scared."
+     },
+     {
+      "s": "B",
+      "t": "Scared of what?"
+     },
+     {
+      "s": "A",
+      "t": "Of everything Okran didn't explain."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That priest is preaching about the end of the world again."
+    },
+    {
+     "s": "A",
+     "t": "He's always preaching it. The world never ends."
+    },
+    {
+     "s": "B",
+     "t": "You sound disappointed."
+    },
+    {
+     "s": "A",
+     "t": "I'm relieved. I used to believe him.",
+     "hive": "This one is relieved. It used to believe him."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Every town has a man shouting about the end of the world."
+     },
+     {
+      "s": "B",
+      "t": "Did you ever shout it?"
+     },
+     {
+      "s": "A",
+      "t": "Once. I was twelve and very sure of myself.",
+      "hive": "Once. This one was twelve and very sure of itself."
+     },
+     {
+      "s": "B",
+      "t": "What changed?"
+     },
+     {
+      "s": "A",
+      "t": "The world kept not ending. It's hard to stay sure through that."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My sister is still in the Nation. She's a priestess now.",
+     "hive": "This one's sister is still in the Nation. She is a priestess now."
+    },
+    {
+     "s": "B",
+     "t": "Do you write to her?"
+    },
+    {
+     "s": "A",
+     "t": "I'm not allowed. Leaving is betrayal. She'd have to report it.",
+     "hive": "It is not allowed. Leaving is betrayal. She would have to report it."
+    },
+    {
+     "s": "B",
+     "t": "That's a cruel rule."
+    },
+    {
+     "s": "A",
+     "t": "It is. I miss her every day.",
+     "hive": "It is. This one misses her every day."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I prayed. Old words. I didn't know I still had them.",
+     "hive": "You are awake. This one prayed. Old words. It did not know it still had them."
+    },
+    {
+     "s": "B",
+     "t": "Did they work?"
+    },
+    {
+     "s": "A",
+     "t": "You're here."
+    },
+    {
+     "s": "B",
+     "t": "Then maybe your god's alright after all.",
+     "hive": "Then maybe your god is alright after all."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm hurt badly one day, will you pray for me?",
+      "hive": "If this one is hurt badly one day, will you pray for it?"
+     },
+     {
+      "s": "A",
+      "t": "I'd pray, I'd bandage, and I'd carry you. In that order or any order.",
+      "hive": "This one would pray, bandage, and carry you. In that order or any order."
+     },
+     {
+      "s": "B",
+      "t": "Bandage first, please."
+     },
+     {
+      "s": "A",
+      "t": "Fine. Then the prayer."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I wrote a letter to your sister.",
+     "hive": "This one wrote a letter to your sister."
+    },
+    {
+     "s": "A",
+     "t": "You did what?"
+    },
+    {
+     "s": "B",
+     "t": "Not from you. From me. A stranger who met a good soldier. No names.",
+     "hive": "Not from you. From this one. A stranger who met a good soldier. No names."
+    },
+    {
+     "s": "A",
+     "t": "She'll know."
+    },
+    {
+     "s": "B",
+     "t": "Maybe. But she won't have to report anything."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking. What I believe now, it isn't the Nation's. It's ours.",
+     "hive": "This one has been thinking. What it believes now is not the Nation's. It is ours."
+    },
+    {
+     "s": "B",
+     "t": "What's in it?"
+    },
+    {
+     "s": "A",
+     "t": "Keep your word. Protect the weak. Don't burn anyone."
+    },
+    {
+     "s": "B",
+     "t": "Short creed."
+    },
+    {
+     "s": "A",
+     "t": "Short creeds are easier to keep."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "At dawn tomorrow, will you stand with me while I pray?",
+     "hive": "At dawn tomorrow, will you stand with this one while it prays?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know the words.",
+     "hive": "This one does not know the words."
+    },
+    {
+     "s": "A",
+     "t": "There aren't any. Not anymore. Just stand there."
+    },
+    {
+     "s": "B",
+     "t": "I can do that. I'll stand there every dawn, if you like.",
+     "hive": "This one can do that. It will stand there every dawn, if you like."
+    },
+    {
+     "s": "A",
+     "t": "That's the whole prayer, then. You."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

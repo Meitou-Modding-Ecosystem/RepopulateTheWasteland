@@ -1,0 +1,385 @@
+{
+ "pair": [
+  "Honorable",
+  "Dumb"
+ ],
+ "arc": "the-medal",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found a shiny thing in a ruin. Look.",
+     "hive": "This one found a shiny thing in a ruin. Look."
+    },
+    {
+     "s": "A",
+     "t": "That's a medal. Old Empire. For bravery."
+    },
+    {
+     "s": "B",
+     "t": "Is it mine now?"
+    },
+    {
+     "s": "A",
+     "t": "It's whoever earns it."
+    },
+    {
+     "s": "B",
+     "t": "How do you earn a medal?"
+    },
+    {
+     "s": "A",
+     "t": "You do the right thing when it's hard."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I want to earn the medal.",
+     "hive": "This one wants to earn the medal."
+    },
+    {
+     "s": "A",
+     "t": "Then do the right thing when it's hard."
+    },
+    {
+     "s": "B",
+     "t": "Like what?"
+    },
+    {
+     "s": "A",
+     "t": "You'll know it when you see it. That's the hard part."
+    },
+    {
+     "s": "B",
+     "t": "That sounds very hard."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I gave the beggar my dried meat. Was that hard enough?",
+     "hive": "This one gave the beggar its dried meat. Was that hard enough?"
+    },
+    {
+     "s": "A",
+     "t": "Were you hungry?"
+    },
+    {
+     "s": "B",
+     "t": "Very."
+    },
+    {
+     "s": "A",
+     "t": "Then it was hard. That's a good start."
+    },
+    {
+     "s": "B",
+     "t": "Can I have the medal?"
+    },
+    {
+     "s": "A",
+     "t": "Not yet. But you're on the way."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I pulled the new one out of that fight. He was stuck.",
+     "hive": "This one pulled the new one out of that fight. He was stuck."
+    },
+    {
+     "s": "A",
+     "t": "I saw. You took a cut doing it.",
+     "hive": "This one saw. You took a cut doing it."
+    },
+    {
+     "s": "B",
+     "t": "Was that hard enough?"
+    },
+    {
+     "s": "A",
+     "t": "That was very hard. And very right."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "In the next fight I'm going to save someone. For the medal.",
+      "hive": "In the next fight this one is going to save someone. For the medal."
+     },
+     {
+      "s": "A",
+      "t": "Don't do it for the medal. Do it because they need saving."
+     },
+     {
+      "s": "B",
+      "t": "Can it be both?"
+     },
+     {
+      "s": "A",
+      "t": "It can be both, if the second one's bigger."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That's a slaver's pen. There's a child in there."
+    },
+    {
+     "s": "B",
+     "t": "We have to get her out."
+    },
+    {
+     "s": "A",
+     "t": "We can't fight a whole town.",
+     "hive": "We cannot fight a whole town."
+    },
+    {
+     "s": "B",
+     "t": "Then we buy her. I've got the medal. It's silver.",
+     "hive": "Then we buy her. This one has the medal. It is silver."
+    },
+    {
+     "s": "A",
+     "t": "You'd sell the medal?"
+    },
+    {
+     "s": "B",
+     "t": "For her? Easy."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we see someone in a cage, I want to help. Even if it costs a lot.",
+      "hive": "If we see someone in a cage, this one wants to help. Even if it costs a lot."
+     },
+     {
+      "s": "A",
+      "t": "It might cost everything."
+     },
+     {
+      "s": "B",
+      "t": "Then it costs everything. That's what the medal's for, isn't it?"
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You sold your medal for a stranger."
+    },
+    {
+     "s": "B",
+     "t": "She's not a stranger now. She's with the farmers in the green valley. Safe."
+    },
+    {
+     "s": "A",
+     "t": "You know what that means?"
+    },
+    {
+     "s": "B",
+     "t": "I don't have a medal anymore?",
+     "hive": "This one does not have a medal anymore?"
+    },
+    {
+     "s": "A",
+     "t": "It means you earned it. The moment you gave it away."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You were hurt bad. I carried you. All the way back.",
+     "hive": "You were hurt bad. This one carried you. All the way back."
+    },
+    {
+     "s": "A",
+     "t": "How far?"
+    },
+    {
+     "s": "B",
+     "t": "I didn't count. You're heavy.",
+     "hive": "This one did not count. You are heavy."
+    },
+    {
+     "s": "A",
+     "t": "That was hard."
+    },
+    {
+     "s": "B",
+     "t": "Very hard. I didn't even think about the medal.",
+     "hive": "Very hard. This one did not even think about the medal."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If you get hurt, I'll carry you. I'm strong. Strong's the one thing I'm good at.",
+      "hive": "If you get hurt, this one will carry you. It is strong. Strong is the one thing it is good at."
+     },
+     {
+      "s": "A",
+      "t": "It's not the one thing. But it's a good thing."
+     },
+     {
+      "s": "B",
+      "t": "What else am I good at?",
+      "hive": "What else is this one good at?"
+     },
+     {
+      "s": "A",
+      "t": "Ask me again tomorrow. I'll have a list.",
+      "hive": "Ask this one again tomorrow. It will have a list."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made you something.",
+     "hive": "This one made you something."
+    },
+    {
+     "s": "B",
+     "t": "It's a medal! Out of a cat coin!"
+    },
+    {
+     "s": "A",
+     "t": "It says brave on one side. And good on the other."
+    },
+    {
+     "s": "B",
+     "t": "You can't write."
+    },
+    {
+     "s": "A",
+     "t": "I asked the trader. He wrote it. I paid him in stew.",
+     "hive": "This one asked the trader. He wrote it. It paid him in stew."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I wear it every day. Under my shirt.",
+     "hive": "This one wears it every day. Under its shirt."
+    },
+    {
+     "s": "A",
+     "t": "Why under?"
+    },
+    {
+     "s": "B",
+     "t": "So nobody tries to take it. It's the best thing I own.",
+     "hive": "So nobody tries to take it. It is the best thing this one owns."
+    },
+    {
+     "s": "A",
+     "t": "It's not the best thing about you though."
+    },
+    {
+     "s": "B",
+     "t": "What is?"
+    },
+    {
+     "s": "A",
+     "t": "That you'd give it away if someone needed it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'd give this medal away for anyone. But not for you.",
+     "hive": "This one would give this medal away for anyone. But not for you."
+    },
+    {
+     "s": "A",
+     "t": "Why not me?"
+    },
+    {
+     "s": "B",
+     "t": "Because I'd give you everything else first. The medal's last.",
+     "hive": "Because this one would give you everything else first. The medal is last."
+    },
+    {
+     "s": "A",
+     "t": "That's the most honourable thing I've ever heard.",
+     "hive": "That is the most honourable thing this one has ever heard."
+    },
+    {
+     "s": "B",
+     "t": "Is that a big word?"
+    },
+    {
+     "s": "A",
+     "t": "It's your word now. You earned it."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

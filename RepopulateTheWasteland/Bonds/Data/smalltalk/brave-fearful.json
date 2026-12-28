@@ -1,0 +1,651 @@
+{
+ "pair": [
+  "Brave",
+  "Fearful"
+ ],
+ "chats": [
+  {
+   "id": "brfe-01",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You hung back again."
+    },
+    {
+     "s": "B",
+     "t": "Someone has to stay alive to drag you out."
+    },
+    {
+     "s": "A",
+     "t": "I don't need dragging.",
+     "hive": "This one doesn't need dragging."
+    },
+    {
+     "s": "B",
+     "t": "You needed it two days ago."
+    }
+   ]
+  },
+  {
+   "id": "brfe-02",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you always walk in front?"
+    },
+    {
+     "s": "A",
+     "t": "Because if something's waiting, I want it to see me first.",
+     "hive": "Because if something's waiting, this one wants it to see it first."
+    },
+    {
+     "s": "B",
+     "t": "That's the worst reason I've ever heard.",
+     "hive": "That's the worst reason this one has ever heard."
+    }
+   ]
+  },
+  {
+   "id": "brfe-03",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You flinch at every noise."
+    },
+    {
+     "s": "B",
+     "t": "And you flinch at none. One of us is wrong."
+    },
+    {
+     "s": "A",
+     "t": "It isn't me.",
+     "hive": "It isn't this one."
+    },
+    {
+     "s": "B",
+     "t": "We'll see who's still here in a year."
+    }
+   ]
+  },
+  {
+   "id": "brfe-04",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There are tracks. Big ones."
+    },
+    {
+     "s": "A",
+     "t": "Good. Let's follow them."
+    },
+    {
+     "s": "B",
+     "t": "Let's follow them in the other direction."
+    }
+   ]
+  },
+  {
+   "id": "brfe-05",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Pick up your sword. You held it like a soup ladle back there."
+    },
+    {
+     "s": "B",
+     "t": "I held it like a soup ladle because I wanted to be making soup.",
+     "hive": "This one held it like a soup ladle because it wanted to be making soup."
+    }
+   ]
+  },
+  {
+   "id": "brfe-06",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You could have died charging that crossbow line."
+    },
+    {
+     "s": "A",
+     "t": "I didn't.",
+     "hive": "This one didn't."
+    },
+    {
+     "s": "B",
+     "t": "You could have. That's my point.",
+     "hive": "You could have. That's this one's point."
+    }
+   ]
+  },
+  {
+   "id": "brfe-07",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What are you scared of now?"
+    },
+    {
+     "s": "B",
+     "t": "The wind just changed."
+    },
+    {
+     "s": "A",
+     "t": "Wind changes. That's what it does."
+    },
+    {
+     "s": "B",
+     "t": "And sometimes it brings dust storms. And cannibals."
+    }
+   ]
+  },
+  {
+   "id": "brfe-08",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I hid the spare bandages where you can't waste them.",
+     "hive": "This one hid the spare bandages where you can't waste them."
+    },
+    {
+     "s": "A",
+     "t": "I don't waste them.",
+     "hive": "This one doesn't waste them."
+    },
+    {
+     "s": "B",
+     "t": "You used six on a scratch and four on a goat."
+    }
+   ]
+  },
+  {
+   "id": "brfe-09",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You spotted the ambush before anyone."
+    },
+    {
+     "s": "B",
+     "t": "I always expect an ambush.",
+     "hive": "This one always expects an ambush."
+    },
+    {
+     "s": "A",
+     "t": "For once that was useful."
+    },
+    {
+     "s": "B",
+     "t": "It's useful every time. You only notice when it's real."
+    }
+   ]
+  },
+  {
+   "id": "brfe-10",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I watched you fight today.",
+     "hive": "This one watched you fight today."
+    },
+    {
+     "s": "A",
+     "t": "From behind the rocks?"
+    },
+    {
+     "s": "B",
+     "t": "From very far behind the rocks. You were good."
+    },
+    {
+     "s": "A",
+     "t": "You sound surprised."
+    }
+   ]
+  },
+  {
+   "id": "brfe-11",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Teach me to be careful."
+    },
+    {
+     "s": "B",
+     "t": "You don't mean that."
+    },
+    {
+     "s": "A",
+     "t": "A little. My ribs mean it.",
+     "hive": "A little. This one's ribs mean it."
+    }
+   ]
+  },
+  {
+   "id": "brfe-12",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why aren't you ever afraid?"
+    },
+    {
+     "s": "A",
+     "t": "I am. I just move before it catches up.",
+     "hive": "This one is. It just moves before the fear catches up."
+    },
+    {
+     "s": "B",
+     "t": "I've never seen it.",
+     "hive": "This one has never seen it."
+    },
+    {
+     "s": "A",
+     "t": "You're always looking the other way, checking for danger."
+    }
+   ]
+  },
+  {
+   "id": "brfe-13",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You came out from cover to pull me back.",
+     "hive": "You came out from cover to pull this one back."
+    },
+    {
+     "s": "B",
+     "t": "You were standing in the open like a fool."
+    },
+    {
+     "s": "A",
+     "t": "You were shaking."
+    },
+    {
+     "s": "B",
+     "t": "I was shaking and I still came. Remember that.",
+     "hive": "This one was shaking and still came. Remember that."
+    }
+   ]
+  },
+  {
+   "id": "brfe-14",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can we take the long road? Please?"
+    },
+    {
+     "s": "A",
+     "t": "It's three hours longer."
+    },
+    {
+     "s": "B",
+     "t": "The short road goes past a Fogman village."
+    },
+    {
+     "s": "A",
+     "t": "The long road it is. Just this once."
+    }
+   ]
+  },
+  {
+   "id": "brfe-15",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're not a coward."
+    },
+    {
+     "s": "B",
+     "t": "You called me one last week.",
+     "hive": "You called this one one last week."
+    },
+    {
+     "s": "A",
+     "t": "I was wrong. You're careful. It's different.",
+     "hive": "This one was wrong. You're careful. It's different."
+    }
+   ]
+  },
+  {
+   "id": "brfe-16",
+   "minLevel": "Close",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When you shout before a fight, I feel a bit braver.",
+     "hive": "When you shout before a fight, this one feels a bit braver."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll shout louder.",
+     "hive": "Then this one will shout louder."
+    },
+    {
+     "s": "B",
+     "t": "Not too loud. Things might hear."
+    }
+   ]
+  },
+  {
+   "id": "brfe-17",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I check where you are before I charge now.",
+     "hive": "This one checks where you are before it charges now."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "So I know you're safe before I do something stupid.",
+     "hive": "So it knows you're safe before it does something stupid."
+    }
+   ]
+  },
+  {
+   "id": "brfe-18",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to think you'd get me killed.",
+     "hive": "This one used to think you'd get it killed."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now I think you'd die before you let that happen. That scares me more.",
+     "hive": "Now this one thinks you'd die before you let that happen. That scares it more."
+    }
+   ]
+  },
+  {
+   "id": "brfe-19",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You stood your ground today. All of it."
+    },
+    {
+     "s": "B",
+     "t": "I didn't have time to think about running.",
+     "hive": "This one didn't have time to think about running."
+    },
+    {
+     "s": "A",
+     "t": "That's all bravery is. Not having time."
+    }
+   ]
+  },
+  {
+   "id": "brfe-20",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Don't go in first tomorrow. Let someone else."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "Because I can't lose you. I've worked it out and I can't.",
+     "hive": "Because this one can't lose you. It has worked it out and it can't."
+    }
+   ]
+  },
+  {
+   "id": "brfe-21",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Sit with me while I clean my blade.",
+     "hive": "Sit with this one while it cleans its blade."
+    },
+    {
+     "s": "B",
+     "t": "Is there any danger?"
+    },
+    {
+     "s": "A",
+     "t": "Not tonight. I'm watching.",
+     "hive": "Not tonight. This one is watching."
+    },
+    {
+     "s": "B",
+     "t": "Then yes."
+    }
+   ]
+  },
+  {
+   "id": "brfe-22",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You looked back for me in the middle of the charge.",
+     "hive": "You looked back for this one in the middle of the charge."
+    },
+    {
+     "s": "A",
+     "t": "I always do now.",
+     "hive": "This one always does now."
+    },
+    {
+     "s": "B",
+     "t": "That's dangerous."
+    },
+    {
+     "s": "A",
+     "t": "So is not knowing where you are."
+    }
+   ]
+  },
+  {
+   "id": "brfe-23",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What are you thinking about?"
+    },
+    {
+     "s": "B",
+     "t": "Ways it could go wrong tomorrow."
+    },
+    {
+     "s": "A",
+     "t": "Tell me. All of them."
+    },
+    {
+     "s": "B",
+     "t": "You'd listen?"
+    },
+    {
+     "s": "A",
+     "t": "I'm learning to.",
+     "hive": "This one is learning to."
+    }
+   ]
+  },
+  {
+   "id": "brfe-24",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm braver with you.",
+     "hive": "This one is braver with you."
+    },
+    {
+     "s": "A",
+     "t": "I'm more careful with you.",
+     "hive": "This one is more careful with you."
+    },
+    {
+     "s": "B",
+     "t": "Between us we're almost a normal person."
+    }
+   ]
+  },
+  {
+   "id": "brfe-25",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The others laughed at you for hiding."
+    },
+    {
+     "s": "B",
+     "t": "I know.",
+     "hive": "This one knows."
+    },
+    {
+     "s": "A",
+     "t": "I told them who found the escape route last month."
+    },
+    {
+     "s": "B",
+     "t": "You did?"
+    },
+    {
+     "s": "A",
+     "t": "Loudly."
+    }
+   ]
+  },
+  {
+   "id": "brfe-26",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Promise me you'll come back.",
+     "hive": "Promise this one you'll come back."
+    },
+    {
+     "s": "A",
+     "t": "I promise.",
+     "hive": "This one promises."
+    },
+    {
+     "s": "B",
+     "t": "Even if it means running?"
+    },
+    {
+     "s": "A",
+     "t": "Even then. For you, I'll run.",
+     "hive": "Even then. For you, this one will run."
+    }
+   ]
+  },
+  {
+   "id": "brfe-27",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your hands are cold."
+    },
+    {
+     "s": "B",
+     "t": "They always are before a fight."
+    },
+    {
+     "s": "A",
+     "t": "Here. Hold mine.",
+     "hive": "Here. Hold this one's."
+    },
+    {
+     "s": "B",
+     "t": "Yours are warm. Of course they are."
+    }
+   ]
+  },
+  {
+   "id": "brfe-28",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I wish I could be like you.",
+     "hive": "This one wishes it could be like you."
+    },
+    {
+     "s": "A",
+     "t": "Don't. Someone needs to notice the cliff edge."
+    },
+    {
+     "s": "B",
+     "t": "You'd walk right off it."
+    },
+    {
+     "s": "A",
+     "t": "Not with you shouting at me.",
+     "hive": "Not with you shouting at this one."
+    }
+   ]
+  },
+  {
+   "id": "brfe-29",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "A",
+     "t": "When this is all over, let's find somewhere quiet."
+    },
+    {
+     "s": "B",
+     "t": "You'd hate quiet."
+    },
+    {
+     "s": "A",
+     "t": "I'd hate it less with you in it.",
+     "hive": "This one would hate it less with you in it."
+    }
+   ]
+  },
+  {
+   "id": "brfe-30",
+   "minLevel": "Partners",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm still afraid of almost everything.",
+     "hive": "This one is still afraid of almost everything."
+    },
+    {
+     "s": "A",
+     "t": "I know."
+    },
+    {
+     "s": "B",
+     "t": "But not of you. Never of you."
+    },
+    {
+     "s": "A",
+     "t": "Good. I'm not going anywhere.",
+     "hive": "Good. This one isn't going anywhere."
+    }
+   ]
+  }
+ ]
+}

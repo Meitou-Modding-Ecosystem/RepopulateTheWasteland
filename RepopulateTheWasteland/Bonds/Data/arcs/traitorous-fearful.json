@@ -1,0 +1,370 @@
+{
+ "pair": [
+  "Traitorous",
+  "Fearful"
+ ],
+ "arc": "way-out",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You checked the doors when we came in. Both of them."
+    },
+    {
+     "s": "A",
+     "t": "So did you."
+    },
+    {
+     "s": "B",
+     "t": "I always do.",
+     "hive": "This one always does."
+    },
+    {
+     "s": "A",
+     "t": "Then we'll get along. People who check doors live longer."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "If something comes through the front, where do we go?"
+    },
+    {
+     "s": "A",
+     "t": "Out the back, left at the well, and into the rocks. You?"
+    },
+    {
+     "s": "B",
+     "t": "The roof. Then the rocks. I hadn't thought of the well.",
+     "hive": "The roof. Then the rocks. This one had not thought of the well."
+    },
+    {
+     "s": "A",
+     "t": "Use mine, I'll use yours. Between us we've got half the map.",
+     "hive": "Use this one's route and it will use yours. Between us we have half the map."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Try it. Someone stops you at a gate. Why are you there?"
+    },
+    {
+     "s": "B",
+     "t": "I'm... looking for my cousin?",
+     "hive": "This one is looking for its cousin?"
+    },
+    {
+     "s": "A",
+     "t": "Not as a question. Say it like you're bored. Like he's always getting lost."
+    },
+    {
+     "s": "B",
+     "t": "I'm looking for my cousin. He's always wandering off.",
+     "hive": "This one is looking for its cousin. He is always wandering off."
+    },
+    {
+     "s": "A",
+     "t": "Better. Now stop blinking."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You told the guard your cousin was a Holy Nation paladin. In a Shek town."
+    },
+    {
+     "s": "B",
+     "t": "I panicked.",
+     "hive": "This one panicked."
+    },
+    {
+     "s": "A",
+     "t": "And then I told him your cousin is a paladin who defected and is very sorry. He bought it.",
+     "hive": "And then this one told him your cousin is a paladin who defected and is very sorry. He bought it."
+    },
+    {
+     "s": "B",
+     "t": "I owe you.",
+     "hive": "This one owes you."
+    },
+    {
+     "s": "A",
+     "t": "You owe me a lesson in picking cousins.",
+     "hive": "You owe this one a lesson in picking cousins."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What do I say if a guard stops me in the next town?",
+      "hive": "What does this one say if a guard stops it in the next town?"
+     },
+     {
+      "s": "A",
+      "t": "Say you're looking for your cousin. Keep it boring."
+     },
+     {
+      "s": "B",
+      "t": "What if he asks who my cousin is?",
+      "hive": "What if he asks who the cousin is?"
+     },
+     {
+      "s": "A",
+      "t": "Then say a farmer. Never a soldier. Never anyone important."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You were behind the rocks too."
+    },
+    {
+     "s": "B",
+     "t": "So were you."
+    },
+    {
+     "s": "A",
+     "t": "We'll say we were guarding the flank."
+    },
+    {
+     "s": "B",
+     "t": "There wasn't a flank."
+    },
+    {
+     "s": "A",
+     "t": "There was a flank. We guarded it. Very well."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When the next fight starts, where will you be?"
+     },
+     {
+      "s": "A",
+      "t": "Somewhere with a view and a way out. You're welcome to join me.",
+      "hive": "Somewhere with a view and a way out. You are welcome to join this one."
+     },
+     {
+      "s": "B",
+      "t": "Isn't that cowardice?"
+     },
+     {
+      "s": "A",
+      "t": "It's survival. Cowardice is just survival that people disapprove of."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What are you running from? Everyone who checks doors is running from something."
+    },
+    {
+     "s": "A",
+     "t": "Slavers in the south. I owe them for a debt that wasn't mine to begin with.",
+     "hive": "Slavers in the south. This one owes them for a debt that was never its own."
+    },
+    {
+     "s": "B",
+     "t": "How much?"
+    },
+    {
+     "s": "A",
+     "t": "Me. They think I'm worth about two thousand cats.",
+     "hive": "This one. They think it is worth about two thousand cats."
+    },
+    {
+     "s": "B",
+     "t": "That's not very much."
+    },
+    {
+     "s": "A",
+     "t": "Thank you. That's what I keep telling them.",
+     "hive": "Thank you. That is what this one keeps telling them."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "One night we could just go. Take a pack each and walk south till nobody knows our faces."
+    },
+    {
+     "s": "B",
+     "t": "Leave the squad?"
+    },
+    {
+     "s": "A",
+     "t": "They'd manage. We'd manage better."
+    },
+    {
+     "s": "B",
+     "t": "I've thought about it. I think about it every time there's a fight.",
+     "hive": "This one has thought about it. It thinks about it every time there is a fight."
+    },
+    {
+     "s": "A",
+     "t": "Then think about it with me.",
+     "hive": "Then think about it with this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're still here. Everyone else pulled back. You hate fights."
+    },
+    {
+     "s": "B",
+     "t": "I hate fights. I stayed anyway.",
+     "hive": "This one hates fights. It stayed anyway."
+    },
+    {
+     "s": "A",
+     "t": "Your way out was right there."
+    },
+    {
+     "s": "B",
+     "t": "You were here. That made it the wrong way."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "About leaving. I've decided. No.",
+      "hive": "About leaving. This one has decided. No."
+     },
+     {
+      "s": "A",
+      "t": "No?"
+     },
+     {
+      "s": "B",
+      "t": "Running from them means running from you as well. They're all I've got. You're all I've got.",
+      "hive": "Running from them means running from you as well. They are all this one has. You are all this one has."
+     },
+     {
+      "s": "A",
+      "t": "That's the worst reason anyone's ever given me for staying.",
+      "hive": "That is the worst reason anyone has ever given this one for staying."
+     },
+     {
+      "s": "B",
+      "t": "Is it working?"
+     },
+     {
+      "s": "A",
+      "t": "Annoyingly."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "When did you last check the doors?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. A few days. You?",
+     "hive": "This one does not know. A few days. You?"
+    },
+    {
+     "s": "A",
+     "t": "Same. I forgot. I've never forgotten in my life.",
+     "hive": "Same. This one forgot. It has never forgotten."
+    },
+    {
+     "s": "B",
+     "t": "Maybe we don't need to as much."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here's my promise. We stay. And if we ever have to run, we run together.",
+     "hive": "Here is this one's promise. We stay. And if we ever have to run, we run together."
+    },
+    {
+     "s": "B",
+     "t": "Together. Out the back, left at the well."
+    },
+    {
+     "s": "A",
+     "t": "Into the rocks."
+    },
+    {
+     "s": "B",
+     "t": "And nobody gets left behind at the gate."
+    },
+    {
+     "s": "A",
+     "t": "Not you. Never you."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}
