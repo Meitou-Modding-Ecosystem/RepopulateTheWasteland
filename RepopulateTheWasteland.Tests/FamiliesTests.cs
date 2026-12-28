@@ -466,7 +466,18 @@ public sealed class FamiliesTests
     /// The pinned engine has the look builder that goes past the editor's limits (a toddler is smaller than they allow).
     /// </summary>
     [Fact]
-    public void TheEngineCanBuildALookPastTheEditorsLimits() => Assert.True(ToddlerBody.PastLimits);
+    public void TheEngineCanBuildALookPastTheEditorsLimits()
+    {
+        var assembly = typeof(Meitou.Simulation.CharacterCold).Assembly;
+        var type = assembly.GetType("Meitou.Simulation.Bodies.CharacterAssembly");
+        Assert.True(type is not null, "The engine no longer has Meitou.Simulation.Bodies.CharacterAssembly: toddlers would be held to the editor's limits.");
+
+        var found = type!.GetMethods(System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).Where(m => m.Name == "ApplyLook")
+            .Select(m => $"{m.ReturnType.Name} ApplyLook({string.Join(", ", m.GetParameters().Select(p => p.ParameterType.Name))})");
+        Assert.True(ToddlerBody.PastLimits, "The engine's internal CharacterAssembly.ApplyLook changed: ToddlerBody expects static bool "
+            + "ApplyLook(PopulationData, CharacterCold, FcsRecord, GameRecord) and found: " + string.Join("; ", found.DefaultIfEmpty("none"))
+            + ". Toddlers would be held to the editor's limits until ToddlerBody follows it.");
+    }
 
     /// <summary>
     /// Height grows from the start to the adult value and stops there.

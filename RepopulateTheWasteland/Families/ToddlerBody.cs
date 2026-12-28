@@ -44,12 +44,12 @@ public static class ToddlerBody
     /// <summary>
     /// Whether this engine can give a look past the editor's limits.
     /// </summary>
-    public static bool PastLimits => BuildLook is not null;
+    public static bool PastLimits => BuildLook?.ReturnType == typeof(bool);
 
     /// <summary>
     /// Gives <paramref name="cold"/> <paramref name="look"/> as it is, past the editor's limits; false when the engine can't (then edit it the
     /// usual way, which keeps the limits) or the look could not be built.
     /// </summary>
     public static bool Apply(PopulationData data, CharacterCold cold, FcsRecord look) =>
-        BuildLook is not null && BuildLook.Invoke(null, [data, cold, look, null]) is true;
+        PastLimits && BuildLook!.Invoke(null, [data, cold, look, null]) is true;
 }
