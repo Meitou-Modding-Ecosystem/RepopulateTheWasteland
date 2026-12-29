@@ -73,12 +73,12 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     /// <summary>
     /// The parent who birthed it.
     /// </summary>
-    public LastingId BirthParent { get; } = birthParent;
+    public LastingId BirthParent { get; set; } = birthParent;
 
     /// <summary>
     /// The other parent.
     /// </summary>
-    public LastingId OtherParent { get; } = otherParent;
+    public LastingId OtherParent { get; set; } = otherParent;
 
     /// <summary>
     /// Game hours of the birth.
@@ -119,6 +119,17 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     public Dictionary<string, (float Start, float Adult)> Body { get; } = [];
 
     /// <summary>
+    /// The id of the mod that registered this child through <see cref="RepopulateApi"/>; null for a child born here (layout 6).
+    /// </summary>
+    public string? Source { get; set; }
+
+    /// <summary>
+    /// The age in game days the registering mod holds this child at, re-applied each check so it does not grow here; NaN while this mod ages it
+    /// (layout 6).
+    /// </summary>
+    public double HeldAge { get; set; } = double.NaN;
+
+    /// <summary>
     /// Whether <paramref name="id"/> is one of its parents.
     /// </summary>
     public bool IsParent(LastingId id) => !id.IsNone && (BirthParent == id || OtherParent == id);
@@ -143,7 +154,7 @@ public sealed class FamilyBook
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 5;
+    public const int SaveVersion = 6;
 
     /// <summary>
     /// The couples.
@@ -214,7 +225,10 @@ public sealed class FamilyBook
     /// Every birth: each child's (at its delivery) and each baby's not yet aged up.
     /// </summary>
     public IEnumerable<Delivery> Deliveries() =>
-        Lineages.Values.Select(l => new Delivery(l.BirthParent, l.Delivered)).Concat(Babies.Values.Select(b => new Delivery(b.BirthParent, b.Born)));
+        Lineages.Values
+            .Where(l => l.Source is null)
+            .Select(l => new Delivery(l.BirthParent, l.Delivered))
+            .Concat(Babies.Values.Select(b => new Delivery(b.BirthParent, b.Born)));
 
     /// <summary>
     /// Whether <paramref name="id"/> is a child not yet grown.
@@ -299,6 +313,39 @@ public sealed class FamilyBook
 
         WriteBabies(w);
         WriteBodies(w);
+        WriteRegistered(w);
+    }
+
+    /// <summary>
+    /// Writes each child another mod registered: who registered it and the age it is held at (layout 6).
+    /// </summary>
+    void WriteRegistered(BinaryWriter w)
+    {
+        var registered = Lineages.Values.Where(l => l.Source is not null || !double.IsNaN(l.HeldAge)).ToList();
+        w.Write(registered.Count);
+        foreach (var l in registered)
+        {
+            w.Write(l.Child.Value);
+            w.Write(l.Source ?? "");
+            w.Write(l.HeldAge);
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteRegistered"/> wrote.
+    /// </summary>
+    void ReadRegistered(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var child = new LastingId(r.ReadUInt64());
+            string source = r.ReadString();
+            double held = r.ReadDouble();
+            if (!Lineages.TryGetValue(child, out var line)) continue;
+
+            line.Source = source.Length > 0 ? source : null;
+            line.HeldAge = held;
+        }
     }
 
     /// <summary>
@@ -426,6 +473,7 @@ public sealed class FamilyBook
         for (int n = r.ReadInt32(); n > 0; n--) Overrides[new(r.ReadUInt64())] = new RoleOverride(Tri(r.ReadByte()), Tri(r.ReadByte()));
         if (version >= 3) ReadBabies(r, version);
         if (version >= 5) ReadBodies(r);
+        if (version >= 6) ReadRegistered(r);
     }
 
     /// <summary>

@@ -23,6 +23,52 @@ families.RegisterRace(new RaceOffspring("my-race-id", Male: OffspringRole.Sire, 
 A race registered in code has no child record of the mod's own: pass `ChildRecord`, a CHARACTER of that race. A later registration of the same
 race replaces an earlier one, the data's included.
 
+## Children from other mods
+
+A mod with children of its own tells RTW which characters are children and how old they are, through `RepopulateTheWasteland.RepopulateApi`
+(`RepopulateApi.cs`, `Families/ChildRegistry.cs`). Reach it by reflection, so your mod needs no reference to RTW and works with or without it,
+in either load order. Call it on the simulation's thread from a serial step (your system's `Inputs`), once the child exists in the world.
+
+| Member | What it does |
+| --- | --- |
+| `int Version` | 1. Raised when a member is added; no member is removed or changed. |
+| `bool RegisterChild(World, CharacterId child, double ageDays, bool holdAge, string source)` | Makes the character a growing child `ageDays` game days after it stood up. `source` is your mod id. Call it again to change the age. |
+| `bool SetChildParents(World, CharacterId child, CharacterId birthParent, CharacterId otherParent)` | Names the parents of a child you registered (`CharacterId.None` for one unknown). |
+| `bool GrowUp(World, CharacterId child)` | Ends the childhood at RTW's next check (once a game second). |
+| `bool IsChild(World, CharacterId child)` | Whether RTW counts the character as a growing child, born in RTW or registered. |
+| `double? ChildAgeDays(World, CharacterId child)` | Its age in game days since it stood up, null when it is not a growing child. |
+| `int GrowthDays()` | The days a child takes to grow up (the player's setting, 30 by default). |
+
+Each call answers false or null when RTW is not loaded in that world, or for a dead or missing character, a negative or non-finite age or an
+empty source.
+
+- Age: game days since the child stood up as a character (RTW's newborns are items for their first days, docs/repopulate-the-wasteland.md
+  "Babies"). 0 is a toddler on its first steps; `GrowthDays()` or more is grown at the next check. A mod that counts age its own way maps its
+  scale onto RTW's: `ageDays = share * GrowthDays()`, where `share` is the part of childhood behind the child.
+- `holdAge: false` lets RTW grow the child from that age. `holdAge: true` keeps it at that age until you call again, so your mod drives
+  growing up; call `GrowUp` (or register an age of `GrowthDays()` or more) when it is grown.
+- Overrides: registering a child born in RTW, or one another mod registered, only changes its age and hold. It keeps its parents, its source
+  and the look RTW gives it, and `SetChildParents` refuses it.
+- While it grows, RTW treats it as its own child (docs/repopulate-the-wasteland.md "Growing up"): the Toddler effect and work speed, first
+  steps, frail body parts, no pairing, the family window, and the learning bonus near a named parent. Named parents count as close kin for
+  pairing, and children with a shared parent as siblings. RTW never changes the look of a child it did not make, and a registered child's
+  parent gets no postpartum.
+- The registration saves with the game (docs/repopulate-the-wasteland.md "Saving"). A load needs no new call.
+
+```csharp
+// Once, when your mod starts:
+static readonly Type? Rtw = AppDomain.CurrentDomain.GetAssemblies()
+    .Select(a => a.GetType("RepopulateTheWasteland.RepopulateApi")).FirstOrDefault(t => t is not null);
+static readonly MethodInfo? Register = Rtw?.GetMethod("RegisterChild");
+static readonly MethodInfo? Parents = Rtw?.GetMethod("SetChildParents");
+
+// In your system's Inputs, when a child of yours exists in the world:
+Register?.Invoke(null, [world, child, ageDays, true, "my.mod"]);
+Parents?.Invoke(null, [world, child, mother, father]);
+```
+
+Look the type up once the game has loaded every mod (in `Initialize` or later), not in your data phase.
+
 ## Couple animations
 
 A couple lying together in a double bed (below) plays a pair of clips that fit together: one for the partner who sires, one for the partner

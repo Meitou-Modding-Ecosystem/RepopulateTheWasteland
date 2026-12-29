@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.38.0",
+    "lines": [
+      "Other mods can now tell Repopulate The Wasteland that a character is a child and how old it is. Those children grow up, show in the family window and count as family here like children born to your couples."
+    ]
+  },
+  {
     "version": "0.37.3",
     "lines": [
       "The Bed clothes window no longer covers its labels with the slots. Each label sits centred above its slot with room for all its words."
