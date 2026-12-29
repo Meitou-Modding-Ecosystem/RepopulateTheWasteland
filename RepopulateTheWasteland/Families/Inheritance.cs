@@ -106,6 +106,13 @@ public static class Inheritance
     public static float Skill(float birthParent, float otherParent) => SkillShare * birthParent + SkillShare * otherParent;
 
     /// <summary>
+    /// The child's level of <paramref name="stat"/> from its parents' stored levels: <see cref="Skill"/>, but Athletics always starts at 0, so a
+    /// child's first steps run until it earns <see cref="Toddler.SteadyAthletics"/> itself.
+    /// </summary>
+    public static float SkillOf(StatsEnumerated stat, float birthParent, float otherParent) =>
+        stat == StatsEnumerated.Athletics ? 0 : Skill(birthParent, otherParent);
+
+    /// <summary>
     /// The stats a child inherits: every stat with storage of its own.
     /// </summary>
     public static IEnumerable<StatsEnumerated> Stats() =>

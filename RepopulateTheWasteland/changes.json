@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.38.2",
+    "lines": [
+      "A child no longer inherits Athletics from its parents. It starts at 0, so its first steps last their full time or until it earns Athletics 10."
+    ]
+  },
+  {
     "version": "0.38.1",
     "lines": [
       "A growing child now shows the lower body part health its age gives it. A newborn starts at half an adult's and grows into the rest."

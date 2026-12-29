@@ -337,6 +337,17 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
+    /// A child inherits no Athletics, however fit its parents, so its first steps are not cut short at age up; other stats still inherit.
+    /// </summary>
+    [Fact]
+    public void AthleticsIsNeverInherited()
+    {
+        Assert.Equal(0f, Inheritance.SkillOf(Meitou.Data.Gameplay.Bodies.StatsEnumerated.Athletics, 100, 100));
+        Assert.Equal(40f, Inheritance.SkillOf(Meitou.Data.Gameplay.Bodies.StatsEnumerated.Strength, 100, 100), 3);
+        Assert.Contains(Meitou.Data.Gameplay.Bodies.StatsEnumerated.Athletics, Inheritance.Stats());
+    }
+
+    /// <summary>
     /// The look takes values between the parents', the one parent's where only one has a key, and the child's own otherwise.
     /// </summary>
     [Fact]

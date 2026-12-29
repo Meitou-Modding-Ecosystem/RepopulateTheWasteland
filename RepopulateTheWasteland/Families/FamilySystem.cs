@@ -847,7 +847,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The child's stats: a share of each parent's stored level (a parent gone counts 0).
+    /// The child's stats: a share of each parent's stored level (a parent gone counts 0), Athletics none.
     /// </summary>
     static void InheritSkills(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent)
     {
@@ -855,7 +855,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         var a = StatsOf(world, birthParent);
         var b = StatsOf(world, otherParent);
-        foreach (var stat in Inheritance.Stats()) stats[stat] = Inheritance.Skill(a?.Stored(stat) ?? 0, b?.Stored(stat) ?? 0);
+        foreach (var stat in Inheritance.Stats()) stats[stat] = Inheritance.SkillOf(stat, a?.Stored(stat) ?? 0, b?.Stored(stat) ?? 0);
     }
 
     /// <summary>
