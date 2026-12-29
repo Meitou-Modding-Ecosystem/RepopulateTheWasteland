@@ -8,7 +8,7 @@ namespace RepopulateTheWasteland.Records;
 /// <summary>
 /// The records of baby food (docs/repopulate-the-wasteland.md "Baby food"): a jar for each base, 2 x 2 in an inventory with
 /// <see cref="Charges"/> portions and no food for anyone grown (no item function); the RTW Cooking Fire, the game Campfire's look with a crafting
-/// work that cooks them, buildable from the start; and the jars added to the game Cooking Stove's and Ultimate World Expansion's cooking lists
+/// work that cooks them, taught by <see cref="FamilyResearch"/> with the jars; and the jars added to the game Cooking Stove's and Ultimate World Expansion's cooking lists
 /// when the data has them. A jar takes one of its base and <see cref="Hours"/> to cook.
 /// </summary>
 public static class FoodRecords
@@ -44,7 +44,6 @@ public static class FoodRecords
         if (Named(game, Ids.Campfire, Ids.CampfireName, FcsRecordType.Building) is { } campfire)
             records.AddRange([Fire(campfire), FireFunction(jars)]);
         records.AddRange(Kitchens(game, jars));
-        records.AddRange(Taught(game, jars, records.Any(r => r.StringId == Ids.CookingFire)));
         return records;
     }
 
@@ -136,21 +135,4 @@ public static class FoodRecords
     /// How many finished jars a bench holds, as the game's cooking lists hold of each of their foods.
     /// </summary>
     public const int Batch = 5;
-
-    /// <summary>
-    /// Changes to the start researches (<see cref="Ids.DefaultStart"/>, <see cref="Ids.LowStart"/> where the data has it) teaching the jars from
-    /// the start, and the fire when it is in.
-    /// </summary>
-    static IEnumerable<FcsRecord> Taught(GameDatabase game, IReadOnlyList<FcsRecord> jars, bool fire)
-    {
-        foreach (string id in new[] { Ids.DefaultStart, Ids.LowStart })
-        {
-            if (id == Ids.LowStart && game.Find(id) is not { Type: FcsRecordType.Research }) continue;
-
-            var start = new FcsRecord { StringId = id, Flags = 0x11, RecordType = FcsRecordType.Research };
-            start.References["enable item"] = [.. jars.Select(j => new FcsReference(j.StringId, 0, 0, 0))];
-            if (fire) start.References["enable buildings"] = [new FcsReference(Ids.CookingFire, 0, 0, 0)];
-            yield return start;
-        }
-    }
 }

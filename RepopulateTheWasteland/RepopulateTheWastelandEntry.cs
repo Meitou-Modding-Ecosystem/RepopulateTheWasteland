@@ -68,18 +68,20 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     {
         var bed = BedRecords.Build(context.Data);
         foreach (var record in bed) context.Apply(record);
-        var board = BoardRecords.Build(context.Data);
-        foreach (var record in board) context.Apply(record);
         foreach (var record in BoardRecords.Translated(context.Data)) context.Apply(record);
         var childhood = ChildhoodRecords.Build(context.Data);
         foreach (var record in childhood) context.Apply(record);
         var food = FoodRecords.Build(context.Data);
         foreach (var record in food) context.Apply(record);
+        var research = FamilyResearch.Build(context.Data, [.. bed, .. childhood, .. food]);
+        foreach (var record in research) context.Apply(record);
         foreach (var record in RaceRecords.RegisterVanilla(context.Data)) context.Apply(record);
         foreach (var record in CoupleClipRecords.Build()) context.Apply(record);
 
         context.Log(bed.Count > 0 ? "double bed added" : "double bed skipped: its model or the game Bed is missing");
-        context.Log(board.Count > 0 ? "family planning board research added" : "family planning board skipped: its models are missing");
+        context.Log(research.Count > 0
+            ? $"family planning research teaches {string.Join(", ", research[0].References.Values.SelectMany(r => r).Select(r => r.TargetStringId))}"
+            : "family planning research skipped: nothing to teach");
         context.Log($"childhood records: {string.Join(", ", childhood.Where(r => r.Flags == 0x10).Select(r => r.Name))}");
         context.Log($"baby food records: {string.Join(", ", food.Select(r => r.Flags == 0x10 ? r.Name : "+" + r.StringId))}");
     }
