@@ -233,7 +233,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
                 SetRoles(who, roles.Sire, roles.Birth);
                 break;
             case CoupleAnimationCommand choice when Book.CoupleOf(Id(world, choice.Who)) is { } couple:
-                Toggle(choice.Swap ? couple.Swapped : couple.Off, choice.Animation);
+                if (!choice.Swap || animations.Find(choice.Animation) is { AllowSwap: true })
+                    Toggle(choice.Swap ? couple.Swapped : couple.Off, choice.Animation);
                 break;
             case CribCommand crib:
                 Nursery.Handle(world, crib, FamilySettings.Current, AgeUp);
@@ -589,9 +590,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         float scale = BuildingScale(bed.RecordId);
         var placedA = Placed(world, a, pa, frame, scale, bed.Position, turn);
         var placedB = Placed(world, b, pb, frame, scale, bed.Position, turn);
-        return aBirths
-            ? new CouplePlacement(bed.RecordId, frame, placedB, placedA, ClipExists)
-            : new CouplePlacement(bed.RecordId, frame, placedA, placedB, ClipExists);
+        if (aBirths) (placedA, placedB) = (placedB, placedA);
+        return new CouplePlacement(bed.RecordId, frame, placedA, placedB, ClipExists) { BuildingScale = scale };
     }
 
     /// <summary>

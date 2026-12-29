@@ -19,6 +19,11 @@ public sealed record CoupleAnimation(string Id, string Name, string SireClip, st
     /// The mod the pair comes from, shown in the list of couple animations (null: the mod file of the sire clip's record).
     /// </summary>
     public string? Source { get; init; }
+
+    /// <summary>
+    /// Whether the player can trade these parts. True for packs registered before fixed roles were supported.
+    /// </summary>
+    public bool AllowSwap { get; init; } = true;
 }
 
 /// <summary>
@@ -135,7 +140,8 @@ public sealed class AnimationBook
     /// <summary>
     /// Whether <paramref name="couple"/> plays <paramref name="animation"/> with its parts swapped: by the settings or for them, not both.
     /// </summary>
-    public bool IsSwapped(Couple couple, string animation) => Choices().Swapped.Contains(animation) ^ couple.Swapped.Contains(animation);
+    public bool IsSwapped(Couple couple, string animation) =>
+        Find(animation) is { AllowSwap: true } && (Choices().Swapped.Contains(animation) ^ couple.Swapped.Contains(animation));
 
     /// <summary>
     /// Registers an animation, replacing one with the same id in place.

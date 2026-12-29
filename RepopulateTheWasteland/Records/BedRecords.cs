@@ -42,7 +42,7 @@ public static class BedRecords
 
     /// <summary>
     /// The Double Bed's mattress frame (docs/depending-on-repopulate-the-wasteland.md "Bed frames"): centred between its two use nodes, at their
-    /// height (the mattress top itself is not measured), the pillows toward -X (its sleepers lie with their heads at -X); null without the bed
+    /// height (SurfaceCentre gives the mattress top separately), the pillows toward -X (its sleepers lie with their heads at -X); null without the bed
     /// or its nodes.
     /// </summary>
     public static Families.BedFrame? Frame(GameDatabase game)
@@ -53,7 +53,13 @@ public static class BedRecords
         if (nodes.Length == 0) return null;
 
         var centre = nodes.Aggregate(System.Numerics.Vector3.Zero, (sum, n) => sum + n) / nodes.Length;
-        return new Families.BedFrame(Ids.DoubleBed, centre, -System.Numerics.Vector3.UnitX, System.Numerics.Vector3.UnitY);
+        return new Families.BedFrame(Ids.DoubleBed, centre, -System.Numerics.Vector3.UnitX, System.Numerics.Vector3.UnitY)
+        {
+            // Keep the historical node origin. Reserve a rectangle inside the model's rounded mattress edges.
+            SurfaceCentre = new Vector3(0, 6, 0),
+            WidthMetres = 1.68f,
+            LengthMetres = 2f,
+        };
     }
 
     /// <summary>

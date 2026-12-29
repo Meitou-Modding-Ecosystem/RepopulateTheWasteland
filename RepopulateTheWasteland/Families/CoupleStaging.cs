@@ -18,6 +18,26 @@ namespace RepopulateTheWasteland.Families;
 public sealed record BedFrame(string Building, Vector3 Centre, Vector3 Pillows, Vector3 Up)
 {
     /// <summary>
+    /// Surface kind matched by placement callbacks. Existing frames describe a mattress.
+    /// </summary>
+    public string Surface { get; init; } = "mattress";
+
+    /// <summary>
+    /// Centre of the usable top in building coordinates, before scale. Null uses Centre, the original placement origin.
+    /// </summary>
+    public Vector3? SurfaceCentre { get; init; }
+
+    /// <summary>
+    /// Usable width across the surface in metres before building scale. Null when unspecified.
+    /// </summary>
+    public float? WidthMetres { get; init; }
+
+    /// <summary>
+    /// Usable length along the surface in metres before building scale. Null when unspecified.
+    /// </summary>
+    public float? LengthMetres { get; init; }
+
+    /// <summary>
     /// The frame's axes, orthonormal and right-handed: X across the mattress (<c>Up × Pillows</c>), Y up, Z toward the pillows.
     /// </summary>
     public (Vector3 Across, Vector3 Up, Vector3 Pillows) Axes()
@@ -66,6 +86,11 @@ public sealed record CouplePlacement(string Building, BedFrame? Frame, PlacedPar
     /// Whether the player's choices will exchange the clips and roots after placement. A rig-specific pair can decline before either plays.
     /// </summary>
     public bool Swapped { get; internal init; }
+
+    /// <summary>
+    /// Scale applied by the engine to the building, including its surface dimensions.
+    /// </summary>
+    public float BuildingScale { get; init; } = 1;
 }
 
 /// <summary>
@@ -123,6 +148,8 @@ public static class CoupleStaging
     /// </summary>
     public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement, bool swapped)
     {
+        if (swapped && !animation.AllowSwap) return (null, ModText.Get("not for this bed or pair"));
+
         CouplePlay? play;
         try
         {

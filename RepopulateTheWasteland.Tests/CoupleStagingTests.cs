@@ -55,6 +55,13 @@ public sealed class CoupleStagingTests
         };
         Assert.Null(CoupleStaging.Resolve(fixedRoles, p, swapped: true).Play);
         Assert.False(p.Swapped);
+        var locked = new CoupleAnimation("fixed", "Fixed", "a", "b") { AllowSwap = false };
+        Assert.Null(CoupleStaging.Resolve(locked, p, swapped: true).Play);
+        Assert.Equal(new CouplePlay("a", "b"), CoupleStaging.Resolve(locked, p).Play);
+        Assert.Equal("mattress", p.Frame!.Surface);
+        Assert.Null(p.Frame.SurfaceCentre);
+        Assert.Null(p.Frame.WidthMetres);
+        Assert.Equal(1f, p.BuildingScale);
         Assert.Equal(new CouplePlay("a", "b"), CoupleStaging.Resolve(fixedRoles, p).Play);
         var flexible = fixedRoles with { Place = _ => new CouplePlay("a", "b") };
         Assert.Equal(new CouplePlay("b", "a"), CoupleStaging.Resolve(flexible, p, swapped: true).Play);

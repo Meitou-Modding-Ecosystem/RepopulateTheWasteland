@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.41.0",
+    "lines": [
+      "Animation packs can lock a pair to its intended roles. Swap is disabled for those pairs. Beds can tell animations how much space is available."
+    ]
+  },
+  {
     "version": "0.40.0",
     "lines": [
       "Babies eat now. Cook baby food from greenfruit, riceweed, cactus, wheatstraw or dried meat at the new RTW Cooking Fire or a Cooking Stove. A jar feeds a baby for over a day, and a hungry baby stops growing until it eats.",
