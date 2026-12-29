@@ -43,7 +43,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     /// <summary>
     /// Whether the data has the Baby item, so a birth gives the baby as one (else the child is born as a character).
     /// </summary>
-    public bool Carries => make is not null || population?.Data.Items.Info(Ids.Newborn) is not null;
+    public bool Carries => make is not null || Ids.Newborns.All(n => population?.Data.Items.Info(n.Item) is not null);
 
     /// <summary>
     /// Gives the new baby to the birth parent as a Baby item (<see cref="Hold"/>), else lays it on the ground at their feet. False when the data
@@ -51,20 +51,28 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     /// </summary>
     public bool Give(World world, CharacterId parent, Baby baby)
     {
-        if (Newborn(baby.Key) is not { } newborn || world.Characters.Cold(parent.Slot) is not { } cold) return false;
+        if (world.Characters.Cold(parent.Slot) is not { } cold) return false;
 
         book.Babies[baby.Key] = baby;
+        if (Newborn(baby.Key) is not { } newborn)
+        {
+            book.Babies.Remove(baby.Key);
+            return false;
+        }
+
         if (!Hold(cold, newborn)) world.GroundItems.Drop(newborn, world.Characters.Next[parent.Slot].Position, 0);
         log($"baby {baby.Key} born to {baby.BirthParent.Value} and {baby.OtherParent.Value}");
         return true;
     }
 
     /// <summary>
-    /// A new Baby item tagged for baby <paramref name="key"/>; null without the record.
+    /// A new Baby item tagged for baby <paramref name="key"/>, in the look the baby was born with (<see cref="Babies.ItemOf"/>; a baby not in the
+    /// book takes the first); null without the record.
     /// </summary>
     ItemInstance? Newborn(ulong key)
     {
-        if ((make is not null ? make(Ids.Newborn) : population?.Data.Items.Create(Ids.Newborn)) is not { } newborn) return null;
+        string record = book.Babies.TryGetValue(key, out var baby) ? Babies.ItemOf(key, baby.BirthParent) : Ids.Newborn;
+        if ((make is not null ? make(record) : population?.Data.Items.Create(record)) is not { } newborn) return null;
 
         newborn.ModTag = Babies.Tag(key);
         return newborn;
@@ -342,7 +350,10 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         var cribs = new Dictionary<string, CribView>();
         foreach (var baby in book.Babies.Values.Where(b => b.Crib is not null).OrderBy(b => b.Key))
         {
-            if (!cribs.ContainsKey(baby.Crib!) && Crib(world, baby.Crib!) is { } site) cribs[site.Id] = new CribView(all[baby.Key], site.Position, site.Rotation);
+            if (cribs.ContainsKey(baby.Crib!) || Crib(world, baby.Crib!) is not { } site) continue;
+
+            string item = InCrib(world, site.Id)?.Item.Record ?? Babies.ItemOf(baby.Key, baby.BirthParent);
+            cribs[site.Id] = new CribView(all[baby.Key], site.Position, site.Rotation) { Item = item };
         }
 
         var carried = new Dictionary<CharacterId, List<BabyView>>();
@@ -418,7 +429,13 @@ public sealed record BabyView(ulong Key, string BirthParent, string OtherParent,
 /// <summary>
 /// A crib with a baby in it as the interface shows it: the baby, and where the crib stands and how it is turned (to draw the baby in it).
 /// </summary>
-public sealed record CribView(BabyView Baby, Vector3 At, Quaternion Turn);
+public sealed record CribView(BabyView Baby, Vector3 At, Quaternion Turn)
+{
+    /// <summary>
+    /// The Baby item lying in the crib (its record: which look it has).
+    /// </summary>
+    public string Item { get; init; } = Ids.Newborn;
+}
 
 /// <summary>
 /// The babies as the interface reads them, replaced whole at each check: each player character's carried babies, each finished crib with a baby

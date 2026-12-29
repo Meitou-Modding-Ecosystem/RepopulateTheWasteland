@@ -146,7 +146,7 @@ public static class Importer
         var meshes = GlbScene.Load(model);
         if (meshes.Count != 1) throw new InvalidDataException($"{model}: {meshes.Count} materials; an item model needs exactly one");
 
-        MeshMath.Place(meshes, MeshMath.ScaleLongest(meshes, spec.Size), spec.Yaw, 0);
+        MeshMath.Place(meshes, MeshMath.ScaleLongest(meshes, spec.Size), spec.Yaw, 0, spec.Pitch);
         var mesh = meshes[0];
         OgreMeshWriter.Write(mesh, MeshMath.Tangents(mesh), Path.Combine(assets, prefix + ".mesh"));
         var (diffuse, normal, metal) = TextureBaker.Write(TextureBaker.Bake(mesh.Look, spec.TextureSize), assets, prefix);

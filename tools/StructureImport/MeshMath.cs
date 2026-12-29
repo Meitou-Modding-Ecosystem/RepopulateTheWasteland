@@ -66,12 +66,13 @@ public static class MeshMath
     }
 
     /// <summary>
-    /// Moves every mesh into the building's space: turned <paramref name="yawDegrees"/> about Y, scaled by <paramref name="scale"/>, centred on
+    /// Moves every mesh into the building's space: tipped <paramref name="pitchDegrees"/> about X (an item model's <c>pitch</c>), turned
+    /// <paramref name="yawDegrees"/> about Y, scaled by <paramref name="scale"/>, centred on
     /// X and Z, its lowest point <paramref name="sinkUnits"/> below the ground (y = 0, where the game places a building's origin).
     /// </summary>
-    public static void Place(IReadOnlyList<SurfaceMesh> meshes, float scale, float yawDegrees, float sinkUnits)
+    public static void Place(IReadOnlyList<SurfaceMesh> meshes, float scale, float yawDegrees, float sinkUnits, float pitchDegrees = 0)
     {
-        var turn = Matrix4x4.CreateRotationY(yawDegrees * MathF.PI / 180);
+        var turn = Matrix4x4.CreateRotationX(pitchDegrees * MathF.PI / 180) * Matrix4x4.CreateRotationY(yawDegrees * MathF.PI / 180);
         Transform(meshes, turn * Matrix4x4.CreateScale(scale));
 
         var (min, max) = Bounds(meshes);

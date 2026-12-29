@@ -122,7 +122,20 @@ public static class Babies
     /// <summary>
     /// Whether an item of <paramref name="record"/> is a baby (the Baby item).
     /// </summary>
-    public static bool Holds(string record) => record is Records.Ids.Newborn;
+    public static bool Holds(string record) => record is Records.Ids.Newborn or Records.Ids.NewbornTengu or Records.Ids.NewbornNinja;
+
+    /// <summary>
+    /// The Baby item baby <paramref name="key"/> is born as: one of its looks (<see cref="Records.Ids.Newborns"/>), picked evenly from a hash of
+    /// the baby's key and its birth parent, so the same baby always gets the same look back when its item is made again.
+    /// </summary>
+    public static string ItemOf(ulong key, LastingId birthParent)
+    {
+        ulong h = key * 0x9E3779B97F4A7C15UL ^ birthParent.Value;
+        h ^= h >> 31;
+        h *= 0xBF58476D1CE4E5B9UL;
+        h ^= h >> 29;
+        return Records.Ids.Newborns[(int)(h % (ulong)Records.Ids.Newborns.Count)].Item;
+    }
 
     /// <summary>
     /// The mod tag of the Baby item that is baby <paramref name="key"/>.
