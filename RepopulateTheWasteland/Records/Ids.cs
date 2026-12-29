@@ -76,6 +76,41 @@ public static class Ids
     public const string CribLook = "900400-" + FileName;
 
     /// <summary>
+    /// The crib in its other looks: the same crib in all else (docs/repopulate-the-wasteland.md "Babies").
+    /// </summary>
+    public const string CribBone = "43-" + FileName, CribHiver = "44-" + FileName, CribSkeleton = "45-" + FileName;
+
+    /// <summary>
+    /// The buildings the structure import makes from <c>Structures/crib-bone.glb</c>, <c>crib-hiver.glb</c> and <c>crib-skeleton.glb</c> (blocks 5
+    /// to 7): the other cribs' looks only.
+    /// </summary>
+    public const string CribBoneLook = "900500-" + FileName, CribHiverLook = "900600-" + FileName, CribSkeletonLook = "900700-" + FileName;
+
+    /// <summary>
+    /// Every crib with the look it takes, its name in the build menu and how high its mattress lies in game units (0.1 m): the middle of the
+    /// mattress's top under the model's middle, measured on its <c>.glb</c> as a share of its height, times the height its <c>.json</c> scales it
+    /// to (<c>crib.glb</c> 0.50 of 1.1 m, <c>crib-bone.glb</c> 0.57 of 0.76 m, <c>crib-hiver.glb</c> 0.63 of 0.69 m, <c>crib-skeleton.glb</c> 0.50
+    /// of 0.81 m; each about 1.16 m long). The first is the crib the menu offers first and every crib's rules are the same.
+    /// </summary>
+    public static readonly IReadOnlyList<(string Crib, string Look, string Name, float Mattress)> Cribs =
+    [
+        (Crib, CribLook, ModText.Mark("Crib"), 5.6f),
+        (CribBone, CribBoneLook, ModText.Mark("Bone Crib"), 4.3f),
+        (CribHiver, CribHiverLook, ModText.Mark("Hiver Crib"), 4.3f),
+        (CribSkeleton, CribSkeletonLook, ModText.Mark("Skeleton Crib"), 4.0f),
+    ];
+
+    /// <summary>
+    /// The build menu entry every crib shares (<c>building group</c>), so the looks are variants of one Crib.
+    /// </summary>
+    public static readonly string CribGroup = ModText.Mark("Crib");
+
+    /// <summary>
+    /// Whether <paramref name="record"/> is a crib in any of its looks.
+    /// </summary>
+    public static bool IsCrib(string? record) => record is not null && Cribs.Any(c => c.Crib == record);
+
+    /// <summary>
     /// The crib's work: a resource storage (function 2) whose only item is the Baby, so the crib holds one baby.
     /// </summary>
     public const string CribFunction = "33-" + FileName;

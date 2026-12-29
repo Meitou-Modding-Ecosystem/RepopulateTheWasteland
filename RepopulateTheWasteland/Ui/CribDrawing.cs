@@ -13,10 +13,11 @@ namespace RepopulateTheWasteland.Ui;
 public sealed class CribDrawing(Func<FamilySystem?> system, IReadOnlyDictionary<string, string> meshes)
 {
     /// <summary>
-    /// Where the baby lies in the crib's own space, in game units: on the middle of the mattress. <c>Structures/crib.glb</c> is 0.906 model
-    /// units tall, its mattress top at 0.458 above its lowest point, and it is scaled to 1.1 m (11 units), so the mattress lies 5.56 units up.
+    /// Where the baby lies in a crib of <paramref name="record"/>'s own space, in game units: on the middle of its mattress, as high as
+    /// <see cref="Ids.Cribs"/> has it for that look (the plain crib's for a record not listed).
     /// </summary>
-    public static readonly Vector3 Rest = new(0, 5.6f, 0);
+    public static Vector3 Rest(string record) =>
+        new(0, Ids.Cribs.FirstOrDefault(c => c.Crib == record, Ids.Cribs[0]).Mattress, 0);
 
     /// <summary>
     /// The mesh each look of the Baby item is drawn with, by record: its ground mesh, else its mesh; a look whose record has neither is left out.
@@ -63,8 +64,8 @@ public sealed class CribDrawing(Func<FamilySystem?> system, IReadOnlyDictionary<
         inside is not null && shown.TryGetValue(inside.Building, out int floor) && inside.Floor > floor;
 
     /// <summary>
-    /// The baby's world transform in <paramref name="crib"/>: turned with the crib and laid at <see cref="Rest"/>.
+    /// The baby's world transform in <paramref name="crib"/>: turned with the crib and laid at its look's <see cref="Rest"/>.
     /// </summary>
     public static Matrix4x4 Transform(CribView crib) =>
-        Matrix4x4.CreateFromQuaternion(crib.Turn) * Matrix4x4.CreateTranslation(crib.At + Vector3.Transform(Rest, crib.Turn));
+        Matrix4x4.CreateFromQuaternion(crib.Turn) * Matrix4x4.CreateTranslation(crib.At + Vector3.Transform(Rest(crib.Record), crib.Turn));
 }

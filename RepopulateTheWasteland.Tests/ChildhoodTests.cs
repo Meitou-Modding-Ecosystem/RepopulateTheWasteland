@@ -40,10 +40,13 @@ public sealed class ChildhoodTests
         file.Records.AddRange([Rec("10-test", FcsRecordType.BuildingFunctionality, "Bed"), bed]);
         if (withCribLook)
         {
-            var look = Rec(Ids.CribLook, FcsRecordType.Building, "Crib model");
-            look.References["parts"] = [new FcsReference("900401-" + Ids.FileName, 0, 100, 0)];
-            look.Ints["build materials"] = 5;
-            file.Records.Add(look);
+            foreach (var (_, lookId, _, _) in Ids.Cribs)
+            {
+                var look = Rec(lookId, FcsRecordType.Building, "Crib model");
+                look.References["parts"] = [new FcsReference(Part(lookId), 0, 100, 0)];
+                look.Ints["build materials"] = 5;
+                file.Records.Add(look);
+            }
         }
 
         if (withBabyModels)
@@ -275,7 +278,55 @@ public sealed class ChildhoodTests
         Assert.Equal("11-test", crib.GetReferences("parts").Single().TargetStringId);
         Assert.Equal(4, crib.Ints["build materials"]);
         Assert.Contains(ChildhoodRecords.Build(game), r => r.StringId == Ids.DefaultStart
-            && r.References["enable buildings"].Single().TargetStringId == Ids.Crib);
+            && r.References["enable buildings"].Any(b => b.TargetStringId == Ids.Crib));
+    }
+
+    /// <summary>
+    /// The first part the structure import gives the look <paramref name="look"/>: its block's building id + 1.
+    /// </summary>
+    static string Part(string look) => (int.Parse(look[..look.IndexOf('-')]) + 1) + "-" + Ids.FileName;
+
+    /// <summary>
+    /// Every look of the crib is the same crib in all but its model: the Bed's cost, the crib's work, storage and interaction points, one build
+    /// menu entry and known from the start, with or without the imported looks.
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void EveryCribLookIsTheSameCribInOneMenuEntry(bool withLooks)
+    {
+        var game = Built(Game(withCribLook: withLooks));
+        var unlocked = ChildhoodRecords.Build(game)
+            .Where(r => r.StringId == Ids.DefaultStart)
+            .SelectMany(r => r.References["enable buildings"])
+            .Select(r => r.TargetStringId)
+            .ToHashSet();
+        var plain = game.Find(Ids.Crib)!;
+
+        Assert.Equal(4, Ids.Cribs.Count);
+        Assert.Equal(Ids.Cribs.Count, Ids.Cribs.Select(c => c.Look).Distinct().Count());
+        foreach (var (id, look, name, _) in Ids.Cribs)
+        {
+            var crib = game.Find(id)!;
+            Assert.Equal((name, FcsRecordType.Building), (crib.Name, crib.Type));
+            Assert.Equal(withLooks ? Part(look) : "11-test", crib.GetReferences("parts").Single().TargetStringId);
+            Assert.Equal("Crib", crib.GetString("building group"));
+            Assert.Equal(plain.GetString("building category"), crib.GetString("building category"));
+            Assert.Equal(4, crib.Ints["build materials"]);
+            Assert.Equal(Ids.CribFunction, crib.GetReferences("functionality").Single().TargetStringId);
+            Assert.Equal(plain.Instances.Values.Select(i => (i.Target, i.Position)), crib.Instances.Values.Select(i => (i.Target, i.Position)));
+            Assert.True(Ids.IsCrib(id));
+            Assert.Contains(id, unlocked);
+
+            var storage = Meitou.Data.Gameplay.Construction.MachineData.From(game, crib)!;
+            Assert.True(storage.IsStorageBuilding);
+            Assert.Equal((3, 3), (storage.StorageWidth, storage.StorageHeight));
+            Assert.All(Ids.Newborns, n => Assert.True(storage.TakesByHand(n.Item, FcsRecordType.Item)));
+            Assert.False(storage.TakesByHand(Ids.Bread, FcsRecordType.Item));
+        }
+
+        Assert.False(Ids.IsCrib(Ids.DoubleBed));
+        Assert.False(Ids.IsCrib(null));
     }
 
     [Fact]
@@ -322,14 +373,20 @@ public sealed class ChildhoodTests
     }
 
     [Fact]
-    public void TheCribModelIsCommittedWithItsBlock()
+    public void EveryCribModelIsCommittedWithItsBlock()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland.slnx"))) dir = dir.Parent;
         string structures = Path.Combine(dir!.FullName, "RepopulateTheWasteland", "Structures");
+        string ids = File.ReadAllText(Path.Combine(structures, "ids.json"));
 
-        Assert.True(File.Exists(Path.Combine(structures, "crib.glb")));
-        Assert.Contains("\"crib\": 4", File.ReadAllText(Path.Combine(structures, "ids.json")));
+        foreach (var (model, block) in (ReadOnlySpan<(string, int)>)[("crib", 4), ("crib-bone", 5), ("crib-hiver", 6), ("crib-skeleton", 7)])
+        {
+            Assert.True(File.Exists(Path.Combine(structures, model + ".glb")), model);
+            Assert.True(File.Exists(Path.Combine(structures, model + ".json")), model);
+            Assert.Contains($"\"{model}\": {block}", ids);
+            Assert.Contains(Ids.Cribs, c => c.Look == (900000 + 100 * block) + "-" + Ids.FileName);
+        }
     }
 
     [Fact]
@@ -456,6 +513,24 @@ public sealed class ChildhoodTests
         Assert.Equal(grown, Babies.Grown(100, 100 + hours, carrierDays), 3);
     }
 
+    /// <summary>
+    /// The baby lies on each crib look's own mattress: lower in the smaller looks than in the plain crib, and somewhere a crib's mattress can be
+    /// (between 0.3 and 0.7 m up); a record that is no crib look gets the plain crib's.
+    /// </summary>
+    [Fact]
+    public void TheBabyLiesOnEachCribLooksOwnMattress()
+    {
+        foreach (var (crib, _, _, mattress) in Ids.Cribs)
+        {
+            var view = new CribView(new BabyView(1, "", "", 0, true), new Vector3(100, 20, 300), Quaternion.Identity) { Record = crib };
+            Assert.Equal(20 + mattress, CribDrawing.Transform(view).Translation.Y, 3);
+            Assert.InRange(mattress, 3f, 7f);
+        }
+
+        Assert.All(Ids.Cribs.Skip(1), c => Assert.True(c.Mattress < Ids.Cribs[0].Mattress));
+        Assert.Equal(CribDrawing.Rest(Ids.Crib), CribDrawing.Rest("1-unknown"));
+    }
+
     [Fact]
     public void TheBabyLiesOnTheMattressTurnedWithTheCrib()
     {
@@ -464,7 +539,7 @@ public sealed class ChildhoodTests
 
         var placed = CribDrawing.Transform(crib);
 
-        Assert.True(Vector3.Distance(new Vector3(100, 20 + CribDrawing.Rest.Y, 300), placed.Translation) < 1e-3f);
+        Assert.True(Vector3.Distance(new Vector3(100, 20 + CribDrawing.Rest(Ids.Crib).Y, 300), placed.Translation) < 1e-3f);
         var along = Vector3.TransformNormal(Vector3.UnitX, placed);
         Assert.Equal(Vector3.Transform(Vector3.UnitX, turn).X, along.X, 4);
         Assert.Equal(Vector3.Transform(Vector3.UnitX, turn).Z, along.Z, 4);
@@ -588,12 +663,18 @@ public sealed class ChildhoodTests
 
     #region In a world
 
-    [Fact]
-    public void ABabyLaidInTheCribByHandIsFoundThere()
+    /// <summary>
+    /// The record of every crib look, for the rules that must hold in each.
+    /// </summary>
+    public static TheoryData<string> CribRecords() => [.. Ids.Cribs.Select(c => c.Crib)];
+
+    [Theory]
+    [MemberData(nameof(CribRecords))]
+    public void ABabyLaidInTheCribByHandIsFoundThere(string record)
     {
         using var world = NewWorld();
         var (book, beds, nursery) = Nursery();
-        var crib = Crib(world, new Vector3(1000, 0, 1000), beds);
+        var crib = Crib(world, new Vector3(1000, 0, 1000), beds, record: record);
         book.Babies[1] = new Baby(1, default, default, 0, "race");
         var baby = BabyItem(1);
         Assert.True(beds[crib.Id].Add(baby));
@@ -601,6 +682,7 @@ public sealed class ChildhoodTests
         nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
         Assert.Equal(crib.Id, book.Babies[1].Crib);
         Assert.Equal(1UL, nursery.View.Cribs[crib.Id].Baby.Key);
+        Assert.Equal(record, nursery.View.Cribs[crib.Id].Record);
 
         Assert.True(beds[crib.Id].Remove(baby));
         world.GroundItems.Drop(baby, new Vector3(1000, 0, 1000), 0);
@@ -759,12 +841,13 @@ public sealed class ChildhoodTests
         Assert.Single(world.GroundItems.All, g => Babies.Holds(g.Item.Record) && Babies.Key(g.Item.ModTag) == 1);
     }
 
-    [Fact]
-    public void AgeUpTakesTheBabyFromTheCribOnlyWhenReadyAndTheChildStood()
+    [Theory]
+    [MemberData(nameof(CribRecords))]
+    public void AgeUpTakesTheBabyFromTheCribOnlyWhenReadyAndTheChildStood(string record)
     {
         using var world = NewWorld();
         var (book, beds, nursery) = Nursery();
-        var crib = Crib(world, new Vector3(1000, 0, 1000), beds);
+        var crib = Crib(world, new Vector3(1000, 0, 1000), beds, record: record);
         var (parent, _) = Parent(world, new Vector3(1010, 0, 1000));
         book.Babies[1] = new Baby(1, default, default, world.GameHours, "race");
         Assert.True(beds[crib.Id].Add(BabyItem(1)));
@@ -850,9 +933,9 @@ public sealed class ChildhoodTests
             [new MovementSystem(new PathService(ground, true))]);
     }
 
-    static BuildSite Crib(World world, Vector3 at, Dictionary<string, Inventory> beds, bool complete = true)
+    static BuildSite Crib(World world, Vector3 at, Dictionary<string, Inventory> beds, bool complete = true, string record = Ids.Crib)
     {
-        var site = new BuildSite { Id = $"{world.Buildings.All.Count + 1}-zone1.1-INGAME", Record = Ids.Crib, Position = at, Complete = complete, Materials = [] };
+        var site = new BuildSite { Id = $"{world.Buildings.All.Count + 1}-zone1.1-INGAME", Record = record, Position = at, Complete = complete, Materials = [] };
         world.Buildings.Add(site);
         beds[site.Id] = new Inventory(3, 3);
         return site;

@@ -191,7 +191,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     /// The finished crib with site id <paramref name="id"/>, null when it is not one or is gone.
     /// </summary>
     static Meitou.Simulation.Construction.BuildSite? Crib(World world, string id) =>
-        world.Buildings.Find(id) is { Record: Ids.Crib, Complete: true, Destroyed: false } site ? site : null;
+        world.Buildings.Find(id) is { Complete: true, Destroyed: false } site && Ids.IsCrib(site.Record) ? site : null;
 
     #endregion
 
@@ -267,7 +267,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
 
         foreach (var site in world.Buildings.All)
         {
-            if (site is not { Record: Ids.Crib, Complete: true, Destroyed: false } || InCrib(world, site.Id) is not { } hit) continue;
+            if (site is not { Complete: true, Destroyed: false } || !Ids.IsCrib(site.Record) || InCrib(world, site.Id) is not { } hit) continue;
 
             (hit.Baby.Crib, hit.Baby.CribAt) = (site.Id, site.Position);
         }
@@ -410,7 +410,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
             if (cribs.ContainsKey(baby.Crib!) || Crib(world, baby.Crib!) is not { } site) continue;
 
             string item = InCrib(world, site.Id)?.Item.Record ?? Babies.ItemOf(baby.Key, baby.BirthParent);
-            cribs[site.Id] = new CribView(all[baby.Key], site.Position, site.Rotation) { Item = item };
+            cribs[site.Id] = new CribView(all[baby.Key], site.Position, site.Rotation) { Item = item, Record = site.Record };
         }
 
         var carried = new Dictionary<CharacterId, List<BabyView>>();
@@ -504,6 +504,11 @@ public sealed record CribView(BabyView Baby, Vector3 At, Quaternion Turn)
     /// The Baby item lying in the crib (its record: which look it has).
     /// </summary>
     public string Item { get; init; } = Ids.Newborn;
+
+    /// <summary>
+    /// The crib's record: which look it has, and so how high its mattress lies.
+    /// </summary>
+    public string Record { get; init; } = Ids.Crib;
 }
 
 /// <summary>

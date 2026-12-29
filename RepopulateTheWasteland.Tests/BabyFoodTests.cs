@@ -147,7 +147,7 @@ public sealed class BabyFoodTests
     {
         Assert.Contains(FeedJob.Number, NumbersTests.Listed());
         var offer = FeedJob.Offer();
-        Assert.Equal([Ids.Crib], offer.Buildings);
+        Assert.Equal(Ids.Cribs.Select(c => c.Crib), offer.Buildings);
         Assert.Equal(Meitou.Simulation.Production.ModJobTakers.People, offer.Takers);
         Assert.InRange(offer.Caption.Length, 1, 32);
     }
@@ -261,13 +261,14 @@ public sealed class BabyFoodTests
         Assert.True(nursery.View.All[1].Hungry);
     }
 
-    [Fact]
-    public void ABabyInACribEatsFromWhoeverStandsAtIt()
+    [Theory]
+    [MemberData(nameof(ChildhoodTests.CribRecords), MemberType = typeof(ChildhoodTests))]
+    public void ABabyInACribEatsFromWhoeverStandsAtIt(string record)
     {
         using var world = NewWorld();
         var beds = new Dictionary<string, Inventory>();
         var (nursery, book) = Nursery(beds);
-        var site = new BuildSite { Id = "1-zone1.1-INGAME", Record = Ids.Crib, Position = new Vector3(1000, 0, 1000), Complete = true, Materials = [] };
+        var site = new BuildSite { Id = "1-zone1.1-INGAME", Record = record, Position = new Vector3(1000, 0, 1000), Complete = true, Materials = [] };
         world.Buildings.Add(site);
         beds[site.Id] = new Inventory(3, 3);
         Assert.True(beds[site.Id].Add(Baby(1)));

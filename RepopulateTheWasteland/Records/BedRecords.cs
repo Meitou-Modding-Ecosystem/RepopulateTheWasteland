@@ -108,13 +108,13 @@ public static class BedRecords
     }
 
     /// <summary>
-    /// The change to <c>_Default Start</c> that lists <paramref name="building"/> in its <c>enable buildings</c>, so it is known from the start
+    /// The change to <c>_Default Start</c> that lists <paramref name="buildings"/> in its <c>enable buildings</c>, so they are known from the start
     /// (a data change adds its references to the record's, so each building's unlock stands on its own).
     /// </summary>
-    internal static FcsRecord Unlock(string building)
+    internal static FcsRecord Unlock(params string[] buildings)
     {
         var record = new FcsRecord { StringId = Ids.DefaultStart, Flags = 0x11, RecordType = FcsRecordType.Research };
-        record.References["enable buildings"] = [new FcsReference(building, 0, 0, 0)];
+        record.References["enable buildings"] = [.. buildings.Select(b => new FcsReference(b, 0, 0, 0))];
         return record;
     }
 

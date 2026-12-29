@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.41.0",
+    "lines": [
+      "The crib comes in three new looks: a bone crib, a Hiver crib and a skeleton crib. Pick one from the Crib entry in the build menu. Each costs and works the same as the plain crib, with the baby lying on its own mattress."
+    ]
+  },
+  {
     "version": "0.40.0",
     "lines": [
       "Babies eat now. Cook baby food from greenfruit, riceweed, cactus, wheatstraw or dried meat at the new RTW Cooking Fire or a Cooking Stove. A jar feeds a baby for over a day, and a hungry baby stops growing until it eats.",

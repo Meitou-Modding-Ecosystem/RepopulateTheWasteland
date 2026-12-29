@@ -30,7 +30,7 @@ public sealed class CribUi(Func<FamilySystem?> system) : IUiExtension
     /// </summary>
     IEnumerable<UiMenuVerb> Verbs(UiMenuTargetContext ctx)
     {
-        if (ctx.Target is not { Kind: UiMenuTargetKind.Building, Record: Ids.Crib, Id: { } site } || ctx.Selected.Count == 0) return [];
+        if (ctx.Target is not { Kind: UiMenuTargetKind.Building, Id: { } site } || !Ids.IsCrib(ctx.Target.Record) || ctx.Selected.Count == 0) return [];
 
         return CribRows.For(View, site, ctx.Selected)
             .Select(row => new UiMenuVerb(row.Caption, () => ctx.Enqueue(new CribCommand(row.Who, site, row.Action, row.Baby) { Tick = ctx.Tick }))
@@ -45,7 +45,7 @@ public sealed class CribUi(Func<FamilySystem?> system) : IUiExtension
     /// </summary>
     IEnumerable<UiBuildingRow> Bars(UiBuildingContext ctx)
     {
-        if (ctx.Building is not { Record: Ids.Crib, SiteId: { } site } || !View.Cribs.TryGetValue(site, out var crib)) return [];
+        if (ctx.Building is not { SiteId: { } site } || !Ids.IsCrib(ctx.Building.Record) || !View.Cribs.TryGetValue(site, out var crib)) return [];
 
         return CribRows.Bars(crib.Baby).Select(bar => new UiBuildingRow(bar.Name, bar.Fraction, bar.Value));
     }
