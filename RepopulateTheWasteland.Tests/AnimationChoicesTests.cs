@@ -196,4 +196,29 @@ public sealed class AnimationChoicesTests
         Assert.Null(ModSource.Of(null));
         Assert.Null(ModSource.Of(typeof(object).Assembly));
     }
+
+    [Fact]
+    public void Nightly_selection_respects_the_surface_and_both_switches()
+    {
+        var couple = new Couple(new(1), new(2));
+        var all = Book(AnimationChoices.None);
+        var couch = new CoupleAnimation("pack.couch", "Couch", "s", "b") { Surface = "couch" };
+        all.Register(couch);
+        for (ulong i = 0; i < 9; i++)
+        {
+            Assert.Same(i % 2 == 0 ? Spoon : Hug, all.Tonight(couple, i, "mattress"));
+            Assert.Same(couch, all.Tonight(couple, i, "couch"));
+            Assert.Null(all.Tonight(couple, i, "hammock"));
+        }
+
+        couple.Off.Add(couch.Id);
+        Assert.Null(all.Tonight(couple, 0, "couch"));
+        couple.Off.Clear();
+        all.Choices = () => AnimationChoices.None.Toggled(couch.Id);
+        Assert.Null(all.Tonight(couple, 0, "couch"));
+        var portable = Hug with { Surface = null };
+        all.Register(portable);
+        Assert.Same(portable, all.Tonight(couple, 0, "couch"));
+        Assert.Same(portable, all.Tonight(couple, 0, "hammock"));
+    }
 }

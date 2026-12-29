@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.46.0",
+    "lines": [
+      "The nightly animation choice now respects sleeping surfaces. Packs can reserve a pair for furniture such as a couch without affecting ordinary beds."
+    ]
+  },
+  {
     "version": "0.45.0",
     "lines": [
       "Animation packs can lock a pair to its intended roles. Swap is disabled for those pairs. Beds can tell animations how much space is available."

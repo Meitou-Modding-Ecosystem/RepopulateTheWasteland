@@ -232,6 +232,10 @@ where they actually lie (the engine's position at their use node) in that frame,
 The Double Bed's frame is centred between its two use nodes at their height, pillows toward -X: on the floor beside the mattress, not on it
 (below). Its centre stays there, as placements already registered rely on it.
 
+Set CoupleAnimation.Surface and BedFrame.Surface to the same name for a furniture-specific pair. Both default to
+"mattress", including beds without a frame. Use Surface = null on a pair that fits every surface. RTW filters the nightly
+choice before rolling, then checks placement. A bed with no enabled match uses ordinary sleep.
+
 A frame can describe its usable surface. Surface defaults to "mattress". WidthMetres and LengthMetres are optional,
 in metres before scaling. Multiply by CouplePlacement.BuildingScale to check clearance. SurfaceCentre is the optional top centre in building
 coordinates (ground units, before scale) and defaults to Centre. The Double Bed reserves a conservative 1.68 by 2 metre rectangle at
