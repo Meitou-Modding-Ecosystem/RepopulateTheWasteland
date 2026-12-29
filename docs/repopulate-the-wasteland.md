@@ -295,8 +295,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   2 x 2 in an inventory, holds 40 portions (its charges) and has no item function, so no grown character or animal eats it; its picture is
   `items/icons/rtw_baby_food.png`, on the ground it looks like its base. One of its base cooks one jar in 1 game hour (the game reads an
   item's production time as whole hours); a bench holds 5 of each finished.
-- Cooked at the RTW Cooking Fire (`41-`, the game Campfire `16848-nodes_otto1.mod` with a crafting work `42-` listing the jars, free, taught by
-  Family Planning), and at the game Cooking Stove (`item crafts` of `43954-rebirth.mod`) and Universal Wasteland Expansion's
+- Cooked at the RTW Cooking Fire (`41-`, the game Campfire `16848-nodes_otto1.mod` with a crafting work `42-` listing the jars and then every
+  food of the kitchens below that the data has, free, taught by Family Planning), and at the game Cooking Stove (`item crafts` of
+  `43954-rebirth.mod`) and Universal Wasteland Expansion's
   `5065306-Universal Wasteland Expansion.mod` and `2758416-Farming Crops Enhanced.mod` when loaded. Family Planning teaches the jars (and the fire).
 - A baby eats 30 portions a game day: one portion keeps it fed 0.8 game hours, and its belly holds 8 game hours, so it eats a meal at a time
   as its belly empties, an open jar before a full one, an empty jar gone. While its belly is empty it is hungry: a notice says so once, the
@@ -307,7 +308,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   at it (within the crib's reach). A baby on the ground does not eat.
 - **Feed babies** (job type 5600, the crib's right-click row **Work as: Feed babies**): once the crib's baby has eaten half its belly, the
   worker takes a jar from the nearest store of the crib's outpost (within 125 m of a crib in none) when they carry none, walks to the crib
-  and feeds the baby.
+  and feeds the baby. A stop counts as reached within its reach while the worker is still walking: a store's centre lies inside its mesh.
 - Babies of games saved before 0.40.0 start with a full belly.
 
 ## Standing up
