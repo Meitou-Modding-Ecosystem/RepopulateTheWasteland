@@ -251,6 +251,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         Feeders.Step(world);
 
+        SeeOutsideChildren(world);
         var settings = FamilySettings.Current;
         double now = world.GameHours;
         Nights(world, settings, now);
@@ -451,6 +452,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         var la = world.LastingIds.GetOrGive(a);
         var lb = world.LastingIds.GetOrGive(b);
+        SeeOutsideChild(world, a, la);
+        SeeOutsideChild(world, b, lb);
         if (PairGate?.Invoke(la, lb) == false)
         {
             world.Post(ModText.Get("They aren't close enough yet. A pair can be paired once they are courting."));
@@ -747,6 +750,47 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     #endregion
 
     #region Pregnancy and birth
+
+    /// <summary>
+    /// Finds again which characters may be children from outside this mod (<see cref="OutsideChildren"/>): every living player character, and
+    /// every partner and parent-to-be the book holds wherever they are.
+    /// </summary>
+    void SeeOutsideChildren(World world)
+    {
+        Book.Outside.Clear();
+        var table = world.Characters;
+        for (int s = 0; s < table.HighWater; s++)
+        {
+            if (table.Next[s].Alive && table.Cold(s) is { IsPlayer: true }) SeeOutsideChild(world, table.IdOf(s), default);
+        }
+
+        var known = Book.Couples.SelectMany(c => (LastingId[])[c.A, c.B])
+            .Concat(Book.Pregnancies.Values.SelectMany(p => (LastingId[])[p.Carrier, p.Other]));
+        foreach (var id in known.Distinct().ToArray())
+        {
+            if (Resolve(world, id) is { } who) SeeOutsideChild(world, who, id);
+        }
+    }
+
+    /// <summary>
+    /// Adds <paramref name="who"/> to the book's children from outside when any sign says it may be one, logging the first time it is seen
+    /// as one. <paramref name="id"/> is its lasting id, or none to give it one only when it is such a child.
+    /// </summary>
+    void SeeOutsideChild(World world, CharacterId who, LastingId id)
+    {
+        var reason = OutsideChildren.Of(world, who, TemplateName);
+        if (reason == OutsideChildren.Reason.None) return;
+
+        if (id.IsNone) id = world.LastingIds.GetOrGive(who);
+        if (Book.Outside.Add(id) && _outsideLogged.Add(id)) log($"{NameOf(world, who)} ({id.Value}) counts as a child ({reason}): no couple, animation or child");
+    }
+
+    /// <summary>
+    /// The name of a CHARACTER record, null when the data has none.
+    /// </summary>
+    string? TemplateName(string recordId) => recordId.Length == 0 ? null : data.Db.Find(recordId)?.Name;
+
+    readonly HashSet<LastingId> _outsideLogged = [];
 
     /// <summary>
     /// Keeps each carrier's stage effect current and births the due ones.

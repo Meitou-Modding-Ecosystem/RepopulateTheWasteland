@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.43.2",
+    "lines": [
+      "Children from other mods, such as Children of Kenshi and Happy Families, now count as children too, even when that mod doesn't tell Repopulate The Wasteland about them. They can't be a couple, and a couple with one in it plays nothing and has no children."
+    ]
+  },
+  {
     "version": "0.43.1",
     "lines": [
       "Only grown characters can be a couple, play couple animations and sounds, or have children. A character another mod makes a child leaves their couple, and one expecting a child can't be made a child."
