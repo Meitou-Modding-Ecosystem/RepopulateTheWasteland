@@ -251,10 +251,21 @@ public sealed class FeedJob(Func<IReadOnlyDictionary<ulong, Baby>> babies) : IJo
     static bool OnRow(World world, int slot) => world.Characters.Cold(slot)?.Running is { Source: TaskSource.Job } run && run.Row == Type;
 
     /// <summary>
-    /// Whether the worker stands within <paramref name="reach"/> of <paramref name="point"/>, still walking or not: a store's centre lies inside
-    /// its mesh, so a walk to it never ends, and a worker who waited for it to end stood in the store for good.
+    /// Whether the worker stands within <paramref name="reach"/> of <paramref name="point"/> on its floor (<see cref="SameFloor"/>), still
+    /// walking or not: a store's centre lies inside its mesh, so a walk to it never ends, and a worker who waited for it to end stood in the store
+    /// for good. Measured flat alone, a worker on the floor below a crib fed its baby through the ceiling.
     /// </summary>
-    internal static bool Arrived(World world, int slot, Vector3 point, float reach) => Flat(world.Characters.Next[slot].Position, point) <= reach;
+    internal static bool Arrived(World world, int slot, Vector3 point, float reach)
+    {
+        var at = world.Characters.Next[slot].Position;
+        return Flat(at, point) <= reach && Math.Abs(at.Y - point.Y) <= SameFloor;
+    }
+
+    /// <summary>
+    /// How far above or below a stop a worker may stand and still be on its floor: the engine's reach of a machine inside a building
+    /// (<see cref="SiteReach.HeightLimit"/>, a storey being far taller).
+    /// </summary>
+    public static readonly float SameFloor = SiteReach.HeightLimit(door: false, inBuilding: true);
 
     #endregion
 }
