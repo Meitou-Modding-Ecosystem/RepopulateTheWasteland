@@ -40,6 +40,23 @@ public sealed class PostpartumTests
     }
 
     /// <summary>
+    /// A child that stands up with an adult's 125 health on a part shows half of it as a newborn (the engine lowers only the maximum), a
+    /// healthy part grows with its maximum, a wound stays the same share of it, and a part down is left alone.
+    /// </summary>
+    [Fact]
+    public void AChildsPartHealthKeepsInStepWithItsMaximum()
+    {
+        float newborn = Growing.FleshAfter(125, 125, null, 0.5f);
+        Assert.Equal(62.5f, newborn);
+
+        Assert.Equal(93.75f, Growing.FleshAfter(newborn, 125, 0.5f, 0.75f), 3);
+        Assert.Equal(125f, Growing.FleshAfter(93.75f, 125, 0.75f, 1f), 3);
+        Assert.Equal(30f, Growing.FleshAfter(20, 125, 0.5f, 0.75f), 3);
+        Assert.Equal(20f, Growing.FleshAfter(20, 125, null, 0.5f));
+        Assert.Equal(-10f, Growing.FleshAfter(-10, 125, 0.5f, 0.75f));
+    }
+
+    /// <summary>
     /// The hours left count from the parent's latest birth and end at 0; the other parent and a stranger have none.
     /// </summary>
     [Fact]
