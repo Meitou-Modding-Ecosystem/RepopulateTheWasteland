@@ -488,16 +488,18 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
     /// <summary>
     /// Rolls each trying couple's night once a game day, while both lie in a bed that counts as a double bed, or with
-    /// <see cref="FamilySettings.AnyBedInBuilding"/> in any beds of one building. Only a shared double bed plays the couple's animation.
+    /// <see cref="FamilySettings.AnyBedInBuilding"/> in any beds of one building. Only a shared double bed plays the couple's animation. A couple
+    /// with a growing child in it (one registered as a child after they paired) does nothing: no animation, no sounds, no chance.
     /// </summary>
     void Nights(World world, FamilySettings settings, double now)
     {
         long day = Conception.Day(now);
         foreach (var couple in Book.Couples)
         {
-            if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b)
+            if (!Book.BothGrown(couple) || Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b)
             {
                 _together.Remove((couple.A.Value, couple.B.Value));
+                Sounds.Drop((couple.A.Value, couple.B.Value));
                 continue;
             }
 
@@ -558,6 +560,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         var key = (couple.A.Value, couple.B.Value);
         _staging.Remove(key);
+        if (!Book.BothGrown(couple))
+        {
+            _together.Remove(key);
+            Sounds.Drop(key);
+            return;
+        }
+
         couple.Animation = animations.Tonight(couple, NightRoll(world, couple))?.Id;
         if (animations.Find(couple.Animation) is not { } animation) return;
 
@@ -747,12 +756,29 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         foreach (var p in Book.Pregnancies.Values.OrderBy(p => p.Carrier.Value).ToArray())
         {
             if (world.LastingIds.Find(p.Carrier) is not { IsNone: false } carrier || !world.Characters.IsAlive(carrier)) continue;
+            if (Book.IsChild(p.Carrier) || Book.IsChild(p.Other))
+            {
+                EndChildPregnancy(world, p, carrier);
+                continue;
+            }
 
             double progress = Stages.Progress(p.Conceived, now, settings.PregnancyDays);
             ShowStage(world, carrier, Stages.StageAt(progress), settings.Penalties);
             Belly.Show(world.Characters.Cold(carrier.Slot)!, settings.ShowBelly ? Belly.Step(progress) : 0);
             if (Stages.Due(p.Conceived, now, settings.PregnancyDays)) Deliver(world, settings, p, carrier, now);
         }
+    }
+
+    /// <summary>
+    /// Ends a pregnancy one of whose parents is a growing child (only a save from before registration refused them can hold one): no birth,
+    /// and the carrier's stage effect and belly come off.
+    /// </summary>
+    void EndChildPregnancy(World world, Expecting p, CharacterId carrier)
+    {
+        Book.Pregnancies.Remove(p.Carrier);
+        ClearStage(world, carrier);
+        Belly.Show(world.Characters.Cold(carrier.Slot)!, 0);
+        log($"pregnancy of {p.Carrier.Value} with {p.Other.Value} ended: a parent is a growing child");
     }
 
     /// <summary>

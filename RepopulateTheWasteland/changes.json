@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.43.1",
+    "lines": [
+      "Only grown characters can be a couple, play couple animations and sounds, or have children. A character another mod makes a child leaves their couple, and one expecting a child can't be made a child."
+    ]
+  },
+  {
     "version": "0.43.0",
     "lines": [
       "Couple animations from other mods can now play sounds while a couple lies together: one sound on repeat, or several in turn or at random. They stop when the couple gets up."
