@@ -277,8 +277,8 @@ public sealed class ChildhoodTests
         Assert.Equal(Ids.CribFunction, crib.GetReferences("functionality").Single().TargetStringId);
         Assert.Equal("11-test", crib.GetReferences("parts").Single().TargetStringId);
         Assert.Equal(4, crib.Ints["build materials"]);
-        Assert.Contains(ChildhoodRecords.Build(game), r => r.StringId == Ids.DefaultStart
-            && r.References["enable buildings"].Any(b => b.TargetStringId == Ids.Crib));
+        Assert.Contains(Ids.Crib, FamilyResearch.Build(game, ChildhoodRecords.Build(game)).Single().References["enable buildings"].Select(r => r.TargetStringId));
+        Assert.DoesNotContain(ChildhoodRecords.Build(game), r => r.StringId is Ids.DefaultStart or Ids.LowStart);
     }
 
     /// <summary>
@@ -296,9 +296,8 @@ public sealed class ChildhoodTests
     public void EveryCribLookIsTheSameCribInOneMenuEntry(bool withLooks)
     {
         var game = Built(Game(withCribLook: withLooks));
-        var unlocked = ChildhoodRecords.Build(game)
-            .Where(r => r.StringId == Ids.DefaultStart)
-            .SelectMany(r => r.References["enable buildings"])
+        var unlocked = FamilyResearch.Build(game, ChildhoodRecords.Build(game))
+            .Single().References["enable buildings"]
             .Select(r => r.TargetStringId)
             .ToHashSet();
         var plain = game.Find(Ids.Crib)!;

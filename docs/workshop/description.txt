@@ -12,12 +12,12 @@ Repopulate The Wasteland is a Meitou code mod and does not run on the original K
 [h2]They talk[/h2][list][*]Close pairs chat now and then, and couples talk through a story of their own as the days go by: five ten part arcs for every pairing of Kenshi's six hidden personalities.
 [*]Small talk and race talk on top: what a Shek thinks of a Greenlander, what a Hiver makes of a Skeleton. Hivers speak as hivers do.
 [*]Over eight thousand new lines, written for the mod, in the dialogue log as your people walk, work and fight.[/list]
-[h2]The Family Planning Board[/h2][list][*]Research it and build it in one of three looks. It is where you plan your squad's people.
+[h2]The Family Planning Board[/h2][list][*]Research Family Planning at any research bench (2 hours, no books) to build it in one of three looks, along with the double bed, cribs and the baby food fire. It is where you plan your squad's people.
 [*]See every pair's level, how their personalities and races get along, and what last brought them closer.
 [*][b]Encourage[/b] two people to spend their chats with each other.
 [*][b]Pair[/b] a courting pair as a couple, switch [b]Trying for a child[/b], and choose who can sire and who can carry.
 [*]A setting lets the board pair anyone, at any bond level.[/list]
-[h2]Double beds and pregnancy[/h2][list][*]A new Double Bed, known from the start, with a sleeping spot for each partner. Couples lie together in it.
+[h2]Double beds and pregnancy[/h2][list][*]A new Double Bed, from the Family Planning research, with a sleeping spot for each partner. Couples lie together in it.
 [*]A trying couple sharing a double bed may conceive, with a 10% chance a night.
 [*]Each double bed keeps bed clothes for each partner, one slot per worn place, weapons included. Partners change into them when they lie down and back when they get up. An Underwear in bed button has them take off everything else too.
 [*]Pregnancy lasts 18 days. The belly grows as it goes, and athletics and strength drop in the later stages.

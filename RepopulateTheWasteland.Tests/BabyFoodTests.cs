@@ -105,9 +105,10 @@ public sealed class BabyFoodTests
         Assert.Equal(Ids.BabyFoods.Select(f => f.Jar), bench.Options.Select(o => o.Item));
         Assert.All(bench.Options, o => Assert.Equal((CraftKind.Item, FoodRecords.Batch), (o.Kind, o.Store)));
 
-        var start = game.Find(Ids.DefaultStart)!;
-        Assert.Contains(start.GetReferences("enable buildings"), r => r.TargetStringId == Ids.CookingFire);
-        Assert.Equal(Ids.BabyFoods.Select(f => f.Jar), start.GetReferences("enable item").Select(r => r.TargetStringId));
+        var research = Assert.Single(FamilyResearch.Build(game, FoodRecords.Build(game)));
+        Assert.Contains(research.References["enable buildings"], r => r.TargetStringId == Ids.CookingFire);
+        Assert.Equal(Ids.BabyFoods.Select(f => f.Jar), research.References["enable item"].Select(r => r.TargetStringId));
+        Assert.DoesNotContain(FoodRecords.Build(game), r => r.StringId is Ids.DefaultStart or Ids.LowStart);
     }
 
     [Fact]
@@ -128,7 +129,7 @@ public sealed class BabyFoodTests
         Assert.Null(game.Find(Ids.CookingFire));
         Assert.Null(game.Find(Ids.CookingFireFunction));
         Assert.NotNull(game.Find(Ids.BabyFoodCactus));
-        Assert.Empty(game.Find(Ids.DefaultStart)!.GetReferences("enable buildings"));
+        Assert.False(Assert.Single(FamilyResearch.Build(game, FoodRecords.Build(game))).References.ContainsKey("enable buildings"));
     }
 
     [Fact]

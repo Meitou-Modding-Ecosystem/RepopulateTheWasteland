@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.42.0",
+    "lines": [
+      "Everything from Repopulate The Wasteland is now learned through one research, Family Planning: the double bed, the planning board, the cribs, the cooking fire and baby food. It costs no books and takes 2 hours at any research bench. If you already researched the Family Planning Board, you know it all. Beds, cribs and fires you already built stay as they are."
+    ]
+  },
+  {
     "version": "0.41.0",
     "lines": [
       "The crib comes in three new looks: a bone crib, a Hiver crib and a skeleton crib. Pick one from the Crib entry in the build menu. Each costs and works the same as the plain crib, with the baby lying on its own mattress."

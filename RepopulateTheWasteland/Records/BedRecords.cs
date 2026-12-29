@@ -30,14 +30,14 @@ public static class BedRecords
     public const float LieRaise = 0;
 
     /// <summary>
-    /// The Double Bed and the change to <c>_Default Start</c> that unlocks it; none when the data lacks the look (tests and tools that read
+    /// The Double Bed (taught by <see cref="FamilyResearch"/>); none when the data lacks the look (tests and tools that read
     /// the game without the deployed mod) or the game Bed.
     /// </summary>
     public static IReadOnlyList<FcsRecord> Build(GameDatabase game)
     {
         if (game.Find(Ids.DoubleBedLook) is not { Type: FcsRecordType.Building } look || GameBed(game) is not { } bed) return [];
 
-        return [DoubleBed(look, bed), Unlock(Ids.DoubleBed)];
+        return [DoubleBed(look, bed)];
     }
 
     /// <summary>
@@ -105,17 +105,6 @@ public static class BedRecords
             var spot = at + new Vector3(0, 0, side * SideOffset / own);
             record.Instances.Add(new FcsInstance { Id = id, Target = Ids.UseNode, Position = spot, Rotation = node.Rotation });
         }
-    }
-
-    /// <summary>
-    /// The change to <c>_Default Start</c> that lists <paramref name="buildings"/> in its <c>enable buildings</c>, so they are known from the start
-    /// (a data change adds its references to the record's, so each building's unlock stands on its own).
-    /// </summary>
-    internal static FcsRecord Unlock(params string[] buildings)
-    {
-        var record = new FcsRecord { StringId = Ids.DefaultStart, Flags = 0x11, RecordType = FcsRecordType.Research };
-        record.References["enable buildings"] = [.. buildings.Select(b => new FcsReference(b, 0, 0, 0))];
-        return record;
     }
 
     /// <summary>

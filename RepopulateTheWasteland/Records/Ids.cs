@@ -35,14 +35,15 @@ public static class Ids
     public static readonly string[] Boards = [WastelandBoard, IndependentBoard, SpringBoard];
 
     /// <summary>
-    /// The research that unlocks the boards, and its number.
+    /// The Family Planning research, which teaches everything the mod adds to build or cook (the boards' research until 0.42.0, so a game that
+    /// finished that knows it all).
     /// </summary>
-    public const string BoardResearch = "10-" + FileName;
+    public const string FamilyResearch = "10-" + FileName;
 
     /// <summary>
-    /// The number of <see cref="BoardResearch"/>.
+    /// The number of <see cref="FamilyResearch"/>.
     /// </summary>
-    public const int BoardResearchNumber = 10;
+    public const int FamilyResearchNumber = 10;
 
     /// <summary>
     /// The mod's couple animation file (<see cref="CoupleClipRecords"/>).
@@ -195,8 +196,7 @@ public static class Ids
         ["43954-rebirth.mod", "5065306-Universal Wasteland Expansion.mod", "2758416-Farming Crops Enhanced.mod"];
 
     /// <summary>
-    /// The research a game started with a low start has finished (<c>_Low Start</c>), which teaches the jars and the fire as
-    /// <see cref="DefaultStart"/> does.
+    /// The research a game started with a low start has finished (<c>_Low Start</c>). The mod teaches nothing through it.
     /// </summary>
     public const string LowStart = "46044-rebirth.mod";
 
@@ -231,11 +231,6 @@ public static class Ids
     public const string ClothingManufacture = "2932-gamedata.base";
 
     /// <summary>
-    /// The game's science book, what research costs.
-    /// </summary>
-    public const string ScienceBook = "16855-nodes_otto1.mod";
-
-    /// <summary>
     /// The game's Bed: the functionality (bed function, lying clip, healing rate), build cost and use node the Double Bed takes.
     /// </summary>
     public const string GameBed = "3460-otto.mod";
@@ -251,7 +246,7 @@ public static class Ids
     public const string UseNode = "1183-gamedata.base";
 
     /// <summary>
-    /// The research every new game starts with finished (<c>_Default Start</c>).
+    /// The research every new game starts with finished (<c>_Default Start</c>). The mod teaches nothing through it.
     /// </summary>
     public const string DefaultStart = "5359-gamedata.base";
 }
