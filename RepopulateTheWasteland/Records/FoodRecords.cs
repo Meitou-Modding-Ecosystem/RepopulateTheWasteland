@@ -76,6 +76,7 @@ public static class FoodRecords
         record.Ints["item function"] = 0;
         record.Floats["charges"] = Charges;
         record.Ints["stackable"] = 1;
+        record.Floats["quality"] = ChildhoodRecords.Unrated;
         record.Ints["value"] = from.GetInt("value");
         record.Ints["production time"] = Hours;
         record.References["ingredients"] = [new FcsReference(from.StringId, 100, 0, 0)];

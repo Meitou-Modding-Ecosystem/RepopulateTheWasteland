@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.44.1",
+    "lines": [
+      "A grown child you never named takes its race's name instead of staying a wolfkin child. The pop-up at age up now says a child stands up, and First steps tells you the 3 mph start that the stats panel leaves out.",
+      "The Family Planning window opens higher, so messages no longer cover its Pair and Encourage buttons. Babies and baby food no longer show a quality line."
+    ]
+  },
+  {
     "version": "0.44.0",
     "lines": [
       "The RTW Cooking Fire now cooks every meal the Cooking Stove does as well as baby food, so one fire covers all cooking on the road.",

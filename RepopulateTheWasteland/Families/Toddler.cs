@@ -53,7 +53,7 @@ public static class Toddler
     /// </summary>
     public static readonly StatusEffect FirstSteps = new("rtw.first.steps", ModText.Get("First steps"))
     {
-        Description = ModText.Get("Still learning to walk: slower than usual, and may stumble now and then."),
+        Description = ModText.Get("Still learning to walk: no faster than 3 mph at first, rising to a full run over the next days, and may stumble now and then."),
         Tone = StatusEffectTone.Neutral,
         Stacking = StatusEffectStacking.Refresh,
     };
