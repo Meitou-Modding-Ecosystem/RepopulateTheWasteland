@@ -784,15 +784,35 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Ages a baby up at a crib (<see cref="Nursery.AgeUp"/>): the child stands up at <paramref name="at"/> in <paramref name="who"/>'s squad, or
-    /// the player is told there is no room.
+    /// Ages a baby up at a crib (<see cref="Nursery.AgeUp"/>): the child stands up in <paramref name="who"/>'s squad at the first of
+    /// <paramref name="spots"/> with ground to stand on, or the player is told what stops it: no room in the squad, or no ground.
     /// </summary>
-    bool AgeUp(World world, Baby baby, CharacterId who, Vector3 at)
+    bool AgeUp(World world, Baby baby, CharacterId who, IReadOnlyList<Vector3> spots)
     {
-        if (Stand(world, baby, who, at, world.GameHours) is not null) return true;
+        if (!HasRoom(world, who))
+        {
+            world.Post(ModText.Format("There is no room in {1}'s squad for the child.", NameOf(world, who)));
+            return false;
+        }
 
-        world.Post(ModText.Format("There is no room in {1}'s squad for the child.", NameOf(world, who)));
+        if (FirstWalkable(spots, (x, z) => world.Walkability.IsWalkable(x, z)) is { } at && Stand(world, baby, who, at, world.GameHours) is not null)
+            return true;
+
+        world.Post(ModText.Format("There is no open ground beside the crib for {1}'s child to stand on.", NameOf(world, who)));
         return false;
+    }
+
+    /// <summary>
+    /// The first of <paramref name="spots"/> where <paramref name="walkable"/> says a character can stand; null for none.
+    /// </summary>
+    public static Vector3? FirstWalkable(IReadOnlyList<Vector3> spots, Func<float, float, bool> walkable)
+    {
+        foreach (var spot in spots)
+        {
+            if (walkable(spot.X, spot.Z)) return spot;
+        }
+
+        return null;
     }
 
     /// <summary>

@@ -1,6 +1,7 @@
 using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Fcs;
+using System.Numerics;
 using Meitou.Data.Gameplay.Construction;
 
 namespace RepopulateTheWasteland.Records;
@@ -111,7 +112,24 @@ public static class ChildhoodRecords
         if (bed.Ints.TryGetValue("build materials", out int bulk)) record.Ints["build materials"] = bulk;
         record.Strings["building category"] = look.GetString("building category") is { Length: > 0 } c ? c : "INTERIOR";
         record.Strings["Description"] = ModText.Get("A safe bed for one baby. Once the baby is ready, help them up onto their feet here.");
+        AddNodes(record);
         return record;
+    }
+
+    /// <summary>
+    /// The crib's interaction points (<see cref="Families.Babies.CribNodes"/>) as use nodes, each facing the crib (a node marker faces along its
+    /// local -X), in the record's unscaled frame; any the look or the Bed brought are replaced.
+    /// </summary>
+    static void AddNodes(FcsRecord record)
+    {
+        record.Instances.RemoveAll(i => i.Target == Ids.UseNode);
+
+        float scale = record.Floats.GetValueOrDefault("scale", 1);
+        foreach (var (id, node) in (ReadOnlySpan<(string, Vector3)>)[("cribnodefront", Families.Babies.CribNodes[0]), ("cribnodeback", Families.Babies.CribNodes[1])])
+        {
+            var facing = Quaternion.CreateFromAxisAngle(Vector3.UnitY, node.Z > 0 ? -MathF.PI / 2 : MathF.PI / 2);
+            record.Instances.Add(new FcsInstance { Id = id, Target = Ids.UseNode, Position = node / scale, Rotation = facing });
+        }
     }
 
     /// <summary>
