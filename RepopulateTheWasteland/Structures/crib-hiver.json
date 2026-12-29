@@ -1,0 +1,3 @@
+// The Hiver Crib's look only: the mod's data phase makes the buildable Hiver Crib from it, the Crib in all but its look
+// (RepopulateTheWasteland/Records/ChildhoodRecords.cs). Its long side lies along X, as the model comes; 0.69 m tall makes it as long as the Crib.
+{ "name": "Hiver Crib model", "height": 0.69, "placement": "both", "createsTown": false, "research": "none", "category": "INTERIOR" }

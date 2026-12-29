@@ -26,7 +26,7 @@ Repopulate The Wasteland is a Meitou code mod and does not run on the original K
 [*]When the baby is ready, put them in a Crib and help them up onto their feet. A naming window opens the character editor on your new child.
 [*]Children take after one parent more than the other, with that parent's head and hair, and a share of both parents' skills.
 [*]Children start small and grow to their adult height over 30 days. They learn half again as fast while a parent is near.
-[*]The crib has its own model. The baby carrier and baby use placeholder looks from the base game for now. New models are coming.[/list]
+[*]The crib comes in four looks, the same in all else: the plain crib, a bone crib, a Hiver crib and a skeleton crib. Babies have their own models too. The baby carrier uses a placeholder look from the base game for now.[/list]
 [h2]Races[/h2][list][*]Every playable race of the base game can have children. Skeletons and Hive only with a setting, off by default.
 [*]Other mods can register their own races, add double beds and add couple animations.[/list]
 [h2]Settings[/h2]Pregnancy length, days in the baby carrier, growing up, chance per night, the wait between births, pregnancy penalties, the belly, labor, recovery, how fast bonds form, how often people talk, and more. Every couple animation can be turned off or swapped.

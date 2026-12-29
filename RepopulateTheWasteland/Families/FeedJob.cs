@@ -38,7 +38,7 @@ public sealed class FeedJob(Func<IReadOnlyDictionary<ulong, Baby>> babies) : IJo
     /// <summary>
     /// The offer on the crib's menu.
     /// </summary>
-    public static ModJobOffer Offer() => new(Type, [Ids.Crib], ModText.Mark("Work as: Feed babies"), ModJobTakers.People);
+    public static ModJobOffer Offer() => new(Type, [.. Ids.Cribs.Select(c => c.Crib)], ModText.Mark("Work as: Feed babies"), ModJobTakers.People);
 
     /// <summary>
     /// How near a stop counts as reached, in world units (0.1 m), on the ground plane.
@@ -113,7 +113,7 @@ public sealed class FeedJob(Func<IReadOnlyDictionary<ulong, Baby>> babies) : IJo
         foreach (var (who, errand) in _errands.OrderBy(e => e.Key.Slot).ToArray())
         {
             if (!world.Characters.TryResolveNext(who, out int slot) || !world.Characters.IsAlive(who) || !OnRow(world, slot)
-                || Site(world, errand.Crib, Ids.Crib) is not { } crib)
+                || Crib(world, errand.Crib) is not { } crib)
             {
                 _errands.Remove(who);
                 continue;
@@ -163,7 +163,7 @@ public sealed class FeedJob(Func<IReadOnlyDictionary<ulong, Baby>> babies) : IJo
     void Walk(World world, int slot)
     {
         var errand = _errands[world.Characters.IdOf(slot)];
-        if (Site(world, errand.Crib, Ids.Crib) is not { } crib) return;
+        if (Crib(world, errand.Crib) is not { } crib) return;
 
         var point = Stop(world, slot, errand, crib);
         TaskStart.Start(world, slot, new TaskRequest(CharacterTask.GoTo, Type, TaskSource.Job) { Point = point, Job = errand.Job });
@@ -236,14 +236,14 @@ public sealed class FeedJob(Func<IReadOnlyDictionary<ulong, Baby>> babies) : IJo
         if (world.Characters.Cold(slot)?.Jobs is not { } jobs || (uint)k >= (uint)jobs.Count) return null;
         if (jobs[k] is not { Site: { } site } job || job.Type != Type) return null;
 
-        return Site(world, site, Ids.Crib);
+        return Crib(world, site);
     }
 
     /// <summary>
-    /// The finished, standing building <paramref name="id"/> of <paramref name="record"/>; null otherwise.
+    /// The finished, standing crib <paramref name="id"/> in any look; null otherwise.
     /// </summary>
-    static BuildSite? Site(World world, string id, string record) =>
-        world.Buildings.Find(id) is { Complete: true, Destroyed: false } site && site.Record == record ? site : null;
+    static BuildSite? Crib(World world, string id) =>
+        world.Buildings.Find(id) is { Complete: true, Destroyed: false } site && Ids.IsCrib(site.Record) ? site : null;
 
     /// <summary>
     /// Whether the worker still runs the job's row (another task, an order or a fight ends the errand).
