@@ -1,15 +1,15 @@
 # Agent instructions
 
-A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient) code mod repo: a private repo under TheIvoryDisaster, made from
-MeitouModTemplate but outside the Meitou-Modding-Ecosystem org, so the org's gates, bots and shared workflows don't apply. GPL-3.0-or-later.
-`CLAUDE.md` is canonical; keep `AGENTS.md` identical. Procedures (local build broken, new Meitou release): skill
-`.claude/skills/meitou-engine-release`, skipping its CI, bot and gate steps.
+A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient) code mod repo in the Meitou-Modding-Ecosystem org (private until
+the owner makes it public), made from MeitouModTemplate. GPL-3.0-or-later. `CLAUDE.md` is canonical; keep `AGENTS.md` identical. Procedures
+(local build broken, new Meitou release): skill `.claude/skills/meitou-engine-release`.
 
 ## Branches and PRs
 
-- Work on your own branch, open a PR into `beta` and merge it yourself; nothing gates a merge and no CI runs. Build and test locally
-  (`dotnet build`, `dotnet test`) before merging. Never push to `beta` or `release` directly.
-- A release is a PR from `beta` into `release`, opened only when the owner asks; `main` is unused.
+- Work on your own branch, open a PR into `beta` and merge it yourself once CI is green (zero approvals). Never push to `beta`, `main` or
+  `release` directly.
+- `beta` -> `main` -> `release` are promotion PRs, opened only when the owner asks; `main` and `release` need one approval (the org's
+  rule for repos with `.github/CODEOWNERS` on `release`).
 - One piece of work per PR, with a description that says what changed and why. Add tests with every change.
 
 ## Engine
@@ -47,8 +47,8 @@ bite:
 ## CI and automation
 
 - `ci.yml`: builds, tests and Play deploy against the pin ("Development readiness"); release PRs add upstream compatibility and package
-  validation ("Release readiness"). `meitou-compat.yml`: daily RefCheck against new Meitou releases. Both skip their jobs on pushes, PRs and
-  the schedule until the repo is in Meitou-Modding-Ecosystem (public, so Actions minutes are free); a manual run always builds.
+  validation ("Release readiness"). `meitou-compat.yml`: daily RefCheck against new Meitou releases. Each job skips outside
+  Meitou-Modding-Ecosystem (a copy or fork) unless run by hand.
 - `release.yml`: on each push to `release` it builds the mod, tags `repopulate-the-wasteland-v<version>` from `meitou.json` and publishes
   `RepopulateTheWasteland-<version>.zip` (skips an existing tag). Bump the version to release. The owner's Workshop watcher reads the
   release with a saved read-only token (`WorkshopWatcher.ps1 set-token`) while the repo is private.

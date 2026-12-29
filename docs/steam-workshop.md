@@ -7,7 +7,7 @@ signed in to the Steam account that will own the item.
 The commands use these values. Set them once per PowerShell window:
 
 ```powershell
-$Repo = "TheIvoryDisaster/RepopulateTheWasteland"
+$Repo = "Meitou-Modding-Ecosystem/RepopulateTheWasteland"
 $Slug = "repopulate-the-wasteland"
 $Mod = "RepopulateTheWasteland"
 $Version = "0.1.0"
@@ -25,7 +25,7 @@ $SteamUser = "your Steam account name"
 | `$SteamUser` | The name you sign in to Steam with, as given to the Workshop Watcher installer. | Your Steam login. |
 
 A release's tag is `$Slug-v$Version` (`repopulate-the-wasteland-v0.1.0`) and its ZIP is `$Mod-$Version.zip` (`RepopulateTheWasteland-0.1.0.zip`), so the ZIP
-downloads from that tag's release. The repository is private, so downloads need your GitHub sign-in (`gh`) and the watcher needs a token.
+downloads from that tag's release. While the repository is private, downloads need your GitHub sign-in (`gh`) and the watcher needs a token.
 
 ## 1. Release the mod
 
@@ -40,8 +40,8 @@ Follow [Install](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/do
 guide. The installer downloads steamcmd to `%LOCALAPPDATA%\WorkshopWatcher\steamcmd` and signs it in to your Steam account. When it asks
 `Add a mod to watch now?`, answer `n`: the item doesn't exist yet. Skip this if Workshop Watcher is already installed.
 
-The repository is private: save a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) with read-only
-**Contents** access to it, once per PC (`powershell -ExecutionPolicy Bypass -File $Watcher set-token`).
+While the repository is private, save a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) whose resource
+owner is Meitou-Modding-Ecosystem, with read-only **Contents** access to it, once per PC (`powershell -ExecutionPolicy Bypass -File $Watcher set-token`).
 
 ## 3. Prepare the item's files
 
