@@ -148,6 +148,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (`HF_Random...`, for good: that mod keeps its children's age to itself); a race, race id or body mesh naming a child ("child", "infant",
   "baby", "toddler", "juvenile", "youngling", "adolescent" anywhere, or the words "kid", "teen", "youth", "minor", "young"), unless the look
   is marked `GrowthMature`. Such a character is a child of the book (`FamilyBook.Outside`) like any other, and the log names it once.
+- Children of Kenshi for Meitou (`MeitouChildrenOfKenshi`) lists RTW as `incompatible`, so the engine refuses whichever of the two loads
+  second: RTW runs when it is above Children of Kenshi in the mod list.
 - A pair may carry sounds (`CoupleAnimation.Sounds`, or its placement's `CouplePlay.Sounds`): one clip repeated, or several in order or at
   random, played between the partners or at one of them from the first check they play the pair until they get up
   (`Families/AnimationSounds.cs`, the family system's step each tick; docs/depending-on-repopulate-the-wasteland.md "Sounds").
