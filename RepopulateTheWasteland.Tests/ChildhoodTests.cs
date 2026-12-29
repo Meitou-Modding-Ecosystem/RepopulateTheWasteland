@@ -35,6 +35,7 @@ public sealed class ChildhoodTests
         bed.References["functionality"] = [new FcsReference("10-test", 0, 0, 0)];
         bed.References["parts"] = [new FcsReference("11-test", 0, 100, 0)];
         bed.Ints["build materials"] = 4;
+        bed.Instances.Add(new FcsInstance { Id = "bednode", Target = Ids.UseNode, Position = new Vector3(0, 0, 12), Rotation = Quaternion.Identity });
         var file = new FcsFile();
         file.Records.AddRange([Rec("10-test", FcsRecordType.BuildingFunctionality, "Bed"), bed]);
         if (withCribLook)
@@ -78,6 +79,43 @@ public sealed class ChildhoodTests
         var db = new GameDatabase();
         db.Apply(file, "test.mod");
         return db;
+    }
+
+    /// <summary>
+    /// A child aged up at a crib stands first right in front of it, whichever way the crib is turned, then on any open side round it out to 6 m,
+    /// and last beside its carer.
+    /// </summary>
+    [Fact]
+    public void AnAgedUpChildFindsGroundRoundTheCrib()
+    {
+        var crib = new Vector3(100, 0, 100);
+        var turn = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI / 2);
+        var carer = new Vector3(300, 0, 300);
+        var spots = Babies.SpotsAround(crib, turn, carer);
+
+        var front = Vector3.Transform(Vector3.UnitZ, turn);
+        Assert.True(Vector3.Dot(Vector3.Normalize(spots[0] - crib), front) > 0.99f);
+        Assert.All(spots.SkipLast(1), s => Assert.InRange(Vector2.Distance(new(s.X, s.Z), new(crib.X, crib.Z)), Babies.CribHalfDepth, 60.01f));
+        Assert.Equal(carer, spots[^1]);
+
+        var westOnly = FamilySystem.FirstWalkable(spots, (x, z) => x < crib.X - 30);
+        Assert.NotNull(westOnly);
+        Assert.True(westOnly.Value.X < crib.X - 30);
+        Assert.Equal(carer, FamilySystem.FirstWalkable(spots, (x, z) => x > 200));
+        Assert.Null(FamilySystem.FirstWalkable(spots, (x, z) => false));
+    }
+
+    /// <summary>
+    /// A carer walks to the crib's interaction point on their own side, clear of the crib and within its reach.
+    /// </summary>
+    [Fact]
+    public void ACarerWalksToTheNearerSideOfTheCrib()
+    {
+        var crib = new Vector3(0, 0, 0);
+        var node = Babies.NodeNearest(crib, Quaternion.Identity, new Vector3(0, 0, -200));
+
+        Assert.True(node.Z < -Babies.CribHalfDepth);
+        Assert.True(Babies.InReach(node, crib));
     }
 
     /// <summary>
@@ -177,6 +215,22 @@ public sealed class ChildhoodTests
         Assert.Equal(Ids.CribFunction, crib.GetReferences("functionality").Single().TargetStringId);
         Assert.Equal(4, crib.Ints["build materials"]);
         Assert.Equal("INTERIOR", crib.GetString("building category"));
+    }
+
+    /// <summary>
+    /// The crib has an interaction point in front of each long side, whether it takes its own look or the Bed's, and none of the Bed's own.
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TheCribHasAnInteractionPointOnEachSide(bool withLook)
+    {
+        var crib = Built(Game(withCribLook: withLook)).Find(Ids.Crib)!;
+        var nodes = crib.Instances.Values.Where(i => i.Target == Ids.UseNode).Select(i => i.Position).ToList();
+
+        Assert.Equal(2, nodes.Count);
+        Assert.Contains(nodes, n => n.Z > Babies.CribHalfDepth);
+        Assert.Contains(nodes, n => n.Z < -Babies.CribHalfDepth);
     }
 
     [Fact]
@@ -642,10 +696,10 @@ public sealed class ChildhoodTests
         var settings = new FamilySettings { CarrierDays = 2 };
         int asked = 0;
         Vector3? at = null;
-        bool Stands(World _, Baby baby, CharacterId who, Vector3 spot)
+        bool Stands(World _, Baby baby, CharacterId who, IReadOnlyList<Vector3> spots)
         {
             asked++;
-            at = spot;
+            at = spots[0];
             return baby.Key == 1 && who == parent;
         }
 
@@ -686,7 +740,7 @@ public sealed class ChildhoodTests
         return (book, beds, new Nursery(book, null, _ => { }, make, (_, site) => beds.GetValueOrDefault(site)));
     }
 
-    static bool NoAgeUp(World world, Baby baby, CharacterId who, Vector3 at) => false;
+    static bool NoAgeUp(World world, Baby baby, CharacterId who, IReadOnlyList<Vector3> spots) => false;
 
     /// <summary>
     /// The tests' item factory: the Baby item and the carrier as the records make them (the Bread's 3 x 1 footprint), anything else 1 x 1.
