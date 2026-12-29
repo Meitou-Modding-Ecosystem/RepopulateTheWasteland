@@ -147,7 +147,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         context.AddKeyAction("families.window", ModText.Mark("Family window"), key => family.Toggle(key.Selected.FirstOrDefault()));
         context.AddUi(new BoardUi(() => _latest, () => _bonds, context));
         context.AddUi(new CribUi(() => _latest));
-        var cribs = new CribDrawing(() => _latest, CribDrawing.MeshOf(data));
+        var cribs = new CribDrawing(() => _latest, CribDrawing.MeshesOf(data));
         context.AddFrame(frame => cribs.Draw(frame, context.Meshes));
         var (arcs, chats, race) = _lines.Counts;
         context.Log($"bond talk: {arcs} arcs, {chats} small talks, {race} race exchanges");

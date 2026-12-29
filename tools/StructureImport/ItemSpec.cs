@@ -25,6 +25,12 @@ public sealed class ItemSpec
     public float Yaw { get; set; }
 
     /// <summary>
+    /// Degrees the model is tipped about its across (X) axis before the yaw, its top towards +Z for a positive value: 90 lays a model made
+    /// standing up on its back (a swaddled baby, a bottle lying on its side).
+    /// </summary>
+    public float Pitch { get; set; }
+
+    /// <summary>
     /// The largest texture side in pixels; bigger textures are halved until they fit.
     /// </summary>
     public int TextureSize { get; set; } = 1024;
@@ -112,6 +118,7 @@ public sealed class ItemSpec
     {
         string? problem = Size is { } s && (!float.IsFinite(s) || s <= 0) ? "size must be a number above 0"
             : !float.IsFinite(Yaw) ? "yaw must be a number"
+            : !(Pitch is >= -180 and <= 180) ? "pitch must be a number of degrees from -180 to 180"
             : Worn is not null && !WornValues.Contains(Worn) ? $"worn must be one of {string.Join(", ", WornValues)}"
             : !(Grip is >= 0 and <= 1) ? "grip must be a number from 0 to 1"
             : !(GripHeight is >= 0 and <= 1) ? "gripHeight must be a number from 0 to 1"

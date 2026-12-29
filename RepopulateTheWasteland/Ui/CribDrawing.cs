@@ -7,10 +7,10 @@ using RepopulateTheWasteland.Records;
 namespace RepopulateTheWasteland.Ui;
 
 /// <summary>
-/// Draws the baby lying in each crib that holds one (docs/repopulate-the-wasteland.md "Babies"): the Baby item's mesh (the Bread's for now) on
-/// the crib's mattress. Display only: called from the mod's frame on the host thread, reading only the nursery's published <see cref="NurseryView"/>.
+/// Draws the baby lying in each crib that holds one (docs/repopulate-the-wasteland.md "Babies"): the mesh of the Baby item in that crib (its
+/// look) on the crib's mattress. Display only: called from the mod's frame on the host thread, reading only the nursery's published <see cref="NurseryView"/>.
 /// </summary>
-public sealed class CribDrawing(Func<FamilySystem?> system, string? mesh)
+public sealed class CribDrawing(Func<FamilySystem?> system, IReadOnlyDictionary<string, string> meshes)
 {
     /// <summary>
     /// Where the baby lies in the crib's own space, in game units: on the middle of the mattress. <c>Structures/crib.glb</c> is 0.906 model
@@ -19,27 +19,35 @@ public sealed class CribDrawing(Func<FamilySystem?> system, string? mesh)
     public static readonly Vector3 Rest = new(0, 5.6f, 0);
 
     /// <summary>
-    /// The mesh a Baby item is drawn with: its record's ground mesh, else its mesh; null when the data has neither.
+    /// The mesh each look of the Baby item is drawn with, by record: its ground mesh, else its mesh; a look whose record has neither is left out.
     /// </summary>
-    public static string? MeshOf(GameDatabase data) =>
-        data.Find(Ids.Newborn) is not { } baby ? null
-            : baby.GetPath("ground mesh") is { Length: > 0 } ground ? ground
-            : baby.GetPath("mesh") is { Length: > 0 } plain ? plain
-            : null;
+    public static IReadOnlyDictionary<string, string> MeshesOf(GameDatabase data)
+    {
+        var meshes = new Dictionary<string, string>();
+        foreach (var (item, _, _, _) in Ids.Newborns)
+        {
+            if (data.Find(item) is not { } baby) continue;
+
+            string mesh = baby.GetPath("ground mesh") is { Length: > 0 } ground ? ground : baby.GetPath("mesh");
+            if (mesh.Length > 0) meshes[item] = mesh;
+        }
+
+        return meshes;
+    }
 
     /// <summary>
     /// Draws this frame's babies in their cribs, but not in a crib on a floor above the one the interior view shows; a crib emptied or hidden
     /// since the last frame is no longer drawn (a key not drawn in a frame is gone).
     /// </summary>
-    public void Draw(ModFrame frame, ModMeshes meshes)
+    public void Draw(ModFrame frame, ModMeshes drawn)
     {
-        if (mesh is null || system()?.Nursery.View is not { } view) return;
+        if (meshes.Count == 0 || system()?.Nursery.View is not { } view) return;
 
         foreach (var (site, crib) in view.Cribs)
         {
-            if (Hidden(frame.InteriorAt(crib.At + Lift), frame.ShownFloors)) continue;
+            if (Hidden(frame.InteriorAt(crib.At + Lift), frame.ShownFloors) || !meshes.TryGetValue(crib.Item, out string? mesh)) continue;
 
-            meshes.Draw("crib-baby/" + site, [new ModMesh(mesh, Transform(crib))]);
+            drawn.Draw("crib-baby/" + site, [new ModMesh(mesh, Transform(crib))]);
         }
     }
 

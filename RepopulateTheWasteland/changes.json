@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.39.0",
+    "lines": [
+      "Babies have their own look at last. Each newborn comes swaddled as a basket, a tengu or a ninja, picked at random, and shows as that in the crib and in its own inventory picture. A baby now takes 3 by 3 slots, and the Baby Carrier and the crib have room for one."
+    ]
+  },
+  {
     "version": "0.38.2",
     "lines": [
       "A child no longer inherits Athletics from its parents. It starts at 0, so its first steps last their full time or until it earns Athletics 10."

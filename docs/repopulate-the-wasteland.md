@@ -218,13 +218,18 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Babies
 
-- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`, `Ui/CribDrawing.cs`. The Baby
-  (`32-RepopulateTheWasteland.mod`) is an item with only the game Bread's look (`1946-gamedata.base`: meshes, material, size, weight), no food,
-  worth 0, one to a stack (placeholder look). The Baby Carrier (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`,
-  rebirth.mod) worth 0 cats (placeholder look), its storage the Bread's footprint. The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
+- `Families/Nursery.cs`, `Families/Babies.cs`, `Records/ChildhoodRecords.cs`, `Ui/CribUi.cs`, `Ui/CribDrawing.cs`. The Baby is
+  one item in three looks, the same in all else: basket (`32-RepopulateTheWasteland.mod`), tengu (`34-`) and ninja (`35-`), from
+  `ItemModels/baby-*.glb` (blocks 0 to 2, 0.6 m long, laid on their backs by `pitch`) with their own inventory pictures
+  (`items/icons/rtw_baby_*.png`, `auto icon image` off). A birth picks the look evenly from a hash of the baby's key and its birth parent
+  (`Babies.ItemOf`), so a baby made again keeps it. Each is 3 x 3 in an inventory, no food, worth 0, one to a stack, with the game Bread's
+  physics and weight (`1946-gamedata.base`); without the imported models (a data without the mod's import, the tests) it keeps the Bread's
+  look. The Baby Carrier (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`,
+  rebirth.mod) worth 0 cats (placeholder look), its storage 3 x 3. The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
   (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost, unlocked from the start; without the look it is
   the game Bed. Nobody sleeps in it: its work (`33-RepopulateTheWasteland.mod`, the game's General storage made a resource storage, function 2)
-  gives it an inventory whose `limit inventory` is the Baby, so it takes one baby and nothing else (the grid is the Baby's footprint).
+  gives it an inventory whose `limit inventory` is the Baby's three looks, so it takes one baby and nothing else (the grid is 3 x 3: the
+  game takes the grid from `storage size` when the list has more than one item).
 - The carrier is made at the Clothing Bench (`backpack crafts` of `2931-gamedata.base`) once Clothing Manufacture (`2932-gamedata.base`,
   `enable backpack`) is researched, from the bench's own fabric. It holds one baby and nothing else: the engine has no per-bag filter, so at
   each check anything else in a carrier a player character has goes to their main grid, else their feet, with a notice.
@@ -239,8 +244,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   left until ready): the character walks to the crib first (within 4 m) and the row is done on arrival; a walk not finished in 5 game
   minutes is dropped.
 - A crib with a baby shows bars under its Condition: whose baby it is, the race it will grow up as, its age in days and whether it is ready
-  to age up (both filling as it gets ready), each text in the bar's name. The baby is drawn lying on the crib's mattress (the Baby's own mesh,
-  the Bread's for now), except in a crib on a floor above the one the interior view shows.
+  to age up (both filling as it gets ready), each text in the bar's name. The baby is drawn lying on the crib's mattress (the mesh of the
+  Baby item in that crib), except in a crib on a floor above the one the interior view shows.
 - A crib taken down drops its baby on the ground where it stood, as the game drops any building's storage.
 - Games saved before 0.35.0 kept a baby in a crib as the book's entry alone: at the next check it becomes a Baby item in that crib's
   inventory, or on the ground where the crib stood when it is gone, with a notice.

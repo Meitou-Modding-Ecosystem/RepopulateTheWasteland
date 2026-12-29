@@ -84,12 +84,34 @@ public static class Ids
     public const string GeneralStorage = "2950-gamedata.base";
 
     /// <summary>
-    /// The Baby item: a baby not yet ready for a crib, carried, held in a Baby Carrier or lying on the ground.
+    /// The Baby item: a baby not yet ready for a crib, carried, held in a Baby Carrier or lying on the ground. This one is the basket look; the
+    /// others (<see cref="Newborns"/>) are the same item in another look.
     /// </summary>
     public const string Newborn = "32-" + FileName;
 
     /// <summary>
-    /// The game's Bread, the look of a baby on the ground until it has its own.
+    /// The Baby item in the tengu look.
+    /// </summary>
+    public const string NewbornTengu = "34-" + FileName;
+
+    /// <summary>
+    /// The Baby item in the ninja look.
+    /// </summary>
+    public const string NewbornNinja = "35-" + FileName;
+
+    /// <summary>
+    /// Every look of the Baby item with its model (<c>ItemModels/&lt;model&gt;.glb</c>: the import's mesh and material) and its inventory picture
+    /// (<c>items/icons</c>), in the order a birth picks from (<see cref="Families.Babies.ItemOf"/>).
+    /// </summary>
+    public static readonly IReadOnlyList<(string Item, string Mesh, string Material, string Icon)> Newborns =
+    [
+        (Newborn, "repopulatethewasteland_baby_basket.mesh", "950000-" + FileName, "rtw_baby_basket.png"),
+        (NewbornTengu, "repopulatethewasteland_baby_tengu.mesh", "950100-" + FileName, "rtw_baby_tengu.png"),
+        (NewbornNinja, "repopulatethewasteland_baby_ninja.mesh", "950200-" + FileName, "rtw_baby_ninja.png"),
+    ];
+
+    /// <summary>
+    /// The game's Bread, the look a baby keeps where the data lacks its own model (a released zip without the import, the tests).
     /// </summary>
     public const string Bread = "1946-gamedata.base";
 

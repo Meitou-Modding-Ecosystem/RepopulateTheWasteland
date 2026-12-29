@@ -7,10 +7,11 @@ using Meitou.Data.Gameplay.Construction;
 namespace RepopulateTheWasteland.Records;
 
 /// <summary>
-/// The records of a baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby item, with the game Bread's look; the Baby
+/// The records of a baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby item in each of its looks (its own models, the
+/// game Bread's where the data lacks them), 3 x 3 in an inventory; the Baby
 /// Carrier, a copy of the game's Scavenger's Basket worn on the back with room for one baby, made at the Clothing Bench once Clothing
 /// Manufacture is researched; and the Crib, the look the structure import made from <c>Structures/crib.glb</c> with the game Bed's build cost
-/// and nobody sleeping in it, unlocked from the start. The baby and the carrier keep the game's looks until they have their own.
+/// and nobody sleeping in it, unlocked from the start. The carrier keeps the game's look until it has its own.
 /// </summary>
 public static class ChildhoodRecords
 {
@@ -22,8 +23,8 @@ public static class ChildhoodRecords
     {
         var records = new List<FcsRecord>();
         var bread = Named(game, Ids.Bread, FcsRecordType.Item, Ids.BreadName);
-        if (bread is not null) records.Add(Newborn(bread));
-        if (bread is not null && Basket(game) is { } basket) records.AddRange([Carrier(basket, bread), .. Crafted(game)]);
+        if (bread is not null) records.AddRange(Ids.Newborns.Select(n => Newborn(game, bread, n)));
+        if (bread is not null && Basket(game) is { } basket) records.AddRange([Carrier(basket), .. Crafted(game)]);
         if (BedRecords.GameBed(game) is { } bed) records.AddRange([Crib(game, bed), CribFunction(game), BedRecords.Unlock(Ids.Crib)]);
         return records;
     }
@@ -45,11 +46,36 @@ public static class ChildhoodRecords
                 .FirstOrDefault();
 
     /// <summary>
-    /// A new ITEM with the Bread's look only (its meshes, physics, icon, material, size and weight): no food, worth nothing.
+    /// The inventory footprint of a baby, in cells: 3 x 3. The carrier's storage and the crib's grid are that size, so each holds one baby.
     /// </summary>
-    static FcsRecord Newborn(GameRecord bread)
+    public const int Footprint = 3;
+
+    /// <summary>
+    /// A new ITEM named Baby in the look <paramref name="look"/> names: its model's mesh and material and its own inventory picture once the
+    /// import has made that material (<see cref="Ids.Newborns"/>), else the Bread's look; the Bread's physics and weight either way, 3 x 3 in an
+    /// inventory, no food, worth nothing.
+    /// </summary>
+    static FcsRecord Newborn(GameDatabase game, GameRecord bread, (string Item, string Mesh, string Material, string Icon) look)
     {
-        var record = new FcsRecord { StringId = Ids.Newborn, Flags = 0x10, Name = ModText.Get("Baby"), RecordType = FcsRecordType.Item };
+        var record = Bread(bread, look.Item);
+        record.Ints["inventory footprint width"] = Footprint;
+        record.Ints["inventory footprint height"] = Footprint;
+        if (game.Find(look.Material) is not { Type: FcsRecordType.MaterialSpecsClothing }) return record;
+
+        // Meshes and pictures are found by their bare names (the mod's folders join the game's resource groups).
+        record.Filenames["mesh"] = record.Filenames["ground mesh"] = look.Mesh;
+        record.References["material"] = [new FcsReference(look.Material, 0, 0, 0)];
+        record.Filenames["icon"] = look.Icon;
+        record.Bools["auto icon image"] = false;
+        return record;
+    }
+
+    /// <summary>
+    /// A new ITEM <paramref name="id"/> with the Bread's look only (its meshes, physics, icon, material, size and weight): no food, worth nothing.
+    /// </summary>
+    static FcsRecord Bread(GameRecord bread, string id)
+    {
+        var record = new FcsRecord { StringId = id, Flags = 0x10, Name = ModText.Get("Baby"), RecordType = FcsRecordType.Item };
         foreach (var (key, value) in bread.Filenames) record.Filenames[key] = value;
         foreach (var (key, value) in bread.Floats.Where(f => f.Key.StartsWith("icon ", StringComparison.Ordinal) || f.Key == "weight kg"))
             record.Floats[key] = value;
@@ -63,14 +89,14 @@ public static class ChildhoodRecords
     }
 
     /// <summary>
-    /// The basket under the carrier's id and name, worth nothing to a trader, with room for one baby (its storage the size of the Bread).
+    /// The basket under the carrier's id and name, worth nothing to a trader, with room for one baby (its storage a baby's footprint).
     /// </summary>
-    static FcsRecord Carrier(GameRecord basket, GameRecord bread)
+    static FcsRecord Carrier(GameRecord basket)
     {
         var record = BedRecords.Copy(basket, Ids.BabyCarrier, ModText.Get("Baby Carrier"));
         record.Ints["value"] = 0;
-        record.Ints["storage size width"] = bread.GetInt("inventory footprint width", 1);
-        record.Ints["storage size height"] = bread.GetInt("inventory footprint height", 1);
+        record.Ints["storage size width"] = Footprint;
+        record.Ints["storage size height"] = Footprint;
         record.Strings["description"] = ModText.Get("Holds one baby on a parent's back.");
         return record;
     }
@@ -95,14 +121,17 @@ public static class ChildhoodRecords
 
     /// The crib's look (<see cref="Ids.CribLook"/>) under the crib's id and name with the game Bed's build cost; the game Bed itself where the
     /// data lacks the look (tests and tools that read the game without the deployed mod). Never the bed's work, so nobody lies down in it: its
-    /// work is <see cref="CribFunction"/>, and its own inventory takes one Baby and nothing else (the grid is the Baby's footprint).
+    /// work is <see cref="CribFunction"/>, and its own inventory takes a Baby in any look and nothing else, on a grid of one baby's footprint.
     /// </summary>
     static FcsRecord Crib(GameDatabase game, GameRecord bed)
     {
         var look = game.Find(Ids.CribLook) is { Type: FcsRecordType.Building } model ? model : bed;
         var record = BedRecords.Copy(look, Ids.Crib, ModText.Get("Crib"));
         record.References["functionality"] = [new FcsReference(Ids.CribFunction, 0, 0, 0)];
-        record.References["limit inventory"] = [new FcsReference(Ids.Newborn, 0, 0, 0)];
+        record.References["limit inventory"] = [.. Ids.Newborns.Select(n => new FcsReference(n.Item, 0, 0, 0))];
+        // With more than one item listed the game takes the grid from the storage size, not the item's footprint.
+        record.Ints["storage size width"] = Footprint;
+        record.Ints["storage size height"] = Footprint;
         record.Bools["has inventory"] = true;
         record.Bools["has lock"] = false;
         record.Ints["itemtype limit"] = (int)FcsRecordType.Item;

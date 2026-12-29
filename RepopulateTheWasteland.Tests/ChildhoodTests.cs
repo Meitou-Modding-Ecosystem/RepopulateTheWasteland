@@ -28,7 +28,7 @@ public sealed class ChildhoodTests
     /// Clothing Manufacture (unless <paramref name="withBench"/> is false), a bed functionality, the game Bed and, with
     /// <paramref name="withCribLook"/>, the crib's imported look.
     /// </summary>
-    static GameDatabase Game(bool withBasket = true, bool withBench = true, bool withCribLook = false)
+    static GameDatabase Game(bool withBasket = true, bool withBench = true, bool withCribLook = false, bool withBabyModels = false)
     {
         static FcsRecord Rec(string id, FcsRecordType type, string name) => new() { StringId = id, Flags = 0x10, Name = name, RecordType = type };
         var bed = Rec(Ids.GameBed, FcsRecordType.Building, Ids.GameBedName);
@@ -44,6 +44,11 @@ public sealed class ChildhoodTests
             look.References["parts"] = [new FcsReference("900401-" + Ids.FileName, 0, 100, 0)];
             look.Ints["build materials"] = 5;
             file.Records.Add(look);
+        }
+
+        if (withBabyModels)
+        {
+            foreach (var (_, _, material, _) in Ids.Newborns) file.Records.Add(Rec(material, FcsRecordType.MaterialSpecsClothing, "Baby model"));
         }
 
         if (withBasket)
@@ -146,7 +151,7 @@ public sealed class ChildhoodTests
     {
         var carrier = Built(Game()).Find(Ids.BabyCarrier)!;
 
-        Assert.Equal((3, 1), (carrier.Ints["storage size width"], carrier.Ints["storage size height"]));
+        Assert.Equal((3, 3), (carrier.Ints["storage size width"], carrier.Ints["storage size height"]));
     }
 
     [Fact]
@@ -176,17 +181,81 @@ public sealed class ChildhoodTests
         Assert.Equal(@".\data\items\misc\bread.mesh", baby.Filenames["mesh"]);
         Assert.Equal(@".\data\items\misc\bread.XML", baby.Filenames["physics file"]);
         Assert.Equal("13-test", baby.GetReferences("material").Single().TargetStringId);
-        Assert.Equal((3, 0, 1), (baby.Ints["inventory footprint width"], baby.Ints["value"], baby.Ints["stackable"]));
+        Assert.Equal((3, 3, 0, 1), (baby.Ints["inventory footprint width"], baby.Ints["inventory footprint height"], baby.Ints["value"],
+            baby.Ints["stackable"]));
         Assert.Equal((0.87f, 0.5f), (baby.Floats["icon zoom"], baby.Floats["weight kg"]));
         Assert.False(baby.Ints.ContainsKey("item function"));
         Assert.False(baby.Floats.ContainsKey("charges"));
         Assert.Empty(baby.GetReferences("ingredients"));
     }
 
+    /// <summary>
+    /// With its models imported, each look of the Baby is its own model on the ground and in a hand, shows its own picture in an inventory, and
+    /// is otherwise the same item: named Baby, 3 x 3, worth nothing.
+    /// </summary>
+    [Fact]
+    public void EachBabyLookIsItsOwnModelAndPicture()
+    {
+        var game = Built(Game(withBabyModels: true));
+
+        foreach (var (item, mesh, material, icon) in Ids.Newborns)
+        {
+            var baby = game.Find(item)!;
+            Assert.Equal((FcsRecordType.Item, "Baby"), (baby.Type, baby.Name));
+            Assert.Equal((mesh, mesh, icon), (baby.Filenames["mesh"], baby.Filenames["ground mesh"], baby.Filenames["icon"]));
+            Assert.Equal(material, baby.GetReferences("material").Single().TargetStringId);
+            Assert.False(baby.GetBool("auto icon image"));
+            Assert.Equal((3, 3, 0), (baby.Ints["inventory footprint width"], baby.Ints["inventory footprint height"], baby.Ints["value"]));
+        }
+
+        Assert.Equal(3, Ids.Newborns.Select(n => n.Mesh).Distinct().Count());
+    }
+
+    /// <summary>
+    /// A birth picks among the three looks evenly, and the same baby always gets the same look back.
+    /// </summary>
+    [Fact]
+    public void ABirthPicksALookEvenlyAndKeepsIt()
+    {
+        var counts = new Dictionary<string, int>();
+        for (ulong key = 1; key <= 3000; key++)
+        {
+            string look = Babies.ItemOf(key, new LastingId(77));
+            Assert.Equal(look, Babies.ItemOf(key, new LastingId(77)));
+            counts[look] = counts.GetValueOrDefault(look) + 1;
+        }
+
+        Assert.Equal(Ids.Newborns.Select(n => n.Item).Order(), counts.Keys.Order());
+        Assert.All(counts.Values, c => Assert.InRange(c, 850, 1150));
+    }
+
+    /// <summary>
+    /// The models, their settings and blocks, and the inventory pictures are committed where the import and the game look for them.
+    /// </summary>
+    [Fact]
+    public void TheBabyModelsAndPicturesAreCommitted()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland.slnx"))) dir = dir.Parent;
+        string mod = Path.Combine(dir!.FullName, "RepopulateTheWasteland");
+        string ids = File.ReadAllText(Path.Combine(mod, "ItemModels", "ids.json"));
+
+        foreach (var (block, model) in (ReadOnlySpan<(int, string)>)[(0, "baby-basket"), (1, "baby-tengu"), (2, "baby-ninja")])
+        {
+            Assert.True(File.Exists(Path.Combine(mod, "ItemModels", model + ".glb")));
+            Assert.True(File.Exists(Path.Combine(mod, "ItemModels", model + ".json")));
+            Assert.Contains($"\"{model}\": {block}", ids);
+            var (_, mesh, material, icon) = Ids.Newborns[block];
+            Assert.Equal($"repopulatethewasteland_{model.Replace('-', '_')}.mesh", mesh);
+            Assert.Equal($"{950000 + 100 * block}-{Ids.FileName}", material);
+            Assert.True(File.Exists(Path.Combine(mod, "items", "icons", icon)));
+        }
+    }
+
     [Fact]
     public void OnlyTheBabyItemIsABaby()
     {
-        Assert.True(Babies.Holds(Ids.Newborn));
+        Assert.All(Ids.Newborns, n => Assert.True(Babies.Holds(n.Item)));
         Assert.False(Babies.Holds(Ids.BabyCarrier));
         Assert.False(Babies.Holds(Ids.ScavengersBasket));
     }
@@ -241,8 +310,8 @@ public sealed class ChildhoodTests
         var crib = Meitou.Data.Gameplay.Construction.MachineData.From(game, game.Find(Ids.Crib)!)!;
 
         Assert.True(crib.IsStorageBuilding);
-        Assert.Equal((3, 1), (crib.StorageWidth, crib.StorageHeight));
-        Assert.True(crib.TakesByHand(Ids.Newborn, FcsRecordType.Item));
+        Assert.Equal((3, 3), (crib.StorageWidth, crib.StorageHeight));
+        Assert.All(Ids.Newborns, n => Assert.True(crib.TakesByHand(n.Item, FcsRecordType.Item)));
         Assert.False(crib.TakesByHand(Ids.Bread, FcsRecordType.Item));
         Assert.False(crib.TakesByHand(Ids.BabyCarrier, FcsRecordType.Container));
         Assert.Equal(1, game.Find(Ids.Newborn)!.GetInt("stackable"));
@@ -546,7 +615,7 @@ public sealed class ChildhoodTests
         nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
 
         var baby = Assert.Single(beds[crib.Id].Items);
-        Assert.Equal((Ids.Newborn, (ulong?)1), (baby.Record, Babies.Key(baby.ModTag)));
+        Assert.Equal((true, (ulong?)1), (Babies.Holds(baby.Record), Babies.Key(baby.ModTag)));
         Assert.False(book.Babies[1].NeedsItem);
         Assert.Equal(crib.Id, book.Babies[1].Crib);
         Assert.Empty(world.GroundItems.All);
@@ -582,7 +651,7 @@ public sealed class ChildhoodTests
         Assert.True(nursery.Give(world, parent, new Baby(1, default, default, 0, "race")));
 
         var baby = Assert.Single(carrier.Contents!.Items);
-        Assert.Equal((Ids.Newborn, (ulong?)1), (baby.Record, Babies.Key(baby.ModTag)));
+        Assert.Equal((true, (ulong?)1), (Babies.Holds(baby.Record), Babies.Key(baby.ModTag)));
         Assert.Single(inventory.All(), i => i.Record == Ids.BabyCarrier);
     }
 
@@ -598,7 +667,7 @@ public sealed class ChildhoodTests
         Assert.True(nursery.Give(world, parent, new Baby(1, default, default, 0, "race")));
 
         var baby = Assert.Single(inventory.All());
-        Assert.Equal((Ids.Newborn, "main"), (baby.Record, baby.Section));
+        Assert.Equal((true, "main"), (Babies.Holds(baby.Record), baby.Section));
         Assert.True(book.Babies.ContainsKey(1));
     }
 
@@ -614,8 +683,8 @@ public sealed class ChildhoodTests
 
         Assert.True(nursery.Give(world, parent, new Baby(1, default, default, 0, "race")));
 
-        Assert.DoesNotContain(inventory.All(), i => i.Record == Ids.Newborn);
-        Assert.Contains(world.GroundItems.All, g => g.Item.Record == Ids.Newborn && Babies.Key(g.Item.ModTag) == 1);
+        Assert.DoesNotContain(inventory.All(), i => Babies.Holds(i.Record));
+        Assert.Contains(world.GroundItems.All, g => Babies.Holds(g.Item.Record) && Babies.Key(g.Item.ModTag) == 1);
     }
 
     [Fact]
@@ -658,7 +727,7 @@ public sealed class ChildhoodTests
 
         Assert.Equal("", carrier.ModTag);
         var baby = Assert.Single(carrier.Contents.Items);
-        Assert.Equal((Ids.Newborn, (ulong?)1), (baby.Record, Babies.Key(baby.ModTag)));
+        Assert.Equal((true, (ulong?)1), (Babies.Holds(baby.Record), Babies.Key(baby.ModTag)));
         Assert.Contains(rock, inventory.Items);
         Assert.Equal(1UL, nursery.View.CarriedBy(parent).Single().Key);
     }
@@ -679,7 +748,7 @@ public sealed class ChildhoodTests
         nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
 
         Assert.Equal("", carrier.ModTag);
-        Assert.Single(world.GroundItems.All, g => g.Item.Record == Ids.Newborn && Babies.Key(g.Item.ModTag) == 1);
+        Assert.Single(world.GroundItems.All, g => Babies.Holds(g.Item.Record) && Babies.Key(g.Item.ModTag) == 1);
     }
 
     [Fact]
@@ -743,18 +812,18 @@ public sealed class ChildhoodTests
     static bool NoAgeUp(World world, Baby baby, CharacterId who, IReadOnlyList<Vector3> spots) => false;
 
     /// <summary>
-    /// The tests' item factory: the Baby item and the carrier as the records make them (the Bread's 3 x 1 footprint), anything else 1 x 1.
+    /// The tests' item factory: a Baby item in any look and the carrier as the records make them (3 x 3), anything else 1 x 1.
     /// </summary>
     static ItemInstance? Make(string record) => record switch
     {
-        Ids.Newborn => new ItemInstance { Record = Ids.Newborn, Width = 3 },
+        _ when Babies.Holds(record) => new ItemInstance { Record = record, Width = 3, Height = 3 },
         Ids.BabyCarrier => Carrier(),
         _ => new ItemInstance { Record = record },
     };
 
-    static ItemInstance BabyItem(ulong key) => new() { Record = Ids.Newborn, Width = 3, ModTag = Babies.Tag(key) };
+    static ItemInstance BabyItem(ulong key) => new() { Record = Ids.Newborn, Width = 3, Height = 3, ModTag = Babies.Tag(key) };
 
-    static ItemInstance Carrier(int width = 3) => new() { Record = Ids.BabyCarrier, Width = 2, Height = 2, Contents = new Inventory(width, 1) };
+    static ItemInstance Carrier(int width = 3) => new() { Record = Ids.BabyCarrier, Width = 2, Height = 2, Contents = new Inventory(width, 3) };
 
     /// <summary>
     /// An empty Baby Carrier worn on the back of the character with <paramref name="inventory"/>.
@@ -777,7 +846,7 @@ public sealed class ChildhoodTests
     {
         var site = new BuildSite { Id = $"{world.Buildings.All.Count + 1}-zone1.1-INGAME", Record = Ids.Crib, Position = at, Complete = complete, Materials = [] };
         world.Buildings.Add(site);
-        beds[site.Id] = new Inventory(3, 1);
+        beds[site.Id] = new Inventory(3, 3);
         return site;
     }
 
