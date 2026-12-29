@@ -341,6 +341,18 @@ public sealed class BabyFoodTests
         Assert.False(FeedJob.Arrived(world, slot, store + new Vector3(200, 0, 0), FeedJob.StoreReach));
     }
 
+    [Fact]
+    public void AFeederOnAnotherFloorHasNotArrived()
+    {
+        using var world = NewWorld();
+        var crib = new Vector3(100, 0, 100);
+        var (who, _) = Parent(world, crib + new Vector3(10, 0, 0));
+        world.Characters.TryResolveNext(who, out int slot);
+
+        Assert.True(FeedJob.Arrived(world, slot, crib, FeedJob.Reach));
+        Assert.False(FeedJob.Arrived(world, slot, crib + new Vector3(0, 35, 0), FeedJob.Reach));
+    }
+
     static bool NoAgeUp(World world, Baby baby, CharacterId who, IReadOnlyList<Vector3> spots) => false;
 
     static World NewWorld()

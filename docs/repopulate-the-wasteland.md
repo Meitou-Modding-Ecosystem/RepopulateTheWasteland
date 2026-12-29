@@ -309,7 +309,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   at it (within the crib's reach). A baby on the ground does not eat.
 - **Feed babies** (job type 5600, the crib's right-click row **Work as: Feed babies**): once the crib's baby has eaten half its belly, the
   worker takes a jar from the nearest store of the crib's outpost (within 125 m of a crib in none) when they carry none, walks to the crib
-  and feeds the baby. A stop counts as reached within its reach while the worker is still walking: a store's centre lies inside its mesh.
+  and feeds the baby. A stop counts as reached within its reach on its floor (1.5 m up or down, the engine's reach of a
+  machine in a building) while the worker is still walking: a store's centre lies inside its mesh.
 - Babies of games saved before 0.40.0 start with a full belly.
 
 ## Standing up
