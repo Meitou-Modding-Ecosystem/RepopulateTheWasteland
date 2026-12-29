@@ -179,7 +179,7 @@ public static class Ids
     public const string CookingFire = "41-" + FileName;
 
     /// <summary>
-    /// The Cooking Fire's work: a crafting bench (function 10) whose only crafts are the jars.
+    /// The Cooking Fire's work: a crafting bench (function 10) cooking the jars and every food of the kitchens in the data.
     /// </summary>
     public const string CookingFireFunction = "42-" + FileName;
 

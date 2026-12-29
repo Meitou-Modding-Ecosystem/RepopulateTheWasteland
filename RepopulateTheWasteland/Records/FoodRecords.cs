@@ -8,8 +8,8 @@ namespace RepopulateTheWasteland.Records;
 /// <summary>
 /// The records of baby food (docs/repopulate-the-wasteland.md "Baby food"): a jar for each base, 2 x 2 in an inventory with
 /// <see cref="Charges"/> portions and no food for anyone grown (no item function); the RTW Cooking Fire, the game Campfire's look with a crafting
-/// work that cooks them, taught by <see cref="FamilyResearch"/> with the jars; and the jars added to the game Cooking Stove's and Ultimate World Expansion's cooking lists
-/// when the data has them. A jar takes one of its base and <see cref="Hours"/> to cook.
+/// work that cooks them and every food the kitchens in the data cook, taught by <see cref="FamilyResearch"/> with the jars; and the jars added to
+/// the game Cooking Stove's and Universal Wasteland Expansion's cooking lists when the data has them. A jar takes one of its base and <see cref="Hours"/> to cook.
 /// </summary>
 public static class FoodRecords
 {
@@ -42,7 +42,7 @@ public static class FoodRecords
 
         var records = new List<FcsRecord>(jars);
         if (Named(game, Ids.Campfire, Ids.CampfireName, FcsRecordType.Building) is { } campfire)
-            records.AddRange([Fire(campfire), FireFunction(jars)]);
+            records.AddRange([Fire(campfire), FireFunction(game, jars)]);
         records.AddRange(Kitchens(game, jars));
         return records;
     }
@@ -91,14 +91,15 @@ public static class FoodRecords
         var record = campfire.ToFcsRecord();
         (record.StringId, record.Name, record.Flags) = (Ids.CookingFire, ModText.Get("RTW Cooking Fire"), 0x10);
         record.References["functionality"] = [new FcsReference(Ids.CookingFireFunction, 0, 0, 0)];
-        record.Strings["Description"] = ModText.Get("A small fire with a pot for cooking baby food on the road.");
+        record.Strings["Description"] = ModText.Get("A small fire with a pot for cooking baby food and meals on the road.");
         return record;
     }
 
     /// <summary>
-    /// The Cooking Fire's work: a crafting bench whose crafts are the jars.
+    /// The Cooking Fire's work: a crafting bench whose crafts are the jars, then every craft of the kitchens the data has
+    /// (<see cref="KitchenCrafts"/>): one fire for all cooking on the road.
     /// </summary>
-    static FcsRecord FireFunction(IReadOnlyList<FcsRecord> jars)
+    static FcsRecord FireFunction(GameDatabase game, IReadOnlyList<FcsRecord> jars)
     {
         var record = new FcsRecord
         {
@@ -106,21 +107,36 @@ public static class FoodRecords
             RecordType = FcsRecordType.BuildingFunctionality,
         };
         record.Ints["function"] = CraftBench.CraftingFunction;
-        record.References["item crafts"] = Crafts(jars);
+        record.References["item crafts"] = [.. Crafts(jars), .. KitchenCrafts(game)];
         return record;
     }
+
+    /// <summary>
+    /// The crafts of the kitchens the data has (<see cref="Ids.Kitchens"/>, in that order), each item once, as each kitchen lists it.
+    /// </summary>
+    static IEnumerable<FcsReference> KitchenCrafts(GameDatabase game) =>
+        Kitchens(game)
+            .SelectMany(k => k.GetReferences("item crafts"))
+            .DistinctBy(r => r.TargetStringId)
+            .Select(r => new FcsReference(r.TargetStringId, r.Values.Value0, r.Values.Value1, r.Values.Value2));
+
+    /// <summary>
+    /// The kitchens the data has (<see cref="Ids.Kitchens"/>): crafting works of the game's or Universal Wasteland Expansion's cooking.
+    /// </summary>
+    static IEnumerable<GameRecord> Kitchens(GameDatabase game) =>
+        Ids.Kitchens
+            .Select(game.Find)
+            .OfType<GameRecord>()
+            .Where(k => k.Type == FcsRecordType.BuildingFunctionality && k.GetInt("function", -1) == CraftBench.CraftingFunction);
 
     /// <summary>
     /// Changes to the kitchens the data has (<see cref="Ids.Kitchens"/>) adding the jars to their crafts.
     /// </summary>
     static IEnumerable<FcsRecord> Kitchens(GameDatabase game, IReadOnlyList<FcsRecord> jars)
     {
-        foreach (string id in Ids.Kitchens)
+        foreach (var kitchen in Kitchens(game))
         {
-            if (game.Find(id) is not { Type: FcsRecordType.BuildingFunctionality } kitchen) continue;
-            if (kitchen.GetInt("function", -1) != CraftBench.CraftingFunction) continue;
-
-            var change = new FcsRecord { StringId = id, Flags = 0x11, RecordType = FcsRecordType.BuildingFunctionality };
+            var change = new FcsRecord { StringId = kitchen.StringId, Flags = 0x11, RecordType = FcsRecordType.BuildingFunctionality };
             change.References["item crafts"] = Crafts(jars);
             yield return change;
         }

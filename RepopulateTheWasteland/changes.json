@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.44.0",
+    "lines": [
+      "The RTW Cooking Fire now cooks every meal the Cooking Stove does as well as baby food, so one fire covers all cooking on the road.",
+      "A worker on Feed babies no longer gets stuck inside a storehouse fetching a jar."
+    ]
+  },
+  {
     "version": "0.43.3",
     "lines": [
       "More safeguards keep children out of pregnancy: both partners are checked again just before each night's chance, a character far smaller than a grown one of their race counts as a child, and a saved pregnancy with a child parent ends as soon as the game loads."
