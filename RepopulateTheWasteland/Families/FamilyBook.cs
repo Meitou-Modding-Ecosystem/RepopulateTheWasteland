@@ -247,12 +247,18 @@ public sealed class FamilyBook
             .Concat(Babies.Values.Select(b => new Delivery(b.BirthParent, b.Born)));
 
     /// <summary>
-    /// Whether <paramref name="id"/> is a child not yet grown.
+    /// Characters that may be children from outside this mod (<see cref="Families.OutsideChildren"/>), found again at every family check and
+    /// not saved.
     /// </summary>
-    public bool IsChild(LastingId id) => Lineages.TryGetValue(id, out var line) && !line.Grown;
+    public HashSet<LastingId> Outside { get; } = [];
 
     /// <summary>
-    /// Whether neither partner of <paramref name="couple"/> is a growing child, born here or registered by another mod: only then does the
+    /// Whether <paramref name="id"/> is a child not yet grown: this mod's, one another mod registered, or one that may be another mod's.
+    /// </summary>
+    public bool IsChild(LastingId id) => Lineages.TryGetValue(id, out var line) && !line.Grown || Outside.Contains(id);
+
+    /// <summary>
+    /// Whether neither partner of <paramref name="couple"/> is a growing child, born here, registered or another mod's: only then does the
     /// couple lie together, play an animation or its sounds, or try for a child. A couple paired before one of them was registered as a child
     /// stays in the book but does none of it.
     /// </summary>
