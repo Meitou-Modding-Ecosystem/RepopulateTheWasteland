@@ -35,6 +35,27 @@ public sealed class ChildRegistryTests
     }
 
     /// <summary>
+    /// A child can't be paired, and a couple one of whom another mod registers as a child afterwards no longer counts as grown, so it plays no
+    /// couple animation or sound and tries for no child.
+    /// </summary>
+    [Fact]
+    public void ACoupleWithAChildInItDoesNothing()
+    {
+        var (world, book) = New();
+        var a = Spawn(world);
+        var b = Spawn(world);
+        var la = world.LastingIds.GetOrGive(a);
+        var lb = world.LastingIds.GetOrGive(b);
+        Assert.True(book.Pair(la, lb));
+        var couple = Assert.Single(book.Couples);
+        Assert.True(book.BothGrown(couple));
+
+        Assert.True(ChildRegistry.Register(book, world, b, 6, true, Source, 1000));
+        Assert.False(book.BothGrown(couple));
+        Assert.False(book.Pair(la, lb));
+    }
+
+    /// <summary>
     /// A held child stays at its age however long passes, until the mod gives it another; a growing one ages.
     /// </summary>
     [Fact]

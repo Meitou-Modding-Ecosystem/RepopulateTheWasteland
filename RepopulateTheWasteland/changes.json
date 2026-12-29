@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.43.1",
+    "lines": [
+      "A couple where one partner has since become a growing child, through another mod, no longer lies together, plays animations or sounds, or tries for a child."
+    ]
+  },
+  {
     "version": "0.43.0",
     "lines": [
       "Couple animations from other mods can now play sounds while a couple lies together: one sound on repeat, or several in turn or at random. They stop when the couple gets up."

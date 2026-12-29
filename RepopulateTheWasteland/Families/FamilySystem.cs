@@ -488,16 +488,18 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
     /// <summary>
     /// Rolls each trying couple's night once a game day, while both lie in a bed that counts as a double bed, or with
-    /// <see cref="FamilySettings.AnyBedInBuilding"/> in any beds of one building. Only a shared double bed plays the couple's animation.
+    /// <see cref="FamilySettings.AnyBedInBuilding"/> in any beds of one building. Only a shared double bed plays the couple's animation. A couple
+    /// with a growing child in it (one registered as a child after they paired) does nothing: no animation, no sounds, no chance.
     /// </summary>
     void Nights(World world, FamilySettings settings, double now)
     {
         long day = Conception.Day(now);
         foreach (var couple in Book.Couples)
         {
-            if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b)
+            if (!Book.BothGrown(couple) || Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b)
             {
                 _together.Remove((couple.A.Value, couple.B.Value));
+                Sounds.Drop((couple.A.Value, couple.B.Value));
                 continue;
             }
 
@@ -558,6 +560,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         var key = (couple.A.Value, couple.B.Value);
         _staging.Remove(key);
+        if (!Book.BothGrown(couple))
+        {
+            _together.Remove(key);
+            Sounds.Drop(key);
+            return;
+        }
+
         couple.Animation = animations.Tonight(couple, NightRoll(world, couple))?.Id;
         if (animations.Find(couple.Animation) is not { } animation) return;
 

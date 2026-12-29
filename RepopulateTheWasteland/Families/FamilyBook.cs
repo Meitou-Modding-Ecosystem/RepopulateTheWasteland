@@ -251,6 +251,13 @@ public sealed class FamilyBook
     /// </summary>
     public bool IsChild(LastingId id) => Lineages.TryGetValue(id, out var line) && !line.Grown;
 
+    /// <summary>
+    /// Whether neither partner of <paramref name="couple"/> is a growing child, born here or registered by another mod: only then does the
+    /// couple lie together, play an animation or its sounds, or try for a child. A couple paired before one of them was registered as a child
+    /// stays in the book but does none of it.
+    /// </summary>
+    public bool BothGrown(Couple couple) => !IsChild(couple.A) && !IsChild(couple.B);
+
     #endregion
 
     #region Saving
