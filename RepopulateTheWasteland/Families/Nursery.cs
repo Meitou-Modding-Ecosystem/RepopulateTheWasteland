@@ -87,14 +87,14 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     }
 
     /// <summary>
-    /// Puts the baby <paramref name="newborn"/> in the Baby Carrier on <paramref name="cold"/>'s back when it is empty, else in their inventory
+    /// Puts the baby <paramref name="newborn"/> in the Baby Carrier on <paramref name="cold"/>'s back when it holds no baby, else in their inventory
     /// (the main grid, then a worn bag); false when there is no room.
     /// </summary>
     static bool Hold(Meitou.Simulation.CharacterCold cold, ItemInstance newborn)
     {
         if (cold.Inventory is not { } inventory) return false;
 
-        bool emptyCarrier = inventory.Backpack is { Record: Ids.BabyCarrier, Contents: { } bag } && !bag.All().Any();
+        bool emptyCarrier = inventory.Backpack is { Record: Ids.BabyCarrier, Contents: { } bag } && !bag.All().Any(i => Babies.Holds(i.Record));
         return emptyCarrier && inventory.Add(newborn, mainShut: true) || inventory.Add(newborn);
     }
 
@@ -155,7 +155,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     /// </summary>
     void AgeUpAt(World world, CharacterId who, Meitou.Simulation.Construction.BuildSite site, FamilySettings settings, AgeUp ageUp)
     {
-        if (InCrib(world, site.Id) is not { } hit || !Babies.Ready(hit.Baby.Born, world.GameHours, settings.CarrierDays)) return;
+        if (InCrib(world, site.Id) is not { } hit || !Babies.Ready(hit.Baby.GrowsFrom, world.GameHours, settings.CarrierDays)) return;
 
         var (baby, item, bed) = hit;
 
@@ -209,8 +209,53 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         OldCribs(world);
         Locate(world);
         OldCarriers(world);
+        Meals(world, now);
         Readied(world, settings, now);
         View = Views(world, settings, now);
+    }
+
+    /// <summary>
+    /// The game hours of the last meal check (NaN until the first: a loaded game starts digesting from then).
+    /// </summary>
+    double _ate = double.NaN;
+
+    /// <summary>
+    /// Each baby digests the time since the last check (<see cref="BabyFood.Digest"/>) and eats where it is: carried, from its carrier's and
+    /// nearby squad mates' inventories; in a crib, from whoever stands at it; on the ground, nothing. A baby that went hungry now posts a notice.
+    /// </summary>
+    void Meals(World world, double now)
+    {
+        double hours = double.IsNaN(_ate) ? 0 : now - _ate;
+        _ate = now;
+
+        var carriers = CarrierSlots(world);
+        bool touched = false;
+        foreach (var baby in book.Babies.Values.OrderBy(b => b.Key))
+        {
+            var pantries = carriers.TryGetValue(baby.Key, out int slot) ? BabyFood.Carried(world, slot)
+                : baby.Crib is { } crib && Crib(world, crib) is { } site ? BabyFood.AtCrib(world, site.Position)
+                : Enumerable.Empty<Inventory>();
+            bool starved = BabyFood.Digest(baby, hours);
+            int eaten = BabyFood.Eat(baby, pantries);
+            touched |= eaten > 0;
+            if (starved && baby.Hungry) world.Post(ModText.Format("The baby of {1} and {2} is hungry.", Name(world, baby.BirthParent), Name(world, baby.OtherParent)));
+        }
+
+        if (touched) world.Machines.Touch();
+    }
+
+    /// <summary>
+    /// The slot of the living player character carrying each baby's item (in their inventory or a bag), by the baby's key.
+    /// </summary>
+    static Dictionary<ulong, int> CarrierSlots(World world)
+    {
+        var found = new Dictionary<ulong, int>();
+        EachPlayer(world, (s, _, inventory) =>
+        {
+            foreach (var item in inventory.All())
+                if (Babies.Holds(item.Record) && Babies.Key(item.ModTag) is { } key) found.TryAdd(key, s);
+        });
+        return found;
     }
 
     /// <summary>
@@ -253,8 +298,8 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     }
 
     /// <summary>
-    /// A Baby Carrier holds a baby and nothing else: anything else put in one a player character has goes into their main grid, else at their
-    /// feet, with a notice.
+    /// A Baby Carrier holds one baby and up to <see cref="Babies.CarrierFood"/> jars of baby food, nothing else: anything more put in one a
+    /// player character has goes into their main grid, else at their feet, with a notice.
     /// </summary>
     void CarriersHoldOnlyBabies(World world)
     {
@@ -262,15 +307,26 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         EachPlayer(world, (s, cold, inventory) =>
         {
             foreach (var carrier in inventory.All().Where(i => i.Record == Ids.BabyCarrier && i.Contents is not null).ToArray())
-            foreach (var item in carrier.Contents!.All().Where(i => !Babies.Holds(i.Record)).ToArray())
+            foreach (var item in Extra(carrier.Contents!))
             {
-                if (!carrier.Contents.Remove(item)) continue;
+                if (!carrier.Contents!.Remove(item)) continue;
 
                 moved = true;
                 if (!inventory.HasRoomIn("main", item) || !inventory.Add(item)) world.GroundItems.Drop(item, world.Characters.Next[s].Position, 0);
             }
         });
-        if (moved) world.Post(ModText.Get("A Baby Carrier holds only a baby."));
+        if (moved) world.Post(ModText.Get("A Baby Carrier holds one baby and up to five jars of baby food."));
+    }
+
+    /// <summary>
+    /// What a carrier's <paramref name="contents"/> hold past one baby and <see cref="Babies.CarrierFood"/> jars, the first ones of each kept.
+    /// </summary>
+    internal static IReadOnlyList<ItemInstance> Extra(Inventory contents)
+    {
+        var items = contents.All().ToList();
+        var babies = items.Where(i => Babies.Holds(i.Record)).Skip(1);
+        var food = items.Where(i => Babies.IsFood(i.Record)).Skip(Babies.CarrierFood);
+        return [.. items.Where(i => !Babies.Holds(i.Record) && !Babies.IsFood(i.Record)).Concat(babies).Concat(food)];
     }
 
     /// <summary>
@@ -326,7 +382,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
 
         foreach (var baby in book.Babies.Values.OrderBy(b => b.Key))
         {
-            double ready = Babies.ReadyAt(baby.Born, settings.CarrierDays);
+            double ready = Babies.ReadyAt(baby.GrowsFrom, settings.CarrierDays);
             if (ready > last && ready <= now) world.Post(ModText.Format("The baby of {1} and {2} is ready to age up in a crib.", Name(world, baby.BirthParent),
                 Name(world, baby.OtherParent)));
         }
@@ -338,6 +394,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     public void Loaded()
     {
         _checked = double.NaN;
+        _ate = double.NaN;
         _walking.Clear();
     }
 
@@ -385,12 +442,14 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         baby.Key,
         Name(world, baby.BirthParent),
         Name(world, baby.OtherParent),
-        Babies.DaysLeft(baby.Born, now, settings.CarrierDays),
-        Babies.Ready(baby.Born, now, settings.CarrierDays))
+        Babies.DaysLeft(baby.GrowsFrom, now, settings.CarrierDays),
+        Babies.Ready(baby.GrowsFrom, now, settings.CarrierDays))
     {
         Race = population?.Data.Db.Find(baby.Race)?.Name ?? "",
         DaysOld = Babies.DaysOld(baby.Born, now),
-        Grown = Babies.Grown(baby.Born, now, settings.CarrierDays),
+        Grown = Babies.Grown(baby.GrowsFrom, now, settings.CarrierDays),
+        Fed = (float)Math.Clamp(baby.Fed / BabyFood.Belly, 0, 1),
+        Hungry = baby.Hungry,
     };
 
     /// <summary>
@@ -424,6 +483,16 @@ public sealed record BabyView(ulong Key, string BirthParent, string OtherParent,
     /// How far it is on its way to being ready to age up, 0 to 1.
     /// </summary>
     public float Grown { get; init; }
+
+    /// <summary>
+    /// How full its belly is, 0 to 1.
+    /// </summary>
+    public float Fed { get; init; } = 1;
+
+    /// <summary>
+    /// Whether its belly is empty, so it is not growing.
+    /// </summary>
+    public bool Hungry { get; init; }
 }
 
 /// <summary>

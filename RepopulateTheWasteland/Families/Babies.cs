@@ -50,6 +50,26 @@ public sealed class Baby(ulong key, LastingId birthParent, LastingId otherParent
     /// inventory, else on the ground where the crib stood.
     /// </summary>
     public bool NeedsItem { get; set; }
+
+    /// <summary>
+    /// Game hours of food in its belly (<see cref="BabyFood"/>): a new baby, and one from a game saved before babies ate, starts full.
+    /// </summary>
+    public double Fed { get; set; } = BabyFood.Belly;
+
+    /// <summary>
+    /// Game hours it has gone hungry, which do not count toward its being ready to age up.
+    /// </summary>
+    public double Unfed { get; set; }
+
+    /// <summary>
+    /// The game hour its growing is counted from: its birth, later by the time it went hungry.
+    /// </summary>
+    public double GrowsFrom => Born + Unfed;
+
+    /// <summary>
+    /// Whether its belly is empty.
+    /// </summary>
+    public bool Hungry => Fed <= 0;
 }
 
 /// <summary>
@@ -118,6 +138,16 @@ public static class Babies
     /// Ticks a crib action waits for its character to walk to the crib before it is dropped (my choice: five game minutes at 30 ticks a second).
     /// </summary>
     public const long WalkTicks = 5 * 60 * 30;
+
+    /// <summary>
+    /// The most jars of baby food a Baby Carrier holds beside its baby (decided: 5).
+    /// </summary>
+    public const int CarrierFood = 5;
+
+    /// <summary>
+    /// Whether an item of <paramref name="record"/> is a jar of baby food.
+    /// </summary>
+    public static bool IsFood(string record) => Records.Ids.BabyFoods.Any(f => f.Jar == record);
 
     /// <summary>
     /// Whether an item of <paramref name="record"/> is a baby (the Baby item).

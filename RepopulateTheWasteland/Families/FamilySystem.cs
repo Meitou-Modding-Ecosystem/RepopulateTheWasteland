@@ -21,7 +21,8 @@ namespace RepopulateTheWasteland.Families;
 /// step published.
 /// </summary>
 public sealed class FamilySystem(PopulationData data, PopulationSystem? population, RaceBook races, AnimationBook animations, RngPurpose purpose, Action<string> log)
-    : ITickSystem, IModSaveData, IWorldReady, IExperienceFilter, IPartMaxFilter, ICombatSpeedFilter, IStateHashed
+    : ITickSystem, IModSaveData, IWorldReady, IExperienceFilter, IPartMaxFilter, ICombatSpeedFilter, IStateHashed,
+    Meitou.Simulation.Ai.IChooserOwner
 {
     /// <summary>
     /// Ticks between the family checks (one second of game time at 30 ticks a second).
@@ -63,6 +64,19 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// <see cref="Nursery"/>'s value, made on first use.
     /// </summary>
     Nursery? _nursery;
+
+    /// <summary>
+    /// The Feed babies job at cribs.
+    /// </summary>
+    public FeedJob Feeders => _feeders ??= new FeedJob(() => Book.Babies);
+
+    /// <summary>
+    /// <see cref="Feeders"/>'s value, made on first use.
+    /// </summary>
+    FeedJob? _feeders;
+
+    /// <inheritdoc />
+    public void Register(Meitou.Simulation.Ai.ChooserRegistry chooser) => chooser.Jobs(FeedJob.Type, Feeders);
 
     /// <summary>
     /// The registered races.
@@ -184,6 +198,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         foreach (var command in commands) Handle(world, command);
         if (world.Tick % CheckTicks != 0) return;
+
+        Feeders.Step(world);
 
         var settings = FamilySettings.Current;
         double now = world.GameHours;
@@ -324,7 +340,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var babies = Book.Babies.Values.Where(b => b.BirthParent == who || b.OtherParent == who).ToArray();
         if (babies.Length == 0) return $"{name} has no baby in a carrier or crib.";
 
-        foreach (var baby in babies) baby.Born = Math.Min(baby.Born, now - Babies.ReadyAt(0, settings.CarrierDays));
+        foreach (var baby in babies)
+        {
+            baby.Unfed = 0;
+            baby.Born = Math.Min(baby.Born, now - Babies.ReadyAt(0, settings.CarrierDays));
+        }
         return $"{name}'s babies are ready for a crib.";
     }
 

@@ -90,17 +90,18 @@ public static class CribRows
         baby.Ready ? caption : ModText.Format("{1} ({2})", caption, Words.DaysLeft(baby.DaysLeft));
 
     /// <summary>
-    /// The Baby item's tooltip lines (label, value): the parents, and ready or the days left.
+    /// The Baby item's tooltip lines (label, value): the parents, ready or the days left, and how fed it is.
     /// </summary>
     public static IReadOnlyList<(string Label, string Value)> Tooltip(BabyView baby) =>
     [
         (ModText.Get("Baby of"), ModText.Format("{1} and {2}", baby.BirthParent, baby.OtherParent)),
         (ModText.Get("Ready to age up"), ReadyValue(baby)),
+        (ModText.Get("Fed"), FedValue(baby)),
     ];
 
     /// <summary>
     /// A crib's bars about its baby (name, fill, value): whose baby it is, the race it will grow up as when known, its age, and whether it is
-    /// ready to age up, the last two filling as it gets ready. Every text is in the name: the panel's value column is too narrow for words.
+    /// ready to age up, the last two filling as it gets ready, and how fed it is. Every text is in the name: the panel's value column is too narrow for words.
     /// </summary>
     public static IReadOnlyList<(string Name, float Fraction, string Value)> Bars(BabyView baby)
     {
@@ -108,8 +109,15 @@ public static class CribRows
         if (baby.Race.Length > 0) bars.Add((ModText.Format("Race: {1}", baby.Race), 1, ""));
         bars.Add((ModText.Format("Age: {1}", Words.Days(baby.DaysOld)), baby.Grown, ""));
         bars.Add((ModText.Format("Ready to age up: {1}", ReadyValue(baby)), baby.Grown, ""));
+        bars.Add((ModText.Format("Fed: {1}", FedValue(baby)), baby.Fed, ""));
         return bars;
     }
+
+    /// <summary>
+    /// How full the baby's belly is as a percentage, or that it is hungry and not growing.
+    /// </summary>
+    static string FedValue(BabyView baby) =>
+        baby.Hungry ? ModText.Get("hungry, not growing") : ModText.Format("{1}%", (int)Math.Round(baby.Fed * 100));
 
     /// <summary>
     /// "yes" once the baby is ready to age up, else the days left.

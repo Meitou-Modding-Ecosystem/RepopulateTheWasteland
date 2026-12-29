@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.40.0",
+    "lines": [
+      "Babies eat now. Cook baby food from greenfruit, riceweed, cactus, wheatstraw or dried meat at the new RTW Cooking Fire or a Cooking Stove. A jar feeds a baby for over a day, and a hungry baby stops growing until it eats.",
+      "A carried baby eats from its carrier's inventory or a squad mate's close by, and the Baby Carrier holds up to five jars beside the baby. A baby in a crib eats when someone stands at it, and Work as: Feed babies on the crib keeps it fed."
+    ]
+  },
+  {
     "version": "0.39.0",
     "lines": [
       "Babies have their own look at last. Each newborn comes swaddled as a basket, a tengu or a ninja, picked at random, and shows as that in the crib and in its own inventory picture. A baby now takes 3 by 3 slots, and the Baby Carrier and the crib have room for one."

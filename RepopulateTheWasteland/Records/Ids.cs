@@ -1,3 +1,5 @@
+using GutenStructure.Localisation;
+
 namespace RepopulateTheWasteland.Records;
 
 /// <summary>
@@ -109,6 +111,59 @@ public static class Ids
         (NewbornTengu, "repopulatethewasteland_baby_tengu.mesh", "950100-" + FileName, "rtw_baby_tengu.png"),
         (NewbornNinja, "repopulatethewasteland_baby_ninja.mesh", "950200-" + FileName, "rtw_baby_ninja.png"),
     ];
+
+
+    /// <summary>
+    /// The baby food jars (docs/repopulate-the-wasteland.md "Baby food"), one for each base they are cooked from, in the order of
+    /// <see cref="BabyFoodBases"/>.
+    /// </summary>
+    public const string BabyFoodGreenfruit = "36-" + FileName, BabyFoodRiceweed = "37-" + FileName, BabyFoodCactus = "38-" + FileName,
+        BabyFoodWheatstraw = "39-" + FileName, BabyFoodDriedMeat = "40-" + FileName;
+
+    /// <summary>
+    /// Each jar with the game item it is cooked from (its id, and its name to find it when a mod changed the id) and the jar's name.
+    /// </summary>
+    public static readonly IReadOnlyList<(string Jar, string Base, string BaseName, string Name)> BabyFoods =
+    [
+        (BabyFoodGreenfruit, "42309-changes_otto.mod", "Greenfruit", ModText.Mark("Baby Food (Greenfruit)")),
+        (BabyFoodRiceweed, "42307-changes_otto.mod", "Riceweed", ModText.Mark("Baby Food (Riceweed)")),
+        (BabyFoodCactus, "42304-changes_otto.mod", "Cactus", ModText.Mark("Baby Food (Cactus)")),
+        (BabyFoodWheatstraw, "1913-gamedata.base", "Wheatstraw", ModText.Mark("Baby Food (Wheatstraw)")),
+        (BabyFoodDriedMeat, "42334-changes_otto.mod", "Dried Meat", ModText.Mark("Baby Food (Dried Meat)")),
+    ];
+
+    /// <summary>
+    /// The jars' inventory picture (<c>items/icons</c>).
+    /// </summary>
+    public const string BabyFoodIcon = "rtw_baby_food.png";
+
+    /// <summary>
+    /// The RTW Cooking Fire: the game's Campfire look with a crafting work that cooks baby food, buildable anywhere from the start.
+    /// </summary>
+    public const string CookingFire = "41-" + FileName;
+
+    /// <summary>
+    /// The Cooking Fire's work: a crafting bench (function 10) whose only crafts are the jars.
+    /// </summary>
+    public const string CookingFireFunction = "42-" + FileName;
+
+    /// <summary>
+    /// The game's Campfire, whose look and build cost the Cooking Fire takes, and its name.
+    /// </summary>
+    public const string Campfire = "16848-nodes_otto1.mod", CampfireName = "Campfire";
+
+    /// <summary>
+    /// Crafting works that also cook baby food when the data has them: the game Cooking Stove's "cooking general", and Ultimate World
+    /// Expansion's cooking lists.
+    /// </summary>
+    public static readonly IReadOnlyList<string> Kitchens =
+        ["43954-rebirth.mod", "5065306-Universal Wasteland Expansion.mod", "2758416-Farming Crops Enhanced.mod"];
+
+    /// <summary>
+    /// The research a game started with a low start has finished (<c>_Low Start</c>), which teaches the jars and the fire as
+    /// <see cref="DefaultStart"/> does.
+    /// </summary>
+    public const string LowStart = "46044-rebirth.mod";
 
     /// <summary>
     /// The game's Bread, the look a baby keeps where the data lacks its own model (a released zip without the import, the tests).
