@@ -137,7 +137,7 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireC
 - Players pick per couple on the board's Couples tab ("In bed": Sleep, then each animation in registration order). New couples start on
   Spooning, which RTW ships.
 
-Since RTW 0.41, set `CoupleAnimation.AllowSwap = false` for fixed roles. Both Swap buttons are disabled and earlier swap preferences
+Set `CoupleAnimation.AllowSwap = false` for fixed roles. Both Swap buttons are disabled and earlier swap preferences
 are ignored. Existing registrations allow swapping by default. For swappable pairs, supply both roles for every supported skeleton.
 
 ### Placement per bed and pair
@@ -189,7 +189,7 @@ where they actually lie (the engine's position at their use node) in that frame,
 The Double Bed's frame is centred between its two use nodes at their height, pillows toward -X: on the floor beside the mattress, not on it
 (below). Its centre stays there, as placements already registered rely on it.
 
-Since RTW 0.41, a frame can describe its usable surface. Surface defaults to "mattress". WidthMetres and LengthMetres are optional,
+A frame can describe its usable surface. Surface defaults to "mattress". WidthMetres and LengthMetres are optional,
 in metres before scaling. Multiply by CouplePlacement.BuildingScale to check clearance. SurfaceCentre is the optional top centre in building
 coordinates (ground units, before scale) and defaults to Centre. The Double Bed reserves a conservative 1.68 by 2 metre rectangle at
 (0, 6, 0), keeping Centre at the original nodes. These fields describe placement on shared beds. They do not register a building for use.
