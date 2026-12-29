@@ -54,6 +54,9 @@ empty source.
   steps, frail body parts, no pairing, the family window, and the learning bonus near a named parent. Named parents count as close kin for
   pairing, and children with a shared parent as siblings. RTW never changes the look of a child it did not make, and a registered child's
   parent gets no postpartum.
+- Only grown characters take part in pairing, couple animations and their sounds, conception and birth, whatever an extension or setting
+  asks: registering a character as a child ends the couple it was in, and a character expecting a child (either parent of a pregnancy) can't
+  be registered as one (`RegisterChild` answers false, `RegisterFamily` names it). A growing child in bed only sleeps.
 - The registration saves with the game (docs/repopulate-the-wasteland.md "Saving"). A load needs no new call.
 
 ```csharp

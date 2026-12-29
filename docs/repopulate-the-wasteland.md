@@ -137,8 +137,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   below). Once any is added, each couple's button on the board's Couples tab opens that couple's list: each animation with On/Off and Swap
   parts for them alone (`Couple.Off`, `Couple.Swapped`, saved). A new couple has every animation on. One off in the settings stays off.
   A couple's swap and the settings' swap each trade the parts (both: back again).
-- Only grown partners lie together: a couple with a growing child in it (one another mod registered as a child after they paired) plays no
-  animation or sounds and tries for no child (`FamilyBook.BothGrown`); a child can't be paired at all.
+- Only grown characters take part in pairing, couple animations and sounds, conception and birth. A child can't be paired; registering one
+  ends its couple and is refused for either parent of a pregnancy (`ChildRegistry.Register`); a couple a save still holds with a child in it
+  plays no animation or sounds and tries for no child (`FamilyBook.BothGrown`), and such a save's pregnancy with a child parent ends with no
+  birth. A growing child in bed only sleeps.
 - A pair may carry sounds (`CoupleAnimation.Sounds`, or its placement's `CouplePlay.Sounds`): one clip repeated, or several in order or at
   random, played between the partners or at one of them from the first check they play the pair until they get up
   (`Families/AnimationSounds.cs`, the family system's step each tick; docs/depending-on-repopulate-the-wasteland.md "Sounds").

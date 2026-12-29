@@ -25,7 +25,7 @@ public static class ChildRegistry
     {
         if (string.IsNullOrWhiteSpace(source)) return "no source given";
         source = source.Trim();
-        if (Checked(world, tree) is { } error) return error;
+        if (Checked(book, world, tree) is { } error) return error;
 
         foreach (var person in tree.People) Apply(book, world, source, person, Math.Max(1, growthDays), now);
         return null;
@@ -34,7 +34,7 @@ public static class ChildRegistry
     /// <summary>
     /// The first thing wrong with <paramref name="tree"/>, else null.
     /// </summary>
-    static string? Checked(World world, FamilyTree tree)
+    static string? Checked(FamilyBook book, World world, FamilyTree tree)
     {
         if (tree.People.Count == 0) return "the family tree has no people";
 
@@ -44,7 +44,7 @@ public static class ChildRegistry
             var person = tree.People[i];
             if (FamilyTree.Key(person.Id) is not { } key) return $"person {i + 1} has no id";
             if (!people.TryAdd(key, person)) return $"{key} is listed twice";
-            if (PersonError(world, key, person) is { } error) return error;
+            if (PersonError(book, world, key, person) is { } error) return error;
         }
 
         return Cycle(people);
@@ -53,7 +53,7 @@ public static class ChildRegistry
     /// <summary>
     /// What is wrong with one person of a tree, else null.
     /// </summary>
-    static string? PersonError(World world, string key, TreePerson person)
+    static string? PersonError(FamilyBook book, World world, string key, TreePerson person)
     {
         string? birth = FamilyTree.Key(person.BirthParent), other = FamilyTree.Key(person.OtherParent);
         if (birth == key || other == key) return $"{key} is their own parent";
@@ -64,6 +64,7 @@ public static class ChildRegistry
         if (age is null) return null;
         if (!double.IsFinite(age.Value) || age < 0) return $"{key} has an age that is negative or not a number";
         if (LivingOf(world, key) is null) return $"{key} is given an age but is no living character in the world";
+        if (book.Expecting(new LastingId(FamilyTree.Lasting(key)!.Value))) return $"{key} is expecting a child, so can't be a child";
 
         return null;
     }
@@ -157,14 +158,18 @@ public static class ChildRegistry
     /// Makes <paramref name="child"/> a growing child <paramref name="ageDays"/> game days after it stood up, at <paramref name="now"/> (game
     /// hours). A child this mod already knows keeps its parents, looks and source and only takes the age; one it does not know gets a line of
     /// its own with no parents, marked as <paramref name="source"/>'s. With <paramref name="hold"/> the age stays where it is given (the caller
-    /// moves it), else it grows here from that age. False for a dead or missing character, a negative or non-finite age or no source.
+    /// moves it), else it grows here from that age. A child is in no couple, so registering one ends the couple it was in. False for a dead or
+    /// missing character, one expecting a child (either parent of a pregnancy: only grown characters take part in childbearing), a negative or
+    /// non-finite age or no source.
     /// </summary>
     public static bool Register(FamilyBook book, World world, CharacterId child, double ageDays, bool hold, string source, double now)
     {
         if (string.IsNullOrWhiteSpace(source) || !double.IsFinite(ageDays) || ageDays < 0) return false;
         if (child.IsNone || !world.Characters.IsAlive(child)) return false;
-
         var id = world.LastingIds.GetOrGive(child);
+        if (book.Expecting(id)) return false;
+
+        book.Unpair(id);
         double born = now - ageDays * 24;
         if (!book.Lineages.TryGetValue(id, out var line))
         {

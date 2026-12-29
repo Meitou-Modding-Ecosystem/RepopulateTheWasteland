@@ -35,11 +35,11 @@ public sealed class ChildRegistryTests
     }
 
     /// <summary>
-    /// A child can't be paired, and a couple one of whom another mod registers as a child afterwards no longer counts as grown, so it plays no
-    /// couple animation or sound and tries for no child.
+    /// Only grown characters pair: registering a partner as a child ends their couple, a child can't be paired again, and a couple a save
+    /// still holds with a child in it no longer counts as grown, so it plays no couple animation or sound and tries for no child.
     /// </summary>
     [Fact]
-    public void ACoupleWithAChildInItDoesNothing()
+    public void AChildIsInNoCouple()
     {
         var (world, book) = New();
         var a = Spawn(world);
@@ -51,8 +51,30 @@ public sealed class ChildRegistryTests
         Assert.True(book.BothGrown(couple));
 
         Assert.True(ChildRegistry.Register(book, world, b, 6, true, Source, 1000));
+        Assert.Empty(book.Couples);
         Assert.False(book.BothGrown(couple));
         Assert.False(book.Pair(la, lb));
+        Assert.False(book.Pair(lb, la));
+    }
+
+    /// <summary>
+    /// Either parent of a pregnancy can't be registered as a child, alone or in a family tree, and nothing changes.
+    /// </summary>
+    [Fact]
+    public void AnExpectingParentCannotBecomeAChild()
+    {
+        var (world, book) = New();
+        var carrier = Spawn(world);
+        var other = Spawn(world);
+        var lc = world.LastingIds.GetOrGive(carrier);
+        var lo = world.LastingIds.GetOrGive(other);
+        book.Pregnancies[lc] = new Expecting(lc, lo, 0);
+
+        Assert.False(ChildRegistry.Register(book, world, carrier, 6, false, Source, 1000));
+        Assert.False(ChildRegistry.Register(book, world, other, 6, false, Source, 1000));
+        Assert.Equal($"L:{lo.Value} is expecting a child, so can't be a child",
+            Register(book, world, $$"""{"people":[{"id":"L:{{lo.Value}}","ageDays":3}]}""", 1000));
+        Assert.Empty(book.Lineages);
     }
 
     /// <summary>

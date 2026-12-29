@@ -756,12 +756,29 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         foreach (var p in Book.Pregnancies.Values.OrderBy(p => p.Carrier.Value).ToArray())
         {
             if (world.LastingIds.Find(p.Carrier) is not { IsNone: false } carrier || !world.Characters.IsAlive(carrier)) continue;
+            if (Book.IsChild(p.Carrier) || Book.IsChild(p.Other))
+            {
+                EndChildPregnancy(world, p, carrier);
+                continue;
+            }
 
             double progress = Stages.Progress(p.Conceived, now, settings.PregnancyDays);
             ShowStage(world, carrier, Stages.StageAt(progress), settings.Penalties);
             Belly.Show(world.Characters.Cold(carrier.Slot)!, settings.ShowBelly ? Belly.Step(progress) : 0);
             if (Stages.Due(p.Conceived, now, settings.PregnancyDays)) Deliver(world, settings, p, carrier, now);
         }
+    }
+
+    /// <summary>
+    /// Ends a pregnancy one of whose parents is a growing child (only a save from before registration refused them can hold one): no birth,
+    /// and the carrier's stage effect and belly come off.
+    /// </summary>
+    void EndChildPregnancy(World world, Expecting p, CharacterId carrier)
+    {
+        Book.Pregnancies.Remove(p.Carrier);
+        ClearStage(world, carrier);
+        Belly.Show(world.Characters.Cold(carrier.Slot)!, 0);
+        log($"pregnancy of {p.Carrier.Value} with {p.Other.Value} ended: a parent is a growing child");
     }
 
     /// <summary>

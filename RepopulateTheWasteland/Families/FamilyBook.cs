@@ -258,6 +258,11 @@ public sealed class FamilyBook
     /// </summary>
     public bool BothGrown(Couple couple) => !IsChild(couple.A) && !IsChild(couple.B);
 
+    /// <summary>
+    /// Whether <paramref name="id"/> is either parent of a pregnancy.
+    /// </summary>
+    public bool Expecting(LastingId id) => !id.IsNone && Pregnancies.Values.Any(p => p.Carrier == id || p.Other == id);
+
     #endregion
 
     #region Saving
