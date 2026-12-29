@@ -1,8 +1,14 @@
 [
   {
-    "version": "0.41.0",
+    "version": "0.42.0",
     "lines": [
       "Animation packs can lock a pair to its intended roles. Swap is disabled for those pairs. Beds can tell animations how much space is available."
+    ]
+  },
+  {
+    "version": "0.41.0",
+    "lines": [
+      "The crib comes in three new looks: a bone crib, a Hiver crib and a skeleton crib. Pick one from the Crib entry in the build menu. Each costs and works the same as the plain crib, with the baby lying on its own mattress."
     ]
   },
   {

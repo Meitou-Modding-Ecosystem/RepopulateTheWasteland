@@ -10,13 +10,13 @@ namespace RepopulateTheWasteland.Records;
 /// The records of a baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby item in each of its looks (its own models, the
 /// game Bread's where the data lacks them), 3 x 3 in an inventory; the Baby
 /// Carrier, a copy of the game's Scavenger's Basket worn on the back with room for one baby and its food, made at the Clothing Bench once Clothing
-/// Manufacture is researched; and the Crib, the look the structure import made from <c>Structures/crib.glb</c> with the game Bed's build cost
-/// and nobody sleeping in it, unlocked from the start. The carrier keeps the game's look until it has its own.
+/// Manufacture is researched; and the Crib in each of its looks (<see cref="Ids.Cribs"/>, the structure import's from <c>Structures/crib*.glb</c>)
+/// with the game Bed's build cost and nobody sleeping in it, one build menu entry, unlocked from the start. The carrier keeps the game's look until it has its own.
 /// </summary>
 public static class ChildhoodRecords
 {
     /// <summary>
-    /// The baby, the carrier with its craft and lesson, the crib and the crib's unlock; each is left out when the data lacks the game record it
+    /// The baby, the carrier with its craft and lesson, the cribs and their unlock; each is left out when the data lacks the game record it
     /// copies (the carrier also needs the baby, whose size it takes).
     /// </summary>
     public static IReadOnlyList<FcsRecord> Build(GameDatabase game)
@@ -25,7 +25,13 @@ public static class ChildhoodRecords
         var bread = Named(game, Ids.Bread, FcsRecordType.Item, Ids.BreadName);
         if (bread is not null) records.AddRange(Ids.Newborns.Select(n => Newborn(game, bread, n)));
         if (bread is not null && Basket(game) is { } basket) records.AddRange([Carrier(basket), .. Crafted(game)]);
-        if (BedRecords.GameBed(game) is { } bed) records.AddRange([Crib(game, bed), CribFunction(game), BedRecords.Unlock(Ids.Crib)]);
+        if (BedRecords.GameBed(game) is { } bed)
+        {
+            // The menu offers a group's members from the last in the list first, so the plain crib comes last.
+            records.AddRange(Ids.Cribs.Reverse().Select(c => Crib(game, bed, c.Crib, c.Look, c.Name)));
+            records.AddRange([CribFunction(game), BedRecords.Unlock([.. Ids.Cribs.Select(c => c.Crib)])]);
+        }
+
         return records;
     }
 
@@ -125,14 +131,18 @@ public static class ChildhoodRecords
         yield return lesson;
     }
 
-    /// The crib's look (<see cref="Ids.CribLook"/>) under the crib's id and name with the game Bed's build cost; the game Bed itself where the
-    /// data lacks the look (tests and tools that read the game without the deployed mod). Never the bed's work, so nobody lies down in it: its
-    /// work is <see cref="CribFunction"/>, and its own inventory takes a Baby in any look and nothing else, on a grid of one baby's footprint.
+    /// <summary>
+    /// The crib look <paramref name="lookId"/> under the crib's id <paramref name="id"/> and <paramref name="name"/> with the game Bed's build
+    /// cost, in the cribs' shared build menu entry (<see cref="Ids.CribGroup"/>); the game Bed itself where the data lacks the look (tests and
+    /// tools that read the game without the deployed mod). Never the bed's work, so nobody lies down in it: its work is
+    /// <see cref="CribFunction"/>, and its own inventory takes a Baby in any look and nothing else, on a grid of one baby's footprint. Every
+    /// look is the same crib in all but its model.
     /// </summary>
-    static FcsRecord Crib(GameDatabase game, GameRecord bed)
+    static FcsRecord Crib(GameDatabase game, GameRecord bed, string id, string lookId, string name)
     {
-        var look = game.Find(Ids.CribLook) is { Type: FcsRecordType.Building } model ? model : bed;
-        var record = BedRecords.Copy(look, Ids.Crib, ModText.Get("Crib"));
+        var look = game.Find(lookId) is { Type: FcsRecordType.Building } model ? model : bed;
+        var record = BedRecords.Copy(look, id, ModText.Get(name));
+        record.Strings["building group"] = ModText.Get(Ids.CribGroup);
         record.References["functionality"] = [new FcsReference(Ids.CribFunction, 0, 0, 0)];
         record.References["limit inventory"] = [.. Ids.Newborns.Select(n => new FcsReference(n.Item, 0, 0, 0))];
         // With more than one item listed the game takes the grid from the storage size, not the item's footprint.

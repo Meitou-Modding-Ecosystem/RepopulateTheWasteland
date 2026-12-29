@@ -227,7 +227,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   look. The Baby Carrier (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`,
   rebirth.mod) worth 0 cats (placeholder look), its storage 7 x 5 (one baby and five jars of baby food). The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
   (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost, unlocked from the start; without the look it is
-  the game Bed. Nobody sleeps in it: its work (`33-RepopulateTheWasteland.mod`, the game's General storage made a resource storage, function 2)
+  the game Bed. The Bone Crib (`43-`, `Structures/crib-bone.glb`, block 5, 0.76 m tall), Hiver Crib (`44-`, `crib-hiver.glb`, block 6,
+  0.69 m) and Skeleton Crib (`45-`, `crib-skeleton.glb`, block 7, 0.81 m) are the same crib in another look (`Ids.Cribs`), each about 1.16 m
+  long as the Crib is: one build menu entry with four variants (`building group` Crib), and every crib rule (storage, Age up, the bars, Feed
+  babies, the baby drawn on its mattress at that look's height) holds in each. Nobody sleeps in it: its work (`33-RepopulateTheWasteland.mod`, the game's General storage made a resource storage, function 2)
   gives it an inventory whose `limit inventory` is the Baby's three looks, so it takes one baby and nothing else (the grid is 3 x 3: the
   game takes the grid from `storage size` when the list has more than one item).
 - The carrier is made at the Clothing Bench (`backpack crafts` of `2931-gamedata.base`) once Clothing Manufacture (`2932-gamedata.base`,
