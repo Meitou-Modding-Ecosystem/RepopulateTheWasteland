@@ -9,7 +9,7 @@ namespace RepopulateTheWasteland.Records;
 /// <summary>
 /// The records of a baby's first stage (docs/repopulate-the-wasteland.md "Babies"): the Baby item in each of its looks (its own models, the
 /// game Bread's where the data lacks them), 3 x 3 in an inventory; the Baby
-/// Carrier, a copy of the game's Scavenger's Basket worn on the back with room for one baby, made at the Clothing Bench once Clothing
+/// Carrier, a copy of the game's Scavenger's Basket worn on the back with room for one baby and its food, made at the Clothing Bench once Clothing
 /// Manufacture is researched; and the Crib, the look the structure import made from <c>Structures/crib.glb</c> with the game Bed's build cost
 /// and nobody sleeping in it, unlocked from the start. The carrier keeps the game's look until it has its own.
 /// </summary>
@@ -46,7 +46,7 @@ public static class ChildhoodRecords
                 .FirstOrDefault();
 
     /// <summary>
-    /// The inventory footprint of a baby, in cells: 3 x 3. The carrier's storage and the crib's grid are that size, so each holds one baby.
+    /// The inventory footprint of a baby, in cells: 3 x 3. The crib's grid is that size, so it holds one baby.
     /// </summary>
     public const int Footprint = 3;
 
@@ -89,15 +89,21 @@ public static class ChildhoodRecords
     }
 
     /// <summary>
-    /// The basket under the carrier's id and name, worth nothing to a trader, with room for one baby (its storage a baby's footprint).
+    /// The carrier's storage in cells: a baby's footprint beside a column of two jars, with a row of jars under them (decided: one baby and up
+    /// to <see cref="Families.Babies.CarrierFood"/> jars of baby food).
+    /// </summary>
+    public const int CarrierWidth = 7, CarrierHeight = 5;
+
+    /// <summary>
+    /// The basket under the carrier's id and name, worth nothing to a trader, with room for one baby and its food.
     /// </summary>
     static FcsRecord Carrier(GameRecord basket)
     {
         var record = BedRecords.Copy(basket, Ids.BabyCarrier, ModText.Get("Baby Carrier"));
         record.Ints["value"] = 0;
-        record.Ints["storage size width"] = Footprint;
-        record.Ints["storage size height"] = Footprint;
-        record.Strings["description"] = ModText.Get("Holds one baby on a parent's back.");
+        record.Ints["storage size width"] = CarrierWidth;
+        record.Ints["storage size height"] = CarrierHeight;
+        record.Strings["description"] = ModText.Get("Holds one baby and up to five jars of baby food on a parent's back.");
         return record;
     }
 

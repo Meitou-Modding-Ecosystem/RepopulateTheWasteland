@@ -154,7 +154,7 @@ public sealed class FamilyBook
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 6;
+    public const int SaveVersion = 7;
 
     /// <summary>
     /// The couples.
@@ -330,6 +330,7 @@ public sealed class FamilyBook
         WriteBabies(w);
         WriteBodies(w);
         WriteRegistered(w);
+        WriteHunger(w);
     }
 
     /// <summary>
@@ -469,6 +470,35 @@ public sealed class FamilyBook
     }
 
     /// <summary>
+    /// Writes each baby's food: the hours of it in its belly and the hours it has gone hungry (layout 7).
+    /// </summary>
+    void WriteHunger(BinaryWriter w)
+    {
+        w.Write(Babies.Count);
+        foreach (var b in Babies.Values.OrderBy(b => b.Key))
+        {
+            w.Write(b.Key);
+            w.Write(b.Fed);
+            w.Write(b.Unfed);
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteHunger"/> wrote. A baby of an older save keeps a full belly and no time hungry (its <see cref="Baby"/> defaults).
+    /// </summary>
+    void ReadHunger(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            ulong key = r.ReadUInt64();
+            double fed = r.ReadDouble(), unfed = r.ReadDouble();
+            if (!Babies.TryGetValue(key, out var baby)) continue;
+
+            (baby.Fed, baby.Unfed) = (fed, unfed);
+        }
+    }
+
+    /// <summary>
     /// Replaces the book with what <paramref name="stream"/> holds; a layout from a newer version leaves it empty.
     /// </summary>
     public void Read(Stream stream)
@@ -508,6 +538,7 @@ public sealed class FamilyBook
         if (version >= 3) ReadBabies(r, version);
         if (version >= 5) ReadBodies(r);
         if (version >= 6) ReadRegistered(r);
+        if (version >= 7) ReadHunger(r);
     }
 
     /// <summary>

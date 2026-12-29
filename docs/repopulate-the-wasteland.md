@@ -225,20 +225,22 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (`Babies.ItemOf`), so a baby made again keeps it. Each is 3 x 3 in an inventory, no food, worth 0, one to a stack, with the game Bread's
   physics and weight (`1946-gamedata.base`); without the imported models (a data without the mod's import, the tests) it keeps the Bread's
   look. The Baby Carrier (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`,
-  rebirth.mod) worth 0 cats (placeholder look), its storage 3 x 3. The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
+  rebirth.mod) worth 0 cats (placeholder look), its storage 7 x 5 (one baby and five jars of baby food). The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
   (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost, unlocked from the start; without the look it is
   the game Bed. Nobody sleeps in it: its work (`33-RepopulateTheWasteland.mod`, the game's General storage made a resource storage, function 2)
   gives it an inventory whose `limit inventory` is the Baby's three looks, so it takes one baby and nothing else (the grid is 3 x 3: the
   game takes the grid from `storage size` when the list has more than one item).
 - The carrier is made at the Clothing Bench (`backpack crafts` of `2931-gamedata.base`) once Clothing Manufacture (`2932-gamedata.base`,
-  `enable backpack`) is researched, from the bench's own fabric. It holds one baby and nothing else: the engine has no per-bag filter, so at
-  each check anything else in a carrier a player character has goes to their main grid, else their feet, with a notice.
+  `enable backpack`) is researched, from the bench's own fabric. It holds one baby and up to five jars of baby food (`Babies.CarrierFood`) and
+  nothing else: the engine has no per-bag filter and a worn bag has one grid, so at each check anything else in a carrier a player character
+  has (a second baby, a sixth jar, any other item) goes to their main grid, else their feet, with a notice (`Nursery.Extra`).
 - A baby has no character until it is aged up: it is an entry in the family book (parents, birth time, the birth parent's race) and a Baby
   item whose mod tag is `rtw.baby:<key>`, carried anywhere in a player character's inventory or lying on the ground. The tooltip names the
   parents and the days until the baby is ready to age up. A baby in a crib is the Baby item in the crib's inventory.
 - Games saved before 0.31.0 have the carrier itself tagged as the baby: at the next check its tag is cleared and the baby becomes a Baby item,
   in the emptied carrier when it is worn (else as at a birth), or on the ground beside a carrier lying there.
-- Ready to age up after 4 game days (setting "Baby in the carrier (days)"), carried or in a crib, with a notice.
+- Ready to age up after 4 game days (setting "Baby in the carrier (days)"), carried or in a crib, with a notice. Time spent hungry does not
+  count (Baby food).
 - The baby goes in and out of a crib through the crib's inventory window, as with any storage, ready or not; the game's haulers may also
   bring a baby lying on the ground to a crib. A finished crib with a baby has one right-click row, **Age up the baby** (greyed with the days
   left until ready): the character walks to the crib first (within 4 m) and the row is done on arrival; a walk not finished in 5 game
@@ -254,6 +256,29 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   round at 2, 4 and 6 m, then where that character stands. With no room in the squad, or no open ground, it stays in the crib with a notice
   saying which. Then growing up starts.
 - The crib has two interaction points (use nodes, `Babies.CribNodes`), one in front of each long side; a carer sent to it walks to the nearer.
+
+## Baby food
+
+- `Families/BabyFood.cs`, `Families/FeedJob.cs`, `Records/FoodRecords.cs`. A jar of baby food for each base: Greenfruit
+  (`36-RepopulateTheWasteland.mod`), Riceweed (`37-`), Cactus (`38-`), Wheatstraw (`39-`) and Dried Meat (`40-`), never raw meat. Each is
+  2 x 2 in an inventory, holds 40 portions (its charges) and has no item function, so no grown character or animal eats it; its picture is
+  `items/icons/rtw_baby_food.png`, on the ground it looks like its base. One of its base cooks one jar in 1 game hour (the game reads an
+  item's production time as whole hours); a bench holds 5 of each finished.
+- Cooked at the RTW Cooking Fire (`41-`, the game Campfire `16848-nodes_otto1.mod` with a crafting work `42-` listing the jars, free and
+  buildable from the start), and at the game Cooking Stove (`item crafts` of `43954-rebirth.mod`) and Universal Wasteland Expansion's
+  `5065306-Universal Wasteland Expansion.mod` and `2758416-Farming Crops Enhanced.mod` when loaded. `_Default Start` and `_Low Start` teach the
+  jars (and the fire).
+- A baby eats 30 portions a game day: one portion keeps it fed 0.8 game hours, and its belly holds 8 game hours, so it eats a meal at a time
+  as its belly empties, an open jar before a full one, an empty jar gone. While its belly is empty it is hungry: a notice says so once, the
+  crib's bar and the Baby's tooltip show "hungry, not growing", and that time does not count toward being ready to age up
+  (`Baby.GrowsFrom`).
+- A carried baby (its item anywhere in a player character's inventory or bags) eats from that inventory, then from each squad mate's within
+  20 m (the game's own reach for sharing food, `FeedSystem.ShareReach`). A baby in a crib eats from whoever of the player's characters stands
+  at it (within the crib's reach). A baby on the ground does not eat.
+- **Feed babies** (job type 5600, the crib's right-click row **Work as: Feed babies**): once the crib's baby has eaten half its belly, the
+  worker takes a jar from the nearest store of the crib's outpost (within 125 m of a crib in none) when they carry none, walks to the crib
+  and feeds the baby.
+- Babies of games saved before 0.40.0 start with a full belly.
 
 ## Standing up
 
@@ -360,8 +385,8 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 ## Saving
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
-save data (`FamilyBook`, version 6 with what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 5 read); bonds, what
-each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib and the talk's timers are not
+save data (`FamilyBook`, version 7 with each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 
 ## What's new

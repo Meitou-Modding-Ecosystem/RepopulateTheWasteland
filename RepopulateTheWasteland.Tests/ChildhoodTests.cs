@@ -147,11 +147,15 @@ public sealed class ChildhoodTests
     }
 
     [Fact]
-    public void TheCarrierHasRoomForOneBabyOnly()
+    public void TheCarrierHasRoomForOneBabyAndFiveJars()
     {
         var carrier = Built(Game()).Find(Ids.BabyCarrier)!;
+        var grid = new Inventory(carrier.Ints["storage size width"], carrier.Ints["storage size height"]);
 
-        Assert.Equal((3, 3), (carrier.Ints["storage size width"], carrier.Ints["storage size height"]));
+        Assert.Equal((7, 5), (grid.Width, grid.Height));
+        Assert.True(grid.Add(new ItemInstance { Record = Ids.Newborn, Width = 3, Height = 3 }));
+        for (int i = 0; i < Babies.CarrierFood; i++)
+            Assert.True(grid.Add(new ItemInstance { Record = Ids.BabyFoodCactus, Width = FoodRecords.Footprint, Height = FoodRecords.Footprint }));
     }
 
     [Fact]
@@ -419,9 +423,11 @@ public sealed class ChildhoodTests
         var baby = new BabyView(1, "Ann", "Bo", 3, false) { Race = "Greenlander", DaysOld = 1, Grown = 0.25f };
 
         Assert.Equal(
-            [("Baby of Ann and Bo", 1f, ""), ("Race: Greenlander", 1f, ""), ("Age: 1 day", 0.25f, ""), ("Ready to age up: 3 days left", 0.25f, "")],
+            [("Baby of Ann and Bo", 1f, ""), ("Race: Greenlander", 1f, ""), ("Age: 1 day", 0.25f, ""), ("Ready to age up: 3 days left", 0.25f, ""),
+                ("Fed: 100%", 1f, "")],
             CribRows.Bars(baby));
-        Assert.Equal(["Baby of Ann and Bo", "Age: 1 day", "Ready to age up: 3 days left"], CribRows.Bars(baby with { Race = "" }).Select(b => b.Name));
+        Assert.Equal(["Baby of Ann and Bo", "Age: 1 day", "Ready to age up: 3 days left", "Fed: 100%"], CribRows.Bars(baby with { Race = "" }).Select(b => b.Name));
+        Assert.Equal(("Fed: 25%", "Fed: hungry, not growing"), (CribRows.Bars(baby with { Fed = 0.25f })[4].Name, CribRows.Bars(baby with { Fed = 0, Hungry = true })[4].Name));
         Assert.Equal(("Age: 4 days", "Ready to age up: yes"), (CribRows.Bars(baby with { DaysOld = 4, Ready = true })[2].Name, CribRows.Bars(baby with { Ready = true })[3].Name));
         Assert.All(CribRows.Bars(baby), bar => Assert.Equal("", bar.Value));
     }
@@ -467,7 +473,7 @@ public sealed class ChildhoodTests
     [Fact]
     public void TheCarrierTooltipNamesTheParentsAndTheDaysLeft()
     {
-        Assert.Equal([("Baby of", "Ann and Bo"), ("Ready to age up", "3 days left")], CribRows.Tooltip(new BabyView(1, "Ann", "Bo", 3, false)));
+        Assert.Equal([("Baby of", "Ann and Bo"), ("Ready to age up", "3 days left"), ("Fed", "100%")], CribRows.Tooltip(new BabyView(1, "Ann", "Bo", 3, false)));
         Assert.Equal("yes", CribRows.Tooltip(new BabyView(1, "Ann", "Bo", 0, true))[1].Value);
     }
 
@@ -688,7 +694,7 @@ public sealed class ChildhoodTests
     }
 
     [Fact]
-    public void ACarrierGivesBackAnythingButABaby()
+    public void ACarrierGivesBackAnythingButABabyAndItsFood()
     {
         using var world = NewWorld();
         var book = new FamilyBook();
@@ -698,13 +704,15 @@ public sealed class ChildhoodTests
         var carrier = WornCarrier(inventory, width: 4);
         var baby = BabyItem(1);
         var rock = new ItemInstance { Record = "rock" };
+        var jar = new ItemInstance { Record = Ids.BabyFoodCactus, Charges = 40, MaxCharges = 40 };
         Assert.True(carrier.Contents!.AddTo("backpack_content", baby));
         Assert.True(carrier.Contents.AddTo("backpack_content", rock));
+        Assert.True(carrier.Contents.AddTo("backpack_content", jar));
         world.RunTick();
 
         nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
 
-        Assert.Equal([baby], carrier.Contents.Items);
+        Assert.Equal([baby, jar], carrier.Contents.Items);
         Assert.Equal("main", rock.Section);
         Assert.Contains(rock, inventory.Items);
     }
