@@ -2,9 +2,17 @@
 
 Pregnancy, children and families. Design and decisions: the design doc linked in the repo's project notes; this file holds what is built.
 
+## Family Planning research
+
+- Research **Family Planning** (`10-RepopulateTheWasteland.mod`, category Families, level 1 so any research bench, 2 hours, no books;
+  `Records/FamilyResearch.cs`) teaches everything the mod adds to build or cook: the Double Bed, the Family Planning Boards, every crib, the
+  RTW Cooking Fire and the baby food jars (at the fire and the kitchens). Nothing is taught by `_Default Start` or `_Low Start`, so a start
+  another mod changed still gets it all. It keeps the id of the boards' research before 0.42.0, so a game that finished that knows it all.
+- The Baby Carrier stays with the game's Clothing Manufacture (Babies).
+
 ## Double bed
 
-- Build menu `INTERIOR`, known from the start, inside or outside. Costs and heals as the game's Bed (it copies the Bed's functionality,
+- Build menu `INTERIOR`, taught by Family Planning, inside or outside. Costs and heals as the game's Bed (it copies the Bed's functionality,
   `construction`, `build materials` and `output rate`).
 - Holds two (`max operators` 2), each on their own half: two use nodes copied from the game Bed's -Z node at the same height (`LieRaise` 0), moved
   `SideOffset` either way across the bed (`Records/BedRecords.cs`).
@@ -17,8 +25,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Family Planning Board
 
-- Research **Family Planning Board** (category Families, level 1, 2 hours, one science book) unlocks three buildings with one function:
-  Family Planning Board (Wasteland), (Independent) and (Spring), 2 building materials each, inside or outside (`Records/BoardRecords.cs`).
+- Taught by Family Planning: three buildings with one function: Family Planning Board (Wasteland), (Independent) and (Spring), 2 building materials each, inside or outside (`Records/BoardRecords.cs`).
   Looks: `Structures/wasteland-board.glb` (block 1), `Structures/independent-board.glb` (block 2) and `Structures/spring-board.glb`
   (block 3, an easel 2.56 m wide), textures shrunk to 1024, all 1.9 m tall.
   The three share the build menu group Family Planning Board: one entry whose left and right arrows cycle the looks.
@@ -226,7 +233,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   physics and weight (`1946-gamedata.base`); without the imported models (a data without the mod's import, the tests) it keeps the Bread's
   look. The Baby Carrier (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`,
   rebirth.mod) worth 0 cats (placeholder look), its storage 7 x 5 (one baby and five jars of baby food). The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
-  (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost, unlocked from the start; without the look it is
+  (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost, taught by Family Planning; without the look it is
   the game Bed. The Bone Crib (`43-`, `Structures/crib-bone.glb`, block 5, 0.76 m tall), Hiver Crib (`44-`, `crib-hiver.glb`, block 6,
   0.69 m) and Skeleton Crib (`45-`, `crib-skeleton.glb`, block 7, 0.81 m) are the same crib in another look (`Ids.Cribs`), each about 1.16 m
   long as the Crib is: one build menu entry with four variants (`building group` Crib), and every crib rule (storage, Age up, the bars, Feed
@@ -267,10 +274,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   2 x 2 in an inventory, holds 40 portions (its charges) and has no item function, so no grown character or animal eats it; its picture is
   `items/icons/rtw_baby_food.png`, on the ground it looks like its base. One of its base cooks one jar in 1 game hour (the game reads an
   item's production time as whole hours); a bench holds 5 of each finished.
-- Cooked at the RTW Cooking Fire (`41-`, the game Campfire `16848-nodes_otto1.mod` with a crafting work `42-` listing the jars, free and
-  buildable from the start), and at the game Cooking Stove (`item crafts` of `43954-rebirth.mod`) and Universal Wasteland Expansion's
-  `5065306-Universal Wasteland Expansion.mod` and `2758416-Farming Crops Enhanced.mod` when loaded. `_Default Start` and `_Low Start` teach the
-  jars (and the fire).
+- Cooked at the RTW Cooking Fire (`41-`, the game Campfire `16848-nodes_otto1.mod` with a crafting work `42-` listing the jars, free, taught by
+  Family Planning), and at the game Cooking Stove (`item crafts` of `43954-rebirth.mod`) and Universal Wasteland Expansion's
+  `5065306-Universal Wasteland Expansion.mod` and `2758416-Farming Crops Enhanced.mod` when loaded. Family Planning teaches the jars (and the fire).
 - A baby eats 30 portions a game day: one portion keeps it fed 0.8 game hours, and its belly holds 8 game hours, so it eats a meal at a time
   as its belly empties, an open jar before a full one, an empty jar gone. While its belly is empty it is hungry: a notice says so once, the
   crib's bar and the Baby's tooltip show "hungry, not growing", and that time does not count toward being ready to age up
