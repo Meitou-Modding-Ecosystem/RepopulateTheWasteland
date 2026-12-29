@@ -90,9 +90,16 @@ public static class ChildhoodRecords
         BedRecords.CopyLinks(bread, record, "material");
         record.Ints["value"] = 0;
         record.Ints["stackable"] = 1;
+        record.Floats["quality"] = Unrated;
         record.Strings["description"] = ModText.Get("A newborn. Carry them in a Baby Carrier or lay them in a crib until they are ready to age up.");
         return record;
     }
+
+    /// <summary>
+    /// The quality of an item that has none to speak of: the game's tooltip shows an item's quality whenever it is not 1, and a record without
+    /// the key reads 0 ("Quality 0/100" on a baby).
+    /// </summary>
+    public const float Unrated = 1;
 
     /// <summary>
     /// The carrier's storage in cells: a baby's footprint beside a column of two jars, with a row of jars under them (decided: one baby and up

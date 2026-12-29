@@ -1,8 +1,46 @@
 [
   {
-    "version": "0.43.0",
+    "version": "0.45.0",
     "lines": [
       "Animation packs can lock a pair to its intended roles. Swap is disabled for those pairs. Beds can tell animations how much space is available."
+    ]
+  },
+  {
+    "version": "0.44.1",
+    "lines": [
+      "A grown child you never named takes its race's name instead of staying a wolfkin child. The pop-up at age up now says a child stands up, and First steps tells you the 3 mph start that the stats panel leaves out.",
+      "The Family Planning window opens higher, so messages no longer cover its Pair and Encourage buttons. Babies and baby food no longer show a quality line."
+    ]
+  },
+  {
+    "version": "0.44.0",
+    "lines": [
+      "The RTW Cooking Fire now cooks every meal the Cooking Stove does as well as baby food, so one fire covers all cooking on the road.",
+      "A worker on Feed babies no longer gets stuck inside a storehouse fetching a jar."
+    ]
+  },
+  {
+    "version": "0.43.3",
+    "lines": [
+      "More safeguards keep children out of pregnancy: both partners are checked again just before each night's chance, a character far smaller than a grown one of their race counts as a child, and a saved pregnancy with a child parent ends as soon as the game loads."
+    ]
+  },
+  {
+    "version": "0.43.2",
+    "lines": [
+      "Children from other mods, such as Children of Kenshi and Happy Families, now count as children too, even when that mod doesn't tell Repopulate The Wasteland about them. They can't be a couple, and a couple with one in it plays nothing and has no children."
+    ]
+  },
+  {
+    "version": "0.43.1",
+    "lines": [
+      "Only grown characters can be a couple, play couple animations and sounds, or have children. A character another mod makes a child leaves their couple, and one expecting a child can't be made a child."
+    ]
+  },
+  {
+    "version": "0.43.0",
+    "lines": [
+      "Couple animations from other mods can now play sounds while a couple lies together: one sound on repeat, or several in turn or at random. They stop when the couple gets up."
     ]
   },
   {

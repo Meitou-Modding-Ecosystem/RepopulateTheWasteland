@@ -54,6 +54,13 @@ empty source.
   steps, frail body parts, no pairing, the family window, and the learning bonus near a named parent. Named parents count as close kin for
   pairing, and children with a shared parent as siblings. RTW never changes the look of a child it did not make, and a registered child's
   parent gets no postpartum.
+- Only grown characters take part in pairing, couple animations and their sounds, conception and birth, whatever an extension or setting
+  asks: registering a character as a child ends the couple it was in, and a character expecting a child (either parent of a pregnancy) can't
+  be registered as one (`RegisterChild` answers false, `RegisterFamily` names it). A growing child in bed only sleeps.
+- The API never pairs characters or starts a pregnancy, and will never get a call that does: only RTW's own rules (a couple in a shared
+  double bed, both grown) start one, through the one door that refuses a child (`FamilyBook.Conceive`).
+- A child mod that doesn't register its children is still kept out where RTW can tell (docs/repopulate-the-wasteland.md, "Children of other
+  mods count too"), for one by a child race's name. Registering stays the sure way, and the only one that gives a child its age.
 - The registration saves with the game (docs/repopulate-the-wasteland.md "Saving"). A load needs no new call.
 
 ```csharp
@@ -178,6 +185,42 @@ Place = p => p.Frame is null ? null : new CouplePlay("my_big", "my_little")
     Rate = 1,
 },
 ```
+
+### Sounds
+
+A pair may play sounds while it plays: one clip repeated, or several in order or at random. Give the animation `Sounds`:
+
+```csharp
+families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", "my_cuddle_behind", "my_cuddle_held")
+{
+    // One clip, every 4 game seconds:
+    Sounds = new AnimationSounds("sounds/breath.wav", 4) { Mod = context },
+});
+
+// Several, at random, at the partner playing the birth clip:
+Sounds = new AnimationSounds([new("sounds/sigh1.wav", 3), new("sounds/sigh2.wav", 5), new("sounds/hum.wav", 6.5f)])
+{
+    Order = SoundOrder.Random, At = SoundSpot.BirthClip, Volume = 0.8f, Mod = context,
+},
+```
+
+- A clip is a bank event by name (the game's, or your bank's loaded through `RE_Kenshi.json` `SoundBanks`) or a 16-bit PCM `.wav` of at
+  most 20 s, a path under the folder of `Mod`: set `Mod` to your `ModContext`, or RTW looks for the file under its own folder. The engine
+  plays it as `ModContext.PostSound` does (MeitouClient docs/modding.md "Sounds"): heard within 1000 units of the camera, through the SFX
+  volume.
+- `Seconds` is game seconds from a clip's start to the next one's: its length, plus any pause you want after it. A clip still playing when the
+  next is due fades out over a quarter second, so at a faster game speed clips are cut rather than piled up.
+- `Order`: `InOrder` (default) plays each in turn and starts over; `Random` picks one each time, never the one just played while there are
+  others. The picks are seeded by the world and the couple, so they are the same each time a save is played.
+- `At`: `Couple` (default) halfway between the partners, `SireClip` or `BirthClip` at the partner playing that clip. When the player swaps
+  the pair's parts, the sounds follow their clip.
+- `Volume` (0 to 4, default 1) scales a `.wav`; a bank event keeps its own level.
+- They start with the first clip the second the couple starts the pair, go on while both lie together, and fade out within a second of either
+  getting up. Sounds are display only: not saved (after a load they start over from the first clip) and never read by the simulation.
+- A placement may give its own for a bed and pair: `CouplePlay.Sounds` replaces the animation's (null keeps them), for example other sounds
+  per race.
+- Sounds with no clips, an empty name, `Seconds` not above zero or a volume outside 0 to 4 are dropped when you register, with an error in
+  RTW's log; the pair still plays without them.
 
 ### Bed frames
 

@@ -162,9 +162,11 @@ public sealed class FamilyBook
     public List<Couple> Couples { get; } = [];
 
     /// <summary>
-    /// The pregnancies by carrier.
+    /// The pregnancies by carrier. Only <see cref="Conceive"/> starts one, and it refuses a child: nothing else writes here but a save.
     /// </summary>
-    public Dictionary<LastingId, Expecting> Pregnancies { get; } = [];
+    public IReadOnlyDictionary<LastingId, Expecting> Pregnancies => _pregnancies;
+
+    readonly Dictionary<LastingId, Expecting> _pregnancies = [];
 
     /// <summary>
     /// Every child born, by child.
@@ -247,9 +249,67 @@ public sealed class FamilyBook
             .Concat(Babies.Values.Select(b => new Delivery(b.BirthParent, b.Born)));
 
     /// <summary>
-    /// Whether <paramref name="id"/> is a child not yet grown.
+    /// Characters that may be children from outside this mod (<see cref="Families.OutsideChildren"/>), found again at every family check and
+    /// not saved.
     /// </summary>
-    public bool IsChild(LastingId id) => Lineages.TryGetValue(id, out var line) && !line.Grown;
+    public HashSet<LastingId> Outside { get; } = [];
+
+    /// <summary>
+    /// Whether <paramref name="id"/> is a child not yet grown: this mod's, one another mod registered, or one that may be another mod's.
+    /// </summary>
+    public bool IsChild(LastingId id) => Lineages.TryGetValue(id, out var line) && !line.Grown || Outside.Contains(id);
+
+    /// <summary>
+    /// Whether neither partner of <paramref name="couple"/> is a growing child, born here, registered or another mod's: only then does the
+    /// couple lie together, play an animation or its sounds, or try for a child. A couple paired before one of them was registered as a child
+    /// stays in the book but does none of it.
+    /// </summary>
+    public bool BothGrown(Couple couple) => !IsChild(couple.A) && !IsChild(couple.B);
+
+    /// <summary>
+    /// Whether <paramref name="id"/> is either parent of a pregnancy.
+    /// </summary>
+    public bool Expecting(LastingId id) => !id.IsNone && Pregnancies.Values.Any(p => p.Carrier == id || p.Other == id);
+
+    /// <summary>
+    /// The one door to a pregnancy: starts <paramref name="p"/> unless either parent is missing, both are one character, either is a child
+    /// (<see cref="IsChild"/>) or the carrier already carries. Returns whether it started.
+    /// </summary>
+    public bool Conceive(Expecting p)
+    {
+        if (!MayConceive(p) || _pregnancies.ContainsKey(p.Carrier)) return false;
+
+        _pregnancies[p.Carrier] = p;
+        return true;
+    }
+
+    /// <summary>
+    /// Moves the conception time of the carrier's pregnancy (a debug row). Returns false, and changes nothing, when there is none or a parent
+    /// is a child.
+    /// </summary>
+    public bool Reschedule(LastingId carrier, double conceived)
+    {
+        if (!_pregnancies.TryGetValue(carrier, out var p) || !MayConceive(p)) return false;
+
+        _pregnancies[carrier] = p with { Conceived = conceived };
+        return true;
+    }
+
+    /// <summary>
+    /// Ends the carrier's pregnancy (a birth, or one a child is part of). Returns whether there was one.
+    /// </summary>
+    public bool EndPregnancy(LastingId carrier) => _pregnancies.Remove(carrier);
+
+    /// <summary>
+    /// The pregnancies a child is part of as either parent: each is ended at once (a save from before a parent counted as a child).
+    /// </summary>
+    public IEnumerable<Expecting> ChildPregnancies() => Pregnancies.Values.Where(p => !MayConceive(p)).OrderBy(p => p.Carrier.Value);
+
+    /// <summary>
+    /// Whether <paramref name="p"/>'s parents are two grown characters.
+    /// </summary>
+    bool MayConceive(Expecting p) =>
+        !p.Carrier.IsNone && !p.Other.IsNone && p.Carrier != p.Other && !IsChild(p.Carrier) && !IsChild(p.Other);
 
     #endregion
 
@@ -523,7 +583,8 @@ public sealed class FamilyBook
         for (int n = r.ReadInt32(); n > 0; n--)
         {
             var p = new Expecting(new(r.ReadUInt64()), new(r.ReadUInt64()), r.ReadDouble());
-            Pregnancies[p.Carrier] = p;
+            // Read before the lineages, so no child is known yet: Ready ends any pregnancy a child is part of.
+            _pregnancies[p.Carrier] = p;
         }
 
         for (int n = r.ReadInt32(); n > 0; n--)
@@ -547,7 +608,7 @@ public sealed class FamilyBook
     public void Clear()
     {
         Couples.Clear();
-        Pregnancies.Clear();
+        _pregnancies.Clear();
         Lineages.Clear();
         RestUntil.Clear();
         Overrides.Clear();

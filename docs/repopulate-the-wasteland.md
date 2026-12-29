@@ -29,7 +29,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   Looks: `Structures/wasteland-board.glb` (block 1), `Structures/independent-board.glb` (block 2) and `Structures/spring-board.glb`
   (block 3, an easel 2.56 m wide), textures shrunk to 1024, all 1.9 m tall.
   The three share the build menu group Family Planning Board: one entry whose left and right arrows cycle the looks.
-- Its panel button **Family planning** opens the board's window (Esc closes), with four tabs (`Ui/BoardWindow.cs`):
+- Its panel button **Family planning** opens the board's window (Esc closes), 40 pixels from the top of the screen so its bottom row stays
+  clear of the game's message strip, with four tabs (`Ui/BoardWindow.cs`):
 
   | Tab | Shows | Actions |
   | --- | --- | --- |
@@ -137,6 +138,27 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   below). Once any is added, each couple's button on the board's Couples tab opens that couple's list: each animation with On/Off and Swap
   parts for them alone (`Couple.Off`, `Couple.Swapped`, saved). A new couple has every animation on. One off in the settings stays off.
   A couple's swap and the settings' swap each trade the parts (both: back again).
+- Only grown characters take part in pairing, couple animations and sounds, conception and birth. A child can't be paired; registering one
+  ends its couple and is refused for either parent of a pregnancy (`ChildRegistry.Register`); a couple a save still holds with a child in it
+  plays no animation or sounds and tries for no child (`FamilyBook.BothGrown`), and such a save's pregnancy with a child parent ends with no
+  birth, as the save loads and at every check after. A growing child in bed only sleeps.
+- Every pregnancy starts through one door, `FamilyBook.Conceive`, which refuses a child as either parent (and a missing parent or one
+  character twice); a debug row's move of a pregnancy (`FamilyBook.Reschedule`) refuses one too. Just before the night's roll and the debug
+  row's conception, both partners are looked at again for the signs below.
+- Children of other mods count too, unregistered, whenever any sign says a character may be one (`Families/OutsideChildren.cs`, found again
+  at every family check for each living player character and each partner and parent-to-be the book holds, not saved): Children of Kenshi's
+  own answer when it runs (`MeitouChildrenOfKenshi.ChildrenApi.IsChild`, by reflection); the growth marks Children of Kenshi's original scripts
+  left in a look (`CKBloodlinesActive`, a `GrowthRaceKey`, or `CKBloodlinesReleased` without `GrowthMature`); a Happy Families child template
+  (`HF_Random...`, for good: that mod keeps its children's age to itself); a race, race id or body mesh naming a child ("child", "infant",
+  "baby", "toddler", "juvenile", "youngling", "adolescent" anywhere, or the words "kid", "teen", "youth", "minor", "young"), unless the look
+  is marked `GrowthMature`; a body more than 10 Height points under the lowest its race's character editor lets a grown one of its sex be
+  (`OutsideChildren.SmallBodyMargin`, the race's `editor limits` read from the install, `Families/AdultHeights.cs`; RTW's toddlers start at
+  55). Such a character is a child of the book (`FamilyBook.Outside`) like any other, and the log names it once.
+- Children of Kenshi for Meitou (`MeitouChildrenOfKenshi`) lists RTW as `incompatible`, so the engine refuses whichever of the two loads
+  second: RTW runs when it is above Children of Kenshi in the mod list.
+- A pair may carry sounds (`CoupleAnimation.Sounds`, or its placement's `CouplePlay.Sounds`): one clip repeated, or several in order or at
+  random, played between the partners or at one of them from the first check they play the pair until they get up
+  (`Families/AnimationSounds.cs`, the family system's step each tick; docs/depending-on-repopulate-the-wasteland.md "Sounds").
 - Each night (noon to noon) a couple lies together with one of their animations that are on, picked by the couple and the night
   (`AnimationBook.Tonight`); with none on they sleep as the game has them. The button shows tonight's, or the last.
 - The mod ships **Spooning** (`rtw_big_spoon` for the one who sires, `rtw_little_spoon` for the one who births) and the labor clip
@@ -274,8 +296,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   2 x 2 in an inventory, holds 40 portions (its charges) and has no item function, so no grown character or animal eats it; its picture is
   `items/icons/rtw_baby_food.png`, on the ground it looks like its base. One of its base cooks one jar in 1 game hour (the game reads an
   item's production time as whole hours); a bench holds 5 of each finished.
-- Cooked at the RTW Cooking Fire (`41-`, the game Campfire `16848-nodes_otto1.mod` with a crafting work `42-` listing the jars, free, taught by
-  Family Planning), and at the game Cooking Stove (`item crafts` of `43954-rebirth.mod`) and Universal Wasteland Expansion's
+- Cooked at the RTW Cooking Fire (`41-`, the game Campfire `16848-nodes_otto1.mod` with a crafting work `42-` listing the jars and then every
+  food of the kitchens below that the data has, free, taught by Family Planning), and at the game Cooking Stove (`item crafts` of
+  `43954-rebirth.mod`) and Universal Wasteland Expansion's
   `5065306-Universal Wasteland Expansion.mod` and `2758416-Farming Crops Enhanced.mod` when loaded. Family Planning teaches the jars (and the fire).
 - A baby eats 30 portions a game day: one portion keeps it fed 0.8 game hours, and its belly holds 8 game hours, so it eats a meal at a time
   as its belly empties, an open jar before a full one, an empty jar gone. While its belly is empty it is hungry: a notice says so once, the
@@ -286,7 +309,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   at it (within the crib's reach). A baby on the ground does not eat.
 - **Feed babies** (job type 5600, the crib's right-click row **Work as: Feed babies**): once the crib's baby has eaten half its belly, the
   worker takes a jar from the nearest store of the crib's outpost (within 125 m of a crib in none) when they carry none, walks to the crib
-  and feeds the baby.
+  and feeds the baby. A stop counts as reached within its reach while the worker is still walking: a store's centre lies inside its mesh.
 - Babies of games saved before 0.40.0 start with a full belly.
 
 ## Standing up
@@ -299,7 +322,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   the colour wheel. Head and hair style are the favoured parent's, else the other's, when the engine's look check keeps them for the child's
   race and sex (an unset one is passed over); else the child's own roll. A child has no beard while it grows (each growth step clears one);
   grown, it may be given one in the editor. Applied as the editor would, so the race's limits hold.
-- A pop-up names the child: **Name the child** opens the character editor on it.
+- A pop-up, **A child stands up**, names the child: **Name the child** opens the character editor on it. A child still bearing its child
+  record's name when it is grown ("Wolfkin child") takes its race's name ("Wolfkin"); a name the player gave stays.
 - Its body-part health starts at 50% of an adult's (setting "Newborn health") and rises to full while it grows. Each check lowers the
   maximum through the part filter and scales each part's health with it (`Growing.FleshAfter`), so a part keeps its share of the maximum and
   a wound stays a wound; after a load each part is first held to its maximum.
@@ -335,7 +359,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   building, repairing doors and dismantling, through the postpartum prefixes (`Families/PostpartumWork.cs`; with Postpartum too, both apply).
 - First steps (`Families/Toddler.cs`), counted from standing up, with the First steps effect (`rtw.first.steps`, plain) while either lasts:
   - Speed: a speed cap (key `repopulate.the.wasteland.first.steps`) starting at 3 of the game's mph and rising evenly to the child's own top
-    speed over 5 game days (setting "Walking up to speed (days)"; 0: none); never above its own top speed.
+    speed over 5 game days (setting "Walking up to speed (days)"; 0: none); never above its own top speed. The engine's run speed line in the
+    stats panel leaves mods' caps out, so the effect's description says it.
   - Stumbles: every 10 to 30 seconds while it walks on its own feet (not in a bed, cage or seat, carried or fighting), for 2 game days (setting
     "First steps (days)"; 0: none) or until its Athletics reaches 10, whichever comes first. A stumble is the engine's light hit reaction from
     the front (`CombatSystem.StumbleChooser`, for a body part rolled per stumble), played as a mod clip for its length while the cap stops it.

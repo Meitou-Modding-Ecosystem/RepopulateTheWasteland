@@ -251,13 +251,10 @@ public sealed class FeedJob(Func<IReadOnlyDictionary<ulong, Baby>> babies) : IJo
     static bool OnRow(World world, int slot) => world.Characters.Cold(slot)?.Running is { Source: TaskSource.Job } run && run.Row == Type;
 
     /// <summary>
-    /// Whether the worker stands within <paramref name="reach"/> of <paramref name="point"/> and has stopped walking.
+    /// Whether the worker stands within <paramref name="reach"/> of <paramref name="point"/>, still walking or not: a store's centre lies inside
+    /// its mesh, so a walk to it never ends, and a worker who waited for it to end stood in the store for good.
     /// </summary>
-    static bool Arrived(World world, int slot, Vector3 point, float reach)
-    {
-        ref readonly var hot = ref world.Characters.Next[slot];
-        return Flat(hot.Position, point) <= reach && hot.Task != (byte)CharacterTask.GoTo;
-    }
+    internal static bool Arrived(World world, int slot, Vector3 point, float reach) => Flat(world.Characters.Next[slot].Position, point) <= reach;
 
     #endregion
 }

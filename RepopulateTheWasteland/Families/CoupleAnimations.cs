@@ -24,6 +24,12 @@ public sealed record CoupleAnimation(string Id, string Name, string SireClip, st
     /// Whether the player can trade these parts. True for packs registered before fixed roles were supported.
     /// </summary>
     public bool AllowSwap { get; init; } = true;
+
+    /// <summary>
+    /// Optional sounds played while the pair plays (<see cref="AnimationSounds"/>): one clip repeated, or several in order or at random. A
+    /// placement's <see cref="CouplePlay.Sounds"/> replaces them for that bed and pair.
+    /// </summary>
+    public AnimationSounds? Sounds { get; init; }
 }
 
 /// <summary>

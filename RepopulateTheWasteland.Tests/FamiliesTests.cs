@@ -58,7 +58,7 @@ public sealed class FamiliesTests
         Assert.False(Conception.BirthClipFirst(book, races, a, b));
         Assert.False(Conception.BirthClipFirst(book, races, a with { Race = "unknown" }, b));
 
-        book.Pregnancies[Dad] = new Expecting(Dad, Mum, 0);
+        Assert.True(book.Conceive(new Expecting(Dad, Mum, 0)));
         Assert.False(Conception.BirthClipFirst(book, races, a, b));
         Assert.True(Conception.BirthClipFirst(book, races, b, a));
     }
@@ -183,7 +183,7 @@ public sealed class FamiliesTests
         Assert.Equal(Refusal.Resting, Conception.Check(book, races, couple, mum, dad, 50, 0, true).Refusal);
         Assert.Equal(Refusal.None, Conception.Check(book, races, couple, mum, dad, 100, 0, true).Refusal);
 
-        book.Pregnancies[Mum] = new Expecting(Mum, Dad, 0);
+        Assert.True(book.Conceive(new Expecting(Mum, Dad, 0)));
         Assert.Equal(Refusal.Pregnant, Conception.Check(book, races, couple, mum, dad, 100, 0, true).Refusal);
 
         couple.Trying = false;
@@ -560,7 +560,7 @@ public sealed class FamiliesTests
         couple.Animation = "cuddle";
         couple.Off.Add("hug");
         couple.Swapped.UnionWith(["cuddle", "spoon"]);
-        book.Pregnancies[Mum] = new Expecting(Mum, Dad, 12.5);
+        Assert.True(book.Conceive(new Expecting(Mum, Dad, 12.5)));
         book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 3) { StartHeight = 0.1f, AdultHeight = 0.9f, Shown = 0.4f };
         book.Lineages[Kid].Body["Leg length"] = (88, 104);
         book.Lineages[Kid].Body["Stomach"] = (135, 95);

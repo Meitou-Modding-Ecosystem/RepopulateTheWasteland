@@ -123,7 +123,7 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     UiNode BirthPopup()
     {
         var panel = Panel(PopupHeight);
-        panel.Children.Add(Label("families-born", ModText.Get("A child is born"), Margin, 12, Width - Margin * 2, 28, _title));
+        panel.Children.Add(Label("families-born", ModText.Get("A child stands up"), Margin, 12, Width - Margin * 2, 28, _title));
         panel.Children.Add(Label("families-born-text", ModText.Get("Open the character editor to give the child a name."), Margin, 44, Width - Margin * 2,
             Row, _text));
         panel.Children.Add(Button("families-name-button", ModText.Get("Name the child"), Margin, 82, 180, _name));

@@ -32,6 +32,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     readonly AnimationBook _animations = new();
 
     /// <summary>
+    /// Logs an error to this mod's log, once <see cref="Initialize"/> has run.
+    /// </summary>
+    Action<string>? _log;
+
+    /// <summary>
     /// The buildings that count as double beds: the data's, then code mods'.
     /// </summary>
     BedBook _beds = new();
@@ -108,6 +113,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     public void Initialize(ModContext context)
     {
         ModText.Register(context);
+        _log = context.LogError;
         FamilySettings.Current = new FamilySettings();
         Belly.Register(context);
         var settings = context.AddSettings(FamilySettings.Current);
@@ -139,6 +145,8 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             LaborClip = laborClip, Beds = _beds, Frames = _frames,
             BuildingScale = id => data.Find(id)?.GetFloat("scale", 1) is > 0 and var s ? s : 1,
             ClipExists = name => clips.GetOrAdd(name, n => OwnClips.Has(data, n)),
+            AdultMinHeight = AdultHeights.Of(data, context.Folder),
+            PostSound = (sounds, name, at) => PostSound(sounds.Mod ?? context, name, at, sounds.Volume),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
         var sizes = BedClothes.Sizes(data);
@@ -184,6 +192,16 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     }
 
     /// <summary>
+    /// Plays a couple animation's sound at <paramref name="at"/> through <paramref name="mod"/>'s context (a <c>.wav</c> is a path under its
+    /// folder), returning what stops it by fade seconds; null when nothing was queued.
+    /// </summary>
+    static Action<float>? PostSound(ModContext mod, string name, System.Numerics.Vector3 at, float volume)
+    {
+        if (!mod.PostSound(name, EffectAnchor.At(at), out var handle, volume) || !handle.Queued) return null;
+        return fade => handle.Stop(fade);
+    }
+
+    /// <summary>
     /// The bond system of a world being built, over the family system just built for it, gating its pairing.
     /// </summary>
     BondSystem Bonds(SystemBuildContext build, RngPurpose purpose, ModContext context)
@@ -197,11 +215,18 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     public void RegisterRace(RaceOffspring race) => _races.Register(race);
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    public void AddCoupleAnimation(CoupleAnimation animation) =>
-        _animations.Register(animation.Source is { Length: > 0 } ? animation : animation with
+    public void AddCoupleAnimation(CoupleAnimation animation)
+    {
+        var source = animation.Source is { Length: > 0 } ? animation.Source : ModSource.Of(System.Reflection.Assembly.GetCallingAssembly());
+        var sounds = animation.Sounds;
+        if (sounds?.Problem() is { } problem)
         {
-            Source = ModSource.Of(System.Reflection.Assembly.GetCallingAssembly()),
-        });
+            _log?.Invoke($"couple animation {animation.Id} from {source}: {problem}; it plays without sounds");
+            sounds = null;
+        }
+
+        _animations.Register(animation with { Source = source, Sounds = sounds });
+    }
 
     public void AddDoubleBed(string building) => _beds.Add(building);
 

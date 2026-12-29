@@ -54,6 +54,7 @@ public sealed class BabyFoodTests
         stove.Ints["function"] = CraftBench.CraftingFunction;
         stove.References["item crafts"] = [new FcsReference("21-test", 5, 0, 0)];
         file.Records.Add(stove);
+        file.Records.Add(Rec("21-test", FcsRecordType.Item, "Stew"));
 
         var db = new GameDatabase();
         db.Apply(file, "test.mod");
@@ -88,11 +89,12 @@ public sealed class BabyFoodTests
             Assert.Equal(Ids.BabyFoodIcon, jar.Filenames["icon"]);
             Assert.False(jar.GetBool("auto icon image"));
             Assert.Equal(food.Name, jar.Name);
+            Assert.Equal(1f, ItemInfo.From(jar).Quality);
         }
     }
 
     [Fact]
-    public void TheCookingFireIsTheCampfireCookingEveryJarKnownFromTheStart()
+    public void TheCookingFireIsTheCampfireCookingEveryJarAndTheKitchensFoodKnownFromTheStart()
     {
         var game = Built(Game());
 
@@ -102,7 +104,7 @@ public sealed class BabyFoodTests
         Assert.Single(fire.Instances.Values, i => i.Target == Ids.UseNode);
 
         var bench = CraftBench.From(game, game.Find(Ids.CookingFireFunction)!)!;
-        Assert.Equal(Ids.BabyFoods.Select(f => f.Jar), bench.Options.Select(o => o.Item));
+        Assert.Equal([.. Ids.BabyFoods.Select(f => f.Jar), "21-test"], bench.Options.Select(o => o.Item));
         Assert.All(bench.Options, o => Assert.Equal((CraftKind.Item, FoodRecords.Batch), (o.Kind, o.Store)));
 
         var research = Assert.Single(FamilyResearch.Build(game, FoodRecords.Build(game)));
@@ -324,6 +326,19 @@ public sealed class BabyFoodTests
     {
         var book = new FamilyBook();
         return (new Nursery(book, null, _ => { }, record => new ItemInstance { Record = record }, (_, site) => beds?.GetValueOrDefault(site)), book);
+    }
+
+    [Fact]
+    public void AFeederStillWalkingIntoAStoreHasArrivedWithinReach()
+    {
+        using var world = NewWorld();
+        var store = new Vector3(100, 0, 100);
+        var (who, _) = Parent(world, store + new Vector3(14, 0, 0));
+        world.Characters.TryResolveNext(who, out int slot);
+        world.Characters.Next[slot].Task = (byte)CharacterTask.GoTo;
+
+        Assert.True(FeedJob.Arrived(world, slot, store, FeedJob.StoreReach));
+        Assert.False(FeedJob.Arrived(world, slot, store + new Vector3(200, 0, 0), FeedJob.StoreReach));
     }
 
     static bool NoAgeUp(World world, Baby baby, CharacterId who, IReadOnlyList<Vector3> spots) => false;
