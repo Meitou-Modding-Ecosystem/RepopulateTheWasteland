@@ -253,7 +253,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Standing up
 
 - When a child stands up (at an age up, or at the birth without the carrier):
-- Skills: 20% of each parent's stored level (a parent gone counts 0).
+- Skills: 20% of each parent's stored level (a parent gone counts 0). Athletics is never inherited: it starts at 0, so the first steps
+  last until they run out or the child earns Athletics 10.
 - Looks (`Families/Inheritance.cs`): the child favours one parent, rolled evenly. Half its sliders and colours (picked per child) sit 80% of
   the way toward that parent, the rest between 40% and 60%; the one parent's value where only one has it. Hair hue blends the short way round
   the colour wheel. Head and hair style are the favoured parent's, else the other's, when the engine's look check keeps them for the child's
