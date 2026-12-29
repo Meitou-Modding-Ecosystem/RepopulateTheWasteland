@@ -140,11 +140,12 @@ families.AddCoupleAnimation(new CoupleAnimation("my.mod.cuddle", "Cuddle", SireC
   on the floor. Move it onto the mattress in the clip, or with roots: "Lining clips up with the Double Bed" below.
 - Both or neither: when a clip is missing (in the loaded game's data) or a placement declines (below), both partners sleep as usual and the
   board marks the choice "(unavailable)" with the reason in its tooltip.
-- Timing (engine): a clip set while the character lies in a bed plays at the bed's flat rate, 0.1 seconds of clip per game second, from
-  where the character's own layer starts it; RTW sets both partners' clips on the same tick, the first check (once a second) with both in
-  the bed, and renews them each check. Clips play at each partner's use node; the engine has no shared clock or pose offset for mod clips.
+- RTW checks the two bodies and starts both clips together on a shared clock. Placement can override the sleep rate and use-node roots.
 - Players pick per couple on the board's Couples tab ("In bed": Sleep, then each animation in registration order). New couples start on
   Spooning, which RTW ships.
+
+Set `CoupleAnimation.AllowSwap = false` for fixed roles. Both Swap buttons are disabled and earlier swap preferences
+are ignored. Existing registrations allow swapping by default. For swappable pairs, supply both roles for every supported skeleton.
 
 ### Placement per bed and pair
 
@@ -230,6 +231,11 @@ the engine scales the building's parts and use nodes); `centre` is the middle of
 where they actually lie (the engine's position at their use node) in that frame, and their facing is the direction their yaw turns +Z to.
 The Double Bed's frame is centred between its two use nodes at their height, pillows toward -X: on the floor beside the mattress, not on it
 (below). Its centre stays there, as placements already registered rely on it.
+
+A frame can describe its usable surface. Surface defaults to "mattress". WidthMetres and LengthMetres are optional,
+in metres before scaling. Multiply by CouplePlacement.BuildingScale to check clearance. SurfaceCentre is the optional top centre in building
+coordinates (ground units, before scale) and defaults to Centre. The Double Bed reserves a conservative 1.68 by 2 metre rectangle at
+(0, 6, 0), keeping Centre at the original nodes. These fields describe placement on shared beds. They do not register a building for use.
 
 ### Lining clips up with the Double Bed
 

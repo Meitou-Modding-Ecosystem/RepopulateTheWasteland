@@ -565,20 +565,25 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         var rows = new List<Row>();
         foreach (var animation in book.All)
         {
-            bool on = !choices.Off.Contains(animation.Id), swapped = choices.Swapped.Contains(animation.Id);
+            bool on = !choices.Off.Contains(animation.Id), swapped = animation.AllowSwap && choices.Swapped.Contains(animation.Id);
             string details = Details(animation, swapped, clipExists, source(animation));
             rows.Add(new Row(
             [
                 .. AboutCells(animation, swapped, clipExists, source(animation), details),
                 new Cell(on ? ModText.Get("On") : ModText.Get("Off"), OnWidth, $"aoff|{animation.Id}",
                     Tooltip: ModText.Get("Click to turn it on or off for everyone.") + $"\n{details}"),
-                new Cell(swapped ? ModText.Get("Swapped") : ModText.Get("Swap parts"), SwapWidth, $"aswap|{animation.Id}",
-                    Tooltip: ModText.Get(SwapEveryone) + $"\n{details}"),
+                SwapCell(animation, swapped, $"aswap|{animation.Id}", SwapEveryone, details),
             ]));
         }
 
         return rows;
     }
+
+    static Cell SwapCell(CoupleAnimation animation, bool swapped, string argument, string hint, string details) =>
+        animation.AllowSwap
+            ? new Cell(swapped ? ModText.Get("Swapped") : ModText.Get("Swap parts"), SwapWidth, argument,
+                Tooltip: ModText.Get(hint) + $"\n{details}")
+            : new Cell(ModText.Get("Swap parts"), SwapWidth, Enabled: false, Tooltip: details);
 
     /// <summary>
     /// The widths of an animation row's cells: name, mod, on/off and swap (868 together, the list's width).
@@ -640,7 +645,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         foreach (var animation in book.All)
         {
             bool settingsOff = choices.Off.Contains(animation.Id), on = !settingsOff && !off.Contains(animation.Id);
-            bool swap = choices.Swapped.Contains(animation.Id) ^ swapped.Contains(animation.Id);
+            bool swap = animation.AllowSwap && (choices.Swapped.Contains(animation.Id) ^ swapped.Contains(animation.Id));
             string details = Details(animation, swap, clipExists, source(animation));
             string arg = $"canim|{Arg(who)}|{animation.Id}";
             rows.Add(new Row(
@@ -649,8 +654,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 new Cell(settingsOff ? ModText.Get("Off in settings") : on ? ModText.Get("On") : ModText.Get("Off"), OnWidth, $"{arg}|0", !settingsOff,
                     (settingsOff ? ModText.Get("Turned off for everyone in the settings.") : ModText.Get("Click to let this couple use it or not."))
                     + $"\n{details}"),
-                new Cell(swapped.Contains(animation.Id) ? ModText.Get("Swapped") : ModText.Get("Swap parts"), SwapWidth, $"{arg}|1",
-                    Tooltip: ModText.Get(SwapCouple) + $"\n{details}"),
+                SwapCell(animation, swapped.Contains(animation.Id), $"{arg}|1", SwapCouple, details),
             ]));
         }
 
@@ -673,8 +677,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// <summary>
     /// Turns an animation on or off, or swaps its parts, and keeps the choice in the settings.
     /// </summary>
-    static void Choose(string what, string id)
+    void Choose(string what, string id)
     {
+        if (what == "aswap" && families()?.Animations.Find(id) is not { AllowSwap: true }) return;
         var choices = FamilySettings.Current.Choices;
         var changed = what == "aoff" ? choices.Toggled(id) : choices.SwappedOver(id);
         if (FamilySettings.SaveChoices is { } save) save(changed.Format());

@@ -54,6 +54,34 @@ public sealed class AnimationChoicesTests
         Assert.Null(spoonOff.StartWith);
     }
 
+    [Fact]
+    public void FixedRolesIgnoreSavedSwapsAndDisableBothButtons()
+    {
+        var choices = AnimationChoices.None.SwappedOver(Spoon.Id);
+        var book = Book(choices);
+        var locked = Spoon with { AllowSwap = false };
+        book.Register(locked);
+        var couple = new Couple(new(1), new(2));
+        Assert.False(book.IsSwapped(couple, locked.Id));
+        couple.Swapped.Add(locked.Id);
+        book.Choices = () => AnimationChoices.None;
+        Assert.False(book.IsSwapped(couple, locked.Id));
+
+        var person = new PersonView(null, false, null, null, null, null, null, [], [], default, null, Name: "Ana",
+            AnimationsSwapped: new HashSet<string> { locked.Id });
+        var global = BoardWindow.AnimationRows(book, choices, _ => true, _ => "Pack");
+        var local = BoardWindow.CoupleAnimationRows(book, AnimationChoices.None, _ => true, _ => "Pack", default, person, "Bo");
+        foreach (var row in new[] { global[0], local[1] })
+        {
+            Assert.Equal(Spoon.Name, row.Cells[0].Text);
+            Assert.True(row.Cells[2].Enabled);
+            Assert.False(row.Cells[3].Enabled);
+            Assert.Null(row.Cells[3].Argument);
+        }
+        Assert.True(global[1].Cells[3].Enabled);
+        Assert.True(local[2].Cells[3].Enabled);
+    }
+
     /// <summary>
     /// A swapped pair gives the sire clip to the one who births, its placement's clips too.
     /// </summary>

@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.45.0",
+    "lines": [
+      "Animation packs can lock a pair to its intended roles. Swap is disabled for those pairs. Beds can tell animations how much space is available."
+    ]
+  },
+  {
     "version": "0.44.1",
     "lines": [
       "A grown child you never named takes its race's name instead of staying a wolfkin child. The pop-up at age up now says a child stands up, and First steps tells you the 3 mph start that the stats panel leaves out.",

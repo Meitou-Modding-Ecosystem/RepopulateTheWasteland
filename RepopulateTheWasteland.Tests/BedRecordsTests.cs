@@ -108,6 +108,9 @@ public sealed class BedRecordsTests
         var frame = BedRecords.Frame(game)!;
 
         Assert.Equal(Ids.DoubleBed, frame.Building);
+        Assert.Equal(new Vector3(0, 6, 0), frame.SurfaceCentre);
+        Assert.Equal(1.68f, frame.WidthMetres);
+        Assert.Equal(2f, frame.LengthMetres);
         Assert.Equal(BedNode + new Vector3(0, BedRecords.LieRaise, 0), frame.Centre);
         Assert.Equal((-Vector3.UnitX, Vector3.UnitY), (frame.Pillows, frame.Up));
     }

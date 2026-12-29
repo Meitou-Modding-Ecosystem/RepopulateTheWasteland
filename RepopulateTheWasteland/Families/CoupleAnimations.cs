@@ -21,6 +21,11 @@ public sealed record CoupleAnimation(string Id, string Name, string SireClip, st
     public string? Source { get; init; }
 
     /// <summary>
+    /// Whether the player can trade these parts. True for packs registered before fixed roles were supported.
+    /// </summary>
+    public bool AllowSwap { get; init; } = true;
+
+    /// <summary>
     /// Optional sounds played while the pair plays (<see cref="AnimationSounds"/>): one clip repeated, or several in order or at random. A
     /// placement's <see cref="CouplePlay.Sounds"/> replaces them for that bed and pair.
     /// </summary>
@@ -141,7 +146,8 @@ public sealed class AnimationBook
     /// <summary>
     /// Whether <paramref name="couple"/> plays <paramref name="animation"/> with its parts swapped: by the settings or for them, not both.
     /// </summary>
-    public bool IsSwapped(Couple couple, string animation) => Choices().Swapped.Contains(animation) ^ couple.Swapped.Contains(animation);
+    public bool IsSwapped(Couple couple, string animation) =>
+        Find(animation) is { AllowSwap: true } && (Choices().Swapped.Contains(animation) ^ couple.Swapped.Contains(animation));
 
     /// <summary>
     /// Registers an animation, replacing one with the same id in place.
