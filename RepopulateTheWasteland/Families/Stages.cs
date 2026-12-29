@@ -73,4 +73,18 @@ public static class Growing
         float start = Math.Clamp(newbornPercent, 1, 100) / 100f;
         return start + (1 - start) * Math.Clamp(progress, 0, 1);
     }
+
+    /// <summary>
+    /// A growing child's part health after its factor goes from <paramref name="was"/> to <paramref name="now"/>, so the part keeps its share
+    /// of its maximum (a wound stays the same share of it, and a healthy part grows with its maximum). With <paramref name="was"/> unknown (the
+    /// child just stood up, or the game was just loaded) the health is only held to the maximum <paramref name="storedMax"/> x
+    /// <paramref name="now"/>: the engine lowers a part's maximum but never its health. Health under 0 (a part down) is left as it is.
+    /// </summary>
+    public static float FleshAfter(float flesh, float storedMax, float? was, float now)
+    {
+        if (flesh <= 0) return flesh;
+        if (was is not { } before || before <= 0) return Math.Min(flesh, storedMax * now);
+
+        return flesh * (now / before);
+    }
 }

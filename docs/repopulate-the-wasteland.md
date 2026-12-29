@@ -260,7 +260,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   race and sex (an unset one is passed over); else the child's own roll. A child has no beard while it grows (each growth step clears one);
   grown, it may be given one in the editor. Applied as the editor would, so the race's limits hold.
 - A pop-up names the child: **Name the child** opens the character editor on it.
-- Its body-part health starts at 50% of an adult's (setting "Newborn health") and rises to full while it grows.
+- Its body-part health starts at 50% of an adult's (setting "Newborn health") and rises to full while it grows. Each check lowers the
+  maximum through the part filter and scales each part's health with it (`Growing.FleshAfter`), so a part keeps its share of the maximum and
+  a wound stays a wound; after a load each part is first held to its maximum.
 
 ## Postpartum
 

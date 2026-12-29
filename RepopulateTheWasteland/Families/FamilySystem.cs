@@ -85,6 +85,12 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     FrozenDictionary<CharacterId, float> _frail = FrozenDictionary<CharacterId, float>.Empty;
 
     /// <summary>
+    /// The health factor each growing child's part health was last scaled to (<see cref="Growing.FleshAfter"/>); not saved, so a loaded game
+    /// starts by holding each child's health to its maximum.
+    /// </summary>
+    readonly Dictionary<CharacterId, float> _scaled = [];
+
+    /// <summary>
     /// The characters with <see cref="Postpartum.Effect"/>, published each check for the combat speed filter (any thread).
     /// </summary>
     FrozenSet<CharacterId> _postpartum = FrozenSet<CharacterId>.Empty;
@@ -1161,6 +1167,22 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     #region Published views
 
     /// <summary>
+    /// Keeps a growing child's part health in step with its maximum (<see cref="Growing.FleshAfter"/>): the part filter lowers the maximum,
+    /// but the health a child stood up with is an adult's.
+    /// </summary>
+    void ScaleHealth(World world, CharacterId child, float factor)
+    {
+        if (world.Characters.Cold(child.Slot)?.Medical is not { } medical) return;
+
+        float? was = _scaled.TryGetValue(child, out float f) ? f : null;
+        if (was == factor) return;
+
+        foreach (var part in medical.Parts) part.Flesh = Growing.FleshAfter(part.Flesh, part.StoredMaxHp, was, factor);
+        if (factor >= 1) _scaled.Remove(child);
+        else _scaled[child] = factor;
+    }
+
+    /// <summary>
     /// Publishes the learners and the children's health factors for the filters.
     /// </summary>
     void Publish(World world, FamilySettings settings, double now)
@@ -1175,6 +1197,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             float progress = (float)Math.Clamp((now - line.Born) / (Math.Max(1, settings.GrowthDays) * 24.0), 0, 1);
             float factor = Growing.HealthFactor(settings.NewbornHealthPercent, progress);
             if (factor < 1) frail[child] = factor;
+            ScaleHealth(world, child, factor);
         }
 
         _learning = learning.ToFrozenSet();
@@ -1340,6 +1363,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         }
 
         _capped.Clear();
+        _scaled.Clear();
         _firstSteps.Clear();
         _nextStumble.Clear();
         _stumbleUntil.Clear();
