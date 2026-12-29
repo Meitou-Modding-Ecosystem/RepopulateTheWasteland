@@ -57,6 +57,8 @@ empty source.
 - Only grown characters take part in pairing, couple animations and their sounds, conception and birth, whatever an extension or setting
   asks: registering a character as a child ends the couple it was in, and a character expecting a child (either parent of a pregnancy) can't
   be registered as one (`RegisterChild` answers false, `RegisterFamily` names it). A growing child in bed only sleeps.
+- The API never pairs characters or starts a pregnancy, and will never get a call that does: only RTW's own rules (a couple in a shared
+  double bed, both grown) start one, through the one door that refuses a child (`FamilyBook.Conceive`).
 - A child mod that doesn't register its children is still kept out where RTW can tell (docs/repopulate-the-wasteland.md, "Children of other
   mods count too"), for one by a child race's name. Registering stays the sure way, and the only one that gives a child its age.
 - The registration saves with the game (docs/repopulate-the-wasteland.md "Saving"). A load needs no new call.

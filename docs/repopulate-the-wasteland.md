@@ -140,14 +140,19 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Only grown characters take part in pairing, couple animations and sounds, conception and birth. A child can't be paired; registering one
   ends its couple and is refused for either parent of a pregnancy (`ChildRegistry.Register`); a couple a save still holds with a child in it
   plays no animation or sounds and tries for no child (`FamilyBook.BothGrown`), and such a save's pregnancy with a child parent ends with no
-  birth. A growing child in bed only sleeps.
+  birth, as the save loads and at every check after. A growing child in bed only sleeps.
+- Every pregnancy starts through one door, `FamilyBook.Conceive`, which refuses a child as either parent (and a missing parent or one
+  character twice); a debug row's move of a pregnancy (`FamilyBook.Reschedule`) refuses one too. Just before the night's roll and the debug
+  row's conception, both partners are looked at again for the signs below.
 - Children of other mods count too, unregistered, whenever any sign says a character may be one (`Families/OutsideChildren.cs`, found again
   at every family check for each living player character and each partner and parent-to-be the book holds, not saved): Children of Kenshi's
   own answer when it runs (`MeitouChildrenOfKenshi.ChildrenApi.IsChild`, by reflection); the growth marks Children of Kenshi's original scripts
   left in a look (`CKBloodlinesActive`, a `GrowthRaceKey`, or `CKBloodlinesReleased` without `GrowthMature`); a Happy Families child template
   (`HF_Random...`, for good: that mod keeps its children's age to itself); a race, race id or body mesh naming a child ("child", "infant",
   "baby", "toddler", "juvenile", "youngling", "adolescent" anywhere, or the words "kid", "teen", "youth", "minor", "young"), unless the look
-  is marked `GrowthMature`. Such a character is a child of the book (`FamilyBook.Outside`) like any other, and the log names it once.
+  is marked `GrowthMature`; a body more than 10 Height points under the lowest its race's character editor lets a grown one of its sex be
+  (`OutsideChildren.SmallBodyMargin`, the race's `editor limits` read from the install, `Families/AdultHeights.cs`; RTW's toddlers start at
+  55). Such a character is a child of the book (`FamilyBook.Outside`) like any other, and the log names it once.
 - Children of Kenshi for Meitou (`MeitouChildrenOfKenshi`) lists RTW as `incompatible`, so the engine refuses whichever of the two loads
   second: RTW runs when it is above Children of Kenshi in the mod list.
 - A pair may carry sounds (`CoupleAnimation.Sounds`, or its placement's `CouplePlay.Sounds`): one clip repeated, or several in order or at

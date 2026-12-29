@@ -145,6 +145,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             LaborClip = laborClip, Beds = _beds, Frames = _frames,
             BuildingScale = id => data.Find(id)?.GetFloat("scale", 1) is > 0 and var s ? s : 1,
             ClipExists = name => clips.GetOrAdd(name, n => OwnClips.Has(data, n)),
+            AdultMinHeight = AdultHeights.Of(data, context.Folder),
             PostSound = (sounds, name, at) => PostSound(sounds.Mod ?? context, name, at, sounds.Volume),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);

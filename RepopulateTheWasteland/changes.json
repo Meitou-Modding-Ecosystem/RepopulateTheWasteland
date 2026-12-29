@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.43.3",
+    "lines": [
+      "More safeguards keep children out of pregnancy: both partners are checked again just before each night's chance, a character far smaller than a grown one of their race counts as a child, and a saved pregnancy with a child parent ends as soon as the game loads."
+    ]
+  },
+  {
     "version": "0.43.2",
     "lines": [
       "Children from other mods, such as Children of Kenshi and Happy Families, now count as children too, even when that mod doesn't tell Repopulate The Wasteland about them. They can't be a couple, and a couple with one in it plays nothing and has no children."

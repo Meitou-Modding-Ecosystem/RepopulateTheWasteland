@@ -178,6 +178,12 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public Func<string, bool> ClipExists { get; init; } = _ => true;
 
     /// <summary>
+    /// The lowest Height a race's character editor allows a grown man (false) or woman (true), by race id; null when it isn't known. A body
+    /// far under it counts as a child's (<see cref="OutsideChildren.Reason.SmallBody"/>).
+    /// </summary>
+    public Func<string, bool, float?> AdultMinHeight { get; init; } = (_, _) => null;
+
+    /// <summary>
     /// Why each couple's chosen animation did not play the last time they lay together (by the couple's lasting ids); none while it plays.
     /// </summary>
     readonly Dictionary<(ulong, ulong), string?> _staging = [];
@@ -328,6 +334,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         Book.RestUntil.Remove(couple.A);
         Book.RestUntil.Remove(couple.B);
+        SeeOutsideChild(world, a, couple.A);
+        SeeOutsideChild(world, b, couple.B);
         bool trying = couple.Trying;
         couple.Trying = true;
         var (refusal, carrier, other) = Conception.Check(Book, races, couple, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B), now,
@@ -335,7 +343,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         couple.Trying = trying;
         if (refusal != Refusal.None) return $"No pregnancy for {name}'s couple: {refusal}.";
 
-        Book.Pregnancies[carrier.Id] = new Expecting(carrier.Id, other.Id, now);
+        if (!Book.Conceive(new Expecting(carrier.Id, other.Id, now))) return $"No pregnancy for {name}'s couple: a partner counts as a child.";
         log($"debug conceived: {carrier.Id.Value} with {other.Id.Value}");
         return $"{NameOf(world, world.LastingIds.Find(carrier.Id))} is pregnant (debug).";
     }
@@ -348,7 +356,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (PregnancyOf(who) is not { } p) return $"Neither {name} nor a partner is pregnant.";
 
         double conceived = Moved(p.Conceived, debug.Action, debug.Days, now, settings.PregnancyDays);
-        Book.Pregnancies[p.Carrier] = p with { Conceived = conceived };
+        if (!Book.Reschedule(p.Carrier, conceived)) return "That pregnancy can't be moved: a parent counts as a child.";
         if (debug.Action == DebugAction.Birth) return "Labor starts within a moment.";
 
         int left = Stages.DaysLeft(conceived, now, settings.PregnancyDays);
@@ -678,6 +686,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     void Night(World world, FamilySettings settings, Couple couple, CharacterId a, CharacterId b, double now)
     {
+        // Both are looked at again just before the roll: another mod may have made one a child since the last check.
+        SeeOutsideChild(world, a, couple.A);
+        SeeOutsideChild(world, b, couple.B);
         double coin = Roll(world, couple, CoinSalt);
         var (refusal, carrier, other) = Conception.Check(Book, races, couple, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B), now,
             coin, settings.Conception);
@@ -689,7 +700,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             return;
         }
 
-        Book.Pregnancies[carrier.Id] = new Expecting(carrier.Id, other.Id, now);
+        if (!Book.Conceive(new Expecting(carrier.Id, other.Id, now))) return;
         var carrierId = world.LastingIds.Find(carrier.Id);
         world.Post(ModText.Format("{1} is pregnant.", NameOf(world, carrierId)));
         log($"conceived: {carrier.Id.Value} with {other.Id.Value}");
@@ -778,7 +789,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     void SeeOutsideChild(World world, CharacterId who, LastingId id)
     {
-        var reason = OutsideChildren.Of(world, who, TemplateName);
+        var reason = OutsideChildren.Of(world, who, TemplateName, AdultMinHeight);
         if (reason == OutsideChildren.Reason.None) return;
 
         if (id.IsNone) id = world.LastingIds.GetOrGive(who);
@@ -797,14 +808,10 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     void Pregnancies(World world, FamilySettings settings, double now)
     {
+        EndChildPregnancies(world);
         foreach (var p in Book.Pregnancies.Values.OrderBy(p => p.Carrier.Value).ToArray())
         {
             if (world.LastingIds.Find(p.Carrier) is not { IsNone: false } carrier || !world.Characters.IsAlive(carrier)) continue;
-            if (Book.IsChild(p.Carrier) || Book.IsChild(p.Other))
-            {
-                EndChildPregnancy(world, p, carrier);
-                continue;
-            }
 
             double progress = Stages.Progress(p.Conceived, now, settings.PregnancyDays);
             ShowStage(world, carrier, Stages.StageAt(progress), settings.Penalties);
@@ -814,15 +821,18 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Ends a pregnancy one of whose parents is a growing child (only a save from before registration refused them can hold one): no birth,
-    /// and the carrier's stage effect and belly come off.
+    /// Ends every pregnancy one of whose parents counts as a child (only a save from before they counted can hold one), wherever the carrier
+    /// is: no birth, and the carrier's stage effect and belly come off.
     /// </summary>
-    void EndChildPregnancy(World world, Expecting p, CharacterId carrier)
+    void EndChildPregnancies(World world)
     {
-        Book.Pregnancies.Remove(p.Carrier);
-        ClearStage(world, carrier);
-        Belly.Show(world.Characters.Cold(carrier.Slot)!, 0);
-        log($"pregnancy of {p.Carrier.Value} with {p.Other.Value} ended: a parent is a growing child");
+        foreach (var p in Book.ChildPregnancies().ToArray())
+        {
+            Book.EndPregnancy(p.Carrier);
+            if (world.LastingIds.Find(p.Carrier) is { IsNone: false } carrier) ClearStage(world, carrier);
+
+            log($"pregnancy of {p.Carrier.Value} with {p.Other.Value} ended: a parent counts as a child");
+        }
     }
 
     /// <summary>
@@ -921,7 +931,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         Book.NextBaby++;
         _noRoom.Remove(p.Carrier);
-        Book.Pregnancies.Remove(p.Carrier);
+        Book.EndPregnancy(p.Carrier);
         ClearStage(world, carrier);
         foreach (var parent in (LastingId[])[p.Carrier, p.Other]) Book.RestUntil[parent] = now + settings.WaitDays * 24.0;
 
@@ -1497,6 +1507,10 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public void Ready(World world, bool fromSave)
     {
         var settings = FamilySettings.Current;
+
+        // A save may hold a pregnancy whose parent counts as a child now: it ends before anything of it is shown.
+        SeeOutsideChildren(world);
+        EndChildPregnancies(world);
         foreach (var p in Book.Pregnancies.Values)
         {
             if (world.LastingIds.Find(p.Carrier) is { IsNone: false } carrier)

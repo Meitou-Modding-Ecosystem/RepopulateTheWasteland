@@ -6,6 +6,7 @@ namespace RepopulateTheWasteland;
 /// What other code mods register with Repopulate The Wasteland (docs/depending-on-repopulate-the-wasteland.md): reach it with
 /// <c>c.Dependency&lt;IRepopulateApi&gt;("repopulate.the.wasteland")</c> in <c>Initialize</c>. A data mod registers a race through its RACE
 /// record's <see cref="OffspringKeys"/> instead, with no code.
+/// It never pairs characters or starts a pregnancy, and gets no call that does: only this mod's own rules start one, and never for a child.
 /// </summary>
 public interface IRepopulateApi
 {

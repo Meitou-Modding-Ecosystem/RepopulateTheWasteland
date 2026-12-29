@@ -68,7 +68,7 @@ public sealed class ChildRegistryTests
         var other = Spawn(world);
         var lc = world.LastingIds.GetOrGive(carrier);
         var lo = world.LastingIds.GetOrGive(other);
-        book.Pregnancies[lc] = new Expecting(lc, lo, 0);
+        Assert.True(book.Conceive(new Expecting(lc, lo, 0)));
 
         Assert.False(ChildRegistry.Register(book, world, carrier, 6, false, Source, 1000));
         Assert.False(ChildRegistry.Register(book, world, other, 6, false, Source, 1000));

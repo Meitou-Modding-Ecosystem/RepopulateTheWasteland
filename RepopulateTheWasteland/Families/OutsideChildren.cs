@@ -30,7 +30,16 @@ public static class OutsideChildren
 
         /// <summary>It was made from one of Happy Families' child templates.</summary>
         HappyFamilies,
+
+        /// <summary>Its body is far smaller than its race's character editor lets a grown one be.</summary>
+        SmallBody,
     }
+
+    /// <summary>
+    /// How far under its race's lowest editor Height a body must be to count as a child's: a few points under is a rounding or another mod's
+    /// tweak, this mod's toddlers start far lower (<see cref="ToddlerBody"/>).
+    /// </summary>
+    public const float SmallBodyMargin = 10;
 
     /// <summary>
     /// The full name of Children of Kenshi's API for other mods, asked by reflection.
@@ -59,16 +68,32 @@ public static class OutsideChildren
     /// Whether <paramref name="who"/> may be a child by any sign another mod leaves. <paramref name="templateName"/> gives a CHARACTER record's
     /// name from its id (null when unknown).
     /// </summary>
-    public static Reason Of(World world, CharacterId who, Func<string, string?> templateName)
+    public static Reason Of(World world, CharacterId who, Func<string, string?> templateName) => Of(world, who, templateName, (_, _) => null);
+
+    /// <summary>
+    /// <see cref="Of(World, CharacterId, Func{string, string?})"/>, also counting a body far under its race's lowest adult Height
+    /// (<paramref name="adultMinHeight"/>: by race id and whether female; null when unknown).
+    /// </summary>
+    public static Reason Of(World world, CharacterId who, Func<string, string?> templateName, Func<string, bool, float?> adultMinHeight)
     {
         if (who.IsNone || !world.Characters.TryResolveNext(who, out int slot) || world.Characters.Cold(slot) is not { } cold) return Reason.None;
         if (ChildrenOfKenshiSays(world, who)) return Reason.ChildrenOfKenshi;
 
         var look = cold.Appearance?.Loadout?.Appearance.Record ?? cold.Appearance?.Body?.Record;
         var race = cold.Race;
-        return Of(look, race?.Name ?? cold.Appearance?.Race.Name, race?.StringId ?? cold.Appearance?.Race.StringId, cold.Appearance?.BodyMesh,
-            templateName(cold.RecordId));
+        string? raceId = race?.StringId ?? cold.Appearance?.Race.StringId;
+        var reason = Of(look, race?.Name ?? cold.Appearance?.Race.Name, raceId, cold.Appearance?.BodyMesh, templateName(cold.RecordId));
+        if (reason != Reason.None || look is null || string.IsNullOrEmpty(raceId)) return reason;
+
+        return IsSmallBody(look, adultMinHeight(raceId, Flag(look, "sex female"))) ? Reason.SmallBody : Reason.None;
     }
+
+    /// <summary>
+    /// Whether a look's Height lies more than <see cref="SmallBodyMargin"/> under <paramref name="adultMin"/> (none known: no).
+    /// </summary>
+    public static bool IsSmallBody(FcsRecord look, float? adultMin) =>
+        adultMin is { } min && look.Floats.TryGetValue(Inheritance.HeightSlider, out float height) && float.IsFinite(height)
+        && height < min - SmallBodyMargin;
 
     /// <summary>
     /// The signs a character's look record, race, body mesh and template give, without asking another mod.

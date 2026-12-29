@@ -9,6 +9,7 @@ namespace RepopulateTheWasteland;
 /// assembly reference, so a mod works with or without this one and in either load order. Each call is the running world's: false or null when
 /// the world runs no family system. Call it on the simulation's thread from a serial step (a system's <c>Inputs</c>), never from a parallel
 /// update or the interface. <see cref="IRepopulateApi"/> stays for what is registered once at start (races, beds, couple animations).
+/// It never pairs characters or starts a pregnancy, and gets no call that does: only this mod's own rules start one, and never for a child.
 /// </summary>
 public static class RepopulateApi
 {
