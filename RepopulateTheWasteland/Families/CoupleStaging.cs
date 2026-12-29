@@ -156,7 +156,9 @@ public static class CoupleStaging
     /// </summary>
     public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement, bool swapped)
     {
-        if (swapped && !animation.AllowSwap) return (null, ModText.Get("not for this bed or pair"));
+        if ((swapped && !animation.AllowSwap) ||
+            (animation.Surface is { } surface && surface != (placement.Frame?.Surface ?? "mattress")))
+            return (null, ModText.Get("not for this bed or pair"));
 
         CouplePlay? play;
         try

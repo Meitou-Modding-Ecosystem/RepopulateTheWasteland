@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.46.0",
+    "lines": [
+      "The nightly animation choice now respects sleeping surfaces. Packs can reserve a pair for furniture such as a couch without affecting ordinary beds."
+    ]
+  },
+  {
     "version": "0.45.1",
     "lines": [
       "A worker on Feed babies now feeds a crib's baby only from the crib's own floor, not through the floor above or below."

@@ -26,6 +26,11 @@ public sealed record CoupleAnimation(string Id, string Name, string SireClip, st
     public bool AllowSwap { get; init; } = true;
 
     /// <summary>
+    /// The surface the pair was made for. Null opts into all surfaces. Unmarked beds and pairs use a mattress.
+    /// </summary>
+    public string? Surface { get; init; } = "mattress";
+
+    /// <summary>
     /// Optional sounds played while the pair plays (<see cref="AnimationSounds"/>): one clip repeated, or several in order or at random. A
     /// placement's <see cref="CouplePlay.Sounds"/> replaces them for that bed and pair.
     /// </summary>
@@ -137,10 +142,26 @@ public sealed class AnimationBook
     /// The animation <paramref name="couple"/> lies together with tonight (null: none may play): one of <see cref="ForCouple"/> by
     /// <paramref name="roll"/>, a number fixed for the couple and the night, so it holds all night and changes night to night.
     /// </summary>
-    public CoupleAnimation? Tonight(Couple couple, ulong roll)
+    public CoupleAnimation? Tonight(Couple couple, ulong roll) => Tonight(couple, roll, null);
+
+    /// <summary>
+    /// Limit the nightly roll to the bed's surface before invoking any placement callback. Null keeps the unrestricted lookup.
+    /// </summary>
+    public CoupleAnimation? Tonight(Couple couple, ulong roll, string? surface)
     {
-        var usable = ForCouple(couple);
-        return usable.Count == 0 ? null : usable[(int)(roll % (ulong)usable.Count)];
+        var off = Choices().Off;
+        bool Eligible(CoupleAnimation a) => (surface is null || a.Surface is null || a.Surface == surface)
+            && !off.Contains(a.Id) && !couple.Off.Contains(a.Id);
+
+        int count = 0;
+        foreach (var animation in _all)
+            if (Eligible(animation)) count++;
+        if (count == 0) return null;
+
+        int pick = (int)(roll % (ulong)count);
+        foreach (var animation in _all)
+            if (Eligible(animation) && pick-- == 0) return animation;
+        return null;
     }
 
     /// <summary>

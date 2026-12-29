@@ -29,6 +29,11 @@ public sealed class CoupleStagingTests
     public void PlaysBothOrNeither()
     {
         var plain = new CoupleAnimation("m.spoon", "Spoon", "big", "little");
+        var couch = Placement() with { Frame = Frame with { Surface = "couch" } };
+        Assert.Null(CoupleStaging.Resolve(plain, couch).Play);
+        Assert.Null(CoupleStaging.Resolve(plain with { Surface = "couch" }, Placement()).Play);
+        Assert.NotNull(CoupleStaging.Resolve(plain with { Surface = "couch" }, couch).Play);
+        Assert.NotNull(CoupleStaging.Resolve(plain with { Surface = null }, couch).Play);
         Assert.Equal(new CouplePlay("big", "little"), CoupleStaging.Resolve(plain, Placement()).Play);
 
         var sided = plain with { Place = p => p.Sire.InFrame!.Value.X > 0 ? new CouplePlay("big_right", "little_left") : new("big_left", "little_right") };
