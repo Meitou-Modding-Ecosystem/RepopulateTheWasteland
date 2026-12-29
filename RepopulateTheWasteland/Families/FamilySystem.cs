@@ -344,7 +344,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (refusal != Refusal.None) return $"No pregnancy for {name}'s couple: {refusal}.";
 
         if (!Book.Conceive(new Expecting(carrier.Id, other.Id, now))) return $"No pregnancy for {name}'s couple: a partner counts as a child.";
-        log($"debug conceived: {carrier.Id.Value} with {other.Id.Value}");
+        log($"debug conceived: {LogName.Of(world, carrier.Id)} with {LogName.Of(world, other.Id)}");
         return $"{NameOf(world, world.LastingIds.Find(carrier.Id))} is pregnant (debug).";
     }
 
@@ -703,7 +703,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (!Book.Conceive(new Expecting(carrier.Id, other.Id, now))) return;
         var carrierId = world.LastingIds.Find(carrier.Id);
         world.Post(ModText.Format("{1} is pregnant.", NameOf(world, carrierId)));
-        log($"conceived: {carrier.Id.Value} with {other.Id.Value}");
+        log($"conceived: {LogName.Of(world, carrier.Id)} with {LogName.Of(world, other.Id)}");
     }
 
     /// <summary>
@@ -749,7 +749,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     void Tell(World world, Couple couple, CharacterId a, CharacterId b, Refusal refusal)
     {
         world.Post(ModText.Format(Conception.NoChild(refusal), NameOf(world, a), NameOf(world, b)));
-        log($"no child tonight for {couple.A.Value} and {couple.B.Value}: {(refusal == Refusal.None ? "chance" : refusal)}");
+        log($"no child tonight for {LogName.Of(world, couple.A)} and {LogName.Of(world, couple.B)}: {(refusal == Refusal.None ? "chance" : refusal)}");
     }
 
     /// <summary>
@@ -831,7 +831,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             Book.EndPregnancy(p.Carrier);
             if (world.LastingIds.Find(p.Carrier) is { IsNone: false } carrier) ClearStage(world, carrier);
 
-            log($"pregnancy of {p.Carrier.Value} with {p.Other.Value} ended: a parent counts as a child");
+            log($"pregnancy of {LogName.Of(world, p.Carrier)} with {LogName.Of(world, p.Other)} ended: a parent counts as a child");
         }
     }
 
@@ -890,7 +890,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var cold = world.Characters.Cold(carrier.Slot)!;
         LieDown(world, carrier, cold, settings.LaborSeconds, end);
         world.Post(ModText.Format("{1} is going into labor!", cold.Name));
-        log($"labor: {id.Value} until tick {end}");
+        log($"labor: {LogName.Of(world, id)} until tick {end}");
         return end;
     }
 
@@ -993,7 +993,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         InheritSkills(world, child, birth, other);
         InheritLooks(world, child, birth, other, line);
         Births.Enqueue(child);
-        log($"child {childId.Value} of {baby.BirthParent.Value} and {baby.OtherParent.Value} stands up");
+        log($"child {LogName.Of(world, childId)} of {LogName.Of(world, baby.BirthParent)} and {LogName.Of(world, baby.OtherParent)} stands up");
         return child;
     }
 
@@ -1110,13 +1110,39 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             if (line.Grown || world.LastingIds.Find(line.Child) is not { IsNone: false } child || !world.Characters.IsAlive(child)) continue;
 
             float progress = (float)Math.Clamp((now - line.Born) / (Math.Max(1, settings.GrowthDays) * 24.0), 0, 1);
-            if (progress >= 1) line.Grown = true;
+            if (progress >= 1 && !line.Grown)
+            {
+                line.Grown = true;
+                Rename(world, child);
+            }
+
             if (!line.Grown && progress - line.Shown < GrowthStep) continue;
 
             line.Shown = progress;
             SetHeight(world, child, line, progress);
         }
     }
+
+    /// <summary>
+    /// Gives a grown child its race's name when it still has its child record's ("Wolfkin child"); a name the player gave stays.
+    /// </summary>
+    void Rename(World world, CharacterId child)
+    {
+        if (world.Characters.Cold(child.Slot) is not { } cold || data.Db.Find(cold.RecordId) is not { } record) return;
+
+        string race = record.GetReferences("race") is [var first, ..] ? data.Db.Find(first.TargetStringId)?.Name ?? "" : "";
+        if (GrownName(cold.Name, record.Name, race) is not { } name) return;
+
+        log($"{LogName.Of(world, world.LastingIds.GetOrGive(child))} grew up: now {name}");
+        cold.Name = name;
+    }
+
+    /// <summary>
+    /// The name a grown child takes: its race's (<paramref name="race"/>) while it still has its child record's (<paramref name="record"/>),
+    /// else null (the player named it, or there is no race name).
+    /// </summary>
+    public static string? GrownName(string name, string record, string race) =>
+        race.Length > 0 && string.Equals(name, record, StringComparison.Ordinal) ? race : null;
 
     /// <summary>
     /// How far growing up moves between two look edits (a twentieth: about every day and a half of thirty).

@@ -28,6 +28,12 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     const float Margin = 16, TabsTop = 52, ListTop = 100, RowHeight = 32;
 
     /// <summary>
+    /// The window's top edge, in pixels from the top of the screen: centred, its bottom row (Encourage them, Pair as a couple) lay under the
+    /// game's message strip above the command bar on a 900 pixel screen.
+    /// </summary>
+    public const float WindowTop = 40;
+
+    /// <summary>
     /// Rows a page holds.
     /// </summary>
     public const int PageRows = 13;
@@ -144,7 +150,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
 
         var panel = new UiNode("rtw-board-window")
         {
-            Placement = new UiPlacement(Width, Height, Left: new UiLength(-Width / 2, 0.5f), Top: new UiLength(-Height / 2, 0.5f)),
+            Placement = new UiPlacement(Width, Height, Left: new UiLength(-Width / 2, 0.5f), Top: new UiLength(WindowTop, 0)),
             Style = _window,
         };
         panel.Children.Add(Label(ModText.Get("Family planning"), Margin, 12, 400, 30, _title));

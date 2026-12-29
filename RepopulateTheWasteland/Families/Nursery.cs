@@ -61,7 +61,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         }
 
         if (!Hold(cold, newborn)) world.GroundItems.Drop(newborn, world.Characters.Next[parent.Slot].Position, 0);
-        log($"baby {baby.Key} born to {baby.BirthParent.Value} and {baby.OtherParent.Value}");
+        log($"baby {baby.Key} born to {LogName.Of(world, baby.BirthParent)} and {LogName.Of(world, baby.OtherParent)}");
         return true;
     }
 

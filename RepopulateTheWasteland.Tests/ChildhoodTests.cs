@@ -138,6 +138,34 @@ public sealed class ChildhoodTests
     }
 
     [Fact]
+    public void ABabyShowsNoQuality()
+    {
+        var game = Built(Game());
+
+        Assert.All(Ids.Newborns, n => Assert.Equal(1f, ItemInfo.From(game.Find(n.Item)!).Quality));
+    }
+
+    [Theory]
+    [InlineData("Wolfkin child", "Wolfkin child", "Wolfkin", "Wolfkin")]
+    [InlineData("Ana", "Wolfkin child", "Wolfkin", null)]
+    [InlineData("Wolfkin child", "Wolfkin child", "", null)]
+    public void AGrownChildTakesItsRacesNameUnlessThePlayerNamedIt(string name, string record, string race, string? grown) =>
+        Assert.Equal(grown, FamilySystem.GrownName(name, record, race));
+
+    [Fact]
+    public void TheLogNamesACharacterWithItsId()
+    {
+        using var world = new World(new WorldSettings { Seed = 5, Threads = 1, PublishSnapshots = false },
+            new OpenGroundWalkability((_, _) => WorldWater.Height + 100), []);
+        var who = world.Characters.Spawn(new CharacterHot(), new CharacterCold { Name = "Invex", Medical = new MedicalState([]), Stats = new CharacterStats() },
+            world.Tick);
+        var id = world.LastingIds.GetOrGive(who);
+
+        Assert.Equal($"Invex ({id.Value})", LogName.Of(world, id));
+        Assert.Equal("12345", LogName.Of(world, new LastingId(12345)));
+    }
+
+    [Fact]
     public void TheCarrierIsTheBasketWorthNothing()
     {
         var carrier = Built(Game()).Find(Ids.BabyCarrier)!;

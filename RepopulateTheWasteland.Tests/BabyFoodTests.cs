@@ -89,6 +89,7 @@ public sealed class BabyFoodTests
             Assert.Equal(Ids.BabyFoodIcon, jar.Filenames["icon"]);
             Assert.False(jar.GetBool("auto icon image"));
             Assert.Equal(food.Name, jar.Name);
+            Assert.Equal(1f, ItemInfo.From(jar).Quality);
         }
     }
 

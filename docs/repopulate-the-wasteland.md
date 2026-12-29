@@ -29,7 +29,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   Looks: `Structures/wasteland-board.glb` (block 1), `Structures/independent-board.glb` (block 2) and `Structures/spring-board.glb`
   (block 3, an easel 2.56 m wide), textures shrunk to 1024, all 1.9 m tall.
   The three share the build menu group Family Planning Board: one entry whose left and right arrows cycle the looks.
-- Its panel button **Family planning** opens the board's window (Esc closes), with four tabs (`Ui/BoardWindow.cs`):
+- Its panel button **Family planning** opens the board's window (Esc closes), 40 pixels from the top of the screen so its bottom row stays
+  clear of the game's message strip, with four tabs (`Ui/BoardWindow.cs`):
 
   | Tab | Shows | Actions |
   | --- | --- | --- |
@@ -321,7 +322,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   the colour wheel. Head and hair style are the favoured parent's, else the other's, when the engine's look check keeps them for the child's
   race and sex (an unset one is passed over); else the child's own roll. A child has no beard while it grows (each growth step clears one);
   grown, it may be given one in the editor. Applied as the editor would, so the race's limits hold.
-- A pop-up names the child: **Name the child** opens the character editor on it.
+- A pop-up, **A child stands up**, names the child: **Name the child** opens the character editor on it. A child still bearing its child
+  record's name when it is grown ("Wolfkin child") takes its race's name ("Wolfkin"); a name the player gave stays.
 - Its body-part health starts at 50% of an adult's (setting "Newborn health") and rises to full while it grows. Each check lowers the
   maximum through the part filter and scales each part's health with it (`Growing.FleshAfter`), so a part keeps its share of the maximum and
   a wound stays a wound; after a load each part is first held to its maximum.
@@ -357,7 +359,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   building, repairing doors and dismantling, through the postpartum prefixes (`Families/PostpartumWork.cs`; with Postpartum too, both apply).
 - First steps (`Families/Toddler.cs`), counted from standing up, with the First steps effect (`rtw.first.steps`, plain) while either lasts:
   - Speed: a speed cap (key `repopulate.the.wasteland.first.steps`) starting at 3 of the game's mph and rising evenly to the child's own top
-    speed over 5 game days (setting "Walking up to speed (days)"; 0: none); never above its own top speed.
+    speed over 5 game days (setting "Walking up to speed (days)"; 0: none); never above its own top speed. The engine's run speed line in the
+    stats panel leaves mods' caps out, so the effect's description says it.
   - Stumbles: every 10 to 30 seconds while it walks on its own feet (not in a bed, cage or seat, carried or fighting), for 2 game days (setting
     "First steps (days)"; 0: none) or until its Athletics reaches 10, whichever comes first. A stumble is the engine's light hit reaction from
     the front (`CombatSystem.StumbleChooser`, for a body part rolled per stumble), played as a mod clip for its length while the cap stops it.
