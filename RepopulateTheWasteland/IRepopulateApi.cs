@@ -20,7 +20,8 @@ public interface IRepopulateApi
     /// for the partner who sires and the birth clip for the one who births, played while they lie together in a bed that counts as a double bed.
     /// Each clip plays at its partner's use node, which on the Double Bed lies on the floor beside the mattress: a clip lines up with the mattress
     /// only when it carries the move onto it itself, or when its placement sets roots (on a Meitou that draws them). Measurements and a worked
-    /// example: docs/depending-on-repopulate-the-wasteland.md "Lining clips up with the Double Bed".
+    /// example: docs/depending-on-repopulate-the-wasteland.md "Lining clips up with the Double Bed". Its optional
+    /// <see cref="CoupleAnimation.Sounds"/> play while it plays (docs "Sounds"); sounds that can't play are dropped with an error in the log.
     /// </summary>
     void AddCoupleAnimation(CoupleAnimation animation);
 

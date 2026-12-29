@@ -90,9 +90,17 @@ public sealed record CouplePlay(string SireClip, string BirthClip)
     public float? Rate { get; init; }
 
     /// <summary>
-    /// This play with the parts traded: each clip and its root go to the other partner.
+    /// The sounds played while the clips play (null: the animation's <see cref="CoupleAnimation.Sounds"/>).
     /// </summary>
-    public CouplePlay Swapped() => this with { SireClip = BirthClip, BirthClip = SireClip, SireRoot = BirthRoot, BirthRoot = SireRoot };
+    public AnimationSounds? Sounds { get; init; }
+
+    /// <summary>
+    /// This play with the parts traded: each clip, its root and the sounds at it go to the other partner.
+    /// </summary>
+    public CouplePlay Swapped() => this with
+    {
+        SireClip = BirthClip, BirthClip = SireClip, SireRoot = BirthRoot, BirthRoot = SireRoot, Sounds = Sounds?.Swapped(),
+    };
 }
 
 /// <summary>
@@ -135,6 +143,7 @@ public static class CoupleStaging
         }
 
         if (play is null) return (null, ModText.Get("not for this bed or pair"));
+        if (play.Sounds is null && animation.Sounds is not null) play = play with { Sounds = animation.Sounds };
         if (swapped) play = play.Swapped();
         if (!placement.HasClip(play.SireClip)) return (null, ModText.Format("clip {1} is missing", play.SireClip));
         if (!placement.HasClip(play.BirthClip)) return (null, ModText.Format("clip {1} is missing", play.BirthClip));

@@ -137,6 +137,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   below). Once any is added, each couple's button on the board's Couples tab opens that couple's list: each animation with On/Off and Swap
   parts for them alone (`Couple.Off`, `Couple.Swapped`, saved). A new couple has every animation on. One off in the settings stays off.
   A couple's swap and the settings' swap each trade the parts (both: back again).
+- A pair may carry sounds (`CoupleAnimation.Sounds`, or its placement's `CouplePlay.Sounds`): one clip repeated, or several in order or at
+  random, played between the partners or at one of them from the first check they play the pair until they get up
+  (`Families/AnimationSounds.cs`, the family system's step each tick; docs/depending-on-repopulate-the-wasteland.md "Sounds").
 - Each night (noon to noon) a couple lies together with one of their animations that are on, picked by the couple and the night
   (`AnimationBook.Tonight`); with none on they sleep as the game has them. The button shows tonight's, or the last.
 - The mod ships **Spooning** (`rtw_big_spoon` for the one who sires, `rtw_little_spoon` for the one who births) and the labor clip
