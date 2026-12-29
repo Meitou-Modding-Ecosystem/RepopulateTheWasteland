@@ -245,7 +245,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Games saved before 0.35.0 kept a baby in a crib as the book's entry alone: at the next check it becomes a Baby item in that crib's
   inventory, or on the ground where the crib stood when it is gone, with a notice.
 - Age up: the child stands up beside the crib in the squad of the character who chose the row, of the baby's race, from the race's child
-  record; with no room it stays in the crib, with a notice. Then growing up starts.
+  record. It takes the first open ground in `Babies.SpotsAround`: in front of the crib (its +Z, then its back), further out in front, rings all
+  round at 2, 4 and 6 m, then where that character stands. With no room in the squad, or no open ground, it stays in the crib with a notice
+  saying which. Then growing up starts.
+- The crib has two interaction points (use nodes, `Babies.CribNodes`), one in front of each long side; a carer sent to it walks to the nearer.
 
 ## Standing up
 

@@ -69,6 +69,52 @@ public static class Babies
     public const float CribReach = 40;
 
     /// <summary>
+    /// Half the crib's depth in world units (0.1 m): the model is 0.57 m deep at 0.91 m tall, built 1.1 m tall (Structures/crib.json), with its
+    /// long side along its local X.
+    /// </summary>
+    public const float CribHalfDepth = 3.5f;
+
+    /// <summary>
+    /// The crib's interaction points in its own frame (its use nodes, <c>Records/ChildhoodRecords.cs</c>): one in front of each long side, a
+    /// step clear of it, where a carer stands to reach in. +Z is its front.
+    /// </summary>
+    public static readonly Vector3[] CribNodes = [new(0, 0, CribHalfDepth + 5), new(0, 0, -(CribHalfDepth + 5))];
+
+    /// <summary>
+    /// The crib's interaction point nearest <paramref name="from"/>, in the world, for a crib at <paramref name="crib"/> turned by
+    /// <paramref name="turn"/>.
+    /// </summary>
+    public static Vector3 NodeNearest(Vector3 crib, Quaternion turn, Vector3 from) =>
+        CribNodes.Select(n => crib + Vector3.Transform(n, turn)).MinBy(n => Vector3.DistanceSquared(n, from));
+
+    /// <summary>
+    /// Where a child aged up at a crib may stand, best first, in the world: in front of the crib (its +Z, then its back) a little past where the
+    /// carer stands, then further out in front, then rings all round at 2, 4 and 6 m, eight ways each (a crib against a wall or indoors has
+    /// ground on some side only), then where <paramref name="carer"/> stands.
+    /// </summary>
+    public static IReadOnlyList<Vector3> SpotsAround(Vector3 crib, Quaternion turn, Vector3 carer)
+    {
+        float front = CribHalfDepth + 12;
+        var local = new List<Vector3>
+        {
+            new(0, 0, front), new(0, 0, -front),
+            new(-8, 0, front), new(8, 0, front), new(0, 0, front + 10), new(-8, 0, -front), new(8, 0, -front),
+        };
+        foreach (float radius in (ReadOnlySpan<float>)[20, 40, 60])
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                float angle = MathF.PI / 2 + i * MathF.PI / 4;
+                local.Add(new Vector3(MathF.Cos(angle) * radius, 0, MathF.Sin(angle) * radius));
+            }
+        }
+
+        var spots = local.Select(l => crib + Vector3.Transform(l, turn)).ToList();
+        spots.Add(carer);
+        return spots;
+    }
+
+    /// <summary>
     /// Ticks a crib action waits for its character to walk to the crib before it is dropped (my choice: five game minutes at 30 ticks a second).
     /// </summary>
     public const long WalkTicks = 5 * 60 * 30;

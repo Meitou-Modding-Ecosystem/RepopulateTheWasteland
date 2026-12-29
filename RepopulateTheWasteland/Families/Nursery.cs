@@ -21,7 +21,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     /// What the family system does to age a baby up: <c>(world, baby, character, at)</c> stands the child up at <c>at</c> in the character's
     /// squad and returns whether it could.
     /// </summary>
-    public delegate bool AgeUp(World world, Baby baby, CharacterId who, Vector3 at);
+    public delegate bool AgeUp(World world, Baby baby, CharacterId who, IReadOnlyList<Vector3> spots);
 
     /// <summary>
     /// The babies as the interface shows them, published each check (any thread).
@@ -108,7 +108,8 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         }
 
         _walking[command.Who] = (command, world.Tick + Babies.WalkTicks);
-        world.GiveOrder(command.Who, Meitou.Data.Gameplay.Ai.TaskType.MoveCusOrdered, point: site.Position);
+        var stand = Babies.NodeNearest(site.Position, site.Rotation, world.Characters.Next[slot].Position);
+        world.GiveOrder(command.Who, Meitou.Data.Gameplay.Ai.TaskType.MoveCusOrdered, point: stand);
     }
 
     /// <summary>
@@ -150,8 +151,8 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
 
         var (baby, item, bed) = hit;
 
-        var beside = site.Position + new Vector3(Babies.CribReach / 2, 0, 0);
-        if (!ageUp(world, baby, who, beside)) return;
+        var carer = world.Characters.TryResolveNext(who, out int slot) ? world.Characters.Next[slot].Position : site.Position;
+        if (!ageUp(world, baby, who, Babies.SpotsAround(site.Position, site.Rotation, carer))) return;
 
         bed.Remove(item);
         book.Babies.Remove(baby.Key);
