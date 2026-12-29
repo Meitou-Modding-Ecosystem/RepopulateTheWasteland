@@ -19,6 +19,12 @@ public sealed record CoupleAnimation(string Id, string Name, string SireClip, st
     /// The mod the pair comes from, shown in the list of couple animations (null: the mod file of the sire clip's record).
     /// </summary>
     public string? Source { get; init; }
+
+    /// <summary>
+    /// Optional sounds played while the pair plays (<see cref="AnimationSounds"/>): one clip repeated, or several in order or at random. A
+    /// placement's <see cref="CouplePlay.Sounds"/> replaces them for that bed and pair.
+    /// </summary>
+    public AnimationSounds? Sounds { get; init; }
 }
 
 /// <summary>

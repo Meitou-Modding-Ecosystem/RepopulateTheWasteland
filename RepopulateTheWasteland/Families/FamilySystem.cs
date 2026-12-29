@@ -188,6 +188,38 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public string? LaborClip { get; init; }
 
     /// <summary>
+    /// Plays a couple animation's sound at a world point, returning what stops it by fade seconds (null: nothing queued). Null: no sounds (the
+    /// tests).
+    /// </summary>
+    public Func<AnimationSounds, string, Vector3, Action<float>?>? PostSound { get; init; }
+
+    /// <summary>
+    /// The couple animations' sounds playing now.
+    /// </summary>
+    public AnimationSoundPlayer Sounds => _sounds ??= new AnimationSoundPlayer(PostSound, SoundRoll);
+
+    /// <summary>
+    /// <see cref="Sounds"/>' value, made on first use.
+    /// </summary>
+    AnimationSoundPlayer? _sounds;
+
+    /// <summary>
+    /// The salt of <see cref="SoundRoll"/>.
+    /// </summary>
+    const ulong SoundSalt = 0x5254_5753_4F55_4E44;
+
+    /// <summary>
+    /// The world <see cref="SoundRoll"/> rolls in, set each step.
+    /// </summary>
+    World? _soundWorld;
+
+    /// <summary>
+    /// A number for a couple and its count of sounds played: which clip a random order plays next.
+    /// </summary>
+    ulong SoundRoll((ulong A, ulong B) couple, int count) =>
+        Rng.Hash(_soundWorld?.Seed ?? 0, couple.A ^ (couple.B * 31), purpose, SoundSalt ^ (ulong)count);
+
+    /// <summary>
     /// Whether two characters may be paired (the bond system's: Courting or better); null lets any pair.
     /// </summary>
     public Func<LastingId, LastingId, bool>? PairGate { get; set; }
@@ -197,8 +229,26 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public void Inputs(World world, IReadOnlyList<SimCommand> commands)
     {
         foreach (var command in commands) Handle(world, command);
-        if (world.Tick % CheckTicks != 0) return;
+        if (world.Tick % CheckTicks == 0) Check(world);
+        StepSounds(world);
+    }
 
+    /// <summary>
+    /// Plays the couple animations' sounds due this tick, each at its partners' places now.
+    /// </summary>
+    void StepSounds(World world)
+    {
+        if (Sounds.Count == 0) return;
+
+        _soundWorld = world;
+        Sounds.Step(world.Tick, who => world.Characters.IsAlive(who) ? world.Characters.Next[who.Slot].Position : null);
+    }
+
+    /// <summary>
+    /// The family checks, once every <see cref="CheckTicks"/>.
+    /// </summary>
+    void Check(World world)
+    {
         Feeders.Step(world);
 
         var settings = FamilySettings.Current;
@@ -561,6 +611,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var (sireDrawn, birthDrawn) = Drawn(world, sire, placement.Frame, play);
         world.Characters.Cold(sire.Slot)!.ModClip = ModClips.Make(play.SireClip, until, together.Start, play.Rate, sireDrawn);
         world.Characters.Cold(birth.Slot)!.ModClip = ModClips.Make(play.BirthClip, until, together.Start, play.Rate, birthDrawn);
+        Sounds.Keep(key, play.Sounds, sire, birth, until);
     }
 
     /// <summary>
