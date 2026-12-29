@@ -184,6 +184,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         Nights(world, settings, now);
         Pregnancies(world, settings, now);
         Recovery(world, settings, now);
+        ChildRegistry.Hold(Book, now);
         Growth(world, settings, now);
         Toddlers(world, settings, now);
         Nursery.Check(world, settings, now, AgeUp);
@@ -895,6 +896,51 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
     #endregion
 
+    #region Children from other mods
+
+    /// <summary>
+    /// <see cref="ChildRegistry.Register"/> now (<see cref="RepopulateApi.RegisterChild"/>).
+    /// </summary>
+    public bool RegisterChild(World world, CharacterId child, double ageDays, bool hold, string source)
+    {
+        if (!ChildRegistry.Register(Book, world, child, ageDays, hold, source, world.GameHours)) return false;
+
+        log($"{source} registered child {child.Slot} at {ageDays:0.##} days{(hold ? ", held" : "")}");
+        return true;
+    }
+
+    /// <summary>
+    /// <see cref="ChildRegistry.RegisterFamily"/> from JSON now (<see cref="RepopulateApi.RegisterFamily"/>): null when registered, else why not.
+    /// </summary>
+    public string? RegisterFamily(World world, string source, string json)
+    {
+        var (tree, error) = FamilyTree.Parse(json);
+        if (tree is null) return error;
+
+        error = ChildRegistry.RegisterFamily(Book, world, source, tree, FamilySettings.Current.GrowthDays, world.GameHours);
+        log(error is null ? $"{source} registered a family tree of {tree.People.Count}" : $"{source}'s family tree refused: {error}");
+        return error;
+    }
+
+    /// <summary>
+    /// <see cref="ChildRegistry.SetParents"/> (<see cref="RepopulateApi.SetChildParents"/>).
+    /// </summary>
+    public bool SetChildParents(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent) =>
+        ChildRegistry.SetParents(Book, world, child, birthParent, otherParent);
+
+    /// <summary>
+    /// <see cref="ChildRegistry.GrowUp"/> with the setting's growing days (<see cref="RepopulateApi.GrowUp"/>).
+    /// </summary>
+    public bool GrowUp(World world, CharacterId child) =>
+        ChildRegistry.GrowUp(Book, world, child, FamilySettings.Current.GrowthDays, world.GameHours);
+
+    /// <summary>
+    /// <see cref="ChildRegistry.AgeDays"/> now (<see cref="RepopulateApi.ChildAgeDays"/>).
+    /// </summary>
+    public double? ChildAgeDays(World world, CharacterId child) => ChildRegistry.AgeDays(Book, world, child, world.GameHours);
+
+    #endregion
+
     #region Growing up
 
     /// <summary>
@@ -1224,10 +1270,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// <summary>
     /// A relative by lasting id: name and whether alive, as far as the world still knows them.
     /// </summary>
-    static Relative RelativeOf(World world, LastingId id)
+    Relative RelativeOf(World world, LastingId id)
     {
         var who = world.LastingIds.Find(id);
-        return new Relative(id, who, who.IsNone ? "" : NameOf(world, who), !who.IsNone && world.Characters.IsAlive(who));
+        string name = who.IsNone ? Book.Names.GetValueOrDefault(id) ?? "" : NameOf(world, who);
+        return new Relative(id, who, name, !who.IsNone && world.Characters.IsAlive(who));
     }
 
     /// <summary>
