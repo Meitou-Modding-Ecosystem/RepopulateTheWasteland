@@ -30,6 +30,18 @@ public static class RepopulateApi
         Families(world)?.RegisterChild(world, child, ageDays, holdAge, source) == true;
 
     /// <summary>
+    /// Registers a whole family tree in one call, from JSON: <c>{"people":[{"id":"L:123","name":"Hiro","birthParent":"K:mother",
+    /// "otherParent":"L:45","childhood":0.4,"hold":true}, ...]}</c>. An <c>id</c> is <c>L:</c> and a character's lasting id (alive, dead or out of
+    /// the world), or any other text of your own for someone who was never a character; naming the same key as the parent of several people
+    /// makes them siblings when nobody knows who that parent was. <c>name</c> is shown for someone not in the world. <c>childhood</c> (0 to 1,
+    /// the share of childhood behind) or <c>ageDays</c> registers a living character as a growing child, as <see cref="RegisterChild"/> does,
+    /// with <c>hold</c> as its <c>holdAge</c>. A parent left out keeps what RTW has; a person born here keeps its parents. Nothing is registered
+    /// when anything is wrong. Returns null when registered, else the reason (also when there is no family system).
+    /// </summary>
+    public static string? RegisterFamily(World world, string source, string json) =>
+        Families(world) is { } families ? families.RegisterFamily(world, source, json) : "Repopulate The Wasteland runs no family system in this world";
+
+    /// <summary>
     /// Names the parents of a child registered with <see cref="RegisterChild"/> (<see cref="CharacterId.None"/> for one unknown): they count
     /// as close kin for pairing, show in the family window, and their nearness speeds the child's learning. A child born here keeps its own.
     /// False when <paramref name="child"/> is no registered child, a parent is the child itself, or there is no family system.

@@ -182,6 +182,22 @@ public sealed class FamilyBook
     public ulong NextBaby { get; set; } = 1;
 
     /// <summary>
+    /// The counter of the lasting ids given to relatives another mod registered who are not in the world (<see cref="ChildRegistry.Unknown"/>,
+    /// layout 6).
+    /// </summary>
+    public uint NextUnknown { get; set; } = 1;
+
+    /// <summary>
+    /// The lasting ids given to relatives another mod registered by a key of its own, by <c>source + "\n" + key</c> (layout 6).
+    /// </summary>
+    public Dictionary<string, LastingId> Absent { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// The names other mods gave relatives who may not be in the world (dead, or never met), shown when the character can't be found (layout 6).
+    /// </summary>
+    public Dictionary<LastingId, string> Names { get; } = [];
+
+    /// <summary>
     /// Game hours until which a parent can't conceive (the wait after a birth).
     /// </summary>
     public Dictionary<LastingId, double> RestUntil { get; } = [];
@@ -317,10 +333,25 @@ public sealed class FamilyBook
     }
 
     /// <summary>
-    /// Writes each child another mod registered: who registered it and the age it is held at (layout 6).
+    /// Writes the absent relatives (counter, keys and names) and each line another mod registered: who registered it and the age it is held at (layout 6).
     /// </summary>
     void WriteRegistered(BinaryWriter w)
     {
+        w.Write(NextUnknown);
+        w.Write(Absent.Count);
+        foreach (var (key, id) in Absent.OrderBy(a => a.Key, StringComparer.Ordinal))
+        {
+            w.Write(key);
+            w.Write(id.Value);
+        }
+
+        w.Write(Names.Count);
+        foreach (var (id, name) in Names.OrderBy(n => n.Key.Value))
+        {
+            w.Write(id.Value);
+            w.Write(name);
+        }
+
         var registered = Lineages.Values.Where(l => l.Source is not null || !double.IsNaN(l.HeldAge)).ToList();
         w.Write(registered.Count);
         foreach (var l in registered)
@@ -336,6 +367,9 @@ public sealed class FamilyBook
     /// </summary>
     void ReadRegistered(BinaryReader r)
     {
+        NextUnknown = r.ReadUInt32();
+        for (int n = r.ReadInt32(); n > 0; n--) Absent[r.ReadString()] = new LastingId(r.ReadUInt64());
+        for (int n = r.ReadInt32(); n > 0; n--) Names[new LastingId(r.ReadUInt64())] = r.ReadString();
         for (int n = r.ReadInt32(); n > 0; n--)
         {
             var child = new LastingId(r.ReadUInt64());
@@ -488,6 +522,9 @@ public sealed class FamilyBook
         Overrides.Clear();
         Babies.Clear();
         NextBaby = 1;
+        NextUnknown = 1;
+        Absent.Clear();
+        Names.Clear();
     }
 
     static byte Tri(bool? value) => value switch { null => 0, true => 1, false => 2 };

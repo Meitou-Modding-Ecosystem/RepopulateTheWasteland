@@ -286,9 +286,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   or once grown, it is an edit within the limits. A look confirmed in the character editor while it grows is held to the limits until the
   next growth step. A child that stood up before 0.36.0 keeps growing only in height, from its race's least.
 - Until grown: +50% experience in every skill while a living parent stands within 400 m; it can't pair.
-- Another mod may register a character as a growing child of a given age, or set the age of one born here
-  (docs/depending-on-repopulate-the-wasteland.md "Children from other mods"). It follows every rule here from that age, except that its look is
-  never changed unless it was born here, and its parents' births give no postpartum.
+- Another mod may register a character as a growing child of a given age, set the age of one born here, or register a whole family tree with
+  relatives who are not in the world (docs/depending-on-repopulate-the-wasteland.md "Children from other mods"). Such a child follows every rule
+  here from that age, except that its look is never changed unless it was born here, and its parents' births give no postpartum.
 - Until grown it has the Toddler effect (`rtw.toddler`, plain) and works at 20% of the usual speed (setting "Toddler work speed (%)") at machines,
   building, repairing doors and dismantling, through the postpartum prefixes (`Families/PostpartumWork.cs`; with Postpartum too, both apply).
 - First steps (`Families/Toddler.cs`), counted from standing up, with the First steps effect (`rtw.first.steps`, plain) while either lasts:
@@ -352,7 +352,7 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 ## Saving
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
-save data (`FamilyBook`, version 6 with the mod and held age of each child another mod registered; versions 1 to 5 read); bonds, what
+save data (`FamilyBook`, version 6 with what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 5 read); bonds, what
 each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 

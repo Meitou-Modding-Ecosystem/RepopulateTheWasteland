@@ -197,6 +197,7 @@ public sealed class ChildRegistryTests
         Assert.False(RepopulateApi.GrowUp(world, kid));
         Assert.False(RepopulateApi.IsChild(world, kid));
         Assert.Null(RepopulateApi.ChildAgeDays(world, kid));
+        Assert.NotNull(RepopulateApi.RegisterFamily(world, Source, """{"people":[{"id":"K:a"}]}"""));
         Assert.True(RepopulateApi.GrowthDays() >= 1);
     }
 
@@ -213,8 +214,150 @@ public sealed class ChildRegistryTests
         Assert.NotNull(type.GetMethod("GrowUp", [typeof(World), typeof(CharacterId)]));
         Assert.NotNull(type.GetMethod("IsChild", [typeof(World), typeof(CharacterId)]));
         Assert.Equal(typeof(double?), type.GetMethod("ChildAgeDays", [typeof(World), typeof(CharacterId)])!.ReturnType);
+        Assert.Equal(typeof(string), type.GetMethod("RegisterFamily", [typeof(World), typeof(string), typeof(string)])!.ReturnType);
         Assert.Equal(1, (int)type.GetField("Version")!.GetValue(null)!);
     }
+
+    /// <summary>
+    /// Siblings whose parent nobody knows become siblings by naming the same key, and a grandparent can hang above that unknown parent.
+    /// </summary>
+    [Fact]
+    public void SiblingsShareAnUnknownParentByKey()
+    {
+        var (world, book) = New();
+        var (a, b, dad) = (Spawn(world), Spawn(world), Spawn(world));
+        string json = $$"""
+            {"people":[
+              {"id":"{{L(world, a)}}","birthParent":"K:mother","otherParent":"{{L(world, dad)}}","childhood":0.5},
+              {"id":"{{L(world, b)}}","birthParent":"K:mother","childhood":0.25,"hold":true},
+              {"id":"K:mother","name":"Aiko","birthParent":"K:granny"}
+            ]}
+            """;
+
+        Assert.Null(Register(book, world, json, 1000));
+
+        var (la, lb) = (world.LastingIds.GetOrGive(a), world.LastingIds.GetOrGive(b));
+        Assert.Equal([lb], Kinship.Siblings(book, la));
+        Assert.True(Kinship.Close(book, la, lb));
+        var mother = book.Lineages[la].BirthParent;
+        Assert.Equal(ChildRegistry.AbsentHigh, mother.Value & 0xFFFF_FFFF_0000_0000);
+        Assert.Equal("Aiko", book.Names[mother]);
+        Assert.False(book.Lineages[mother].BirthParent.IsNone);
+        Assert.True(book.Lineages[mother].Grown);
+        Assert.Equal(15, ChildRegistry.AgeDays(book, world, a, 1000)!.Value, 6);
+        Assert.Equal(7.5, book.Lineages[lb].HeldAge, 6);
+        Assert.Null(Register(book, world, """{"people":[{"id":"K:mother","name":"Aiko Tanaka"}]}""", 1000));
+        Assert.Equal("Aiko Tanaka", book.Names[mother]);
+    }
+
+    /// <summary>
+    /// A parent who died (named by lasting id, no longer in the world) is linked and keeps the name the mod gave.
+    /// </summary>
+    [Fact]
+    public void ADeadParentIsLinkedByLastingId()
+    {
+        var (world, book) = New();
+        var kid = Spawn(world);
+
+        Assert.Null(Register(book, world, $$"""{"people":[{"id":"{{L(world, kid)}}","otherParent":"L:777","ageDays":2},{"id":"L:777","name":"Hiro"}]}""", 0));
+
+        var line = book.Lineages[world.LastingIds.GetOrGive(kid)];
+        Assert.Equal(new LastingId(777), line.OtherParent);
+        Assert.Equal("Hiro", book.Names[new LastingId(777)]);
+    }
+
+    /// <summary>
+    /// A child born here keeps its parents whatever a tree says, and a parent a tree leaves out stays as it was.
+    /// </summary>
+    [Fact]
+    public void ATreeLeavesParentsItDoesNotOwn()
+    {
+        var (world, book) = New();
+        var (kid, mum, other) = (Spawn(world), Spawn(world), Spawn(world));
+        var id = world.LastingIds.GetOrGive(kid);
+        book.Lineages[id] = new Lineage(id, world.LastingIds.GetOrGive(mum), default, 0);
+        var stranger = Spawn(world);
+        ChildRegistry.Register(book, world, stranger, 1, false, Source, 0);
+        ChildRegistry.SetParents(book, world, stranger, mum, CharacterId.None);
+
+        Assert.Null(Register(book, world, $$"""{"people":[{"id":"{{L(world, kid)}}","birthParent":"{{L(world, other)}}"},{"id":"{{L(world, stranger)}}","otherParent":"{{L(world, other)}}"}]}""", 0));
+
+        Assert.Equal(world.LastingIds.GetOrGive(mum), book.Lineages[id].BirthParent);
+        var s = book.Lineages[world.LastingIds.GetOrGive(stranger)];
+        Assert.Equal(world.LastingIds.GetOrGive(mum), s.BirthParent);
+        Assert.Equal(world.LastingIds.GetOrGive(other), s.OtherParent);
+    }
+
+    /// <summary>
+    /// A tree with anything wrong changes nothing and says what is wrong.
+    /// </summary>
+    [Theory]
+    [InlineData("""{"people":[]}""", "no people")]
+    [InlineData("""{"people":[{"name":"x"}]}""", "no id")]
+    [InlineData("""{"people":[{"id":"K:a"},{"id":"K:a"}]}""", "twice")]
+    [InlineData("""{"people":[{"id":"K:a","birthParent":"K:a"}]}""", "own parent")]
+    [InlineData("""{"people":[{"id":"K:a","birthParent":"K:b","otherParent":"K:b"}]}""", "both parents")]
+    [InlineData("""{"people":[{"id":"K:a","birthParent":"K:b"},{"id":"K:b","otherParent":"K:a"}]}""", "own ancestor")]
+    [InlineData("""{"people":[{"id":"K:a","childhood":0.5}]}""", "no living character")]
+    [InlineData("""{"people":[{"id":"K:a","birthParent":"K:m"},{"id":"K:b","childhood":-1}]}""", "negative")]
+    [InlineData("""{"people":[{"id":"K:a","childhood":0.5,"ageDays":3}]}""", "both")]
+    [InlineData("""{"people":""", "not valid JSON")]
+    [InlineData("", "no family tree")]
+    public void ABadTreeChangesNothing(string json, string reason)
+    {
+        var (world, book) = New();
+
+        Assert.Contains(reason, Register(book, world, json, 0));
+        Assert.Empty(book.Lineages);
+        Assert.Empty(book.Absent);
+        Assert.Empty(book.Names);
+    }
+
+    /// <summary>
+    /// The save keeps the absent relatives' keys, names and counter, so a key registered again after a load names the same person.
+    /// </summary>
+    [Fact]
+    public void TheSaveKeepsAbsentRelatives()
+    {
+        var (world, book) = New();
+        Assert.Null(Register(book, world, """{"people":[{"id":"K:a","name":"Ann","birthParent":"K:m"}]}""", 0));
+
+        using var stream = new MemoryStream();
+        book.Write(stream);
+        stream.Position = 0;
+        var read = new FamilyBook();
+        read.Read(stream);
+
+        Assert.Equal(book.Absent, read.Absent);
+        Assert.Equal(book.Names, read.Names);
+        Assert.Equal(book.NextUnknown, read.NextUnknown);
+        Assert.Null(Register(read, world, """{"people":[{"id":"K:b","birthParent":"K:m"}]}""", 0));
+        Assert.Equal(read.Absent[Source + "\nK:m"], read.Lineages[read.Absent[Source + "\nK:b"]].BirthParent);
+    }
+
+    /// <summary>
+    /// Two mods' keys never name the same person, even when the text is the same.
+    /// </summary>
+    [Fact]
+    public void KeysBelongToTheirMod()
+    {
+        var (world, book) = New();
+        var tree = FamilyTree.Parse("""{"people":[{"id":"K:a","birthParent":"K:m"}]}""").Tree!;
+
+        Assert.Null(ChildRegistry.RegisterFamily(book, world, "one.mod", tree, 30, 0));
+        Assert.Null(ChildRegistry.RegisterFamily(book, world, "two.mod", tree, 30, 0));
+
+        Assert.Equal(4, book.Absent.Count);
+        Assert.NotEqual(book.Absent["one.mod\nK:m"], book.Absent["two.mod\nK:m"]);
+    }
+
+    static string? Register(FamilyBook book, World world, string json, double now)
+    {
+        var (tree, error) = FamilyTree.Parse(json);
+        return tree is null ? error : ChildRegistry.RegisterFamily(book, world, Source, tree, 30, now);
+    }
+
+    static string L(World world, CharacterId who) => "L:" + world.LastingIds.GetOrGive(who).Value;
 
     static (World World, FamilyBook Book) New()
     {

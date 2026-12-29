@@ -910,6 +910,19 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
+    /// <see cref="ChildRegistry.RegisterFamily"/> from JSON now (<see cref="RepopulateApi.RegisterFamily"/>): null when registered, else why not.
+    /// </summary>
+    public string? RegisterFamily(World world, string source, string json)
+    {
+        var (tree, error) = FamilyTree.Parse(json);
+        if (tree is null) return error;
+
+        error = ChildRegistry.RegisterFamily(Book, world, source, tree, FamilySettings.Current.GrowthDays, world.GameHours);
+        log(error is null ? $"{source} registered a family tree of {tree.People.Count}" : $"{source}'s family tree refused: {error}");
+        return error;
+    }
+
+    /// <summary>
     /// <see cref="ChildRegistry.SetParents"/> (<see cref="RepopulateApi.SetChildParents"/>).
     /// </summary>
     public bool SetChildParents(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent) =>
@@ -1257,10 +1270,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// <summary>
     /// A relative by lasting id: name and whether alive, as far as the world still knows them.
     /// </summary>
-    static Relative RelativeOf(World world, LastingId id)
+    Relative RelativeOf(World world, LastingId id)
     {
         var who = world.LastingIds.Find(id);
-        return new Relative(id, who, who.IsNone ? "" : NameOf(world, who), !who.IsNone && world.Characters.IsAlive(who));
+        string name = who.IsNone ? Book.Names.GetValueOrDefault(id) ?? "" : NameOf(world, who);
+        return new Relative(id, who, name, !who.IsNone && world.Characters.IsAlive(who));
     }
 
     /// <summary>

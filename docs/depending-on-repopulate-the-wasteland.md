@@ -33,6 +33,7 @@ in either load order. Call it on the simulation's thread from a serial step (you
 | --- | --- |
 | `int Version` | 1. Raised when a member is added; no member is removed or changed. |
 | `bool RegisterChild(World, CharacterId child, double ageDays, bool holdAge, string source)` | Makes the character a growing child `ageDays` game days after it stood up. `source` is your mod id. Call it again to change the age. |
+| `string? RegisterFamily(World, string source, string json)` | Registers a whole family tree at once (below). Null when registered, else the reason. |
 | `bool SetChildParents(World, CharacterId child, CharacterId birthParent, CharacterId otherParent)` | Names the parents of a child you registered (`CharacterId.None` for one unknown). |
 | `bool GrowUp(World, CharacterId child)` | Ends the childhood at RTW's next check (once a game second). |
 | `bool IsChild(World, CharacterId child)` | Whether RTW counts the character as a growing child, born in RTW or registered. |
@@ -68,6 +69,39 @@ Parents?.Invoke(null, [world, child, mother, father]);
 ```
 
 Look the type up once the game has loaded every mod (in `Initialize` or later), not in your data phase.
+
+### Family trees
+
+`RegisterFamily` takes a whole tree as JSON, so a mod with families of its own (several siblings, grandparents, parents who died or were never
+met) registers them in one call (`Families/FamilyTree.cs`):
+
+```json
+{"people":[
+  {"id":"L:1234", "birthParent":"K:mother-of-1234", "otherParent":"L:5678", "childhood":0.4},
+  {"id":"L:1240", "birthParent":"K:mother-of-1234", "childhood":0.1, "hold":true},
+  {"id":"K:mother-of-1234", "name":"Aiko", "birthParent":"L:900"},
+  {"id":"L:5678", "name":"Hiro"}
+]}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The person's key: `L:` and the character's lasting id (`LastingId.Value`), whether the character is alive, dead or out of the world; or any other text of your mod's own for someone who was never a character. |
+| `name` | Shown in the family window when the character can't be found in the world (a dead or never met parent); else "unknown". A later call can change it. |
+| `birthParent` | The key of the parent who gave birth (a mother). Left out: unknown, and an earlier registration's stays. |
+| `otherParent` | The key of the other parent (a father, or a parent whose role you don't know). Left out: as above. |
+| `childhood` | For a living character: a growing child with this share of childhood behind it, 0 to 1. Converts any age scale (an age of 9 in a mod where 18 is grown is `0.5`). |
+| `ageDays` | Instead of `childhood`: the age in RTW's game days, as `RegisterChild`. |
+| `hold` | With an age: `RegisterChild`'s `holdAge`. |
+
+- Siblings whose parent nobody knows: give them the same key for that parent (`K:mother-of-1234` above); they count as siblings, as close kin
+  for pairing, and the family window shows them. That key may have parents of its own, so a tree can reach grandparents past a gap.
+- A parent key no `people` entry has is still a person (unnamed). People need no particular order.
+- Keys are your mod's own: two mods using the same text name two different people. `L:` keys name the same character for everyone.
+- Nothing changes when anything is wrong: a key listed twice, a person as their own parent or ancestor, the same parent twice, an age on
+  someone who is no living character, a negative age, both `childhood` and `ageDays`, or JSON that does not read. The answer names it.
+- As with `RegisterChild`, a person born in RTW keeps its parents, and only its age changes when one is given.
+- Names, keys and links save with the game. Call again whenever your tree changes; repeating a call does no harm.
 
 ## Couple animations
 
