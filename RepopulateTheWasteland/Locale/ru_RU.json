@@ -354,5 +354,8 @@
   "A child race never has children.": "У детской расы никогда не бывает детей.",
   "default: yes": "по умолчанию: да",
   "default: no": "по умолчанию: нет",
-  "Click to cycle the default, yes and no.": "Нажмите, чтобы переключать: по умолчанию, да, нет."
+  "Click to cycle the default, yes and no.": "Нажмите, чтобы переключать: по умолчанию, да, нет.",
+  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "Младенцев можно носить только на руках или в детской переноске или укладывать в детскую кроватку.",
+  "Baby in arms": "Младенец на руках",
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Несёт младенца без детской переноски: атака и защита в ближнем бою на 10 ниже."
 }

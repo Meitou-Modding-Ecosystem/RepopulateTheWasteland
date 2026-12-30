@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.57.0",
+    "lines": [
+      "Babies go only in your arms, a Baby Carrier or a crib. One put anywhere else is moved back out.",
+      "Carrying a baby in your arms costs 10 melee attack and defence. A Baby Carrier costs nothing, and only a baby in your arms is rocked."
+    ]
+  },
+  {
     "version": "0.56.0",
     "lines": [
       "The Baby Carrier has its own look: a wicker basket on a frame worn on the back, and the baby you carry sits in it."

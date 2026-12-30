@@ -149,7 +149,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         var clips = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
         string? laborClip = OwnAnimations(context);
         foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate,
-            Postpartum.Effect, Toddler.Effect, Toddler.FirstSteps])
+            Postpartum.Effect, Toddler.Effect, Toddler.FirstSteps, BabyPlaces.InArms])
             context.AddStatusEffect(effect);
         PostpartumWork.Register(context);
         context.AddJobType(FeedJob.Type, FeedJob.Name);
@@ -165,6 +165,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             PostSound = (sounds, name, at) => PostSound(sounds.Mod ?? context, name, at, sounds.Volume),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
+        context.AddSystem("baby-stores", _ => new BabyStores(), SystemAnchor.End);
         if (JarKeeper.Filter() is not null) context.AddSystem("jar-keeper", _ => JarKeeper.Filter()!, SystemAnchor.End);
         var sizes = BedClothes.Sizes(data);
         context.AddSystem("bed-clothes", build => _clothes = new BedClothesSystem(build.Data, BedClothesWorld.Of(_latest!, build.Data), sizes, context.Log),

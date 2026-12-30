@@ -87,15 +87,15 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     }
 
     /// <summary>
-    /// Puts the baby <paramref name="newborn"/> in the Baby Carrier on <paramref name="cold"/>'s back when it holds no baby, else in their inventory
-    /// (the main grid, then a worn bag); false when there is no room.
+    /// Puts the baby <paramref name="newborn"/> in the Baby Carrier on <paramref name="cold"/>'s back when it holds no baby, else in their own
+    /// inventory (the main grid: never another bag, <see cref="BabyPlaces"/>); false when there is no room.
     /// </summary>
     static bool Hold(Meitou.Simulation.CharacterCold cold, ItemInstance newborn)
     {
         if (cold.Inventory is not { } inventory) return false;
 
         bool emptyCarrier = inventory.Backpack is { Record: Ids.BabyCarrier, Contents: { } bag } && !bag.All().Any(i => Babies.Holds(i.Record));
-        return emptyCarrier && inventory.Add(newborn, mainShut: true) || inventory.Add(newborn);
+        return emptyCarrier && inventory.Add(newborn, mainShut: true) || BabyPlaces.Carry(inventory, newborn);
     }
 
     #endregion
@@ -205,6 +205,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     public void Check(World world, FamilySettings settings, double now, AgeUp ageUp)
     {
         Walks(world, settings, ageUp);
+        BabyPlaces.Check(world);
         CarriersHoldOnlyBabies(world);
         OldCribs(world);
         Locate(world);

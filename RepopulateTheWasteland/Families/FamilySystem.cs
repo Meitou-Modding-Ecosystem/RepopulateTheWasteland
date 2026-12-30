@@ -268,7 +268,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         foreach (var command in commands) Handle(world, command);
         if (world.Tick % CheckTicks == 0) Check(world);
         Cradling.Step(world);
-        CarrierBaby.Step(world, Cradling.Cradles);
+        CarrierBaby.Step(world);
         StepSounds(world);
     }
 
@@ -306,6 +306,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         Sheaths.Keep(world, _lying);
         Cradling.Refresh(world);
         CarrierBaby.Refresh(world);
+        BabyPlaces.Arms(world);
     }
 
     /// <summary>

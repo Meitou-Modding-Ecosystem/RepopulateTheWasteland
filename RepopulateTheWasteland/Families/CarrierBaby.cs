@@ -7,8 +7,8 @@ namespace RepopulateTheWasteland.Families;
 /// <summary>
 /// The baby in a worn Baby Carrier (docs/repopulate-the-wasteland.md "Babies"): whoever wears a carrier holding a Baby item shows that baby's
 /// own look in the basket on their back, the held mesh of its look (<see cref="Ids.HeldMesh"/>) hung on the upper spine where the carrier's
-/// Blender file seats its baby (<see cref="Offset"/>, <see cref="Turn"/>). An empty carrier shows none, and neither does one whose baby the
-/// wearer rocks in their arms (<see cref="Cradling"/>). Display only and not saved: it is found again at the first family check.
+/// Blender file seats its baby (<see cref="Offset"/>, <see cref="Turn"/>). An empty carrier shows none (a baby rocked in the arms is one carried in
+/// the inventory, <see cref="Cradling"/>). Display only and not saved: it is found again at the first family check.
 /// </summary>
 public sealed class CarrierBaby
 {
@@ -67,26 +67,20 @@ public sealed class CarrierBaby
         backpack == Ids.BabyCarrier && contents?.FirstOrDefault(Babies.Holds) is { } baby ? Ids.HeldMesh(baby) : null;
 
     /// <summary>
-    /// Shows or hides each wearer's baby on a tick: shown while the carrier holds one and the wearer isn't rocking a baby in their arms.
+    /// Shows or hides each wearer's baby on a tick: shown while the carrier holds one.
     /// </summary>
-    public void Step(World world, IReadOnlyDictionary<CharacterId, Cradling.Cradle> cradles)
+    public void Step(World world)
     {
         if (_wanted.Count == 0 && _shown.Count == 0) return;
 
         foreach (var who in _wanted.Keys.Union(_shown.Keys).ToArray())
         {
-            string? mesh = Showing(_wanted.GetValueOrDefault(who), cradles.GetValueOrDefault(who));
+            string? mesh = _wanted.GetValueOrDefault(who);
             if (mesh == _shown.GetValueOrDefault(who)) continue;
 
             Apply(world, who, mesh);
         }
     }
-
-    /// <summary>
-    /// What a wearer shows: the carrier's baby (<paramref name="wanted"/>, null for none) unless a baby is in their arms in
-    /// <paramref name="cradle"/>.
-    /// </summary>
-    public static string? Showing(string? wanted, Cradling.Cradle? cradle) => cradle is { Phase: Cradling.Phase.Hold } ? null : wanted;
 
     /// <summary>
     /// Hangs <paramref name="mesh"/> on the wearer's spine, or takes it off (null).

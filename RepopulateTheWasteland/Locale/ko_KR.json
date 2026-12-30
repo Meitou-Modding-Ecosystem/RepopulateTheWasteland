@@ -354,5 +354,8 @@
   "A child race never has children.": "아이 종족은 아이를 가질 수 없다.",
   "default: yes": "기본: 예",
   "default: no": "기본: 아니요",
-  "Click to cycle the default, yes and no.": "클릭해 기본값, 예, 아니요를 돌아가며 바꾼다."
+  "Click to cycle the default, yes and no.": "클릭해 기본값, 예, 아니요를 돌아가며 바꾼다.",
+  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "아기는 품에 안거나 아기띠에 넣어 데리고 다니거나, 아기 침대에 눕힐 수만 있습니다.",
+  "Baby in arms": "아기를 안고 있음",
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "아기띠 없이 아기를 안고 있음: 근접 공격과 근접 방어가 10 낮아집니다."
 }
