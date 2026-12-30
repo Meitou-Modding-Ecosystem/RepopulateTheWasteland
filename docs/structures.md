@@ -69,6 +69,7 @@ with the names to use.
 | `yaw` | `0` | degrees turned about the vertical axis |
 | `pitch` | `0` | degrees tipped about the across (X) axis before the yaw, the top towards +Z for a positive value; `-90` lays a model made standing on its back, its front (+Z) up |
 | `textureSize` | `1024` | largest texture side in pixels (a power of two, at most 8192) |
+| `held` | none | also write `<mod>_<model>_held.mesh`: the model unturned (no `yaw` or `pitch`), this many metres along its longest side, on its base and centred, for a code mod's bone mesh (engine `BoneMesh`, drawn with the item's `_d.dds` after a `?` in its name) |
 
 - One material per item model (the ITEM names one `material`); the model stands on its lowest point, centred, as the game's item meshes do.
 - The game draws an item on the ground, in a hand and in an auto icon with its `mesh` (`ground mesh` first on the ground) and the

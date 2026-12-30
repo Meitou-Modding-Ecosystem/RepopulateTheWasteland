@@ -159,7 +159,21 @@ public static class Importer
         string line = $"{Path.GetFileName(model)} -> mesh {files.Mesh}, material {record.StringId}, {mesh.Indices.Count / 3} triangles, "
             + $"{longest:0.###} m long";
         if (spec.Worn is { } worn) line += WriteWorn(mesh, spec, worn, assets, prefix, game);
+        if (spec.Held is { } held) line += WriteHeld(model, held, assets, prefix);
         return (record, line);
+    }
+
+    /// <summary>
+    /// Writes an item model's held mesh (<c>&lt;prefix&gt;_held.mesh</c>, <see cref="ItemSpec.Held"/>): the model unturned, <paramref name="held"/>
+    /// metres along its longest side, on its base and centred; returns the log line's ending.
+    /// </summary>
+    static string WriteHeld(string model, float held, string assets, string prefix)
+    {
+        var meshes = GlbScene.Load(model);
+        MeshMath.Place(meshes, MeshMath.ScaleLongest(meshes, held), 0, 0);
+        string name = prefix + "_held.mesh";
+        OgreMeshWriter.Write(meshes[0], MeshMath.Tangents(meshes[0]), Path.Combine(assets, name));
+        return $"; held: mesh {name}";
     }
 
     /// <summary>

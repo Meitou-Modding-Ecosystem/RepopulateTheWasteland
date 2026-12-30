@@ -20,6 +20,13 @@ public sealed class ItemSpec
     public float? Size { get; set; }
 
     /// <summary>
+    /// When set, the longest side in metres of a second mesh, <c>&lt;stem&gt;_held.mesh</c>: the model unturned (no <see cref="Yaw"/> or
+    /// <see cref="Pitch"/>), scaled evenly to it and set on its base as the item's mesh is, for a code mod to hang on a character's bone
+    /// (a baby in its carrier's arms). It shares the item's textures.
+    /// </summary>
+    public float? Held { get; set; }
+
+    /// <summary>
     /// Degrees the model is turned about the vertical axis before anything else.
     /// </summary>
     public float Yaw { get; set; }
@@ -117,6 +124,7 @@ public sealed class ItemSpec
     void Validate(string path)
     {
         string? problem = Size is { } s && (!float.IsFinite(s) || s <= 0) ? "size must be a number above 0"
+            : Held is { } h && (!float.IsFinite(h) || h <= 0) ? "held must be a number above 0"
             : !float.IsFinite(Yaw) ? "yaw must be a number"
             : !(Pitch is >= -180 and <= 180) ? "pitch must be a number of degrees from -180 to 180"
             : Worn is not null && !WornValues.Contains(Worn) ? $"worn must be one of {string.Join(", ", WornValues)}"

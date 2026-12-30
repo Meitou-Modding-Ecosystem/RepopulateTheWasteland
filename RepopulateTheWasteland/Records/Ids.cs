@@ -148,6 +148,18 @@ public static class Ids
         (NewbornNinja, "repopulatethewasteland_baby_ninja.mesh", "950200-" + FileName, "rtw_baby_ninja.png"),
     ];
 
+    /// <summary>
+    /// The mesh a carrier holds the baby <paramref name="item"/> with in their arms (<see cref="Families.Cradling"/>): its model's held import
+    /// (<c>&lt;mesh&gt;_held.mesh</c>, unturned and 0.43 m long, docs/structures.md "Item models"), drawn with the item's own diffuse map. The basket
+    /// look's for an item that is no baby.
+    /// </summary>
+    public static string HeldMesh(string item)
+    {
+        string mesh = Newborns.FirstOrDefault(n => n.Item == item, Newborns[0]).Mesh;
+        string stem = mesh[..^".mesh".Length];
+        return stem + "_held.mesh?" + stem + "_d.dds";
+    }
+
 
     /// <summary>
     /// The baby food jars (docs/repopulate-the-wasteland.md "Baby food"), one for each base they are cooked from, in the order of

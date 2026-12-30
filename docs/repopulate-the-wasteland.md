@@ -286,6 +286,12 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   `enable backpack`) is researched, from the bench's own fabric. It holds one baby and up to five jars of baby food (`Babies.CarrierFood`) and
   nothing else: the engine has no per-bag filter and a worn bag has one grid, so at each check anything else in a carrier a player character
   has (a second baby, a sixth jar, any other item) goes to their main grid, else their feet, with a notice (`Nursery.Extra`).
+- Cradling (`Families/Cradling.cs`): a grown player character carrying a baby (in their inventory or a bag) who stands idle raises their
+  arms, rocks the baby and lowers their arms once it leaves them: Kenshi Animations' `kr_cradling_in` (0.8 s), `kr_cradling_hold` (a loop)
+  and `kr_cradling_out` (0.8 s), each played as a mod clip. The baby shows in their arms only while they rock it, as the engine's bone mesh
+  of its look's held import (`<mesh>_held.mesh`, 0.43 m, `held` in `ItemModels/baby-*.json`) on `Bip01 L Forearm`, placed from the
+  Blender scene of the clip. Any order, a fight, being carried or another clip ends it at once. Without the three clips (Kenshi Animations
+  missing or older than 0.23.0) or for a body that can't play them, nobody cradles. Nothing of it is saved.
 - A baby has no character until it is aged up: it is an entry in the family book (parents, birth time, the birth parent's race) and a Baby
   item whose mod tag is `rtw.baby:<key>`, carried anywhere in a player character's inventory or lying on the ground. The tooltip names the
   parents and the days until the baby is ready to age up. A baby in a crib is the Baby item in the crib's inventory.
