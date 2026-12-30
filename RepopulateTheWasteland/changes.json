@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.49.0",
+    "lines": [
+      "A child who stands up now gets a real random name instead of being called Shek child. Children already named that way get one too.",
+      "Randomize and Reset in the character editor no longer leave a growing child at full size. The child is back at its size as soon as you confirm, and your changes become the look it grows up to."
+    ]
+  },
+  {
     "version": "0.48.0",
     "lines": [
       "The Family planning window is larger, grows with your screen and text, and has − and + buttons to resize it.",

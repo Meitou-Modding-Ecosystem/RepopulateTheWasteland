@@ -48,7 +48,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// Salts of the mod's rolls.
     /// </summary>
     const ulong ChanceSalt = 0x5254_5743_4841_4E43, CoinSalt = 0x5254_5743_4F49_4E00, MixSalt = 0x5254_574D_4958_0000,
-        LeanSalt = 0x5254_574C_4541_4E00, FavourSalt = 0x5254_5746_4156_0000;
+        LeanSalt = 0x5254_574C_4541_4E00, FavourSalt = 0x5254_5746_4156_0000, NameSalt = 0x5254_574E_414D_4500;
 
     /// <summary>
     /// Everything kept per game.
@@ -276,6 +276,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         Recovery(world, settings, now);
         ChildRegistry.Hold(Book, now);
         Growth(world, settings, now);
+        Reshape(world);
         Toddlers(world, settings, now);
         Nursery.Check(world, settings, now, AgeUp);
         Publish(world, settings, now);
@@ -304,6 +305,10 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             case CoupleAnimationCommand choice when Book.CoupleOf(Id(world, choice.Who)) is { } couple:
                 if (!choice.Swap || animations.Find(choice.Animation) is { AllowSwap: true })
                     Toggle(choice.Swap ? couple.Swapped : couple.Off, choice.Animation);
+                break;
+            case EditCharacter { Appearance: not null } edit when Id(world, edit.Character) is { IsNone: false } edited
+                && Book.Lineages.GetValueOrDefault(edited) is { Grown: false }:
+                _edited.Add(edited);
                 break;
             case CribCommand crib:
                 Nursery.Handle(world, crib, FamilySettings.Current, AgeUp);
@@ -1024,6 +1029,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var other = world.LastingIds.Find(baby.OtherParent);
         InheritSkills(world, child, birth, other);
         InheritLooks(world, child, birth, other, line);
+        GiveName(world, child, childId);
         Births.Enqueue(child);
         log($"child {LogName.Of(world, childId)} of {LogName.Of(world, baby.BirthParent)} and {LogName.Of(world, baby.OtherParent)} stands up");
         return child;
@@ -1133,7 +1139,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     #region Growing up
 
     /// <summary>
-    /// Moves each child's height toward its adult height and marks it grown at the end.
+    /// Moves each child's height toward its adult height and marks it grown at the end. A child still named as its child record (one from a game
+    /// saved before children got names) gets a random name.
     /// </summary>
     void Growth(World world, FamilySettings settings, double now)
     {
@@ -1141,6 +1148,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         {
             if (line.Grown || world.LastingIds.Find(line.Child) is not { IsNone: false } child || !world.Characters.IsAlive(child)) continue;
 
+            GiveName(world, child, line.Child);
             float progress = (float)Math.Clamp((now - line.Born) / (Math.Max(1, settings.GrowthDays) * 24.0), 0, 1);
             if (progress >= 1 && !line.Grown)
             {
@@ -1154,6 +1162,54 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             SetHeight(world, child, line, progress);
         }
     }
+
+    /// <summary>
+    /// Growing children the character editor changed since the last check (<see cref="ToddlerEdits"/>); not saved: a load gives every child its
+    /// grown look's size for its progress anyway.
+    /// </summary>
+    readonly HashSet<LastingId> _edited = [];
+
+    /// <summary>
+    /// Brings each growing child the editor changed back to its size for how far it has grown, taking what the player moved in the growing
+    /// sliders as the look it grows up to.
+    /// </summary>
+    void Reshape(World world)
+    {
+        foreach (var id in _edited.OrderBy(i => i.Value).ToArray())
+        {
+            if (Book.Lineages.GetValueOrDefault(id) is not { Grown: false } line || Resolve(world, id) is not { } child) continue;
+            if (LookOf(world, child) is not { } edited) continue;
+
+            var race = world.Characters.Cold(child.Slot)?.Appearance?.Race;
+            var shown = race is not null ? data.Appearances?.Sanitize(ToddlerEdits.Now(line, edited), race) : null;
+            ToddlerEdits.Retarget(line, edited, shown);
+            SetHeight(world, child, line, line.Shown);
+            log($"{LogName.Of(world, id)} was edited: kept at its growing size");
+        }
+
+        _edited.Clear();
+    }
+
+    /// <summary>
+    /// Gives a child who just stood up a random name from the game's lists for its sex, as a named recruit gets, instead of its child record's
+    /// ("Shek child").
+    /// </summary>
+    void GiveName(World world, CharacterId child, LastingId id)
+    {
+        if (world.Characters.Cold(child.Slot) is not { } cold || data.Db.Find(cold.RecordId) is not { } record) return;
+
+        bool female = cold.Appearance?.Female ?? false;
+        ulong roll = Rng.Hash(world.Seed, id.Value, purpose, NameSalt);
+        if (ChildName(cold.Name, record.Name, data.Appearances is { } looks ? n => looks.RandomName(female, n) : _ => null, roll) is { } name)
+            cold.Name = name;
+    }
+
+    /// <summary>
+    /// The name a child who just stood up takes: one <paramref name="pick"/> gives by <paramref name="roll"/> while it still has its child record's
+    /// (<paramref name="record"/>), else null (it has a name already, or the game has no names).
+    /// </summary>
+    public static string? ChildName(string name, string record, Func<ulong, string?> pick, ulong roll) =>
+        string.Equals(name, record, StringComparison.Ordinal) && pick(roll) is { Length: > 0 } picked ? picked : null;
 
     /// <summary>
     /// Gives a grown child its race's name when it still has its child record's ("Wolfkin child"); a name the player gave stays.
