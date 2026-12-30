@@ -262,10 +262,25 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
             int eaten = BabyFood.Eat(baby, pantries);
             touched |= eaten > 0;
             if (eaten > 0) GroundBabies.Heal(baby);
-            if (starved && baby.Hungry) world.Post(ModText.Format("The baby of {1} and {2} is hungry.", Name(world, baby.BirthParent), Name(world, baby.OtherParent)));
+            if (!starved || !baby.Hungry) continue;
+
+            world.Post(ModText.Format("The baby of {1} and {2} is hungry.", Name(world, baby.BirthParent), Name(world, baby.OtherParent)));
+            LogHungry(baby, slot: carriers.TryGetValue(baby.Key, out int at) ? at : null, pantries, hours);
         }
 
         if (touched) world.Machines.Touch();
+    }
+
+    /// <summary>
+    /// Logs where a baby that went hungry was and what food it could reach, to tell a missing pantry from jars it could not eat.
+    /// </summary>
+    void LogHungry(Baby baby, int? slot, IEnumerable<Inventory> pantries, double hours)
+    {
+        var all = pantries.ToList();
+        int jars = all.Sum(p => p.All().Count(i => Babies.IsFood(i.Record)));
+        int usable = all.Sum(p => p.All().Count(i => Babies.IsFood(i.Record) && i.Charges >= 1));
+        log($"baby {baby.Key} hungry: carried by slot {slot?.ToString() ?? "none"}, crib {baby.Crib ?? "none"}, {all.Count} pantries, {jars} jars "
+            + $"({usable} with a portion), {hours:0.##} h since the last meal check");
     }
 
     /// <summary>

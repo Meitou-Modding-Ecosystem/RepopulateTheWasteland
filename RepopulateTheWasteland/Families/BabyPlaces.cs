@@ -22,6 +22,19 @@ public static class BabyPlaces
     public static bool Stores(string? storageRecord, string? item) => item is null || !Babies.Holds(item) || storageRecord is not null && Ids.IsCrib(storageRecord);
 
     /// <summary>
+    /// Whether the game may put what a character carries into a storage on its own: as <see cref="Stores"/>, and a crib only once every baby the
+    /// character carries (<paramref name="carried"/>) is ready to age up, so a carried baby is not taken off to a crib early (decided: only once
+    /// it is ready). The player's own moves are never asked.
+    /// </summary>
+    public static bool StoresNow(string? storageRecord, string? item, IReadOnlyList<BabyView>? carried)
+    {
+        if (!Stores(storageRecord, item)) return false;
+        if (storageRecord is null || !Ids.IsCrib(storageRecord) || item is not null && !Babies.Holds(item)) return true;
+
+        return carried is null || carried.All(b => b.Ready);
+    }
+
+    /// <summary>
     /// Takes every baby out of where it may not be, with a notice when any moved; the babies it laid on the ground go into <paramref name="laid"/>.
     /// </summary>
     public static void Check(World world, List<ItemInstance>? laid = null)
@@ -209,12 +222,13 @@ public static class BabyPlaces
 }
 
 /// <summary>
-/// Keeps the game's own choices from putting a baby in a storage (stashing loot, ditching, hauling): a crib only (<see cref="BabyPlaces.Stores"/>).
-/// Any thread: a pure read.
+/// Keeps the game's own choices from putting a baby in a storage (stashing loot, ditching, hauling): a crib only, and only once the babies the
+/// character carries are ready to age up (<see cref="BabyPlaces.StoresNow"/>, from the nursery's last published view). Any thread: a pure read.
 /// </summary>
-public sealed class BabyStores : Meitou.Simulation.Items.IStorageFilter
+public sealed class BabyStores(Func<NurseryView?> view) : Meitou.Simulation.Items.IStorageFilter
 {
     /// <inheritdoc/>
     public bool Allows(World world, CharacterId who, string storage, Meitou.Simulation.Items.StorageUse use, string? record) =>
-        use != Meitou.Simulation.Items.StorageUse.Put || BabyPlaces.Stores(world.Buildings.Find(storage)?.Record, record);
+        use != Meitou.Simulation.Items.StorageUse.Put
+        || BabyPlaces.StoresNow(world.Buildings.Find(storage)?.Record, record, view()?.Carried.GetValueOrDefault(who));
 }

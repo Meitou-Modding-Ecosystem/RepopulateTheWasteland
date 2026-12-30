@@ -26,6 +26,20 @@ public class BabyPlacesTests
     }
 
     [Fact]
+    public void TheGameTakesACarriedBabyToACribOnlyOnceItIsReady()
+    {
+        static BabyView View(bool ready) => new(1, "a", "b", ready ? 0 : 3, ready);
+
+        Assert.False(BabyPlaces.StoresNow(Ids.Crib, Ids.Newborn, [View(false)]));
+        Assert.False(BabyPlaces.StoresNow(Ids.Crib, null, [View(true), View(false)]));
+        Assert.True(BabyPlaces.StoresNow(Ids.Crib, Ids.Newborn, [View(true)]));
+        Assert.True(BabyPlaces.StoresNow(Ids.Crib, Ids.Newborn, null));
+        Assert.True(BabyPlaces.StoresNow(Ids.Crib, Ids.BabyFoodCactus, [View(false)]));
+        Assert.False(BabyPlaces.StoresNow("some-chest", Ids.Newborn, [View(true)]));
+        Assert.True(BabyPlaces.StoresNow("some-chest", Ids.BabyFoodCactus, [View(false)]));
+    }
+
+    [Fact]
     public void ABabyInAnotherBagIsMisplacedButNotInACarrier()
     {
         var bag = Bag("some-backpack");
