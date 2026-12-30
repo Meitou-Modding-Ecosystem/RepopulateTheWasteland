@@ -73,7 +73,8 @@ public sealed class Cradling(FamilyBook book, Func<World, CharacterId, string, b
     public IReadOnlyDictionary<CharacterId, Cradle> Cradles => _cradles;
 
     /// <summary>
-    /// Finds who carries a baby (the family check): every living grown player character with a Baby item, not a growing child or a toddler.
+    /// Finds who carries a baby (the family check): every living grown player character with a Baby item in their own inventory (not a Baby
+    /// Carrier), not a growing child or a toddler.
     /// </summary>
     public void Refresh(World world)
     {
@@ -82,7 +83,7 @@ public sealed class Cradling(FamilyBook book, Func<World, CharacterId, string, b
         for (int s = 0; s < table.HighWater; s++)
         {
             if (!table.Next[s].Alive || table.Cold(s) is not { IsPlayer: true, Inventory: { } inventory } cold || Toddler.On(cold)) continue;
-            if (inventory.All().FirstOrDefault(i => Babies.Holds(i.Record)) is not { } baby) continue;
+            if (inventory.Items.FirstOrDefault(i => Babies.Holds(i.Record)) is not { } baby) continue;
 
             var who = table.IdOf(s);
             if (book.IsChild(world.LastingIds.GetOrGive(who))) continue;

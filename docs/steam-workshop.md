@@ -55,7 +55,12 @@ owner is Meitou-Modding-Ecosystem, with read-only **Contents** access to it, onc
 
    `$Work\$Mod` now holds `$Mod.dll`, `meitou.json` and `$Mod.mod`.
 2. Save the item's preview image as `$Work\preview.png`: PNG or JPG, under 1 MB, square (512 x 512 pixels works). Use exactly that
-   name, or change `previewfile` in step 4 to match.
+   name, or change `previewfile` in step 4 to match. This mod's preview is `docs/workshop/preview.jpg`:
+
+   ```powershell
+   curl.exe -sSfL -H "Authorization: token $(gh auth token)" -H "Accept: application/vnd.github.raw" -o "$Work\preview.png" `
+     "https://api.github.com/repos/$Repo/contents/docs/workshop/preview.jpg?ref=beta"
+   ```
 3. Check both paths. Each line must print `True`:
 
    ```powershell
