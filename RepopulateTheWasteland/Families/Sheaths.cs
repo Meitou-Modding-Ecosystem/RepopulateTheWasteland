@@ -24,13 +24,30 @@ public sealed class Sheaths(PopulationData data, Action<CharacterCold> refresh,
     public static readonly IReadOnlySet<string> Sections = new HashSet<string>(StringComparer.Ordinal) { "back", "hip" };
 
     /// <summary>
+    /// The parameters every builder starts with; anything after them must be the hair under headgear.
+    /// </summary>
+    static readonly Type[] Lead = [typeof(PopulationData), typeof(CharacterCold), typeof(FcsRecord), typeof(IReadOnlyList<SaveItem>), typeof(int),
+        typeof(GameRecord), typeof(IReadOnlySet<string>)];
+
+    /// <summary>
     /// The engine's look builder leaving out given worn places (internal: found by reflection, null on an engine without it, which then hides
-    /// nothing).
+    /// nothing). Newer engines add a last parameter, the character's hair under headgear, passed as the character has it.
     /// </summary>
     static readonly MethodInfo? Builder = typeof(CharacterCold).Assembly.GetType("Meitou.Simulation.Bodies.CharacterAssembly")
-        ?.GetMethod("BuildLook", BindingFlags.NonPublic | BindingFlags.Static,
-            [typeof(PopulationData), typeof(CharacterCold), typeof(FcsRecord), typeof(IReadOnlyList<SaveItem>), typeof(int), typeof(GameRecord),
-                typeof(IReadOnlySet<string>)]);
+        ?.GetMethods(BindingFlags.NonPublic | BindingFlags.Static)
+        .Where(m => m.Name == "BuildLook" && Leads(m.GetParameters()))
+        .OrderBy(m => m.GetParameters().Length)
+        .FirstOrDefault();
+
+    static bool Leads(ParameterInfo[] parameters) =>
+        parameters.Length >= Lead.Length && parameters.Length <= Lead.Length + 1
+        && parameters.Take(Lead.Length).Select(p => p.ParameterType).SequenceEqual(Lead)
+        && (parameters.Length == Lead.Length || parameters[^1].ParameterType == HairProperty?.PropertyType);
+
+    /// <summary>
+    /// The character's hair under headgear (newer engines); null on an engine without it.
+    /// </summary>
+    static PropertyInfo? HairProperty => typeof(CharacterCold).GetProperty("HeadgearHair");
 
     /// <summary>
     /// Whether this engine can hide worn places from the drawn look.
@@ -100,6 +117,9 @@ public sealed class Sheaths(PopulationData data, Action<CharacterCold> refresh,
         var items = SavedKit.FromInventory(worn);
         var body = look.Loadout?.Appearance.Record ?? look.Body?.Record;
         var faction = (uint)cold.Faction < (uint)data.Factions.Count ? data.Db.Find(data.FactionRecord(cold.Faction).Id) : null;
-        return Builder!.Invoke(null, [data, cold, body, items, look.Loadout?.Seed ?? 0, faction, hidden]) as CharacterAppearance;
+        object?[] arguments = Builder!.GetParameters().Length > Lead.Length
+            ? [data, cold, body, items, look.Loadout?.Seed ?? 0, faction, hidden, HairProperty!.GetValue(cold)]
+            : [data, cold, body, items, look.Loadout?.Seed ?? 0, faction, hidden];
+        return Builder.Invoke(null, arguments) as CharacterAppearance;
     }
 }
