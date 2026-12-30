@@ -126,9 +126,11 @@ On the item's page in Steam:
 2. The full description is `docs/workshop/description.txt` (Steam BBCode, no double quotes or backslashes, at most 8000 characters, no
    `Requires MeitouClient` line: the watcher adds it from `gameVersion`). Workshop Watcher puts it on the page at each upload; to show it
    sooner, paste it into the page's description.
-3. If the mod needs another Workshop mod (for example Rivalry Core), add it under **Add/Remove Required Items**. Subscribers are then
+3. The page's pictures and animations are in `docs/workshop/`. Add them under
+   **Add/edit images & videos**: the watcher doesn't upload them.
+4. If the mod needs another Workshop mod (for example Rivalry Core), add it under **Add/Remove Required Items**. Subscribers are then
    asked to subscribe to it too. With the dependency in `meitou.json` `dependencies`, the launcher's Arrange puts it first in the load order.
-4. Change the visibility to **Public** when the page is ready.
+5. Change the visibility to **Public** when the page is ready.
 
 ## 7. Watch the item
 
