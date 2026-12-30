@@ -11,7 +11,7 @@ namespace RepopulateTheWasteland.Ui;
 /// <summary>
 /// The Family Planning Board's window (docs/repopulate-the-wasteland.md "Board menu"): tabs People (each character's sire and birth roles),
 /// Bonds (a squad's people on each side, the picked pair's personalities, races and bond between them; Pair once Courting), Couples (trying, bed animation, unpair) and Family (pregnancies and growing children, naming
-/// a child). It reads only the systems' published views and changes the world only through commands.
+/// a child), Animations and Races (each race's children and roles, the player's own choices). It reads only the systems' published views and changes the world only through commands.
 /// </summary>
 public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> bonds, ModContext context)
 {
@@ -73,6 +73,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         /// Every couple animation from every mod, each turned on or off or swapped.
         /// </summary>
         Animations,
+
+        /// <summary>
+        /// Every race from every mod: whether it has children and who can sire or carry.
+        /// </summary>
+        Races,
     }
 
     #endregion
@@ -167,7 +172,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         _made = 0;
         _zoom = WindowZoom.Of(frame, Width, Height, FamilySettings.Current.WindowSize / 100f);
         var rows = Rows(family, bonds()?.View ?? BondView.Empty);
-        int pages = Math.Max(1, (rows.Count + PageRows - 1) / PageRows);
+        int pages = Math.Max(1, (rows.Count + PerPage - 1) / PerPage);
         _page = Math.Clamp(_page, 0, pages - 1);
 
         var panel = new UiNode("rtw-board-window") { Placement = Placed(frame.Viewport.Height), Style = _window };
@@ -225,7 +230,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     {
         if (rows.Count == 0) panel.Children.Add(Label(Empty(_tab), Margin, ListTop, ShowsFurniture ? ListWidth : Width - Margin * 2, RowHeight, _dim));
 
-        var shown = rows.Skip(_page * PageRows).Take(PageRows).ToList();
+        var shown = rows.Skip(_page * PerPage).Take(PerPage).ToList();
+        if (_tab == Tab.Races && rows.Count > 0) shown.Insert(0, RaceHeader());
         for (int i = 0; i < shown.Count; i++) AddRow(panel, shown[i], ListTop + i * RowHeight);
         if (pages <= 1) return;
 
@@ -234,6 +240,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         panel.Children.Add(Label(ModText.Format("Page {1} of {2}", _page + 1, pages), Margin + 124, y, 140, 30, _dim));
         panel.Children.Add(Button(ModText.Get("Next"), "page|1", Margin + 270, y, 110, _page < pages - 1));
     }
+
+    /// <summary>
+    /// Rows a page of the shown tab holds: one fewer on the Races tab, whose header takes the first.
+    /// </summary>
+    int PerPage => _tab == Tab.Races ? PageRows - 1 : PageRows;
 
     /// <summary>
     /// One row's cells.
@@ -286,6 +297,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         Tab.Couples => ModText.Mark("No couples yet. A pair who are courting can be paired on the Bonds tab."),
         Tab.Family => ModText.Mark("No pregnancies or growing children."),
         Tab.Animations => ModText.Mark("No couple animations. Kenshi Animations adds Spooning, and other mods can add more."),
+        Tab.Races => ModText.Mark("No races loaded."),
         _ => ModText.Mark("Nobody here."),
     });
 
@@ -298,6 +310,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         Tab.Bonds => ModText.Mark("Bonds"),
         Tab.Couples => ModText.Mark("Couples"),
         Tab.Family => ModText.Mark("Family"),
+        Tab.Races => ModText.Mark("Races"),
         _ => ModText.Mark("Animations"),
     });
 
@@ -574,6 +587,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 FurnitureFor(family.Animations)?.Id),
         Tab.Couples => Couples(family),
         Tab.Animations => AnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf, FurnitureFor(family.Animations)?.Id),
+        Tab.Races => RaceRows(family.Races, FamilySettings.Current.Races),
         _ => FamilyRows(family.View),
     };
 
@@ -759,6 +773,106 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         var changed = what == "aoff" ? choices.Toggled(id) : choices.SwappedOver(id);
         if (FamilySettings.SaveChoices is { } save) save(changed.Format());
         else FamilySettings.Current.AnimationChoices = changed.Format();
+    }
+
+    #endregion
+
+    #region Races tab
+
+    /// <summary>
+    /// The widths of a race row's cells: name, mod, children and the four roles (<see cref="Width"/> less the margins together).
+    /// </summary>
+    const float RaceNameWidth = 200, RaceModWidth = 168, RaceCellWidth = 144;
+
+    /// <summary>
+    /// The Races tab's header row: what each column is.
+    /// </summary>
+    static Row RaceHeader() => new(
+    [
+        new Cell(ModText.Get("Race"), RaceNameWidth) { Dim = true },
+        new Cell(ModText.Get("Mod"), RaceModWidth) { Dim = true },
+        new Cell(ModText.Get("Children"), RaceCellWidth) { Dim = true },
+        new Cell(ModText.Get("Men sire"), RaceCellWidth) { Dim = true },
+        new Cell(ModText.Get("Men carry"), RaceCellWidth) { Dim = true },
+        new Cell(ModText.Get("Women sire"), RaceCellWidth) { Dim = true },
+        new Cell(ModText.Get("Women carry"), RaceCellWidth) { Dim = true },
+    ]);
+
+    /// <summary>
+    /// One row per listed race, by name: the mod that adds it, and whether it has children and who can sire or carry, each the player's choice
+    /// or the default and cycled by a click. A child race shows never, and nothing to change.
+    /// </summary>
+    public static List<Row> RaceRows(RaceBook races, RaceChoices choices)
+    {
+        var rows = new List<Row>();
+        foreach (var race in races.Listed)
+        {
+            var cells = new List<Cell> { new(race.Name, RaceNameWidth), new(ModName(race.DefinedBy), RaceModWidth) { Dim = true } };
+            if (races.IsChildRace(race.Id))
+            {
+                cells.Add(new Cell(ModText.Get("never"), RaceCellWidth, Tooltip: ModText.Get("A child race never has children.")) { Dim = true });
+                rows.Add(new Row(cells));
+                continue;
+            }
+
+            var choice = choices.Of(race.Id);
+            var basis = races.Default(race.Id);
+            var roles = races.Find(race.Id, choices.With(race.Id, choice with { Children = true })) ?? basis;
+            cells.Add(RaceCell(choice.Children, basis is not null, "children", race.Id));
+            cells.Add(RaceCell(choice.MaleSires, Has(roles?.Male, OffspringRole.Sire), "msire", race.Id));
+            cells.Add(RaceCell(choice.MaleBirths, Has(roles?.Male, OffspringRole.Birth), "mbirth", race.Id));
+            cells.Add(RaceCell(choice.FemaleSires, Has(roles?.Female, OffspringRole.Sire), "fsire", race.Id));
+            cells.Add(RaceCell(choice.FemaleBirths, Has(roles?.Female, OffspringRole.Birth), "fbirth", race.Id));
+            rows.Add(new Row(cells));
+        }
+
+        return rows;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="role"/> holds <paramref name="flag"/>.
+    /// </summary>
+    static bool Has(OffspringRole? role, OffspringRole flag) => role is { } r && r.HasFlag(flag);
+
+    /// <summary>
+    /// A race's choice button: yes or no when chosen, else the default and what it comes to.
+    /// </summary>
+    static Cell RaceCell(bool? chosen, bool fallback, string field, string race) => new(
+        chosen switch
+        {
+            true => ModText.Get("yes"),
+            false => ModText.Get("no"),
+            _ => fallback ? ModText.Get("default: yes") : ModText.Get("default: no"),
+        },
+        RaceCellWidth,
+        $"race|{field}|{race}",
+        Tooltip: ModText.Get("Click to cycle the default, yes and no."));
+
+    /// <summary>
+    /// The name a race's file shows: Kenshi for the base game's, else the mod's file name.
+    /// </summary>
+    static string ModName(string definedBy) =>
+        Meitou.Data.LoadOrder.BaseFiles.Contains(definedBy) ? "Kenshi" : Path.GetFileNameWithoutExtension(definedBy);
+
+    /// <summary>
+    /// Cycles one of a race's choices and keeps it in the settings, for every save.
+    /// </summary>
+    static void ChooseRace(string field, string race)
+    {
+        var choices = FamilySettings.Current.Races;
+        var choice = choices.Of(race);
+        choice = field switch
+        {
+            "children" => choice with { Children = Next(choice.Children) },
+            "msire" => choice with { MaleSires = Next(choice.MaleSires) },
+            "mbirth" => choice with { MaleBirths = Next(choice.MaleBirths) },
+            "fsire" => choice with { FemaleSires = Next(choice.FemaleSires) },
+            "fbirth" => choice with { FemaleBirths = Next(choice.FemaleBirths) },
+            _ => choice,
+        };
+        string text = choices.With(race, choice).Format();
+        if (FamilySettings.SaveRaceChoices is { } save) save(text);
+        else FamilySettings.Current.RaceChoices = text;
     }
 
     #endregion
@@ -1010,6 +1124,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 break;
             case "fpick" when parts.Length >= 3:
                 PickFurniture(parts[1], parts[2]);
+                break;
+            case "race" when parts.Length >= 3:
+                ChooseRace(parts[1], string.Join('|', parts[2..]));
                 break;
             case "size" when int.TryParse(parts[1], out int step):
                 SaveSize(WindowZoom.Stepped(_zoom.Percent, step));

@@ -216,6 +216,48 @@ public sealed class FamilySettings
     internal static Action<string>? SaveChoices { get; set; }
 
     /// <summary>
+    /// Opens the list of races (the Family Planning Board's Races tab; in a game only).
+    /// </summary>
+    [Setting("Races", Button = "Show the list",
+        Hint = "Every race from every mod: choose which have children and who can sire or carry. Your choices count in every save. Opens in a game.")]
+    public Action OpenRaces => () => OpenRacesList?.Invoke();
+
+    /// <summary>
+    /// What <see cref="OpenRaces"/> does: set by the board once it is registered.
+    /// </summary>
+    internal static Action? OpenRacesList { get; set; }
+
+    /// <summary>
+    /// The player's choices for races as text (<see cref="Families.RaceChoices"/>); set from the list, never shown.
+    /// </summary>
+    [Setting("Race choices", VisibleWhen = nameof(HideSeenVersion), MaxLength = 4096)]
+    public string RaceChoices
+    {
+        get => _raceText;
+        set => (_raceText, _races) = (value ?? "", Families.RaceChoices.Parse(value));
+    }
+
+    /// <summary>
+    /// <see cref="RaceChoices"/>'s text.
+    /// </summary>
+    string _raceText = "";
+
+    /// <summary>
+    /// What <see cref="RaceChoices"/> says.
+    /// </summary>
+    Families.RaceChoices _races = Families.RaceChoices.None;
+
+    /// <summary>
+    /// The player's choices for races.
+    /// </summary>
+    public Families.RaceChoices Races => _races;
+
+    /// <summary>
+    /// Keeps new race choices: through the settings group once registered (so they are saved), else on this object.
+    /// </summary>
+    internal static Action<string>? SaveRaceChoices { get; set; }
+
+    /// <summary>
     /// How large the Family Planning Board is drawn, percent, on top of the size that fits the player's text (its − and + buttons set it, up to
     /// what fills the screen; <see cref="Ui.WindowZoom"/>).
     /// </summary>

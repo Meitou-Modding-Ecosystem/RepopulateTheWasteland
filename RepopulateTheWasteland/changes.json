@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.55.0",
+    "lines": [
+      "A new Races tab on the Family Planning Board lists every race from every mod. Choose which have children and who can sire or carry. Your choices count in every save, and Races in the mod settings opens it."
+    ]
+  },
+  {
     "version": "0.54.0",
     "lines": [
       "Races from other mods can have children without any setup: every race you can pick in the character editor can, except robots, animals and child races."
