@@ -275,6 +275,455 @@
       "note": "Test: no change at all, rebuilt through the same look call, to see whether the run animation still plays",
       "body": {},
       "childlike": false
+    },
+    "3a": {
+      "note": "2f with chest 80 and the girls' chest drawn in a little (push -0.35)",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Spine",
+          "offset": [
+            0.9,
+            3.85,
+            0.84
+          ],
+          "radius": 1.8,
+          "push": -0.35,
+          "sex": "female"
+        },
+        {
+          "bone": "Bip01 Spine",
+          "offset": [
+            -0.92,
+            3.85,
+            0.84
+          ],
+          "radius": 1.8,
+          "push": -0.35,
+          "sex": "female"
+        }
+      ]
+    },
+    "3b": {
+      "note": "2f with chest 80 and the girls' chest drawn in more (push -0.6)",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Spine",
+          "offset": [
+            0.9,
+            3.85,
+            0.84
+          ],
+          "radius": 1.8,
+          "push": -0.6,
+          "sex": "female"
+        },
+        {
+          "bone": "Bip01 Spine",
+          "offset": [
+            -0.92,
+            3.85,
+            0.84
+          ],
+          "radius": 1.8,
+          "push": -0.6,
+          "sex": "female"
+        }
+      ]
+    },
+    "3c": {
+      "note": "3b with longer legs and feet, to see whether the trousers stop pooling",
+      "body": {
+        "Height": 55,
+        "Leg length": 95,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 75,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Spine",
+          "offset": [
+            0.9,
+            3.85,
+            0.84
+          ],
+          "radius": 1.8,
+          "push": -0.6,
+          "sex": "female"
+        },
+        {
+          "bone": "Bip01 Spine",
+          "offset": [
+            -0.92,
+            3.85,
+            0.84
+          ],
+          "radius": 1.8,
+          "push": -0.6,
+          "sex": "female"
+        }
+      ]
+    },
+    "3d": {
+      "note": "3b with a first guess at fuller cheeks and a rounder crown (head bulges)",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Spine",
+          "offset": [
+            0.9,
+            3.85,
+            0.84
+          ],
+          "radius": 1.8,
+          "push": -0.6,
+          "sex": "female"
+        },
+        {
+          "bone": "Bip01 Spine",
+          "offset": [
+            -0.92,
+            3.85,
+            0.84
+          ],
+          "radius": 1.8,
+          "push": -0.6,
+          "sex": "female"
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.5,
+            0.3,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.1,
+          "direction": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.5,
+            0.3,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.1,
+          "direction": [
+            -1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            1.4,
+            -0.2
+          ],
+          "radius": 1.1,
+          "push": 0.15,
+          "direction": [
+            0,
+            1,
+            -0.5
+          ]
+        }
+      ]
+    },
+    "3m1": {
+      "note": "Marker: one lump on the head at (0, 0, 1). Say where it shows",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.5,
+          "push": 0.2,
+          "direction": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "3m2": {
+      "note": "Marker: one lump on the head at (0, 1, 0.5). Say where it shows",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            1,
+            0.5
+          ],
+          "radius": 0.5,
+          "push": 0.2,
+          "direction": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "3m3": {
+      "note": "Marker: one lump on the head at (0.6, 0.4, 0.6). Say where it shows",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.6,
+            0.4,
+            0.6
+          ],
+          "radius": 0.5,
+          "push": 0.2,
+          "direction": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "3m4": {
+      "note": "Marker: one lump on the head at (0, 2, 0). Say where it shows",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            2,
+            0
+          ],
+          "radius": 0.5,
+          "push": 0.2,
+          "direction": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
     }
   }
 }

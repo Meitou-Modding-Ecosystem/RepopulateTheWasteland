@@ -64,6 +64,19 @@ public sealed class ChildLookExperimentTests
         return (changed.Floats["Arm bulk"], changed.Floats["Eyes size"], changed.Floats["Breast size"]);
     }
 
+    /// <summary>
+    /// A bulge for one sex is drawn only on that sex; one for neither on both.
+    /// </summary>
+    [Fact]
+    public void BulgesGoByTheirSex()
+    {
+        Assert.True(new ChildLookExperiment.Bulge { Sex = "female" }.On(true));
+        Assert.False(new ChildLookExperiment.Bulge { Sex = "female" }.On(false));
+        Assert.True(new ChildLookExperiment.Bulge { Sex = "Male" }.On(false));
+        Assert.True(new ChildLookExperiment.Bulge().On(false));
+        Assert.True(new ChildLookExperiment.Bulge().On(true));
+    }
+
     static string RepoRoot()
     {
         string? dir = AppContext.BaseDirectory;

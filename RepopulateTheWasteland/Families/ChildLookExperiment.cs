@@ -89,6 +89,16 @@ public static class ChildLookExperiment
         public float[]? Stretch { get; init; }
 
         /// <summary>
+        /// "female" or "male" to draw it only on that sex, empty for both.
+        /// </summary>
+        public string Sex { get; init; } = "";
+
+        /// <summary>
+        /// Whether it is drawn on a character of this sex.
+        /// </summary>
+        public bool On(bool female) => Sex.Length == 0 || Sex.Equals(female ? "female" : "male", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>
         /// The engine's bulge, its push scaled by <paramref name="strength"/>.
         /// </summary>
         public LookBulge ToLook(float strength) => new(Bone, Vec(Offset), Radius, Push * strength)
@@ -205,14 +215,15 @@ public static class ChildLookExperiment
     static float OwnOr(FcsRecord look, string slider) => look.Floats.TryGetValue(slider, out float v) ? v : 100;
 
     /// <summary>
-    /// Draws <paramref name="variant"/>'s head bulges on <paramref name="cold"/> at <paramref name="progress"/> (null takes them
-    /// off).
+    /// Draws <paramref name="variant"/>'s bulges for the sex on <paramref name="cold"/> at <paramref name="progress"/> (null takes
+    /// them off).
     /// </summary>
-    public static void Draw(CharacterCold cold, Variant? variant, float progress)
+    public static void Draw(CharacterCold cold, Variant? variant, float progress, bool female = false)
     {
         float strength = 1 - progress;
-        if (variant is null || variant.Bulges.Count == 0 || strength <= 0) s_bulges?.Clear(cold);
-        else s_bulges?.Set(cold, variant.Bulges.Select(b => b.ToLook(strength)).ToList());
+        var bulges = variant?.Bulges.Where(b => b.On(female)).Select(b => b.ToLook(strength)).ToList() ?? [];
+        if (bulges.Count == 0 || strength <= 0) s_bulges?.Clear(cold);
+        else s_bulges?.Set(cold, bulges);
     }
 
     /// <summary>

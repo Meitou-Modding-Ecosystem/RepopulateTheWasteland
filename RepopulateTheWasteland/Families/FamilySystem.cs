@@ -1148,7 +1148,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var changed = ChildLookExperiment.Sliders(ChildLookExperiment.Original(slot, look), variant, progress);
         if (variant.Childlike && progress < 1) Childlike(world, id, new Lineage(who, default, default, 0), changed);
         Give(world, id, Inheritance.Beardless(changed));
-        ChildLookExperiment.Draw(cold, variant, progress);
+        ChildLookExperiment.Draw(cold, variant, progress, changed.Bools.TryGetValue("sex female", out bool female) && female);
         log($"look experiment {key}@{progress:0.##} on {name}: {variant.Note}");
         return $"{name}: variant {key} at {progress:0.##}.";
     }
