@@ -88,6 +88,12 @@ public static class OffspringKeys
     public static bool IsRestricted(GameRecord race) => race.GetBool(Robot) || race.GetBool(Restricted);
 
     /// <summary>
+    /// Whether <paramref name="race"/> is a child race (its name or id names a child, <see cref="OutsideChildren.NamesAChild"/>), which never has
+    /// children, whatever its keys or a code mod say.
+    /// </summary>
+    public static bool IsChildRace(GameRecord race) => OutsideChildren.NamesAChild(race.Name) || OutsideChildren.NamesAChild(race.StringId);
+
+    /// <summary>
     /// The race's registration from its record, null when it is not registered.
     /// </summary>
     public static RaceOffspring? Read(GameRecord race)
@@ -129,6 +135,11 @@ public sealed class RaceBook
     readonly HashSet<string> _restricted = new(StringComparer.Ordinal);
 
     /// <summary>
+    /// The child races in the data (<see cref="OffspringKeys.IsChildRace"/>), which are never registered.
+    /// </summary>
+    readonly HashSet<string> _childRaces = new(StringComparer.Ordinal);
+
+    /// <summary>
     /// The races registered in the data, with the Skeleton and Hive races marked.
     /// </summary>
     public static RaceBook FromData(GameDatabase db)
@@ -137,6 +148,7 @@ public sealed class RaceBook
         foreach (var race in db.OfType(FcsRecordType.Race))
         {
             if (OffspringKeys.IsRestricted(race)) book._restricted.Add(race.StringId);
+            if (OffspringKeys.IsChildRace(race)) book._childRaces.Add(race.StringId);
             if (OffspringKeys.Read(race) is { } entry) book.Register(entry);
         }
 
@@ -144,9 +156,20 @@ public sealed class RaceBook
     }
 
     /// <summary>
-    /// Registers or replaces a race (a Skeleton or Hive race stays behind the setting).
+    /// Registers or replaces a race (a Skeleton or Hive race stays behind the setting); a child race is refused, since only grown characters
+    /// have children.
     /// </summary>
-    public void Register(RaceOffspring race) => _races[race.Race] = race;
+    public void Register(RaceOffspring race)
+    {
+        if (IsChildRace(race.Race)) return;
+
+        _races[race.Race] = race;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="race"/> is a child race: one the data names a child, or whose id does.
+    /// </summary>
+    public bool IsChildRace(string race) => _childRaces.Contains(race) || OutsideChildren.NamesAChild(race);
 
     /// <summary>
     /// Whether <paramref name="race"/> is a Skeleton or Hive race, which has children only with the setting on.

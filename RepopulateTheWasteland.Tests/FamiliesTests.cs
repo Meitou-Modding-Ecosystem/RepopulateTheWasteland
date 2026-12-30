@@ -709,6 +709,99 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
+    /// A playable RACE (on a race group, with editor limits) of the given name.
+    /// </summary>
+    static FcsRecord PlayableRace(string id, string name)
+    {
+        var race = new FcsRecord { StringId = id, Flags = 0x10, Name = name, RecordType = FcsRecordType.Race };
+        race.Filenames["editor limits"] = "data/editor/" + id + ".xml";
+        return race;
+    }
+
+    /// <summary>
+    /// A modded database: a person race, a robot, a child race, an animal's race, an opted-out race (all playable), and a person race the
+    /// editor doesn't offer.
+    /// </summary>
+    static GameDatabase ModdedRaceData()
+    {
+        var person = PlayableRace("10-mod", "Leoma");
+        var robot = PlayableRace("11-mod", "Beepbot");
+        robot.Bools[OffspringKeys.Robot] = true;
+        var child = PlayableRace("12-mod", "Leoma Child");
+        var animal = PlayableRace("13-mod", "Bonedog");
+        var optedOut = PlayableRace("14-mod", "Wraith");
+        optedOut.Bools[OffspringKeys.Registered] = false;
+        var hidden = new FcsRecord { StringId = "15-mod", Flags = 0x10, Name = "Ghost", RecordType = FcsRecordType.Race };
+        var group = new FcsRecord { StringId = "16-mod", Flags = 0x10, Name = "Modded", RecordType = FcsRecordType.RaceGroup };
+        group.References["races"] = [.. new[] { person, robot, child, animal, optedOut, hidden }.Select(r => new FcsReference(r.StringId, 0, 0, 0))];
+        var dog = new FcsRecord { StringId = "17-mod", Flags = 0x10, Name = "Bonedog", RecordType = FcsRecordType.AnimalCharacter };
+        dog.References["race"] = [new FcsReference(animal.StringId, 0, 0, 0)];
+        var file = new FcsFile();
+        file.Records.AddRange([person, robot, child, animal, optedOut, hidden, group, dog]);
+        var db = new GameDatabase();
+        db.Apply(file, "modded.mod");
+        return db;
+    }
+
+    /// <summary>
+    /// Every playable race of any mod has children by default, with men siring and women carrying; robots, child races, animals' races, a race
+    /// whose key says no and a race the editor doesn't offer are left out.
+    /// </summary>
+    [Fact]
+    public void ModdedPlayableRacesHaveChildrenByDefault()
+    {
+        var db = ModdedRaceData();
+
+        var change = Assert.Single(RaceRecords.RegisterDefaults(db));
+        Assert.Equal("10-mod", change.StringId);
+        Assert.True(change.Bools[OffspringKeys.Registered]);
+        Assert.False(change.Bools.ContainsKey(OffspringKeys.Restricted));
+
+        var after = new FcsFile();
+        after.Records.Add(change);
+        db.Apply(after, "repopulate.mod");
+        var races = RaceBook.FromData(db);
+        var leoma = Assert.Single(races.All);
+        Assert.Equal(OffspringRole.Sire, leoma.Male);
+        Assert.Equal(OffspringRole.Birth, leoma.Female);
+        Assert.Contains(RaceRecords.Children(db), c => c.StringId == RaceBook.ChildPrefix + "10-mod");
+        Assert.Empty(RaceRecords.RegisterDefaults(db));
+    }
+
+    /// <summary>
+    /// A child race never has children: not by its own keys, not by a code mod, not with the Skeletons and Hive setting on, and it gets no
+    /// child record.
+    /// </summary>
+    [Fact]
+    public void ChildRacesNeverHaveChildren()
+    {
+        var child = PlayableRace("20-mod", "Shek Child");
+        child.Bools[OffspringKeys.Registered] = true;
+        var file = new FcsFile();
+        file.Records.Add(child);
+        var db = new GameDatabase();
+        db.Apply(file, "kids.mod");
+
+        var races = RaceBook.FromData(db);
+        races.Register(new RaceOffspring("20-mod", OffspringRole.Sire, OffspringRole.Birth));
+        races.Register(new RaceOffspring("21-toddler", OffspringRole.Sire, OffspringRole.Birth));
+
+        Assert.True(races.IsChildRace("20-mod"));
+        Assert.Empty(races.All);
+        Assert.Empty(RaceRecords.Children(db));
+        FamilySettings.Current.SkeletonsAndHive = true;
+        try
+        {
+            Assert.Null(races.Find("20-mod"));
+            Assert.Null(races.Find("21-toddler"));
+        }
+        finally
+        {
+            FamilySettings.Current.SkeletonsAndHive = false;
+        }
+    }
+
+    /// <summary>
     /// The base game's Hive races are registered and marked restricted, so they too wait for the setting.
     /// </summary>
     [Fact]

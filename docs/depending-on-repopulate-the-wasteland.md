@@ -2,14 +2,17 @@
 
 ## A data mod's race
 
-In your data phase, set on your RACE record (keys and defaults: docs/repopulate-the-wasteland.md "Races"):
+A playable race (in the character editor) has children by default, with men siring and women carrying, unless it is a robot, a child race
+or an animal's race (docs/repopulate-the-wasteland.md "Races"). To change that, set keys on your RACE record in your data phase:
 
 ```csharp
-race.Bools["rtw offspring"] = true;
-race.Bools["rtw female sires"] = true; // optional: women of this race can also sire
+race.Bools["rtw female sires"] = true; // women of this race can also sire
+race.Bools["rtw offspring"] = false;   // or: this race never has children
+race.Bools["rtw offspring"] = true;    // or: register a race the default leaves out, such as a robot race (it waits for the setting)
 ```
 
 No dependency is needed: without this mod the keys do nothing. Repopulate The Wasteland makes the race's child record in its late data pass.
+A child race never has children, whatever its keys say.
 
 ## A code mod's race
 
@@ -20,8 +23,8 @@ var families = context.Dependency<IRepopulateApi>("repopulate.the.wasteland");
 families.RegisterRace(new RaceOffspring("my-race-id", Male: OffspringRole.Sire, Female: OffspringRole.Birth, ChildRecord: "my-child-character"));
 ```
 
-A race registered in code has no child record of the mod's own: pass `ChildRecord`, a CHARACTER of that race. A later registration of the same
-race replaces an earlier one, the data's included.
+A race registered in code that neither its keys nor the default registered has no child record of the mod's own: pass `ChildRecord`, a
+CHARACTER of that race. A later registration of the same race replaces an earlier one, the data's included. A child race is refused.
 
 ## Children from other mods
 

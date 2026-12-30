@@ -207,11 +207,16 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Races
 
-- A race can have children once registered. The data way, for any mod's RACE record in its data phase (`Families/Offspring.cs`):
+- A race can have children once registered. Every playable race (one the character editor offers) of any mod is registered by default in the
+  late data pass (`RaceRecords.RegisterDefaults`), except robots (`is robot`), child races and animals' races (named by an ANIMAL_CHARACTER).
+  The base game's Skeleton is registered as before and waits for the setting below.
+- A child race (its name or id names a child, as "Children of other mods count too" reads it) never has children, whatever its keys, a code
+  mod or a setting say.
+- The keys, for any mod's RACE record in its data phase (`Families/Offspring.cs`); `rtw offspring` set either way overrides the default:
 
   | Bool / string key | Default | Meaning |
   | --- | --- | --- |
-  | `rtw offspring` | false | the race is registered |
+  | `rtw offspring` | true for a playable race, else false | the race is registered (false: never) |
   | `rtw male sires` / `rtw male births` | true / false | men can sire / carry |
   | `rtw female sires` / `rtw female births` | false / true | women can sire / carry |
   | `rtw restricted` | false | children only with the Skeletons and Hive setting on |
@@ -221,8 +226,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   A robot RACE (the game's `is robot`: the Skeleton and races copied from it, such as Kenshi Races' beepbot, Kat-Lon, chibot and cat lady)
   or one with `rtw restricted` counts. This mod sets `rtw restricted` on the base game's Hive races (the `42901-rebirth.mod` group and
   `RaceRecords.OtherHiveRaces`, so a recruited South Hiver counts too).
-- The base game's playable races are registered by this mod. Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>`
-  in the late data pass: that race, half girls.
+- Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>` in the late data pass: that race, half girls.
 - Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).
 - A per-character override sits on top of the race's flags, set on the board's People tab or in the character editor: it shows **Can sire** and **Can birth** right of its name panel
   for a living player character, each cycling the race's default, yes and no. The boxes follow the editor's character on Meitou with the
