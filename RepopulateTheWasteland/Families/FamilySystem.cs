@@ -1085,17 +1085,15 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         line.AdultHeight = HeightOf(world, child);
 
         if (LookOf(world, child) is not { } adult) return;
-        var grown = new Dictionary<string, float>(adult.Floats);
+        var growing = ToddlerBody.Growing(adult);
         var toddler = Meitou.Data.Characters.CharacterDraft.Copy(adult);
-        foreach (var (slider, value) in ToddlerBody.Start)
-            if (slider == Inheritance.HeightSlider || adult.Floats.ContainsKey(slider)) toddler.Floats[slider] = value;
+        foreach (var (slider, (value, _)) in growing) toddler.Floats[slider] = value;
         Give(world, child, toddler);
         line.StartHeight = HeightOf(world, child);
 
         if (LookOf(world, child) is not { } start) return;
-        foreach (var slider in ToddlerBody.Start.Keys)
-            if (slider != Inheritance.HeightSlider && grown.TryGetValue(slider, out float end) && start.Floats.TryGetValue(slider, out float from))
-                line.Body[slider] = (from, end);
+        foreach (var (slider, (_, end)) in growing)
+            if (slider != Inheritance.HeightSlider && start.Floats.TryGetValue(slider, out float from)) line.Body[slider] = (from, end);
     }
 
     /// <summary>
@@ -1176,11 +1174,25 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
                 GrewUp.Enqueue(child);
             }
 
-            if (!line.Grown && progress - line.Shown < GrowthStep) continue;
+            if (line.Body.Count > 0 && world.Characters.Cold(child.Slot) is { } cold) ChildHead.Show(cold, line.Grown ? 1 : progress);
+            bool older = !line.Grown && ToddlerBody.Older(line) && Upgrade(world, child, line);
+            if (!older && !line.Grown && progress - line.Shown < GrowthStep) continue;
 
             line.Shown = progress;
             SetHeight(world, child, line, progress);
         }
+    }
+
+    /// <summary>
+    /// Moves a child growing from an older toddler body onto the current one (<see cref="ToddlerBody.Upgrade"/>); whether it could.
+    /// </summary>
+    bool Upgrade(World world, CharacterId child, Lineage line)
+    {
+        if (LookOf(world, child) is not { } look) return false;
+
+        ToddlerBody.Upgrade(line, look);
+        log($"{LogName.Of(world, line.Child)} grows from the newer toddler look");
+        return true;
     }
 
     /// <summary>

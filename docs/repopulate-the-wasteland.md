@@ -378,10 +378,16 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Growing up
 
-- 30 days (setting) from standing up. The child stands up with a toddler's body (`Families/ToddlerBody.cs`; decided: look 3, "Chubby", of
-  the toddler pictures) and grows each of its sliders evenly to its blended adult look in twentieths: Height 55, Leg length 88, Frame 80,
-  Shoulders 75, Arm bulk 120, Legs bulk 120, Stomach 135, Waist 115, Hands 70, Feet 70, Neck length 70, Breast size 0 (100 neutral). Face
-  sliders and colours are the adult look's from the start. Head and hair are too, unless the head has paint, a tattoo, makeup or scars in its
+- 30 days (setting) from standing up. The child stands up with a toddler's body and face (`Families/ToddlerBody.cs`; decided: variant 5e
+  of the child look experiments) and grows each of its sliders evenly to its blended adult look in twentieths: Height 55, Leg length 88,
+  Frame 72, Shoulders 68, Arm bulk 92, Legs bulk 98, Stomach 118, Waist 105, Hands 70, Feet 70, Neck length 70, Head size 120, Chest 80,
+  Hips 92, Breast size 40, Breast height 100, Breast spacing 100 (100 neutral; the bust sliders only on a look that has them; a bust of 0
+  squeezes the breast bones flat and draws a point). Its face poses start moved from the adult's: big_eyes +0.9, long_nose -0.9,
+  tiltup_nose +0.6, high_nose -0.45, wide_cheeks +0.75, narrow_jaw +0.75. Look bulges of its own on `Bip01 Head` (`Families/ChildHead.cs`,
+  a layer apart from the belly's, Meitou 0.34+) give high round cheeks, a fuller forehead and a smaller chin and jaw, at full strength for a
+  toddler and none once grown, in 20 steps; they are not saved and are set again at every check. A child growing from the older Chubby
+  body moves onto this one at its next check, keeping the adult look it grows to. Muscle drawn from stats is the engine's and still shows.
+  Colours are the adult look's from the start. Head and hair are too, unless the head has paint, a tattoo, makeup or scars in its
   texture or the hair is longer than short (`Families/ChildLooks.cs`, lists in `Families/ChildLookData/`: 368 painted heads of the base game
   and common face mods, 63 short and shaved styles, judged from each texture and how far each hair mesh reaches below the head). Then it shows
   a plain head or short style its race offers its sex, picked by a roll of its own (no short style: none), and gets what it inherited back

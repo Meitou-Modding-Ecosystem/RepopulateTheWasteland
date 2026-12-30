@@ -486,23 +486,79 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
-    /// A child stands up with the chosen toddler body (look 3, "Chubby"): short and short-legged, round-bellied, soft-limbed, flat-chested.
+    /// A child stands up with the chosen toddler body (variant 5e): short and short-legged, slim and soft, big-headed, flat-chested.
     /// </summary>
     [Fact]
     public void AChildStandsUpWithTheToddlerBody()
     {
         Assert.Equal(new Dictionary<string, float>
         {
-            ["Height"] = 55, ["Leg length"] = 88, ["Frame"] = 80, ["Shoulders"] = 75, ["Arm bulk"] = 120, ["Legs bulk"] = 120, ["Stomach"] = 135,
-            ["Waist"] = 115, ["Hands"] = 70, ["Feet"] = 70, ["Neck length"] = 70, ["Breast size"] = 0,
+            ["Height"] = 55, ["Leg length"] = 88, ["Frame"] = 72, ["Shoulders"] = 68, ["Arm bulk"] = 92, ["Legs bulk"] = 98, ["Stomach"] = 118,
+            ["Waist"] = 105, ["Hands"] = 70, ["Feet"] = 70, ["Neck length"] = 70, ["Head size"] = 120, ["Chest"] = 80, ["Hips"] = 92,
+            ["Breast size"] = 40, ["Breast height"] = 100, ["Breast spacing"] = 100,
         }, ToddlerBody.Start.OrderBy(s => s.Key).ToDictionary());
 
         var look = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
         look.Floats["Stomach"] = 90;
         look.Floats["Head size"] = 104;
+        look.Floats["Eye colour"] = 3;
         var toddler = ToddlerBody.Toddler(look);
-        Assert.Equal(135, toddler.Floats["Stomach"]);
-        Assert.Equal(104, toddler.Floats["Head size"]);
+        Assert.Equal(118, toddler.Floats["Stomach"]);
+        Assert.Equal(120, toddler.Floats["Head size"]);
+        Assert.Equal(3, toddler.Floats["Eye colour"]);
+    }
+
+    /// <summary>
+    /// The toddler's sliders grow to the adult's: the body's where the adult look has them (a man's has no bust sliders), height, head size,
+    /// chest and hips always (from 100 when the look leaves them out), and the face poses from the adult's moved by the toddler's offsets.
+    /// </summary>
+    [Fact]
+    public void AToddlerGrowsItsBodyAndFaceToTheAdults()
+    {
+        var man = new FcsRecord { StringId = "m", RecordType = FcsRecordType.Character };
+        man.Floats["Arm bulk"] = 118;
+        man.Floats["big_eyes"] = 0.35f;
+
+        var growing = ToddlerBody.Growing(man);
+
+        Assert.Equal((92f, 118f), growing["Arm bulk"]);
+        Assert.Equal((120f, 100f), growing["Head size"]);
+        Assert.Equal((80f, 100f), growing["Chest"]);
+        Assert.False(growing.ContainsKey("Breast size"));
+        Assert.False(growing.ContainsKey("Leg length"));
+        Assert.Equal(0.35f + 0.9f, growing["big_eyes"].Start, 4);
+        Assert.Equal(0.35f, growing["big_eyes"].Adult);
+        Assert.Equal((-0.9f, 0f), growing["long_nose"]);
+        Assert.Equal(ToddlerBody.Face.Keys.Order(), growing.Keys.Where(k => k == k.ToLowerInvariant()).Order());
+    }
+
+    /// <summary>
+    /// A child growing from the older Chubby body moves onto the current one: what it grew keeps its adult value from the current toddler's
+    /// start, and the new sliders grow from the toddler's to the look it has now (which they never changed). It is moved only once.
+    /// </summary>
+    [Fact]
+    public void AChildOnTheOlderToddlerBodyMovesOntoTheCurrentOne()
+    {
+        var line = new Lineage(Kid, default, default, 0);
+        line.Body["Arm bulk"] = (120, 110);
+        line.Body["Breast size"] = (0, 130);
+        var now = new FcsRecord { StringId = "k", RecordType = FcsRecordType.Character };
+        now.Floats["Arm bulk"] = 115;
+        now.Floats["Breast size"] = 65;
+        now.Floats["Head size"] = 97;
+        now.Floats["wide_cheeks"] = 0.2f;
+        Assert.True(ToddlerBody.Older(line));
+
+        ToddlerBody.Upgrade(line, now);
+
+        Assert.Equal((92f, 110f), line.Body["Arm bulk"]);
+        Assert.Equal((40f, 130f), line.Body["Breast size"]);
+        Assert.Equal((120f, 97f), line.Body["Head size"]);
+        Assert.Equal(0.95f, line.Body["wide_cheeks"].Start, 4);
+        Assert.Equal(0.2f, line.Body["wide_cheeks"].Adult);
+        Assert.False(line.Body.ContainsKey("Height"));
+        Assert.False(ToddlerBody.Older(line));
+        Assert.False(ToddlerBody.Older(new Lineage(Kid, default, default, 0)));
     }
 
     /// <summary>
