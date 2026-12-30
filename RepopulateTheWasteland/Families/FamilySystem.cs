@@ -89,6 +89,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public System.Collections.Concurrent.ConcurrentQueue<CharacterId> Births { get; } = new();
 
     /// <summary>
+    /// The children who just grew up, for the interface's pop-up that offers the character editor (any thread).
+    /// </summary>
+    public System.Collections.Concurrent.ConcurrentQueue<CharacterId> GrewUp { get; } = new();
+
+    /// <summary>
     /// The children within reach of a parent, published each check for the experience filter (any thread).
     /// </summary>
     FrozenSet<CharacterId> _learning = FrozenSet<CharacterId>.Empty;
@@ -1154,6 +1159,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             {
                 line.Grown = true;
                 Rename(world, child);
+                GrewUp.Enqueue(child);
             }
 
             if (!line.Grown && progress - line.Shown < GrowthStep) continue;

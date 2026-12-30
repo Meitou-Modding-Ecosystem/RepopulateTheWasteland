@@ -349,7 +349,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - The child stands up with a random name from the game's name lists for its sex, as a named recruit gets. A growing child from an older
   save still bearing its child record's name ("Shek child") gets one at the next check. Without the lists, a grown child still bearing that
   name takes its race's name ("Shek"). A name the player gave stays.
-- A pop-up, **A child stands up**, names the child: **Name the child** opens the character editor on it.
+- A pop-up, **A child stands up**, shows the child's name in a box to keep or change (**Done** renames it, a rename only; **Later** keeps the
+  random name). It does not open the character editor: the editor knows only grown bodies. When the child has grown up, a pop-up
+  **<name> has grown up** offers **Edit looks**, which opens the character editor on it, now within the grown limits (`Ui/FamilyUi.cs`).
 - Its body-part health starts at 50% of an adult's (setting "Newborn health") and rises to full while it grows. Each check lowers the
   maximum through the part filter and scales each part's health with it (`Growing.FleshAfter`), so a part keeps its share of the maximum and
   a wound stays a wound; after a load each part is first held to its maximum.
@@ -376,7 +378,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   face, hair and colours are the adult look's from the start. Several are below the races' editor limits, so while it grows the look is
   built past them through the engine's internal look builder (`CharacterAssembly.ApplyLook`, found by reflection); on an engine without it,
   or once grown, it is an edit within the limits. The character editor knows only the grown limits, so it shows a growing child at full
-  size (Randomize and Reset too). At the first check after the edit is confirmed, the child is back at its size for how far it has grown
+  size (Randomize and Reset too); the mod no longer opens it on a growing child, but a surgeon or the debug menu still can. At the first check after the edit is confirmed, the child is back at its size for how far it has grown
   (`Families/ToddlerEdits.cs`). Each growing slider the player moved becomes the look it grows up to, and a slider left as the editor showed it
   keeps its grown target. Size never makes a character grown: only its growing up does. A child that stood up before 0.36.0 keeps growing only in height, from its race's least.
 - Until grown: +50% experience in every skill while a living parent stands within 400 m; it can't pair.

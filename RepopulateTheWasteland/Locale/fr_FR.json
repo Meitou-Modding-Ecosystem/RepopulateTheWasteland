@@ -215,8 +215,6 @@
   "Open": "Ouvrir",
   "Growing up": "Grandit",
   "A child stands up": "Un enfant se met debout",
-  "Open the character editor to give the child a name.": "Ouvrez l'éditeur de personnage pour donner un nom à l'enfant.",
-  "Name the child": "Nommer l'enfant",
   "Later": "Plus tard",
   "Partner: {1}, trying for a child": "Partenaire : {1}, essaient d'avoir un enfant",
   "Pregnant: {1} ({2})": "Enceinte : {1} ({2})",
@@ -334,5 +332,11 @@
   "Click to keep this animation off this furniture.": "Cliquez pour tenir cette animation à l'écart de ce meuble.",
   "Click to let this animation try this furniture. It may look wrong or not play.": "Cliquez pour que cette animation essaie ce meuble. Elle peut sembler fausse ou ne pas se jouer.",
   "Family planning window size (%)": "Taille de la fenêtre Planning familial (%)",
-  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "La taille de la fenêtre Planning familial, en plus de celle qui convient à votre texte. Ses boutons − et + la changent aussi."
+  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "La taille de la fenêtre Planning familial, en plus de celle qui convient à votre texte. Ses boutons − et + la changent aussi.",
+  "Done": "Terminé",
+  "{1} has grown up": "{1} est devenu adulte",
+  "Open the character editor to change their looks.": "Ouvre l'éditeur de personnage pour changer son apparence.",
+  "Edit looks": "Modifier l'apparence",
+  "Give the child a name.": "Donne un nom à l'enfant.",
+  "You can change their looks once they are grown.": "Tu pourras changer son apparence une fois adulte."
 }
