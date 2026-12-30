@@ -5,33 +5,276 @@
   "variants": {
     "1a": {
       "note": "Before: the shipped toddler body (Chubby)",
-      "body": { "Height": 55, "Leg length": 88, "Frame": 80, "Shoulders": 75, "Arm bulk": 120, "Legs bulk": 120, "Stomach": 135, "Waist": 115,
-        "Hands": 70, "Feet": 70, "Neck length": 70 }
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 80,
+        "Shoulders": 75,
+        "Arm bulk": 120,
+        "Legs bulk": 120,
+        "Stomach": 135,
+        "Waist": 115,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70
+      }
     },
     "1b": {
       "note": "Soft: limbs at plain bulk, rounder belly, narrow shoulders",
-      "body": { "Height": 55, "Leg length": 88, "Frame": 75, "Shoulders": 70, "Arm bulk": 100, "Legs bulk": 105, "Stomach": 125, "Waist": 110,
-        "Hands": 70, "Feet": 70, "Neck length": 70 }
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 75,
+        "Shoulders": 70,
+        "Arm bulk": 100,
+        "Legs bulk": 105,
+        "Stomach": 125,
+        "Waist": 110,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70
+      }
     },
     "1c": {
       "note": "Slim: thin limbs, small belly",
-      "body": { "Height": 55, "Leg length": 88, "Frame": 70, "Shoulders": 65, "Arm bulk": 85, "Legs bulk": 90, "Stomach": 112, "Waist": 100,
-        "Hands": 70, "Feet": 70, "Neck length": 70 }
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 70,
+        "Shoulders": 65,
+        "Arm bulk": 85,
+        "Legs bulk": 90,
+        "Stomach": 112,
+        "Waist": 100,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70
+      }
     },
     "1d": {
       "note": "Very slim: thinnest limbs, to see how far bulk hides muscle from stats",
-      "body": { "Height": 55, "Leg length": 88, "Frame": 65, "Shoulders": 60, "Arm bulk": 70, "Legs bulk": 75, "Stomach": 108, "Waist": 98,
-        "Hands": 68, "Feet": 68, "Neck length": 70 }
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 65,
+        "Shoulders": 60,
+        "Arm bulk": 70,
+        "Legs bulk": 75,
+        "Stomach": 108,
+        "Waist": 98,
+        "Hands": 68,
+        "Feet": 68,
+        "Neck length": 70
+      }
     },
     "1e": {
       "note": "Round: soft limbs, big belly",
-      "body": { "Height": 55, "Leg length": 86, "Frame": 80, "Shoulders": 68, "Arm bulk": 110, "Legs bulk": 115, "Stomach": 140, "Waist": 120,
-        "Hands": 68, "Feet": 70, "Neck length": 65 }
+      "body": {
+        "Height": 55,
+        "Leg length": 86,
+        "Frame": 80,
+        "Shoulders": 68,
+        "Arm bulk": 110,
+        "Legs bulk": 115,
+        "Stomach": 140,
+        "Waist": 120,
+        "Hands": 68,
+        "Feet": 70,
+        "Neck length": 65
+      }
     },
     "1f": {
       "note": "Soft with a bigger head (Head size 112)",
-      "body": { "Height": 55, "Leg length": 88, "Frame": 75, "Shoulders": 70, "Arm bulk": 100, "Legs bulk": 105, "Stomach": 125, "Waist": 110,
-        "Hands": 70, "Feet": 70, "Neck length": 70, "Head size": 112 }
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 75,
+        "Shoulders": 70,
+        "Arm bulk": 100,
+        "Legs bulk": 105,
+        "Stomach": 125,
+        "Waist": 110,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 112
+      }
+    },
+    "2a": {
+      "note": "New base: between 1f and 1c, head 112, flat chest and narrow hips, no face change",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 112,
+        "Chest": 90,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      }
+    },
+    "2b": {
+      "note": "Base with a mild child face: bigger eyes, shorter upturned nose, fuller cheeks, narrower jaw",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 112,
+        "Chest": 90,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.3,
+        "long_nose": -0.3,
+        "tiltup_nose": 0.2,
+        "wide_cheeks": 0.25,
+        "narrow_jaw": 0.25
+      }
+    },
+    "2c": {
+      "note": "Base with a strong child face",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 112,
+        "Chest": 90,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      }
+    },
+    "2d": {
+      "note": "Base with big eyes only",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 112,
+        "Chest": 90,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.7
+      }
+    },
+    "2e": {
+      "note": "Base with a small nose and jaw only",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 112,
+        "Chest": 90,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "long_nose": -0.6,
+        "wide_nose": -0.3,
+        "narrow_jaw": 0.6,
+        "underbite": -0.3
+      }
+    },
+    "2f": {
+      "note": "Base with the strong child face and head size 120",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 90,
+        "Hips": 92,
+        "Breast size": 0,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      }
+    },
+    "2y": {
+      "note": "Test: height 55 only, to see whether the run animation still plays",
+      "body": {
+        "Height": 55
+      },
+      "childlike": false
+    },
+    "2z": {
+      "note": "Test: no change at all, rebuilt through the same look call, to see whether the run animation still plays",
+      "body": {},
+      "childlike": false
     }
   }
 }
