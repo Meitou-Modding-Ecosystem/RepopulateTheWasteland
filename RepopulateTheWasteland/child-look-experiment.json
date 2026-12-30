@@ -1158,6 +1158,566 @@
           "push": -0.75
         }
       ]
+    },
+    "5a": {
+      "note": "4a with the bust slider at 20 instead of 0 (at 0 the breast shape collapses into a point)",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 20,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.08,
+          "direction": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.08,
+          "direction": [
+            -1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            1.7,
+            0.75
+          ],
+          "radius": 0.6,
+          "push": 0.1
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            -0.45,
+            0.9
+          ],
+          "radius": 0.4,
+          "push": -0.08
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.08,
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.08,
+          "direction": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "5b": {
+      "note": "4a with the bust slider at 40",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 40,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.08,
+          "direction": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.08,
+          "direction": [
+            -1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            1.7,
+            0.75
+          ],
+          "radius": 0.6,
+          "push": 0.1
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            -0.45,
+            0.9
+          ],
+          "radius": 0.4,
+          "push": -0.08
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.08,
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.08,
+          "direction": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "5c": {
+      "note": "4a with the bust slider at 60",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 60,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.08,
+          "direction": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.08,
+          "direction": [
+            -1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            1.7,
+            0.75
+          ],
+          "radius": 0.6,
+          "push": 0.1
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            -0.45,
+            0.9
+          ],
+          "radius": 0.4,
+          "push": -0.08
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.08,
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.08,
+          "direction": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "5d": {
+      "note": "4a with stronger head shape (bulges 1.8 times as strong)",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 40,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.6,
+        "long_nose": -0.6,
+        "tiltup_nose": 0.4,
+        "high_nose": -0.3,
+        "wide_cheeks": 0.5,
+        "narrow_jaw": 0.5
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.144,
+          "direction": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.144,
+          "direction": [
+            -1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            1.7,
+            0.75
+          ],
+          "radius": 0.6,
+          "push": 0.18
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            -0.45,
+            0.9
+          ],
+          "radius": 0.4,
+          "push": -0.144
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.144,
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.144,
+          "direction": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "5e": {
+      "note": "4a with a stronger face (sliders 1.5 times as far)",
+      "body": {
+        "Height": 55,
+        "Leg length": 88,
+        "Frame": 72,
+        "Shoulders": 68,
+        "Arm bulk": 92,
+        "Legs bulk": 98,
+        "Stomach": 118,
+        "Waist": 105,
+        "Hands": 70,
+        "Feet": 70,
+        "Neck length": 70,
+        "Head size": 120,
+        "Chest": 80,
+        "Hips": 92,
+        "Breast size": 40,
+        "Breast height": 100,
+        "Breast spacing": 100
+      },
+      "face": {
+        "big_eyes": 0.9,
+        "long_nose": -0.9,
+        "tiltup_nose": 0.6,
+        "high_nose": -0.45,
+        "wide_cheeks": 0.75,
+        "narrow_jaw": 0.75
+      },
+      "bulges": [
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.08,
+          "direction": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            0.9,
+            0.7
+          ],
+          "radius": 0.45,
+          "push": 0.08,
+          "direction": [
+            -1,
+            0,
+            1
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            1.7,
+            0.75
+          ],
+          "radius": 0.6,
+          "push": 0.1
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0,
+            -0.45,
+            0.9
+          ],
+          "radius": 0.4,
+          "push": -0.08
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.08,
+          "direction": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "bone": "Bip01 Head",
+          "offset": [
+            -0.55,
+            -0.2,
+            0.4
+          ],
+          "radius": 0.45,
+          "push": -0.08,
+          "direction": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
     }
   }
 }
