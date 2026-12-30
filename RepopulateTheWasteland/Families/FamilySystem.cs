@@ -62,6 +62,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public Nursery Nursery => _nursery ??= new Nursery(Book, population, log);
 
     /// <summary>
+    /// The nursery's last published view, null before the nursery is made: a read that makes nothing, for other threads.
+    /// </summary>
+    public NurseryView? NurseryView => _nursery?.View;
+
+    /// <summary>
     /// <see cref="Nursery"/>'s value, made on first use.
     /// </summary>
     Nursery? _nursery;
