@@ -1,0 +1,379 @@
+{
+ "pair": [
+  "Traitorous",
+  "Traitorous"
+ ],
+ "arc": "the-retirement",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "How much have you got saved? Truly?"
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because I've got four thousand hidden in three towns. And I'm tired.",
+     "hive": "Because this one has four thousand hidden in three towns. And it is tired."
+    },
+    {
+     "s": "B",
+     "t": "Four thousand? I've got five.",
+     "hive": "Four thousand? This one has five."
+    },
+    {
+     "s": "A",
+     "t": "Then we've got nine."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What would you do with nine thousand?"
+    },
+    {
+     "s": "A",
+     "t": "Buy a little bar. Somewhere quiet. Squin, maybe."
+    },
+    {
+     "s": "B",
+     "t": "You'd steal from your own customers."
+    },
+    {
+     "s": "A",
+     "t": "Only the rude ones."
+    },
+    {
+     "s": "B",
+     "t": "I'd water the drinks.",
+     "hive": "This one would water the drinks."
+    },
+    {
+     "s": "A",
+     "t": "You'd be good at it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We'd need a name for the bar."
+    },
+    {
+     "s": "A",
+     "t": "The Two Thieves."
+    },
+    {
+     "s": "B",
+     "t": "Too honest."
+    },
+    {
+     "s": "A",
+     "t": "The Honest Cup."
+    },
+    {
+     "s": "B",
+     "t": "Perfect. Nobody would suspect a thing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a bar here for sale. Look at it. Two floors."
+    },
+    {
+     "s": "B",
+     "t": "It's a ruin."
+    },
+    {
+     "s": "A",
+     "t": "It's a ruin with a cellar. Cellars are where you hide things."
+    },
+    {
+     "s": "B",
+     "t": "We don't have enough."
+    },
+    {
+     "s": "A",
+     "t": "Not yet. A few more jobs."
+    },
+    {
+     "s": "B",
+     "t": "A few more jobs is how everyone dies."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When we find the right bar, I want a cellar. For hiding things.",
+      "hive": "When we find the right bar, this one wants a cellar. For hiding things."
+     },
+     {
+      "s": "B",
+      "t": "What things?"
+     },
+     {
+      "s": "A",
+      "t": "Money. Wine. You, if anyone comes looking."
+     },
+     {
+      "s": "B",
+      "t": "Me?",
+      "hive": "This one?"
+     },
+     {
+      "s": "A",
+      "t": "You're the most valuable thing I'll have.",
+      "hive": "You are the most valuable thing this one will have."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That was meant to be our last job."
+    },
+    {
+     "s": "A",
+     "t": "It was. Then those men followed us."
+    },
+    {
+     "s": "B",
+     "t": "We nearly lost everything. The bar money. Us."
+    },
+    {
+     "s": "A",
+     "t": "Nearly isn't the same as lost."
+    },
+    {
+     "s": "B",
+     "t": "For two thieves, it's close enough.",
+     "hive": "For two thieves, it is close enough."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if we lose it all? The money. In one bad job."
+     },
+     {
+      "s": "A",
+      "t": "Then we start again. We're good at starting again."
+     },
+     {
+      "s": "B",
+      "t": "I'm tired of starting again.",
+      "hive": "This one is tired of starting again."
+     },
+     {
+      "s": "A",
+      "t": "Then we stop. Before the bad job."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've never stayed anywhere longer than a season. Never had a home.",
+     "hive": "This one has never stayed anywhere longer than a season. Never had a home."
+    },
+    {
+     "s": "A",
+     "t": "Neither have I.",
+     "hive": "Neither has this one."
+    },
+    {
+     "s": "B",
+     "t": "What if we're no good at it? Staying?"
+    },
+    {
+     "s": "A",
+     "t": "Then we'll be bad at it together. Like everything else."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I counted the money while you were out.",
+     "hive": "You are awake. This one counted the money while you were out."
+    },
+    {
+     "s": "B",
+     "t": "All of it there?"
+    },
+    {
+     "s": "A",
+     "t": "Every cat. I didn't take any.",
+     "hive": "Every cat. This one did not take any."
+    },
+    {
+     "s": "B",
+     "t": "Why are you crying then?"
+    },
+    {
+     "s": "A",
+     "t": "Because I didn't care about the money. Not for a moment.",
+     "hive": "Because this one did not care about the money. Not for a moment."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If one of us dies before the bar, the other keeps the money?"
+     },
+     {
+      "s": "A",
+      "t": "The other buys the bar anyway. And names it after the dead one."
+     },
+     {
+      "s": "B",
+      "t": "The Honest Cup is already a good name."
+     },
+     {
+      "s": "A",
+      "t": "It's a better name with you behind the counter."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made a decision. No more jobs. We've got enough.",
+     "hive": "This one made a decision. No more jobs. We have got enough."
+    },
+    {
+     "s": "A",
+     "t": "Enough for a ruin with a cellar."
+    },
+    {
+     "s": "B",
+     "t": "Enough for a start. The rest we'll earn honest."
+    },
+    {
+     "s": "A",
+     "t": "Honest. You said honest."
+    },
+    {
+     "s": "B",
+     "t": "I'm practising.",
+     "hive": "This one is practising."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've written to the man who owns the ruin. He'll sell.",
+     "hive": "This one has written to the man who owns the ruin. He will sell."
+    },
+    {
+     "s": "B",
+     "t": "When?"
+    },
+    {
+     "s": "A",
+     "t": "When we stop wandering. When the squad doesn't need us."
+    },
+    {
+     "s": "B",
+     "t": "They'll always need us."
+    },
+    {
+     "s": "A",
+     "t": "Then we'll come back and visit. With free drinks."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The Honest Cup. Two thieves. One bar."
+    },
+    {
+     "s": "A",
+     "t": "And one bed upstairs."
+    },
+    {
+     "s": "B",
+     "t": "Don't be crude."
+    },
+    {
+     "s": "A",
+     "t": "I'm being romantic. There's a difference.",
+     "hive": "This one is being romantic. There is a difference."
+    },
+    {
+     "s": "B",
+     "t": "Then yes. To the bar. To the bed. To you."
+    },
+    {
+     "s": "A",
+     "t": "To us. The last job we'll ever pull."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

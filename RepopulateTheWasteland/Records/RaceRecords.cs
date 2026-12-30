@@ -1,5 +1,4 @@
 using Meitou.Data;
-using Meitou.Data.Characters;
 using Meitou.Data.Fcs;
 using RepopulateTheWasteland.Families;
 
@@ -33,8 +32,7 @@ public static class RaceRecords
     public static IReadOnlyList<FcsRecord> RegisterVanilla(GameDatabase game)
     {
         var hive = HiveRaces(game);
-        var playable = PlayableRaces.Of(game)
-            .SelectMany(g => g.Races)
+        var playable = RaceLists.Playable(game)
             .Where(r => LoadOrder.BaseFiles.Contains(r.DefinedBy) && !r.Bools.ContainsKey(OffspringKeys.Registered));
         var restricted = hive.Where(r => !r.Bools.ContainsKey(OffspringKeys.Registered) || !r.Bools.ContainsKey(OffspringKeys.Restricted));
         return
@@ -47,6 +45,19 @@ public static class RaceRecords
     }
 
     /// <summary>
+    /// A change to each playable RACE any mod defines that no key has decided on (<see cref="OffspringKeys.Registered"/> unset), registering
+    /// it with the default roles; robots (<see cref="OffspringKeys.Robot"/>), child races (<see cref="OffspringKeys.IsChildRace"/>) and animal
+    /// races (<see cref="RaceLists.AnimalRaces"/>) are left out. Made in the late data pass, once every mod has added its races.
+    /// </summary>
+    public static IReadOnlyList<FcsRecord> RegisterDefaults(GameDatabase game) =>
+    [
+        .. RaceLists.People(game)
+            .Where(r => !r.Bools.ContainsKey(OffspringKeys.Registered) && !r.GetBool(OffspringKeys.Robot) && !OffspringKeys.IsChildRace(r))
+            .OrderBy(r => r.StringId, StringComparer.Ordinal)
+            .Select(r => Registered(r, false)),
+    ];
+
+    /// <summary>
     /// The base game's Hive races in the data: <see cref="HiveGroup"/>'s members and <see cref="OtherHiveRaces"/>.
     /// </summary>
     static HashSet<GameRecord> HiveRaces(GameDatabase game)
@@ -56,14 +67,23 @@ public static class RaceRecords
     }
 
     /// <summary>
-    /// One child CHARACTER per registered race without one of its own (<see cref="RaceBook.ChildRecordOf"/>): that race only, half girls.
+    /// One child CHARACTER per race that has or may have children without one of its own (<see cref="RaceBook.ChildRecordOf"/>): every
+    /// registered race and every race the Races tab lists, so one the player turns on has children at once; that race only, half girls. A
+    /// child race gets none.
     /// </summary>
-    public static IReadOnlyList<FcsRecord> Children(GameDatabase game) =>
-    [
-        .. RaceBook.FromData(game).All
-            .Where(r => r.ChildRecord is null && game.Find(r.Race) is { Type: FcsRecordType.Race })
-            .Select(r => Child(game.Find(r.Race)!)),
-    ];
+    public static IReadOnlyList<FcsRecord> Children(GameDatabase game)
+    {
+        var book = RaceBook.FromData(game);
+        var own = book.All.Where(r => r.ChildRecord is not null).Select(r => r.Race).ToHashSet(StringComparer.Ordinal);
+        return
+        [
+            .. book.All.Select(r => r.Race).Concat(book.Listed.Select(r => r.Id))
+                .Distinct(StringComparer.Ordinal)
+                .Where(id => !own.Contains(id) && !book.IsChildRace(id) && game.Find(id) is { Type: FcsRecordType.Race })
+                .Order(StringComparer.Ordinal)
+                .Select(id => Child(game.Find(id)!)),
+        ];
+    }
 
     /// <summary>
     /// The change that registers <paramref name="race"/>.

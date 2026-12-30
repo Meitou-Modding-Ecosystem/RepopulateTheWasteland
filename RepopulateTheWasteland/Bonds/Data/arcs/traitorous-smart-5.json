@@ -1,0 +1,327 @@
+{
+ "pair": [
+  "Traitorous",
+  "Smart"
+ ],
+ "arc": "the-long-con",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've had a plan for years. A long one. I've never had the brains to pull it off.",
+     "hive": "This one has had a plan for years. A long one. It has never had the brains to pull it off."
+    },
+    {
+     "s": "B",
+     "t": "What plan?"
+    },
+    {
+     "s": "A",
+     "t": "Sell a Trade Ninja a mine that doesn't exist."
+    },
+    {
+     "s": "B",
+     "t": "That's insane."
+    },
+    {
+     "s": "A",
+     "t": "With you, it's possible."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How would it even work?"
+    },
+    {
+     "s": "A",
+     "t": "We'd need a deed, a map, a sample of ore. And a story."
+    },
+    {
+     "s": "B",
+     "t": "The deed I could forge. The map I could draw. The ore we could buy."
+    },
+    {
+     "s": "A",
+     "t": "And the story?"
+    },
+    {
+     "s": "B",
+     "t": "That's your department."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been drawing the map. A copper seam, under a ruin, in the Border Zone.",
+     "hive": "This one has been drawing the map. A copper seam, under a ruin, in the Border Zone."
+    },
+    {
+     "s": "A",
+     "t": "Why copper?"
+    },
+    {
+     "s": "B",
+     "t": "Because the Trade Ninja are short of it. I read their ledgers.",
+     "hive": "Because the Trade Ninja are short of it. This one read their ledgers."
+    },
+    {
+     "s": "A",
+     "t": "How did you read their ledgers?"
+    },
+    {
+     "s": "B",
+     "t": "You're not the only one who can lie to a clerk."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That's our buyer. The one with the silk hat."
+    },
+    {
+     "s": "B",
+     "t": "He looks rich and greedy."
+    },
+    {
+     "s": "A",
+     "t": "The best kind. Are you ready?"
+    },
+    {
+     "s": "B",
+     "t": "My hands are shaking.",
+     "hive": "This one's hands are shaking."
+    },
+    {
+     "s": "A",
+     "t": "Good. Shaking hands look honest."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When we meet the buyer, you're the surveyor. You just talk about rocks."
+     },
+     {
+      "s": "B",
+      "t": "I can talk about rocks for hours.",
+      "hive": "This one can talk about rocks for hours."
+     },
+     {
+      "s": "A",
+      "t": "That's what I'm counting on. Bore him into trusting us.",
+      "hive": "That is what this one is counting on. Bore him into trusting us."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "He paid. Two thousand cats. For a map I drew in an afternoon.",
+     "hive": "He paid. Two thousand cats. For a map this one drew in an afternoon."
+    },
+    {
+     "s": "A",
+     "t": "You talked about copper for an hour. He fell asleep twice."
+    },
+    {
+     "s": "B",
+     "t": "And woke up wanting to buy it."
+    },
+    {
+     "s": "A",
+     "t": "You're a genius."
+    },
+    {
+     "s": "B",
+     "t": "I'm a criminal. I'm a criminal genius.",
+     "hive": "This one is a criminal. It is a criminal genius."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I feel strange about it. Taking his money.",
+     "hive": "This one feels strange about it. Taking his money."
+    },
+    {
+     "s": "A",
+     "t": "He's a Trade Ninja. They sell slaves."
+    },
+    {
+     "s": "B",
+     "t": "I know. It's still strange.",
+     "hive": "This one knows. It is still strange."
+    },
+    {
+     "s": "A",
+     "t": "Strange is fine. It means you're still you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "He sent men. He worked it out."
+    },
+    {
+     "s": "B",
+     "t": "Faster than I'd hoped.",
+     "hive": "Faster than this one had hoped."
+    },
+    {
+     "s": "A",
+     "t": "You calculated how long we'd have, didn't you?"
+    },
+    {
+     "s": "B",
+     "t": "Three weeks. He took six days. I underestimated his greed.",
+     "hive": "Three weeks. He took six days. This one underestimated his greed."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "How long before he works it out, do you think?"
+     },
+     {
+      "s": "A",
+      "t": "You tell me. You're the clever one."
+     },
+     {
+      "s": "B",
+      "t": "Three weeks. Unless he's greedier than I think.",
+      "hive": "Three weeks. Unless he is greedier than this one thinks."
+     },
+     {
+      "s": "A",
+      "t": "They're always greedier than you think."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What should we do with the money?"
+    },
+    {
+     "s": "B",
+     "t": "I've been thinking. There's a village near that ruin. They have no well.",
+     "hive": "This one has been thinking. There is a village near that ruin. They have no well."
+    },
+    {
+     "s": "A",
+     "t": "You want to dig them a well with a slaver's money."
+    },
+    {
+     "s": "B",
+     "t": "I want to dig it near the fake mine. So he finds water when he comes to look."
+    },
+    {
+     "s": "A",
+     "t": "That's the cruellest and kindest thing I've ever heard."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The well's done. The villagers named it.",
+     "hive": "The well is done. The villagers named it."
+    },
+    {
+     "s": "A",
+     "t": "What did they call it?"
+    },
+    {
+     "s": "B",
+     "t": "The Liar's Well. I didn't tell them why.",
+     "hive": "The Liar's Well. This one did not tell them why."
+    },
+    {
+     "s": "A",
+     "t": "You didn't have to. Somebody always knows."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That was the long con. Years of planning, and the best part was doing it with you."
+    },
+    {
+     "s": "B",
+     "t": "What's the next long con?"
+    },
+    {
+     "s": "A",
+     "t": "Growing old with you. It'll take a while.",
+     "hive": "Growing old with you. It will take a while."
+    },
+    {
+     "s": "B",
+     "t": "I've drawn the map already.",
+     "hive": "This one has drawn the map already."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

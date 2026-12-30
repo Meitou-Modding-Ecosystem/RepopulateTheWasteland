@@ -1,0 +1,367 @@
+{
+ "pair": [
+  "Honorable",
+  "Brave"
+ ],
+ "arc": "the-challenge",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That swordsman in the bar challenged me. A duel. Tomorrow.",
+     "hive": "That swordsman in the bar challenged this one. A duel. Tomorrow."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "I said his sword was too pretty to fight with.",
+     "hive": "This one said his sword was too pretty to fight with."
+    },
+    {
+     "s": "A",
+     "t": "Was it?"
+    },
+    {
+     "s": "B",
+     "t": "It had gems on it. Gems!"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You don't have to fight him."
+    },
+    {
+     "s": "B",
+     "t": "I accepted. You don't take that back.",
+     "hive": "This one accepted. You do not take that back."
+    },
+    {
+     "s": "A",
+     "t": "No. You don't. I'd never ask you to.",
+     "hive": "No. You do not. This one would never ask you to."
+    },
+    {
+     "s": "B",
+     "t": "Then what are you asking?"
+    },
+    {
+     "s": "A",
+     "t": "Let me be your second. If it goes wrong, I want to be there.",
+     "hive": "Let this one be your second. If it goes wrong, it wants to be there."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The rules. First blood, or to the death?"
+    },
+    {
+     "s": "B",
+     "t": "He said first blood."
+    },
+    {
+     "s": "A",
+     "t": "Then you stop at first blood. Even if you're winning. Even if he insults your mother."
+    },
+    {
+     "s": "B",
+     "t": "He'd better not."
+    },
+    {
+     "s": "A",
+     "t": "Promise me."
+    },
+    {
+     "s": "B",
+     "t": "Fine. I promise.",
+     "hive": "Fine. This one promises."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "He's here. With his pretty sword and his friends."
+    },
+    {
+     "s": "A",
+     "t": "Three friends. That's not a duel crowd."
+    },
+    {
+     "s": "B",
+     "t": "That's an ambush crowd."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll watch them. You watch him.",
+     "hive": "Then this one will watch them. You watch him."
+    },
+    {
+     "s": "B",
+     "t": "Nobody's ever said that to me before a fight. It's nice.",
+     "hive": "Nobody has ever said that to this one before a fight. It is nice."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm ever in a duel, you'll watch the crowd for me?",
+      "hive": "If this one is ever in a duel, you will watch the crowd for it?"
+     },
+     {
+      "s": "A",
+      "t": "I'll watch every face. You just watch the blade.",
+      "hive": "This one will watch every face. You just watch the blade."
+     },
+     {
+      "s": "B",
+      "t": "Deal. You're good at faces."
+     },
+     {
+      "s": "A",
+      "t": "I'm good at liars. Same thing.",
+      "hive": "This one is good at liars. Same thing."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "First blood. I stopped. Then his friends jumped in.",
+     "hive": "First blood. This one stopped. Then his friends jumped in."
+    },
+    {
+     "s": "A",
+     "t": "And I was ready for them."
+    },
+    {
+     "s": "B",
+     "t": "You were. You were brilliant."
+    },
+    {
+     "s": "A",
+     "t": "You kept your promise. Even with a knife coming at your back."
+    },
+    {
+     "s": "B",
+     "t": "You said stop. So I stopped.",
+     "hive": "You said stop. So this one stopped."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If anyone fights you dishonestly, I'll be there. I won't let it go.",
+      "hive": "If anyone fights you dishonestly, this one will be there. It will not let it go."
+     },
+     {
+      "s": "B",
+      "t": "Even if I started it with a rude comment about their sword?",
+      "hive": "Even if this one started it with a rude comment about their sword?"
+     },
+     {
+      "s": "A",
+      "t": "Even then. Your manners are a separate problem."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why does it matter so much to you? Keeping to the rules?"
+    },
+    {
+     "s": "A",
+     "t": "Because the rules are all that make a fight different from murder."
+    },
+    {
+     "s": "B",
+     "t": "That's very serious."
+    },
+    {
+     "s": "A",
+     "t": "It's very simple. A duel has rules. Without them it's just killing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. The swordsman came back with more friends. You held them off till I got there.",
+     "hive": "You are awake. The swordsman came back with more friends. You held them off till this one got there."
+    },
+    {
+     "s": "B",
+     "t": "Did I win?",
+     "hive": "Did this one win?"
+    },
+    {
+     "s": "A",
+     "t": "You stood. That's winning."
+    },
+    {
+     "s": "B",
+     "t": "And the pretty sword?"
+    },
+    {
+     "s": "A",
+     "t": "I broke it. Over my knee.",
+     "hive": "This one broke it. Over its knee."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "That swordsman might come back. With his friends."
+     },
+     {
+      "s": "A",
+      "t": "Then we'll meet him together. No duel this time."
+     },
+     {
+      "s": "B",
+      "t": "No rules?"
+     },
+     {
+      "s": "A",
+      "t": "There are always rules. The rule for cowards is that they lose."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been thinking about your rules. I think I like them.",
+     "hive": "This one has been thinking about your rules. It thinks it likes them."
+    },
+    {
+     "s": "A",
+     "t": "You do?"
+    },
+    {
+     "s": "B",
+     "t": "They make me feel like the fight means something. Not just me being angry.",
+     "hive": "They make this one feel like the fight means something. Not just it being angry."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want to teach you the old dueling code. Properly.",
+     "hive": "This one wants to teach you the old dueling code. Properly."
+    },
+    {
+     "s": "B",
+     "t": "Will I still get to insult people's swords?",
+     "hive": "Will this one still get to insult people's swords?"
+    },
+    {
+     "s": "A",
+     "t": "Only if it's true."
+    },
+    {
+     "s": "B",
+     "t": "It's always true. People have terrible swords."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've got a challenge for you.",
+     "hive": "This one has a challenge for you."
+    },
+    {
+     "s": "A",
+     "t": "A duel?"
+    },
+    {
+     "s": "B",
+     "t": "No. A promise. That we stand together, to the end. First blood and last."
+    },
+    {
+     "s": "A",
+     "t": "I accept.",
+     "hive": "This one accepts."
+    },
+    {
+     "s": "B",
+     "t": "That's it? No conditions?"
+    },
+    {
+     "s": "A",
+     "t": "Just one. You stop insulting swords at funerals."
+    },
+    {
+     "s": "B",
+     "t": "Fine. I'll try.",
+     "hive": "Fine. This one will try."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

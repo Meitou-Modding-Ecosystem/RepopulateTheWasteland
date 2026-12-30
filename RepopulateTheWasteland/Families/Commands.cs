@@ -23,9 +23,26 @@ public sealed record TryingCommand(CharacterId Who, bool On) : SimCommand;
 public sealed record RolesCommand(CharacterId Who, bool? Sire, bool? Birth) : SimCommand;
 
 /// <summary>
-/// Chooses the couple animation for the couple a character is in (null: any).
+/// Turns a couple animation off or on for the couple a character is in, or (<paramref name="Swap"/>) swaps its parts for them or back.
 /// </summary>
-public sealed record AnimationCommand(CharacterId Who, string? Animation) : SimCommand;
+public sealed record CoupleAnimationCommand(CharacterId Who, string Animation, bool Swap) : SimCommand;
+
+/// <summary>
+/// What a character does at a crib (docs/repopulate-the-wasteland.md "Babies").
+/// </summary>
+public enum CribAction
+{
+    /// <summary>
+    /// Ages the crib's baby up: the child stands up beside the crib in the character's squad.
+    /// </summary>
+    AgeUp,
+}
+
+/// <summary>
+/// A crib row's request: <paramref name="Who"/> walks to the crib <paramref name="Site"/> (a building site's id) and does
+/// <paramref name="Action"/> there; <paramref name="Baby"/> names the crib's baby (0: whichever it holds).
+/// </summary>
+public sealed record CribCommand(CharacterId Who, string Site, CribAction Action, ulong Baby = 0) : SimCommand;
 
 /// <summary>
 /// What a debug row (F10) asks the family system to do (docs/repopulate-the-wasteland.md "Debug rows").
@@ -56,6 +73,16 @@ public enum DebugAction
     /// Ends the wait after a birth for the character and their partner.
     /// </summary>
     EndWait,
+
+    /// <summary>
+    /// Gives the character's couple a new night now: today's chance is theirs again, so they roll at the next check in bed (the debug clock
+    /// only sets the hour within a day, so it never brings one).
+    /// </summary>
+    NewNight,
+    /// <summary>
+    /// Makes the character's babies ready for a crib now.
+    /// </summary>
+    BabyReady,
 
     /// <summary>
     /// Shows a full-term belly on the character, pregnant or not, to check the engine draws it (a pregnancy sets its own size again at the next

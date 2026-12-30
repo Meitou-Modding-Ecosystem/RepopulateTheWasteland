@@ -1,0 +1,367 @@
+{
+ "pair": [
+  "Dumb",
+  "Dumb"
+ ],
+ "arc": "the-treasure",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I found a map. A treasure map. Look, there's an X.",
+     "hive": "This one found a map. A treasure map. Look, there is an X."
+    },
+    {
+     "s": "B",
+     "t": "Where's the X?"
+    },
+    {
+     "s": "A",
+     "t": "Here. Near the big rock."
+    },
+    {
+     "s": "B",
+     "t": "Which big rock?"
+    },
+    {
+     "s": "A",
+     "t": "The big one."
+    },
+    {
+     "s": "B",
+     "t": "Oh. That one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I can't sleep. I keep thinking about the treasure.",
+     "hive": "This one cannot sleep. It keeps thinking about the treasure."
+    },
+    {
+     "s": "A",
+     "t": "Me too. What do you think it is?",
+     "hive": "This one too. What do you think it is?"
+    },
+    {
+     "s": "B",
+     "t": "Gold. Or a sword. Or a really big sandwich."
+    },
+    {
+     "s": "A",
+     "t": "A sandwich would be gone by now."
+    },
+    {
+     "s": "B",
+     "t": "Not if it's a magic sandwich.",
+     "hive": "Not if it is a magic sandwich."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been counting big rocks. There's a lot.",
+     "hive": "This one has been counting big rocks. There is a lot."
+    },
+    {
+     "s": "B",
+     "t": "How many?"
+    },
+    {
+     "s": "A",
+     "t": "I got to nine and then forgot.",
+     "hive": "This one got to nine and then forgot."
+    },
+    {
+     "s": "B",
+     "t": "That's alright. Nine's a good number.",
+     "hive": "That is alright. Nine is a good number."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The bandits wanted our map!"
+    },
+    {
+     "s": "A",
+     "t": "I ate it.",
+     "hive": "This one ate it."
+    },
+    {
+     "s": "B",
+     "t": "You ate the map?"
+    },
+    {
+     "s": "A",
+     "t": "So they couldn't have it."
+    },
+    {
+     "s": "B",
+     "t": "Now we can't have it either."
+    },
+    {
+     "s": "A",
+     "t": "I remember it. Mostly. There was an X."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if someone tries to steal our map?"
+     },
+     {
+      "s": "A",
+      "t": "I'll eat it.",
+      "hive": "This one will eat it."
+     },
+     {
+      "s": "B",
+      "t": "Then we won't have it."
+     },
+     {
+      "s": "A",
+      "t": "But they won't either. That's fair.",
+      "hive": "But they will not either. That is fair."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That man says he's got a map too. With the same X.",
+     "hive": "That man says he has got a map too. With the same X."
+    },
+    {
+     "s": "A",
+     "t": "He's selling it?"
+    },
+    {
+     "s": "B",
+     "t": "Ten cats."
+    },
+    {
+     "s": "A",
+     "t": "Buy it! We need a map. I ate ours.",
+     "hive": "Buy it! We need a map. This one ate ours."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "We need a new map. Do you think anyone sells treasure maps?"
+     },
+     {
+      "s": "B",
+      "t": "In town. Probably. Everyone in town sells everything."
+     },
+     {
+      "s": "A",
+      "t": "Then we'll buy one. Or two."
+     },
+     {
+      "s": "B",
+      "t": "Two treasures!"
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What would you do with treasure?"
+    },
+    {
+     "s": "B",
+     "t": "Buy a house. With a big table. For eating."
+    },
+    {
+     "s": "A",
+     "t": "Who'd sit at it?"
+    },
+    {
+     "s": "B",
+     "t": "Me. And you. And anyone hungry.",
+     "hive": "This one. And you. And anyone hungry."
+    },
+    {
+     "s": "A",
+     "t": "That's a good table.",
+     "hive": "That is a good table."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We found it! The big rock! There's a hole!"
+    },
+    {
+     "s": "A",
+     "t": "There's a box!"
+    },
+    {
+     "s": "B",
+     "t": "What's in it?"
+    },
+    {
+     "s": "A",
+     "t": "A note. It says ha ha."
+    },
+    {
+     "s": "B",
+     "t": "That's not treasure.",
+     "hive": "That is not treasure."
+    },
+    {
+     "s": "A",
+     "t": "It's a very rude treasure."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'm sad about the treasure.",
+     "hive": "This one is sad about the treasure."
+    },
+    {
+     "s": "B",
+     "t": "Me too. But it was fun. Looking.",
+     "hive": "This one too. But it was fun. Looking."
+    },
+    {
+     "s": "A",
+     "t": "It was the best fun I've had.",
+     "hive": "It was the best fun this one has had."
+    },
+    {
+     "s": "B",
+     "t": "Then it was treasure. Kind of."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found something! On the bandit! A real coin. Gold!",
+     "hive": "This one found something! On the bandit! A real coin. Gold!"
+    },
+    {
+     "s": "A",
+     "t": "Real gold?"
+    },
+    {
+     "s": "B",
+     "t": "I bit it. It's real.",
+     "hive": "This one bit it. It is real."
+    },
+    {
+     "s": "A",
+     "t": "That's treasure!"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I've decided. We'll find real treasure. Someday.",
+      "hive": "This one has decided. We will find real treasure. Someday."
+     },
+     {
+      "s": "A",
+      "t": "How?"
+     },
+     {
+      "s": "B",
+      "t": "We'll keep looking. Together. That's how you find things.",
+      "hive": "We will keep looking. Together. That is how you find things."
+     }
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've worked it out. The real treasure.",
+     "hive": "This one has worked it out. The real treasure."
+    },
+    {
+     "s": "B",
+     "t": "What is it?"
+    },
+    {
+     "s": "A",
+     "t": "You. You're my treasure.",
+     "hive": "You. You are this one's treasure."
+    },
+    {
+     "s": "B",
+     "t": "That's what the note should have said.",
+     "hive": "That is what the note should have said."
+    },
+    {
+     "s": "A",
+     "t": "I'll write it. In the box. For the next people.",
+     "hive": "This one will write it. In the box. For the next people."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

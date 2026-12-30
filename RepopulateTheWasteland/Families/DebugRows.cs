@@ -20,8 +20,10 @@ public static class DebugRows
     public static void Add(ModContext context)
     {
         context.AddDebugCommand("Families: make pregnant", c => Send(c, DebugAction.Conceive, 0));
+        context.AddDebugCommand("Families: new night now", c => Send(c, DebugAction.NewNight, 0));
         context.AddDebugCommand("Families: advance pregnancy (days)", c => Send(c, DebugAction.Advance, Days(c.Field)), hasField: true);
         context.AddDebugCommand("Families: give birth now", c => Send(c, DebugAction.Birth, 0));
+        context.AddDebugCommand("Families: baby ready for a crib", c => Send(c, DebugAction.BabyReady, 0));
         context.AddDebugCommand("Families: grow child (days)", c => Send(c, DebugAction.Grow, Days(c.Field)), hasField: true);
         context.AddDebugCommand("Families: end wait after birth", c => Send(c, DebugAction.EndWait, 0));
         context.AddDebugCommand("Families: show full belly (test)", c => Send(c, DebugAction.Belly, 0));

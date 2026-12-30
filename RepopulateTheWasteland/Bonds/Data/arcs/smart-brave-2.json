@@ -1,0 +1,365 @@
+{
+ "pair": [
+  "Smart",
+  "Brave"
+ ],
+ "arc": "the-map-room",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been drawing a map of every fight we've had.",
+     "hive": "This one has been drawing a map of every fight we have had."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "To see where we go wrong. Look. You always charge from the left."
+    },
+    {
+     "s": "B",
+     "t": "I'm left handed.",
+     "hive": "This one is left handed."
+    },
+    {
+     "s": "A",
+     "t": "The enemy has noticed. They've noticed too."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Show me the map again.",
+     "hive": "Show this one the map again."
+    },
+    {
+     "s": "A",
+     "t": "Here. These are you. These are them."
+    },
+    {
+     "s": "B",
+     "t": "I look like I'm winning.",
+     "hive": "This one looks like it is winning."
+    },
+    {
+     "s": "A",
+     "t": "You look like you're always surrounded."
+    },
+    {
+     "s": "B",
+     "t": "That's what winning looks like when you're brave.",
+     "hive": "That is what winning looks like when you are brave."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Next fight, charge from the right. Just once. Surprise them."
+    },
+    {
+     "s": "B",
+     "t": "It'll feel wrong.",
+     "hive": "It will feel wrong."
+    },
+    {
+     "s": "A",
+     "t": "Surprise always feels wrong to the person doing it."
+    },
+    {
+     "s": "B",
+     "t": "Fine. Right. Once."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I charged right! They didn't see me coming!",
+     "hive": "This one charged right! They did not see it coming!"
+    },
+    {
+     "s": "A",
+     "t": "I know. I drew it already.",
+     "hive": "This one knows. It drew it already."
+    },
+    {
+     "s": "B",
+     "t": "You drew it in the fight?"
+    },
+    {
+     "s": "A",
+     "t": "In the dirt. With my foot. While you were winning.",
+     "hive": "In the dirt. With its foot. While you were winning."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When's the next fight? I want to try the right side.",
+      "hive": "When is the next fight? This one wants to try the right side."
+     },
+     {
+      "s": "A",
+      "t": "You can't just want a fight."
+     },
+     {
+      "s": "B",
+      "t": "I can. I'm very good at it.",
+      "hive": "This one can. It is very good at it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a map shop here. Real maps. Old ones."
+    },
+    {
+     "s": "B",
+     "t": "Buy me one. Of somewhere I've never fought.",
+     "hive": "Buy this one one. Of somewhere it has never fought."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "So you can plan it before I get there. I like when you plan.",
+     "hive": "So you can plan it before this one gets there. It likes when you plan."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I want to map somewhere new. Somewhere we haven't been.",
+      "hive": "This one wants to map somewhere new. Somewhere we have not been."
+     },
+     {
+      "s": "B",
+      "t": "The Ashlands?"
+     },
+     {
+      "s": "A",
+      "t": "Too dangerous."
+     },
+     {
+      "s": "B",
+      "t": "That's why I want to go.",
+      "hive": "That is why this one wants to go."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why do you plan everything?"
+    },
+    {
+     "s": "A",
+     "t": "My sister went into a fight without a plan. She didn't come back.",
+     "hive": "This one's sister went into a fight without a plan. She did not come back."
+    },
+    {
+     "s": "B",
+     "t": "I'm sorry.",
+     "hive": "This one is sorry."
+    },
+    {
+     "s": "A",
+     "t": "That's why I draw. So you always come back.",
+     "hive": "That is why this one draws. So you always come back."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. You charged left. Out of habit.",
+     "hive": "You are awake. You charged left. Out of habit."
+    },
+    {
+     "s": "B",
+     "t": "I forgot.",
+     "hive": "This one forgot."
+    },
+    {
+     "s": "A",
+     "t": "I know. I've drawn a new map. With an arrow. On your shield.",
+     "hive": "This one knows. It has drawn a new map. With an arrow. On your shield."
+    },
+    {
+     "s": "B",
+     "t": "On my shield?"
+    },
+    {
+     "s": "A",
+     "t": "So you never forget again."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if I forget the plan in a fight?",
+      "hive": "What if this one forgets the plan in a fight?"
+     },
+     {
+      "s": "A",
+      "t": "Then I'll shout it."
+     },
+     {
+      "s": "B",
+      "t": "I can't hear in fights.",
+      "hive": "This one cannot hear in fights."
+     },
+     {
+      "s": "A",
+      "t": "Then I'll draw it on your shield.",
+      "hive": "Then this one will draw it on your shield."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I looked at your maps. All of them. You put me in every one.",
+     "hive": "This one looked at your maps. All of them. You put it in every one."
+    },
+    {
+     "s": "A",
+     "t": "You're in every fight."
+    },
+    {
+     "s": "B",
+     "t": "You drew me with a little sword. And a smile.",
+     "hive": "You drew this one with a little sword. And a smile."
+    },
+    {
+     "s": "A",
+     "t": "You're always smiling in fights."
+    },
+    {
+     "s": "B",
+     "t": "Because you're watching.",
+     "hive": "Because you are watching."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've started a new map. Not a fight. A place.",
+     "hive": "This one has started a new map. Not a fight. A place."
+    },
+    {
+     "s": "B",
+     "t": "Where?"
+    },
+    {
+     "s": "A",
+     "t": "Somewhere we could live. Hills, water, a wall. Easy to defend."
+    },
+    {
+     "s": "B",
+     "t": "Easy to defend? You're so romantic."
+    },
+    {
+     "s": "A",
+     "t": "For us, that's romantic.",
+     "hive": "For us, that is romantic."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Finish the map. The place we'll live.",
+     "hive": "Finish the map. The place we will live."
+    },
+    {
+     "s": "A",
+     "t": "I have. Look.",
+     "hive": "This one has. Look."
+    },
+    {
+     "s": "B",
+     "t": "There's two little people on the hill."
+    },
+    {
+     "s": "A",
+     "t": "One with a sword. One with a map."
+    },
+    {
+     "s": "B",
+     "t": "Both smiling."
+    },
+    {
+     "s": "A",
+     "t": "Both smiling."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

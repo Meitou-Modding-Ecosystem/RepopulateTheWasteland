@@ -1,0 +1,348 @@
+{
+ "pair": [
+  "Dumb",
+  "Dumb"
+ ],
+ "arc": "the-song",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made up a song. Do you want to hear it?",
+     "hive": "This one made up a song. Do you want to hear it?"
+    },
+    {
+     "s": "A",
+     "t": "Yes!"
+    },
+    {
+     "s": "B",
+     "t": "Walking, walking, sand is hot. My feet are sore, my feet are not."
+    },
+    {
+     "s": "A",
+     "t": "That doesn't make sense."
+    },
+    {
+     "s": "B",
+     "t": "It's a song. Songs don't have to.",
+     "hive": "It is a song. Songs do not have to."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been singing your song all day.",
+     "hive": "This one has been singing your song all day."
+    },
+    {
+     "s": "B",
+     "t": "Really?"
+    },
+    {
+     "s": "A",
+     "t": "The squad told me to stop.",
+     "hive": "The squad told this one to stop."
+    },
+    {
+     "s": "B",
+     "t": "That means it's catchy.",
+     "hive": "That means it is catchy."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made a second part. Walking, walking, back to bed. My feet are fine, but not my head.",
+     "hive": "This one made a second part. Walking, walking, back to bed. Its feet are fine, but not its head."
+    },
+    {
+     "s": "B",
+     "t": "That's brilliant!",
+     "hive": "That is brilliant!"
+    },
+    {
+     "s": "A",
+     "t": "Is it?"
+    },
+    {
+     "s": "B",
+     "t": "It rhymes! Bed and head!"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I sang it. In the fight. Really loud.",
+     "hive": "This one sang it. In the fight. Really loud."
+    },
+    {
+     "s": "B",
+     "t": "I heard! So did the bandits!",
+     "hive": "This one heard! So did the bandits!"
+    },
+    {
+     "s": "A",
+     "t": "One of them stopped fighting to listen."
+    },
+    {
+     "s": "B",
+     "t": "Then I hit him.",
+     "hive": "Then this one hit him."
+    },
+    {
+     "s": "A",
+     "t": "Teamwork!"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "We should sing in the next fight. To scare them."
+     },
+     {
+      "s": "A",
+      "t": "Our song isn't scary."
+     },
+     {
+      "s": "B",
+      "t": "It is if you sing it really loud. And really bad."
+     },
+     {
+      "s": "A",
+      "t": "I can do really bad.",
+      "hive": "This one can do really bad."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a man with a drum here. He wants to learn our song."
+    },
+    {
+     "s": "A",
+     "t": "Our song?"
+    },
+    {
+     "s": "B",
+     "t": "He said it's the worst song he's ever heard and he loves it."
+    },
+    {
+     "s": "A",
+     "t": "That's the nicest thing anyone's said about us.",
+     "hive": "That is the nicest thing anyone has said about us."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Do you think anyone else would like our song?"
+     },
+     {
+      "s": "B",
+      "t": "Everyone would. If they heard it."
+     },
+     {
+      "s": "A",
+      "t": "Then we should sing it everywhere."
+     },
+     {
+      "s": "B",
+      "t": "We already do. That's why the squad's angry.",
+      "hive": "We already do. That is why the squad is angry."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My mum sang to me. Before bed. Every night.",
+     "hive": "This one's mum sang to it. Before bed. Every night."
+    },
+    {
+     "s": "B",
+     "t": "What did she sing?"
+    },
+    {
+     "s": "A",
+     "t": "I don't remember the words. Just the sound. Like warm.",
+     "hive": "This one does not remember the words. Just the sound. Like warm."
+    },
+    {
+     "s": "B",
+     "t": "Our song sounds like warm."
+    },
+    {
+     "s": "A",
+     "t": "It does. A bit."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake! I sang to you. The whole night.",
+     "hive": "You are awake! This one sang to you. The whole night."
+    },
+    {
+     "s": "A",
+     "t": "Our song?"
+    },
+    {
+     "s": "B",
+     "t": "And a new part. Walking, walking, please wake up. I'll make you soup in a little cup.",
+     "hive": "And a new part. Walking, walking, please wake up. This one will make you soup in a little cup."
+    },
+    {
+     "s": "A",
+     "t": "That's beautiful.",
+     "hive": "That is beautiful."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If you ever get hurt, I'll sing to you.",
+      "hive": "If you ever get hurt, this one will sing to you."
+     },
+     {
+      "s": "A",
+      "t": "All of it?"
+     },
+     {
+      "s": "B",
+      "t": "All of it. Over and over. Till you wake up just to make me stop.",
+      "hive": "All of it. Over and over. Till you wake up just to make this one stop."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I wrote down our song. On a cloth. Both parts and the soup part.",
+     "hive": "This one wrote down our song. On a cloth. Both parts and the soup part."
+    },
+    {
+     "s": "B",
+     "t": "You can write?"
+    },
+    {
+     "s": "A",
+     "t": "A little. Some words are drawings."
+    },
+    {
+     "s": "B",
+     "t": "That's still writing.",
+     "hive": "That is still writing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The drum man sent word. He sings our song in his bar now. Every night."
+    },
+    {
+     "s": "A",
+     "t": "We're famous!"
+    },
+    {
+     "s": "B",
+     "t": "In one bar."
+    },
+    {
+     "s": "A",
+     "t": "That's famous enough for me.",
+     "hive": "That is famous enough for this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I made a last part. For us.",
+     "hive": "This one made a last part. For us."
+    },
+    {
+     "s": "B",
+     "t": "Sing it."
+    },
+    {
+     "s": "A",
+     "t": "Walking, walking, side by side. You're my home and you're my guide."
+    },
+    {
+     "s": "B",
+     "t": "That's the best part.",
+     "hive": "That is the best part."
+    },
+    {
+     "s": "A",
+     "t": "It's the truest part.",
+     "hive": "It is the truest part."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

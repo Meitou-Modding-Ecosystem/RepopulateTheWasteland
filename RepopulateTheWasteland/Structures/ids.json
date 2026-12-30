@@ -1,5 +1,9 @@
 {
   "blocks": {
+    "crib": 4,
+    "crib-bone": 5,
+    "crib-hiver": 6,
+    "crib-skeleton": 7,
     "double-bed": 0,
     "independent-board": 2,
     "spring-board": 3,

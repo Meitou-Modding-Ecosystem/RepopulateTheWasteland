@@ -1,0 +1,355 @@
+{
+ "pair": [
+  "Honorable",
+  "Dumb"
+ ],
+ "arc": "the-stew",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made stew. Do you want stew?",
+     "hive": "This one made stew. Do you want stew?"
+    },
+    {
+     "s": "A",
+     "t": "What's in it?"
+    },
+    {
+     "s": "B",
+     "t": "Meat. Water. A rock, for flavour."
+    },
+    {
+     "s": "A",
+     "t": "A rock."
+    },
+    {
+     "s": "B",
+     "t": "My mum always put a rock in. I never asked why.",
+     "hive": "This one's mum always put a rock in. It never asked why."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The stew was good."
+    },
+    {
+     "s": "B",
+     "t": "Was it the rock?"
+    },
+    {
+     "s": "A",
+     "t": "I don't think it was the rock.",
+     "hive": "This one does not think it was the rock."
+    },
+    {
+     "s": "B",
+     "t": "I think it was the rock.",
+     "hive": "This one thinks it was the rock."
+    },
+    {
+     "s": "A",
+     "t": "Fine. It was the rock."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The others don't eat my stew. They say it's grey."
+    },
+    {
+     "s": "A",
+     "t": "It is grey."
+    },
+    {
+     "s": "B",
+     "t": "Grey tastes fine!"
+    },
+    {
+     "s": "A",
+     "t": "I'll eat it. Every night. I don't care about grey.",
+     "hive": "This one will eat it. Every night. It does not care about grey."
+    },
+    {
+     "s": "B",
+     "t": "You're the only one who ever says that."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll keep saying it.",
+     "hive": "Then this one will keep saying it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I lost the stew pot in the fight. I threw it at a bandit.",
+     "hive": "This one lost the stew pot in the fight. It threw it at a bandit."
+    },
+    {
+     "s": "A",
+     "t": "Did it work?"
+    },
+    {
+     "s": "B",
+     "t": "He went down. The stew went everywhere."
+    },
+    {
+     "s": "A",
+     "t": "Then it died in honour. We'll get another."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you ever have to throw the stew pot at someone, aim for the head."
+     },
+     {
+      "s": "B",
+      "t": "I always aim for the head. I just hit the knees.",
+      "hive": "This one always aims for the head. It just hits the knees."
+     },
+     {
+      "s": "A",
+      "t": "Knees are good too."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a pot seller here. Iron pots. Proper ones."
+    },
+    {
+     "s": "B",
+     "t": "That one's huge."
+    },
+    {
+     "s": "A",
+     "t": "Big enough for the whole squad. If they'll eat it."
+    },
+    {
+     "s": "B",
+     "t": "They'll eat it if you tell them to. They listen to you."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll tell them. Grey stew for everyone.",
+     "hive": "Then this one will tell them. Grey stew for everyone."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we get to a town can we buy a new pot? A big one?"
+     },
+     {
+      "s": "A",
+      "t": "The biggest they have. I'll carry it.",
+      "hive": "The biggest they have. This one will carry it."
+     },
+     {
+      "s": "B",
+      "t": "You'll carry a pot?"
+     },
+     {
+      "s": "A",
+      "t": "I carried a sword for ten years. A pot's easier."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My mum died in the famine. Before Tinfist's lot came through. She gave me her food.",
+     "hive": "This one's mum died in the famine. Before Tinfist's lot came through. She gave this one her food."
+    },
+    {
+     "s": "A",
+     "t": "That's why you cook."
+    },
+    {
+     "s": "B",
+     "t": "I think so. I don't think about it much. I just want people to eat.",
+     "hive": "This one thinks so. It does not think about it much. It just wants people to eat."
+    },
+    {
+     "s": "A",
+     "t": "That's a good reason. The best one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake! I made stew. Special stew. With two rocks.",
+     "hive": "You are awake! This one made stew. Special stew. With two rocks."
+    },
+    {
+     "s": "A",
+     "t": "Two rocks. I must have been in a bad way.",
+     "hive": "Two rocks. This one must have been in a bad way."
+    },
+    {
+     "s": "B",
+     "t": "You were. I cried into it a little.",
+     "hive": "You were. This one cried into it a little."
+    },
+    {
+     "s": "A",
+     "t": "Then it'll be the best stew yet."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever hurt, I want your stew. Grey and all.",
+      "hive": "If this one is ever hurt, it wants your stew. Grey and all."
+     },
+     {
+      "s": "B",
+      "t": "With a rock?"
+     },
+     {
+      "s": "A",
+      "t": "With as many rocks as you like."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I tried making your stew. It wasn't the same.",
+     "hive": "This one tried making your stew. It was not the same."
+    },
+    {
+     "s": "B",
+     "t": "Did you put a rock in?"
+    },
+    {
+     "s": "A",
+     "t": "I did.",
+     "hive": "This one did."
+    },
+    {
+     "s": "B",
+     "t": "Was it the right kind of rock?"
+    },
+    {
+     "s": "A",
+     "t": "I didn't know there were kinds.",
+     "hive": "This one did not know there were kinds."
+    },
+    {
+     "s": "B",
+     "t": "Oh, there are kinds."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The squad ate all the stew tonight. Every bit. Even the grey bits."
+    },
+    {
+     "s": "A",
+     "t": "I told you they would.",
+     "hive": "This one told you they would."
+    },
+    {
+     "s": "B",
+     "t": "Did you tell them to?"
+    },
+    {
+     "s": "A",
+     "t": "I told them it was the best stew in the Wastes. It's not a lie.",
+     "hive": "This one told them it was the best stew in the Wastes. It is not a lie."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I want to give you my lucky rock. The first one. From my mum's pot.",
+     "hive": "This one wants to give you its lucky rock. The first one. From its mum's pot."
+    },
+    {
+     "s": "A",
+     "t": "You can't give me that.",
+     "hive": "You cannot give this one that."
+    },
+    {
+     "s": "B",
+     "t": "I can. I want it to be in your stew now. Our stew.",
+     "hive": "This one can. It wants it to be in your stew now. Our stew."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll keep it safe. And we'll cook with it every night.",
+     "hive": "Then this one will keep it safe. And we will cook with it every night."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

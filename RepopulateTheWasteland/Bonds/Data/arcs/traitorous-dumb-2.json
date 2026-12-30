@@ -1,0 +1,361 @@
+{
+ "pair": [
+  "Traitorous",
+  "Dumb"
+ ],
+ "arc": "the-lucky-charm",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That's a nice stone you've got on a string."
+    },
+    {
+     "s": "B",
+     "t": "It's my lucky stone. I found it in a river.",
+     "hive": "It is this one's lucky stone. It found it in a river."
+    },
+    {
+     "s": "A",
+     "t": "How lucky is it?"
+    },
+    {
+     "s": "B",
+     "t": "I haven't died yet.",
+     "hive": "This one has not died yet."
+    },
+    {
+     "s": "A",
+     "t": "That is pretty lucky. Out here."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I'll trade you for it. Twenty cats."
+    },
+    {
+     "s": "B",
+     "t": "No. It's lucky."
+    },
+    {
+     "s": "A",
+     "t": "Thirty."
+    },
+    {
+     "s": "B",
+     "t": "It's not for selling. Luck isn't for selling."
+    },
+    {
+     "s": "A",
+     "t": "Everything's for selling."
+    },
+    {
+     "s": "B",
+     "t": "Not luck. Everyone knows that."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I lost it. My stone. It's gone.",
+     "hive": "This one lost it. Its stone. It is gone."
+    },
+    {
+     "s": "A",
+     "t": "Gone where?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. I checked my pockets eleven times.",
+     "hive": "This one does not know. It checked its pockets eleven times."
+    },
+    {
+     "s": "A",
+     "t": "Oh no. That's terrible."
+    },
+    {
+     "s": "B",
+     "t": "You sound funny when you say that."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I nearly died. Twice. That's because I don't have my stone.",
+     "hive": "This one nearly died. Twice. That is because it does not have its stone."
+    },
+    {
+     "s": "A",
+     "t": "You nearly died because you charged six men."
+    },
+    {
+     "s": "B",
+     "t": "With my stone I wouldn't have nearly died.",
+     "hive": "With its stone this one would not have nearly died."
+    },
+    {
+     "s": "A",
+     "t": "I really don't think that's how it works."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Without my stone I'm scared of the next fight.",
+      "hive": "Without its stone this one is scared of the next fight."
+     },
+     {
+      "s": "A",
+      "t": "You've never been scared of anything."
+     },
+     {
+      "s": "B",
+      "t": "I've never been without my stone.",
+      "hive": "This one has never been without its stone."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here. Your stone."
+    },
+    {
+     "s": "B",
+     "t": "You found it!"
+    },
+    {
+     "s": "A",
+     "t": "I took it. On the first night. I was going to sell it.",
+     "hive": "This one took it. On the first night. It was going to sell it."
+    },
+    {
+     "s": "B",
+     "t": "You took it?"
+    },
+    {
+     "s": "A",
+     "t": "I'm sorry. I watched you nearly die and I felt sick.",
+     "hive": "This one is sorry. It watched you nearly die and it felt sick."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I'm not angry.",
+     "hive": "This one is not angry."
+    },
+    {
+     "s": "A",
+     "t": "You should be."
+    },
+    {
+     "s": "B",
+     "t": "You gave it back. That's what matters. My dad said people who give things back are good.",
+     "hive": "You gave it back. That is what matters. This one's dad said people who give things back are good."
+    },
+    {
+     "s": "A",
+     "t": "Your dad never met me."
+    },
+    {
+     "s": "B",
+     "t": "He'd like you. You gave it back.",
+     "hive": "He would like you. You gave it back."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I bought you something. A string. A proper leather one.",
+     "hive": "This one bought you something. A string. A proper leather one."
+    },
+    {
+     "s": "B",
+     "t": "For my stone?"
+    },
+    {
+     "s": "A",
+     "t": "So it doesn't fall off. Or get stolen by thieves."
+    },
+    {
+     "s": "B",
+     "t": "Thieves like you?"
+    },
+    {
+     "s": "A",
+     "t": "Especially thieves like me."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Your stone's string is fraying. It might fall off."
+     },
+     {
+      "s": "B",
+      "t": "Then I'll lose it again.",
+      "hive": "Then this one will lose it again."
+     },
+     {
+      "s": "A",
+      "t": "Not if I fix it. I'm good with strings. For bad reasons.",
+      "hive": "Not if this one fixes it. It is good with strings. For bad reasons."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found another stone. In the stream. It looks just like mine.",
+     "hive": "This one found another stone. In the stream. It looks just like its own."
+    },
+    {
+     "s": "A",
+     "t": "Another lucky one?"
+    },
+    {
+     "s": "B",
+     "t": "It's for you. Now we've both got luck."
+    },
+    {
+     "s": "A",
+     "t": "I don't believe in luck."
+    },
+    {
+     "s": "B",
+     "t": "That's alright. It'll work anyway."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I didn't die. I had your stone in my pocket.",
+     "hive": "This one did not die. It had your stone in its pocket."
+    },
+    {
+     "s": "B",
+     "t": "I told you!"
+    },
+    {
+     "s": "A",
+     "t": "I think it's because you were next to me. Not the stone.",
+     "hive": "This one thinks it is because you were next to it. Not the stone."
+    },
+    {
+     "s": "B",
+     "t": "Maybe it's both."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "I've been carrying the stone. Every day.",
+      "hive": "This one has been carrying the stone. Every day."
+     },
+     {
+      "s": "B",
+      "t": "Is it working?"
+     },
+     {
+      "s": "A",
+      "t": "I haven't died yet.",
+      "hive": "This one has not died yet."
+     },
+     {
+      "s": "B",
+      "t": "See? Told you."
+     }
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you know what the luckiest thing that's ever happened to me is?",
+     "hive": "Do you know what the luckiest thing that has ever happened to this one is?"
+    },
+    {
+     "s": "A",
+     "t": "The river stone?"
+    },
+    {
+     "s": "B",
+     "t": "You. You stole from me and then you stayed.",
+     "hive": "You. You stole from this one and then you stayed."
+    },
+    {
+     "s": "A",
+     "t": "That's not luck. That's me being a very bad thief.",
+     "hive": "That is not luck. That is this one being a very bad thief."
+    },
+    {
+     "s": "B",
+     "t": "Bad thief. Good you."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

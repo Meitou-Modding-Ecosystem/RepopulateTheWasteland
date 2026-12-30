@@ -25,7 +25,10 @@ public sealed record PersonView(
     OffspringRole? Role,
     string? Animation = null,
     string Name = "",
-    string Race = "");
+    string Race = "",
+    string? AnimationNote = null,
+    IReadOnlySet<string>? AnimationsOff = null,
+    IReadOnlySet<string>? AnimationsSwapped = null);
 
 /// <summary>
 /// Every character with family in this world, by character id; replaced whole at each check.

@@ -1,0 +1,378 @@
+{
+ "pair": [
+  "Brave",
+  "Brave"
+ ],
+ "arc": "the-tally",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Seven. I got seven in that fight.",
+     "hive": "Seven. This one got seven in that fight."
+    },
+    {
+     "s": "B",
+     "t": "Eight."
+    },
+    {
+     "s": "A",
+     "t": "You did not get eight."
+    },
+    {
+     "s": "B",
+     "t": "I counted. Eight. One was running, but he counts.",
+     "hive": "This one counted. Eight. One was running, but he counts."
+    },
+    {
+     "s": "A",
+     "t": "Running ones don't count."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've started a tally. On my sword belt. Notches.",
+     "hive": "This one has started a tally. On its sword belt. Notches."
+    },
+    {
+     "s": "A",
+     "t": "How many?"
+    },
+    {
+     "s": "B",
+     "t": "Forty one."
+    },
+    {
+     "s": "A",
+     "t": "I've got forty four.",
+     "hive": "This one has got forty four."
+    },
+    {
+     "s": "B",
+     "t": "You're lying."
+    },
+    {
+     "s": "A",
+     "t": "I'm rounding.",
+     "hive": "This one is rounding."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "New rule. We count together. Out loud. No rounding."
+    },
+    {
+     "s": "B",
+     "t": "Fine. From zero."
+    },
+    {
+     "s": "A",
+     "t": "From zero?"
+    },
+    {
+     "s": "B",
+     "t": "From zero. Fresh start. Fair fight."
+    },
+    {
+     "s": "A",
+     "t": "You just want to catch up."
+    },
+    {
+     "s": "B",
+     "t": "I just want to beat you properly.",
+     "hive": "This one just wants to beat you properly."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Five!"
+    },
+    {
+     "s": "B",
+     "t": "Six!"
+    },
+    {
+     "s": "A",
+     "t": "That one was mine! I hit him first!"
+    },
+    {
+     "s": "B",
+     "t": "I hit him last! Last hit counts!"
+    },
+    {
+     "s": "A",
+     "t": "Since when?"
+    },
+    {
+     "s": "B",
+     "t": "Since now!"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next fight, I'm getting ten. At least.",
+      "hive": "Next fight, this one is getting ten. At least."
+     },
+     {
+      "s": "A",
+      "t": "Then I'll get eleven.",
+      "hive": "Then this one will get eleven."
+     },
+     {
+      "s": "B",
+      "t": "You always say one more than me.",
+      "hive": "You always say one more than this one."
+     },
+     {
+      "s": "A",
+      "t": "Because I always get one more.",
+      "hive": "Because this one always gets one more."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There's a board here. With bounties. Big ones."
+    },
+    {
+     "s": "A",
+     "t": "Let's take the biggest. Whoever gets the head wins."
+    },
+    {
+     "s": "B",
+     "t": "Wins what?"
+    },
+    {
+     "s": "A",
+     "t": "Bragging. Forever."
+    },
+    {
+     "s": "B",
+     "t": "That's the best prize there is.",
+     "hive": "That is the best prize there is."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "We need a real contest. Not just bandits."
+     },
+     {
+      "s": "B",
+      "t": "A bounty?"
+     },
+     {
+      "s": "A",
+      "t": "The biggest one we can find. Winner takes the glory."
+     },
+     {
+      "s": "B",
+      "t": "And the loser buys drinks."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why does it matter so much? Winning?"
+    },
+    {
+     "s": "A",
+     "t": "My brother always won. At everything. Then he died, and I never beat him once.",
+     "hive": "This one's brother always won. At everything. Then he died, and this one never beat him once."
+    },
+    {
+     "s": "B",
+     "t": "So you keep trying to beat everyone."
+    },
+    {
+     "s": "A",
+     "t": "I keep trying to beat him.",
+     "hive": "This one keeps trying to beat him."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. You got eleven before you went down. Eleven.",
+     "hive": "You are awake. You got eleven before you went down. Eleven."
+    },
+    {
+     "s": "B",
+     "t": "And you?"
+    },
+    {
+     "s": "A",
+     "t": "I stopped counting. When you fell.",
+     "hive": "This one stopped counting. When you fell."
+    },
+    {
+     "s": "B",
+     "t": "You stopped counting?"
+    },
+    {
+     "s": "A",
+     "t": "I didn't care any more. I just wanted to get to you.",
+     "hive": "This one did not care any more. It just wanted to get to you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I go down in a fight, keep counting. Win for both of us.",
+      "hive": "If this one goes down in a fight, keep counting. Win for both of us."
+     },
+     {
+      "s": "A",
+      "t": "No. I'd stop counting and come for you.",
+      "hive": "No. This one would stop counting and come for you."
+     },
+     {
+      "s": "B",
+      "t": "You'd lose."
+     },
+     {
+      "s": "A",
+      "t": "I'd win something better.",
+      "hive": "This one would win something better."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I scratched out my notches. All of them.",
+     "hive": "This one scratched out its notches. All of them."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "Because I don't want to beat you. I want to fight next to you.",
+     "hive": "Because this one does not want to beat you. It wants to fight next to you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've got a new tally. Not for kills.",
+     "hive": "This one has got a new tally. Not for kills."
+    },
+    {
+     "s": "B",
+     "t": "For what?"
+    },
+    {
+     "s": "A",
+     "t": "Fights we've both walked away from."
+    },
+    {
+     "s": "B",
+     "t": "How many?"
+    },
+    {
+     "s": "A",
+     "t": "Thirty two. Every one together."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Add one more notch. For today."
+    },
+    {
+     "s": "A",
+     "t": "We didn't fight today."
+    },
+    {
+     "s": "B",
+     "t": "We didn't. But we walked away together. That counts."
+    },
+    {
+     "s": "A",
+     "t": "You and your rules."
+    },
+    {
+     "s": "B",
+     "t": "My rules are good rules.",
+     "hive": "This one's rules are good rules."
+    },
+    {
+     "s": "A",
+     "t": "The best. I'll count them all.",
+     "hive": "The best. This one will count them all."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

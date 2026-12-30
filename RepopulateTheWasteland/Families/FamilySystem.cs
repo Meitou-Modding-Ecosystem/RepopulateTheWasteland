@@ -1,10 +1,12 @@
 using System.Collections.Frozen;
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Fcs;
 using Meitou.Modding;
 using Meitou.Simulation;
 using Meitou.Simulation.Bodies;
+using Meitou.Simulation.Combat;
 using Meitou.Simulation.Editing;
 using Meitou.Simulation.Factions;
 using Meitou.Simulation.Locks;
@@ -19,7 +21,8 @@ namespace RepopulateTheWasteland.Families;
 /// step published.
 /// </summary>
 public sealed class FamilySystem(PopulationData data, PopulationSystem? population, RaceBook races, AnimationBook animations, RngPurpose purpose, Action<string> log)
-    : ITickSystem, IModSaveData, IWorldReady, IExperienceFilter, IPartMaxFilter, IStateHashed
+    : ITickSystem, IModSaveData, IWorldReady, IExperienceFilter, IPartMaxFilter, ICombatSpeedFilter, IStateHashed,
+    Meitou.Simulation.Ai.IChooserOwner
 {
     /// <summary>
     /// Ticks between the family checks (one second of game time at 30 ticks a second).
@@ -44,12 +47,37 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// <summary>
     /// Salts of the mod's rolls.
     /// </summary>
-    const ulong ChanceSalt = 0x5254_5743_4841_4E43, CoinSalt = 0x5254_5743_4F49_4E00, MixSalt = 0x5254_574D_4958_0000;
+    const ulong ChanceSalt = 0x5254_5743_4841_4E43, CoinSalt = 0x5254_5743_4F49_4E00, MixSalt = 0x5254_574D_4958_0000,
+        LeanSalt = 0x5254_574C_4541_4E00, FavourSalt = 0x5254_5746_4156_0000, NameSalt = 0x5254_574E_414D_4500,
+        ChildLookSalt = 0x5254_5743_4C4F_4F4B;
 
     /// <summary>
     /// Everything kept per game.
     /// </summary>
     public FamilyBook Book { get; } = new();
+
+    /// <summary>
+    /// The babies' first stage: carriers and cribs.
+    /// </summary>
+    public Nursery Nursery => _nursery ??= new Nursery(Book, population, log);
+
+    /// <summary>
+    /// <see cref="Nursery"/>'s value, made on first use.
+    /// </summary>
+    Nursery? _nursery;
+
+    /// <summary>
+    /// The Feed babies job at cribs.
+    /// </summary>
+    public FeedJob Feeders => _feeders ??= new FeedJob(() => Book.Babies);
+
+    /// <summary>
+    /// <see cref="Feeders"/>'s value, made on first use.
+    /// </summary>
+    FeedJob? _feeders;
+
+    /// <inheritdoc />
+    public void Register(Meitou.Simulation.Ai.ChooserRegistry chooser) => chooser.Jobs(FeedJob.Type, Feeders);
 
     /// <summary>
     /// The registered races.
@@ -62,6 +90,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public System.Collections.Concurrent.ConcurrentQueue<CharacterId> Births { get; } = new();
 
     /// <summary>
+    /// The children who just grew up, for the interface's pop-up that offers the character editor (any thread).
+    /// </summary>
+    public System.Collections.Concurrent.ConcurrentQueue<CharacterId> GrewUp { get; } = new();
+
+    /// <summary>
     /// The children within reach of a parent, published each check for the experience filter (any thread).
     /// </summary>
     FrozenSet<CharacterId> _learning = FrozenSet<CharacterId>.Empty;
@@ -72,14 +105,26 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     FrozenDictionary<CharacterId, float> _frail = FrozenDictionary<CharacterId, float>.Empty;
 
     /// <summary>
+    /// The health factor each growing child's part health was last scaled to (<see cref="Growing.FleshAfter"/>); not saved, so a loaded game
+    /// starts by holding each child's health to its maximum.
+    /// </summary>
+    readonly Dictionary<CharacterId, float> _scaled = [];
+
+    /// <summary>
+    /// The characters with <see cref="Postpartum.Effect"/>, published each check for the combat speed filter (any thread).
+    /// </summary>
+    FrozenSet<CharacterId> _postpartum = FrozenSet<CharacterId>.Empty;
+
+    /// <summary>
+    /// The characters the mod's postpartum speed cap is on (not saved: the engine does not save caps, and the next check sets them again).
+    /// </summary>
+    readonly HashSet<CharacterId> _capped = [];
+
+    /// <summary>
     /// The families as the interface shows them, published each check (any thread).
     /// </summary>
     public FamilyView View { get; private set; } = FamilyView.Empty;
 
-    /// <summary>
-    /// The last refusal logged per couple, so a night refused for the same reason logs once.
-    /// </summary>
-    readonly Dictionary<(ulong, ulong), Refusal> _told = [];
 
     /// <summary>
     /// Births waiting for room, so the "no room" notice is posted once.
@@ -97,11 +142,31 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public IReadOnlyList<string> InLabor { get; private set; } = [];
 
     /// <summary>
+    /// Grown carriers rocking their babies when they stand idle (<see cref="Families.Cradling"/>).
+    /// </summary>
+    public Cradling Cradling => _cradling ??= new Cradling(Book);
+
+    /// <summary>
+    /// The cradling, made on first use.
+    /// </summary>
+    Cradling? _cradling;
+
+    /// <summary>
+    /// Draws the partners of a couple animation and the carriers in labor without the weapons on their back and hip.
+    /// </summary>
+    public Sheaths Sheaths { get; } = new(data, cold => CharacterRefresh.Refresh(data, cold, CharacterRefreshKind.Equipment));
+
+    /// <summary>
+    /// Who plays one of the mod's lying clips this check (a couple animation, labor): <see cref="Sheaths"/> hides their weapons.
+    /// </summary>
+    readonly HashSet<CharacterId> _lying = [];
+
+    /// <summary>
     /// The pregnancy effects by stage, with and without penalties.
     /// </summary>
-    public static readonly StatusEffect Pregnant = Effect("rtw.pregnant", "Pregnant", 1),
-        PregnantMiddle = Effect("rtw.pregnant.middle", "Pregnant (middle)", Stages.MiddleFactor),
-        PregnantLate = Effect("rtw.pregnant.late", "Pregnant (late)", Stages.LateFactor);
+    public static readonly StatusEffect Pregnant = Effect("rtw.pregnant", ModText.Get("Pregnant"), 1),
+        PregnantMiddle = Effect("rtw.pregnant.middle", ModText.Get("Pregnant (middle)"), Stages.MiddleFactor),
+        PregnantLate = Effect("rtw.pregnant.late", ModText.Get("Pregnant (late)"), Stages.LateFactor);
 
     /// <summary>
     /// The couple animations players can choose from.
@@ -124,9 +189,67 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The clip a carrier plays through labor (<see cref="KenshiClips.Labor"/> when the data has it); null: the knocked-out placeholder.
+    /// The registered mattress frames (<see cref="BedFrameBook"/>).
+    /// </summary>
+    public BedFrameBook Frames { get; init; } = new();
+
+    /// <summary>
+    /// A BUILDING's <c>scale</c> (1 without one).
+    /// </summary>
+    public Func<string, float> BuildingScale { get; init; } = _ => 1;
+
+    /// <summary>
+    /// Whether the loaded game has a clip of that name.
+    /// </summary>
+    public Func<string, bool> ClipExists { get; init; } = _ => true;
+
+    /// <summary>
+    /// The lowest Height a race's character editor allows a grown man (false) or woman (true), by race id; null when it isn't known. A body
+    /// far under it counts as a child's (<see cref="OutsideChildren.Reason.SmallBody"/>).
+    /// </summary>
+    public Func<string, bool, float?> AdultMinHeight { get; init; } = (_, _) => null;
+
+    /// <summary>
+    /// Why each couple's chosen animation did not play the last time they lay together (by the couple's lasting ids); none while it plays.
+    /// </summary>
+    readonly Dictionary<(ulong, ulong), string?> _staging = [];
+
+    /// <summary>
+    /// The clip a carrier plays through labor (<see cref="OwnClips.Labor"/> when the data has it); null: the knocked-out placeholder.
     /// </summary>
     public string? LaborClip { get; init; }
+
+    /// <summary>
+    /// Plays a couple animation's sound at a world point, returning what stops it by fade seconds (null: nothing queued). Null: no sounds (the
+    /// tests).
+    /// </summary>
+    public Func<AnimationSounds, string, Vector3, Action<float>?>? PostSound { get; init; }
+
+    /// <summary>
+    /// The couple animations' sounds playing now.
+    /// </summary>
+    public AnimationSoundPlayer Sounds => _sounds ??= new AnimationSoundPlayer(PostSound, SoundRoll, log);
+
+    /// <summary>
+    /// <see cref="Sounds"/>' value, made on first use.
+    /// </summary>
+    AnimationSoundPlayer? _sounds;
+
+    /// <summary>
+    /// The salt of <see cref="SoundRoll"/>.
+    /// </summary>
+    const ulong SoundSalt = 0x5254_5753_4F55_4E44;
+
+    /// <summary>
+    /// The world <see cref="SoundRoll"/> rolls in, set each step.
+    /// </summary>
+    World? _soundWorld;
+
+    /// <summary>
+    /// A number for a couple and its count of sounds played: which clip a random order plays next.
+    /// </summary>
+    ulong SoundRoll((ulong A, ulong B) couple, int count) =>
+        Rng.Hash(_soundWorld?.Seed ?? 0, couple.A ^ (couple.B * 31), purpose, SoundSalt ^ (ulong)count);
 
     /// <summary>
     /// Whether two characters may be paired (the bond system's: Courting or better); null lets any pair.
@@ -138,14 +261,44 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public void Inputs(World world, IReadOnlyList<SimCommand> commands)
     {
         foreach (var command in commands) Handle(world, command);
-        if (world.Tick % CheckTicks != 0) return;
+        if (world.Tick % CheckTicks == 0) Check(world);
+        Cradling.Step(world);
+        StepSounds(world);
+    }
 
+    /// <summary>
+    /// Plays the couple animations' sounds due this tick, each at its partners' places now.
+    /// </summary>
+    void StepSounds(World world)
+    {
+        if (Sounds.Count == 0) return;
+
+        _soundWorld = world;
+        Sounds.Step(world.Tick, who => world.Characters.IsAlive(who) ? world.Characters.Next[who.Slot].Position : null);
+    }
+
+    /// <summary>
+    /// The family checks, once every <see cref="CheckTicks"/>.
+    /// </summary>
+    void Check(World world)
+    {
+        Feeders.Step(world);
+        _lying.Clear();
+
+        SeeOutsideChildren(world);
         var settings = FamilySettings.Current;
         double now = world.GameHours;
         Nights(world, settings, now);
         Pregnancies(world, settings, now);
+        Recovery(world, settings, now);
+        ChildRegistry.Hold(Book, now);
         Growth(world, settings, now);
+        Reshape(world);
+        Toddlers(world, settings, now);
+        Nursery.Check(world, settings, now, AgeUp);
         Publish(world, settings, now);
+        Sheaths.Keep(world, _lying);
+        Cradling.Refresh(world);
     }
 
     /// <summary>
@@ -167,8 +320,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             case RolesCommand roles when Id(world, roles.Who) is { IsNone: false } who:
                 SetRoles(who, roles.Sire, roles.Birth);
                 break;
-            case AnimationCommand animation when Book.CoupleOf(Id(world, animation.Who)) is { } couple:
-                couple.Animation = animation.Animation;
+            case CoupleAnimationCommand choice when Book.CoupleOf(Id(world, choice.Who)) is { } couple:
+                if (!choice.Swap || animations.Find(choice.Animation) is { AllowSwap: true })
+                    Toggle(choice.Swap ? couple.Swapped : couple.Off, choice.Animation);
+                break;
+            case EditCharacter { Appearance: not null } edit when Id(world, edit.Character) is { IsNone: false } edited
+                && Book.Lineages.GetValueOrDefault(edited) is { Grown: false }:
+                _edited.Add(edited);
+                break;
+            case CribCommand crib:
+                Nursery.Handle(world, crib, FamilySettings.Current, AgeUp);
                 break;
             case DebugCommand debug when Id(world, debug.Who) is { Value: > 0 } who:
                 world.Post(Debug(world, FamilySettings.Current, who, debug));
@@ -192,7 +353,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             DebugAction.Conceive => DebugConceive(world, who, name, now),
             DebugAction.Grow => DebugGrow(who, name, debug.Days),
             DebugAction.EndWait => DebugEndWait(who, name),
+            DebugAction.NewNight => NewNight(Book, who) ? $"{name}'s couple gets a new night: they roll at the next check in bed." : $"{name} has no couple.",
             DebugAction.Belly => DebugBelly(world, who, name),
+            DebugAction.BabyReady => DebugBabyReady(settings, who, name, now),
             _ => DebugMove(settings, who, name, debug, now),
         };
     }
@@ -207,6 +370,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         Book.RestUntil.Remove(couple.A);
         Book.RestUntil.Remove(couple.B);
+        SeeOutsideChild(world, a, couple.A);
+        SeeOutsideChild(world, b, couple.B);
         bool trying = couple.Trying;
         couple.Trying = true;
         var (refusal, carrier, other) = Conception.Check(Book, races, couple, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B), now,
@@ -214,8 +379,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         couple.Trying = trying;
         if (refusal != Refusal.None) return $"No pregnancy for {name}'s couple: {refusal}.";
 
-        Book.Pregnancies[carrier.Id] = new Expecting(carrier.Id, other.Id, now);
-        log($"debug conceived: {carrier.Id.Value} with {other.Id.Value}");
+        if (!Book.Conceive(new Expecting(carrier.Id, other.Id, now))) return $"No pregnancy for {name}'s couple: a partner counts as a child.";
+        log($"debug conceived: {LogName.Of(world, carrier.Id)} with {LogName.Of(world, other.Id)}");
         return $"{NameOf(world, world.LastingIds.Find(carrier.Id))} is pregnant (debug).";
     }
 
@@ -227,7 +392,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (PregnancyOf(who) is not { } p) return $"Neither {name} nor a partner is pregnant.";
 
         double conceived = Moved(p.Conceived, debug.Action, debug.Days, now, settings.PregnancyDays);
-        Book.Pregnancies[p.Carrier] = p with { Conceived = conceived };
+        if (!Book.Reschedule(p.Carrier, conceived)) return "That pregnancy can't be moved: a parent counts as a child.";
         if (debug.Action == DebugAction.Birth) return "Labor starts within a moment.";
 
         int left = Stages.DaysLeft(conceived, now, settings.PregnancyDays);
@@ -263,6 +428,22 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
+    /// Makes the babies of <paramref name="who"/> ready for a crib now.
+    /// </summary>
+    string DebugBabyReady(FamilySettings settings, LastingId who, string name, double now)
+    {
+        var babies = Book.Babies.Values.Where(b => b.BirthParent == who || b.OtherParent == who).ToArray();
+        if (babies.Length == 0) return $"{name} has no baby in a carrier or crib.";
+
+        foreach (var baby in babies)
+        {
+            baby.Unfed = 0;
+            baby.Born = Math.Min(baby.Born, now - Babies.ReadyAt(0, settings.CarrierDays));
+        }
+        return $"{name}'s babies are ready for a crib.";
+    }
+
+    /// <summary>
     /// Shows a full-term belly on <paramref name="who"/>.
     /// </summary>
     string DebugBelly(World world, LastingId who, string name)
@@ -274,6 +455,17 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         return Book.Pregnancies.ContainsKey(who)
             ? $"Full belly shown on {name}; the pregnancy sets its own size again in a moment."
             : $"Full belly shown on {name} until the game is loaded.";
+    }
+
+    /// <summary>
+    /// Gives <paramref name="who"/>'s couple today's chance again (<see cref="DebugAction.NewNight"/>); false when they have no couple.
+    /// </summary>
+    public static bool NewNight(FamilyBook book, LastingId who)
+    {
+        if (book.CoupleOf(who) is not { } couple) return false;
+
+        couple.RolledDay = -1;
+        return true;
     }
 
     /// <summary>
@@ -304,19 +496,28 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         var la = world.LastingIds.GetOrGive(a);
         var lb = world.LastingIds.GetOrGive(b);
+        SeeOutsideChild(world, a, la);
+        SeeOutsideChild(world, b, lb);
         if (PairGate?.Invoke(la, lb) == false)
         {
-            world.Post("They aren't close enough yet. A pair can be paired once they are courting.");
+            world.Post(ModText.Get("They aren't close enough yet. A pair can be paired once they are courting."));
             return;
         }
 
         if (!Book.Pair(la, lb))
         {
-            world.Post("They can't be a couple: one is a child, or they are close kin.");
+            world.Post(ModText.Get("They can't be a couple: one is a child, or they are close kin."));
             return;
         }
 
-        if (Book.CoupleOf(la) is { } couple) couple.Animation ??= animations.Default;
+    }
+
+    /// <summary>
+    /// Adds <paramref name="id"/> to <paramref name="set"/>, or takes it out.
+    /// </summary>
+    static void Toggle(HashSet<string> set, string id)
+    {
+        if (!set.Remove(id)) set.Add(id);
     }
 
     /// <summary>
@@ -333,17 +534,41 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     #region Conception
 
     /// <summary>
-    /// Rolls each trying couple's night once a game day, while both lie in a bed that counts as a double bed.
+    /// Rolls each trying couple's night once a game day, while both lie in a bed that counts as a double bed, or with
+    /// <see cref="FamilySettings.AnyBedInBuilding"/> in any beds of one building. Only a shared double bed plays the couple's animation. A couple
+    /// with a growing child in it (one registered as a child after they paired) does nothing: no animation, no sounds, no chance.
     /// </summary>
     void Nights(World world, FamilySettings settings, double now)
     {
         long day = Conception.Day(now);
         foreach (var couple in Book.Couples)
         {
-            if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b || !SharedDoubleBed(world, a, b)) continue;
+            if (!Book.BothGrown(couple) || Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b)
+            {
+                _together.Remove((couple.A.Value, couple.B.Value));
+                Sounds.Drop((couple.A.Value, couple.B.Value));
+                continue;
+            }
 
-            Cuddle(world, couple, a, b);
-            if (couple.RolledDay == day || !couple.Trying) continue;
+            bool shared = SharedDoubleBed(world, a, b);
+            if (shared) Cuddle(world, couple, a, b);
+            else _together.Remove((couple.A.Value, couple.B.Value));
+
+            var key = (couple.A.Value, couple.B.Value);
+            if (!shared && !(settings.AnyBedInBuilding && BedsInOneBuilding(world, a, b)))
+            {
+                _triedToday.Remove(key);
+                continue;
+            }
+
+            if (!couple.Trying) continue;
+            if (couple.RolledDay == day)
+            {
+                if (_triedToday.Add(key)) world.Post(ModText.Format(TriedToday, NameOf(world, a), NameOf(world, b)));
+                continue;
+            }
+
+            _triedToday.Remove(key);
 
             couple.RolledDay = day;
             Night(world, settings, couple, a, b, now);
@@ -351,18 +576,164 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
+    /// Couples told while they lie together that today's chance is spent (<see cref="TriedToday"/>), so it is told once each time they lie down.
+    /// </summary>
+    readonly HashSet<(ulong, ulong)> _triedToday = [];
+
+    /// <summary>
+    /// The notice for a couple lying down on a day already rolled: the next chance comes after midnight.
+    /// </summary>
+    public static readonly string TriedToday = ModText.Mark("{1} and {2} already had their chance today. The next one comes after midnight.");
+
+    /// <summary>
+    /// The salt of <see cref="NightRoll"/>.
+    /// </summary>
+    const ulong NightSalt = 0x4E49474854;
+
+    /// <summary>
+    /// A number fixed for the couple and the night (a night runs noon to noon, so one does not change at midnight): which of their animations
+    /// they lie together with.
+    /// </summary>
+    ulong NightRoll(World world, Couple couple) =>
+        Rng.Hash(world.Seed, couple.A.Value ^ (couple.B.Value * 31), purpose, NightSalt ^ (ulong)Conception.Day(world.GameHours - 12));
+
+    /// <summary>
     /// Plays the couple's chosen animation on both until the next check and a little past it (each clip set again every check while they lie
-    /// together, so it stops on its own once they get up): the sire clip on the one who sires, the birth clip on the one who births
-    /// (<see cref="Conception.BirthClipFirst"/>).
+    /// together, so it stops on its own once they get up): the clips its placement picks for this bed and pair (<see cref="CoupleStaging"/>),
+    /// the sire clip on the one who sires and the birth clip on the one who births (<see cref="Conception.BirthClipFirst"/>). Both or neither:
+    /// when it can't play, both sleep as usual and the board shows why.
     /// </summary>
     void Cuddle(World world, Couple couple, CharacterId a, CharacterId b)
     {
-        if (animations.Find(couple.Animation) is not { } animation) return;
+        var key = (couple.A.Value, couple.B.Value);
+        _staging.Remove(key);
+        if (!Book.BothGrown(couple))
+        {
+            _together.Remove(key);
+            Sounds.Drop(key);
+            return;
+        }
 
-        bool aBirths = Conception.BirthClipFirst(Book, races, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B));
+        var pa = PartnerOf(world, a, couple.A);
+        var pb = PartnerOf(world, b, couple.B);
+        bool aBirths = Conception.BirthClipFirst(Book, races, pa, pb);
+        var placement = PlacementOf(world, a, b, pa, pb, aBirths);
+        string surface = placement?.Frame?.Surface ?? "mattress";
+        var animation = animations.Tonight(couple, NightRoll(world, couple), surface, placement?.Building);
+        couple.Animation = animation?.Id;
+        if (animation is null)
+        {
+            _together.Remove(key);
+            Sounds.Drop(key);
+            return;
+        }
+
+        var (play, why) = placement is null ? (null, ModText.Get("no bed found")) : CoupleStaging.Resolve(animation, placement,
+            animations.IsSwapped(couple, animation.Id), animations.Forced(animation, placement.Building, surface));
+        if (play is null)
+        {
+            _staging[key] = why;
+            _together.Remove(key);
+            return;
+        }
+
+        var (sire, birth) = aBirths ? (b, a) : (a, b);
+        if (Unplayable(world, sire, play.SireClip, birth, play.BirthClip) is { } missing)
+        {
+            _staging[key] = missing;
+            _together.Remove(key);
+            return;
+        }
+
+        Play(world, key, sire, birth, play, placement!);
+    }
+
+    /// <summary>
+    /// Why the pair of clips can't play on these two bodies (<see cref="BodyClips"/>); null when both can.
+    /// </summary>
+    static string? Unplayable(World world, CharacterId sire, string sireClip, CharacterId birth, string birthClip) => BodyClips.Missing(
+    [
+        (NameOf(world, sire), sireClip, BodyClips.Plays(world, sire, sireClip)),
+        (NameOf(world, birth), birthClip, BodyClips.Plays(world, birth, birthClip)),
+    ]);
+
+    /// <summary>
+    /// Each couple's shared clip start and the clips it began with: kept while they go on lying together with the same clips.
+    /// </summary>
+    readonly Dictionary<(ulong, ulong), (long Start, CouplePlay Play)> _together = [];
+
+    /// <summary>
+    /// Sets both partners' clips, from one shared start (the tick they began this pair of clips) and, where the play gives roots, drawn at
+    /// them in the bed's frame.
+    /// </summary>
+    void Play(World world, (ulong, ulong) key, CharacterId sire, CharacterId birth, CouplePlay play, CouplePlacement placement)
+    {
+        if (!_together.TryGetValue(key, out var together) || together.Play != play)
+        {
+            _together[key] = together = (world.Tick, play);
+            log(PlayLine(key, Book.Couples.FirstOrDefault(c => (c.A.Value, c.B.Value) == key)?.Animation, play));
+        }
+
         long until = world.Tick + CheckTicks + 1;
-        world.Characters.Cold(a.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? animation.BirthClip : animation.SireClip, until);
-        world.Characters.Cold(b.Slot)!.ModClip = new Meitou.Simulation.Carriers.ModClip(aBirths ? animation.SireClip : animation.BirthClip, until);
+        var (sireDrawn, birthDrawn) = Drawn(world, sire, placement.Frame, play);
+        world.Characters.Cold(sire.Slot)!.ModClip = ModClips.Make(play.SireClip, until, together.Start, play.Rate, sireDrawn);
+        world.Characters.Cold(birth.Slot)!.ModClip = ModClips.Make(play.BirthClip, until, together.Start, play.Rate, birthDrawn);
+        _lying.Add(sire);
+        _lying.Add(birth);
+        Sounds.Keep(key, play.Sounds, sire, birth, until);
+    }
+
+    /// <summary>
+    /// The log line when a couple starts a pair of clips: which animation, which clips, and its sounds (none, or the clips that will play).
+    /// </summary>
+    public static string PlayLine((ulong A, ulong B) couple, string? animation, CouplePlay play) =>
+        $"couple {couple.A}+{couple.B} plays {animation ?? "?"} ({play.SireClip}, {play.BirthClip}), sounds: "
+        + (play.Sounds is { } sounds ? string.Join(", ", sounds.Clips.Select(c => c.Name)) : "none");
+
+    /// <summary>
+    /// Where the play's roots are drawn in the world (null: where each lies): the bed's frame placed as the bed is.
+    /// </summary>
+    ((Vector3, Quaternion)?, (Vector3, Quaternion)?) Drawn(World world, CharacterId inBed, BedFrame? frame, CouplePlay play)
+    {
+        if (frame is null || play.SireRoot is null && play.BirthRoot is null) return (null, null);
+        if (world.Characters.Cold(inBed.Slot)?.InWhat is not { } bedId || world.Fixtures.Find(bedId) is not { } bed) return (null, null);
+
+        var turn = bed.Rotation ?? Quaternion.CreateFromAxisAngle(Vector3.UnitY, bed.Yaw);
+        float scale = BuildingScale(bed.RecordId);
+        (Vector3, Quaternion)? At(FramePose? root) => root is { } r ? CoupleStaging.ToWorld(frame, scale, bed.Position, turn, r) : null;
+        return (At(play.SireRoot), At(play.BirthRoot));
+    }
+
+    /// <summary>
+    /// The placement a couple animation is asked for: the bed they share, its frame, and both partners by role where they lie.
+    /// </summary>
+    CouplePlacement? PlacementOf(World world, CharacterId a, CharacterId b, Partner pa, Partner pb, bool aBirths)
+    {
+        if (world.Characters.Cold(a.Slot)?.InWhat is not { } bedId || world.Fixtures.Find(bedId) is not { } bed) return null;
+
+        var frame = Frames.Find(bed.RecordId);
+        var turn = bed.Rotation ?? Quaternion.CreateFromAxisAngle(Vector3.UnitY, bed.Yaw);
+        float scale = BuildingScale(bed.RecordId);
+        var placedA = Placed(world, a, pa, frame, scale, bed.Position, turn);
+        var placedB = Placed(world, b, pb, frame, scale, bed.Position, turn);
+        if (aBirths) (placedA, placedB) = (placedB, placedA);
+        return new CouplePlacement(bed.RecordId, frame, placedA, placedB, ClipExists) { BuildingScale = scale };
+    }
+
+    /// <summary>
+    /// One partner where they lie, in the bed's frame when it has one.
+    /// </summary>
+    static PlacedPartner Placed(World world, CharacterId who, Partner partner, BedFrame? frame, float scale, Vector3 at, Quaternion turn)
+    {
+        var next = world.Characters.Next[who.Slot];
+        var cold = world.Characters.Cold(who.Slot)!;
+        var spot = frame is null ? ((Vector3 Point, Vector3 Facing)?)null
+            : CoupleStaging.InFrame(frame, scale, at, turn, next.Position, next.Yaw);
+        return new PlacedPartner(who, partner.Id, partner.Race, next.Position, next.Yaw, spot?.Point, spot?.Facing)
+        {
+            Appearance = cold.Appearance,
+            LeavingBed = cold.LeavingBed,
+        };
     }
 
     /// <summary>
@@ -370,17 +741,24 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     void Night(World world, FamilySettings settings, Couple couple, CharacterId a, CharacterId b, double now)
     {
+        // Both are looked at again just before the roll: another mod may have made one a child since the last check.
+        SeeOutsideChild(world, a, couple.A);
+        SeeOutsideChild(world, b, couple.B);
         double coin = Roll(world, couple, CoinSalt);
         var (refusal, carrier, other) = Conception.Check(Book, races, couple, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B), now,
             coin, settings.Conception);
-        if (refusal == Refusal.None && !HasRoom(world, a)) refusal = Refusal.Full;
-        Tell(world, couple, refusal);
-        if (refusal != Refusal.None || Roll(world, couple, ChanceSalt) >= settings.ConceptionPercent / 100.0) return;
+        if (refusal == Refusal.None && !HasRoom(world, carrier.Id == couple.A ? a : b)) refusal = Refusal.Full;
+        bool missed = refusal == Refusal.None && Roll(world, couple, ChanceSalt) >= settings.ConceptionPercent / 100.0;
+        if (refusal != Refusal.None || missed)
+        {
+            Tell(world, couple, a, b, refusal);
+            return;
+        }
 
-        Book.Pregnancies[carrier.Id] = new Expecting(carrier.Id, other.Id, now);
+        if (!Book.Conceive(new Expecting(carrier.Id, other.Id, now))) return;
         var carrierId = world.LastingIds.Find(carrier.Id);
-        world.Post($"{NameOf(world, carrierId)} is pregnant.");
-        log($"conceived: {carrier.Id.Value} with {other.Id.Value}");
+        world.Post(ModText.Format("{1} is pregnant.", NameOf(world, carrierId)));
+        log($"conceived: {LogName.Of(world, carrier.Id)} with {LogName.Of(world, other.Id)}");
     }
 
     /// <summary>
@@ -396,25 +774,37 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Whether the squad and faction have room for a child (the recruit's caps).
+    /// Whether both lie in beds of one building (<see cref="Conception.SameBuilding"/>): any beds, shared or not.
     /// </summary>
-    bool HasRoom(World world, CharacterId parent)
+    bool BedsInOneBuilding(World world, CharacterId a, CharacterId b)
     {
-        if (world.Characters.Cold(parent.Slot) is not { SquadId: var squadId } || world.Squads.Find(squadId) is not { } squad) return false;
+        if (BedOf(world, a) is not { } bedA || BedOf(world, b) is not { } bedB) return false;
 
-        return squad.Members.Count < data.Bodies.MaxSquadSize && SquadManagement.CappedHeads(world) < data.Bodies.MaxFactionSize;
+        return Conception.SameBuilding(bedA.Id, bedA.Floor?.Building, bedB.Id, bedB.Floor?.Building);
     }
 
     /// <summary>
-    /// Logs a refusal the first time a couple gets it.
+    /// The bed a character lies in; null when they are not in one.
     /// </summary>
-    void Tell(World world, Couple couple, Refusal refusal)
-    {
-        var key = (couple.A.Value, couple.B.Value);
-        if (_told.GetValueOrDefault(key) == refusal) return;
+    static Fixture? BedOf(World world, CharacterId who) =>
+        world.Characters.Cold(who.Slot) is { InSomething: HeldState.Bed, InWhat: { } bed } ? world.Fixtures.Find(bed) : null;
 
-        _told[key] = refusal;
-        if (refusal != Refusal.None) log($"no child tonight for {couple.A.Value} and {couple.B.Value}: {refusal}");
+    /// <summary>
+    /// Whether the carrier's squad and faction have room for a child (<see cref="ChildRoom.Has"/>).
+    /// </summary>
+    bool HasRoom(World world, CharacterId parent)
+    {
+        return ChildRoom.Has(world, data.Bodies.MaxSquadSize, data.Bodies.MaxFactionSize, parent);
+    }
+
+    /// <summary>
+    /// Tells the player why a couple's night brought no child (<see cref="Conception.NoChild"/>, <see cref="Refusal.None"/> when the chance
+    /// missed) and logs it: every night, so a night skipped ahead with the debug tools is told too.
+    /// </summary>
+    void Tell(World world, Couple couple, CharacterId a, CharacterId b, Refusal refusal)
+    {
+        world.Post(ModText.Format(Conception.NoChild(refusal), NameOf(world, a), NameOf(world, b)));
+        log($"no child tonight for {LogName.Of(world, couple.A)} and {LogName.Of(world, couple.B)}: {(refusal == Refusal.None ? "chance" : refusal)}");
     }
 
     /// <summary>
@@ -428,10 +818,52 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     #region Pregnancy and birth
 
     /// <summary>
+    /// Finds again which characters may be children from outside this mod (<see cref="OutsideChildren"/>): every living player character, and
+    /// every partner and parent-to-be the book holds wherever they are.
+    /// </summary>
+    void SeeOutsideChildren(World world)
+    {
+        Book.Outside.Clear();
+        var table = world.Characters;
+        for (int s = 0; s < table.HighWater; s++)
+        {
+            if (table.Next[s].Alive && table.Cold(s) is { IsPlayer: true }) SeeOutsideChild(world, table.IdOf(s), default);
+        }
+
+        var known = Book.Couples.SelectMany(c => (LastingId[])[c.A, c.B])
+            .Concat(Book.Pregnancies.Values.SelectMany(p => (LastingId[])[p.Carrier, p.Other]));
+        foreach (var id in known.Distinct().ToArray())
+        {
+            if (Resolve(world, id) is { } who) SeeOutsideChild(world, who, id);
+        }
+    }
+
+    /// <summary>
+    /// Adds <paramref name="who"/> to the book's children from outside when any sign says it may be one, logging the first time it is seen
+    /// as one. <paramref name="id"/> is its lasting id, or none to give it one only when it is such a child.
+    /// </summary>
+    void SeeOutsideChild(World world, CharacterId who, LastingId id)
+    {
+        var reason = OutsideChildren.Of(world, who, TemplateName, AdultMinHeight);
+        if (reason == OutsideChildren.Reason.None) return;
+
+        if (id.IsNone) id = world.LastingIds.GetOrGive(who);
+        if (Book.Outside.Add(id) && _outsideLogged.Add(id)) log($"{NameOf(world, who)} ({id.Value}) counts as a child ({reason}): no couple, animation or child");
+    }
+
+    /// <summary>
+    /// The name of a CHARACTER record, null when the data has none.
+    /// </summary>
+    string? TemplateName(string recordId) => recordId.Length == 0 ? null : data.Db.Find(recordId)?.Name;
+
+    readonly HashSet<LastingId> _outsideLogged = [];
+
+    /// <summary>
     /// Keeps each carrier's stage effect current and births the due ones.
     /// </summary>
     void Pregnancies(World world, FamilySettings settings, double now)
     {
+        EndChildPregnancies(world);
         foreach (var p in Book.Pregnancies.Values.OrderBy(p => p.Carrier.Value).ToArray())
         {
             if (world.LastingIds.Find(p.Carrier) is not { IsNone: false } carrier || !world.Characters.IsAlive(carrier)) continue;
@@ -440,6 +872,21 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             ShowStage(world, carrier, Stages.StageAt(progress), settings.Penalties);
             Belly.Show(world.Characters.Cold(carrier.Slot)!, settings.ShowBelly ? Belly.Step(progress) : 0);
             if (Stages.Due(p.Conceived, now, settings.PregnancyDays)) Deliver(world, settings, p, carrier, now);
+        }
+    }
+
+    /// <summary>
+    /// Ends every pregnancy one of whose parents counts as a child (only a save from before they counted can hold one), wherever the carrier
+    /// is: no birth, and the carrier's stage effect and belly come off.
+    /// </summary>
+    void EndChildPregnancies(World world)
+    {
+        foreach (var p in Book.ChildPregnancies().ToArray())
+        {
+            Book.EndPregnancy(p.Carrier);
+            if (world.LastingIds.Find(p.Carrier) is { IsNone: false } carrier) ClearStage(world, carrier);
+
+            log($"pregnancy of {LogName.Of(world, p.Carrier)} with {LogName.Of(world, p.Other)} ended: a parent counts as a child");
         }
     }
 
@@ -473,9 +920,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         if (!_labor.TryGetValue(p.Carrier, out long end))
         {
-            if (!HasRoom(world, carrier))
+            if (!Nursery.Carries && !HasRoom(world, carrier))
             {
-                if (_noRoom.Add(p.Carrier)) world.Post($"{NameOf(world, carrier)} is ready to give birth, but there is no room in the squad.");
+                if (_noRoom.Add(p.Carrier)) world.Post(ModText.Format("{1} is ready to give birth, but there is no room in the squad.", NameOf(world, carrier)));
                 return;
             }
 
@@ -497,18 +944,19 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         var cold = world.Characters.Cold(carrier.Slot)!;
         LieDown(world, carrier, cold, settings.LaborSeconds, end);
-        world.Post($"{cold.Name} is going into labor!");
-        log($"labor: {id.Value} until tick {end}");
+        world.Post(ModText.Format("{1} is going into labor!", cold.Name));
+        log($"labor: {LogName.Of(world, id)} until tick {end}");
         return end;
     }
 
     /// <summary>
-    /// Lays the carrier down for the labor: with <see cref="LaborClip"/>, stopped where she stands (a move order to her own spot, as the player's
-    /// move would) playing it until <paramref name="end"/>; without it, knocked out for the labor (<see cref="Labor"/>), the engine's lying pose.
+    /// Lays the carrier down for the labor: with <see cref="LaborClip"/> her body can play (<see cref="BodyClips"/>), stopped where she stands (a
+    /// move order to her own spot, as the player's move would) playing it until <paramref name="end"/>; else knocked out for the labor
+    /// (<see cref="Labor"/>), the engine's lying pose.
     /// </summary>
     void LieDown(World world, CharacterId carrier, CharacterCold cold, int seconds, long end)
     {
-        if (LaborClip is null)
+        if (LaborClip is null || !BodyClips.Plays(world, carrier, LaborClip))
         {
             cold.Medical?.KnockOut(seconds + Labor.KoMargin);
             return;
@@ -519,41 +967,94 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// The birth: the child appears beside the carrier in its squad, takes its looks and skills from both parents, and both parents wait before
-    /// conceiving again. Without room or a place to stand it waits, telling the player once.
+    /// The birth: the baby is a Baby item the carrier holds (<see cref="Nursery"/>), or, without the Baby item in the data, stands up
+    /// beside the carrier in its squad at once; both parents wait before conceiving again. A child that can't stand up for want of room waits,
+    /// telling the player once.
     /// </summary>
     bool Birth(World world, FamilySettings settings, Expecting p, CharacterId carrier, double now)
     {
         var cold = world.Characters.Cold(carrier.Slot)!;
-        var at = world.Characters.Next[carrier.Slot].Position;
-        string record = races.ChildRecordOf(cold.Race?.StringId ?? cold.Appearance?.Race.StringId ?? "");
-        var child = population?.SpawnIntoPlayerSquad(world, cold.SquadId, record, new Vector2(at.X + BirthOffset, at.Z)) ?? CharacterId.None;
-        if (child.IsNone)
+        var baby = new Baby(Book.NextBaby, p.Carrier, p.Other, now, cold.Race?.StringId ?? cold.Appearance?.Race.StringId ?? "");
+        bool born = Nursery.Carries
+            ? Nursery.Give(world, carrier, baby)
+            : Stand(world, baby, carrier, world.Characters.Next[carrier.Slot].Position + new Vector3(BirthOffset, 0, 0), now) is not null;
+        if (!born)
         {
-            if (_noRoom.Add(p.Carrier)) world.Post($"{cold.Name} is ready to give birth, but there is no room in the squad.");
+            if (_noRoom.Add(p.Carrier)) world.Post(ModText.Format("{1} is ready to give birth, but there is no room in the squad.", cold.Name));
             return false;
         }
 
+        Book.NextBaby++;
         _noRoom.Remove(p.Carrier);
-        Book.Pregnancies.Remove(p.Carrier);
+        Book.EndPregnancy(p.Carrier);
         ClearStage(world, carrier);
-        var childId = world.LastingIds.GetOrGive(child);
-        var line = new Lineage(childId, p.Carrier, p.Other, now);
-        Book.Lineages[childId] = line;
         foreach (var parent in (LastingId[])[p.Carrier, p.Other]) Book.RestUntil[parent] = now + settings.WaitDays * 24.0;
 
-        var other = world.LastingIds.Find(p.Other);
-        InheritSkills(world, child, carrier, other);
-        InheritLooks(world, child, carrier, other, line);
-        if (settings.BirthRestHours > 0) cold.Medical?.KnockOut(settings.BirthRestHours * 3600f);
-        world.Post($"{cold.Name} has given birth.");
-        Births.Enqueue(child);
-        log($"born: {childId.Value} to {p.Carrier.Value} and {p.Other.Value}");
+        if (settings.PostpartumHours > 0) Postpartum.Effect.Apply(world, carrier, settings.PostpartumHours);
+        world.Post(ModText.Format("{1} has given birth.", cold.Name));
         return true;
     }
 
     /// <summary>
-    /// The child's stats: a share of each parent's stored level (a parent gone counts 0).
+    /// Ages a baby up at a crib (<see cref="Nursery.AgeUp"/>): the child stands up in <paramref name="who"/>'s squad at the first of
+    /// <paramref name="spots"/> with ground to stand on, or the player is told what stops it: no room in the squad, or no ground.
+    /// </summary>
+    bool AgeUp(World world, Baby baby, CharacterId who, IReadOnlyList<Vector3> spots)
+    {
+        if (!HasRoom(world, who))
+        {
+            world.Post(ModText.Format("There is no room in {1}'s squad for the child.", NameOf(world, who)));
+            return false;
+        }
+
+        if (FirstWalkable(spots, (x, z) => world.Walkability.IsWalkable(x, z)) is { } at && Stand(world, baby, who, at, world.GameHours) is not null)
+            return true;
+
+        world.Post(ModText.Format("There is no open ground beside the crib for {1}'s child to stand on.", NameOf(world, who)));
+        return false;
+    }
+
+    /// <summary>
+    /// The first of <paramref name="spots"/> where <paramref name="walkable"/> says a character can stand; null for none.
+    /// </summary>
+    public static Vector3? FirstWalkable(IReadOnlyList<Vector3> spots, Func<float, float, bool> walkable)
+    {
+        foreach (var spot in spots)
+        {
+            if (walkable(spot.X, spot.Z)) return spot;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// The child of <paramref name="baby"/> as a character at <paramref name="at"/> in <paramref name="squadOf"/>'s squad, as its race's child
+    /// record: its line starts growing up now, it takes its looks and skills from both parents and the naming pop-up is queued. Null without room
+    /// or a place to stand.
+    /// </summary>
+    CharacterId? Stand(World world, Baby baby, CharacterId squadOf, Vector3 at, double now)
+    {
+        if (world.Characters.Cold(squadOf.Slot) is not { } cold) return null;
+
+        string record = races.ChildRecordOf(baby.Race);
+        var child = population?.SpawnIntoPlayerSquad(world, cold.SquadId, record, new Vector2(at.X, at.Z)) ?? CharacterId.None;
+        if (child.IsNone) return null;
+
+        var childId = world.LastingIds.GetOrGive(child);
+        var line = new Lineage(childId, baby.BirthParent, baby.OtherParent, now) { Delivered = baby.Born };
+        Book.Lineages[childId] = line;
+        var birth = world.LastingIds.Find(baby.BirthParent);
+        var other = world.LastingIds.Find(baby.OtherParent);
+        InheritSkills(world, child, birth, other);
+        InheritLooks(world, child, birth, other, line);
+        GiveName(world, child, childId);
+        Births.Enqueue(child);
+        log($"child {LogName.Of(world, childId)} of {LogName.Of(world, baby.BirthParent)} and {LogName.Of(world, baby.OtherParent)} stands up");
+        return child;
+    }
+
+    /// <summary>
+    /// The child's stats: a share of each parent's stored level (a parent gone counts 0), Athletics none.
     /// </summary>
     static void InheritSkills(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent)
     {
@@ -561,34 +1062,102 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         var a = StatsOf(world, birthParent);
         var b = StatsOf(world, otherParent);
-        foreach (var stat in Inheritance.Stats()) stats[stat] = Inheritance.Skill(a?.Stored(stat) ?? 0, b?.Stored(stat) ?? 0);
+        foreach (var stat in Inheritance.Stats()) stats[stat] = Inheritance.SkillOf(stat, a?.Stored(stat) ?? 0, b?.Stored(stat) ?? 0);
     }
 
     /// <summary>
-    /// The child's look between its parents', then its starting height (the least its race allows), keeping both heights for growing up.
+    /// The child's look leaning toward the parent it favours, with that parent's head and hair where they fit and no beard, then the toddler's
+    /// body (<see cref="ToddlerBody"/>), keeping where each slider starts and ends for growing up.
     /// </summary>
     void InheritLooks(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent, Lineage line)
     {
         if (LookOf(world, child) is not { } own) return;
 
         ulong key = line.Child.Value;
-        var blended = Inheritance.Blend(own, LookOf(world, birthParent), LookOf(world, otherParent),
-            i => Rng.Float(Rng.Hash(world.Seed, key, purpose, MixSalt ^ (ulong)i)));
-        Edit(world, child, blended);
+        FcsRecord? a = LookOf(world, birthParent), b = LookOf(world, otherParent);
+        var lean = Favoured(world, key);
+        var leaning = Inheritance.Leaning(Inheritance.MixCount(own), i => Roll(world, key, LeanSalt, i));
+        var blended = Inheritance.Blend(own, a, b, i => Inheritance.Mix(lean, leaning.Contains(i), Roll(world, key, MixSalt, i)));
+        if (world.Characters.Cold(child.Slot)?.Appearance?.Race is { } race)
+            blended = Inheritance.Pick(blended, a, b, lean, (look, field, id) => Fits(look, field, id, race));
+        Edit(world, child, Inheritance.Beardless(blended));
+        if (LookOf(world, child) is { } inherited && Childlike(world, child, line, inherited)) Edit(world, child, inherited);
         line.AdultHeight = HeightOf(world, child);
 
         if (LookOf(world, child) is not { } adult) return;
-        adult.Floats[Inheritance.HeightSlider] = float.MinValue / 2;
-        Edit(world, child, adult);
+        var growing = ToddlerBody.Growing(adult);
+        var toddler = Meitou.Data.Characters.CharacterDraft.Copy(adult);
+        foreach (var (slider, (value, _)) in growing) toddler.Floats[slider] = value;
+        Give(world, child, toddler);
         line.StartHeight = HeightOf(world, child);
+
+        if (LookOf(world, child) is not { } start) return;
+        foreach (var (slider, (_, end)) in growing)
+            if (slider != Inheritance.HeightSlider && start.Floats.TryGetValue(slider, out float from)) line.Body[slider] = (from, end);
     }
+
+    /// <summary>
+    /// Gives a growing child <paramref name="look"/> past the editor's limits where the engine can (a toddler is smaller than any grown body),
+    /// else as an edit, within them.
+    /// </summary>
+    void Give(World world, CharacterId child, FcsRecord look)
+    {
+        if (world.Characters.Cold(child.Slot) is { } cold && ToddlerBody.Apply(data, cold, look)) return;
+        Edit(world, child, look);
+    }
+
+    #endregion
+
+    #region Children from other mods
+
+    /// <summary>
+    /// <see cref="ChildRegistry.Register"/> now (<see cref="RepopulateApi.RegisterChild"/>).
+    /// </summary>
+    public bool RegisterChild(World world, CharacterId child, double ageDays, bool hold, string source)
+    {
+        if (!ChildRegistry.Register(Book, world, child, ageDays, hold, source, world.GameHours)) return false;
+
+        log($"{source} registered child {child.Slot} at {ageDays:0.##} days{(hold ? ", held" : "")}");
+        return true;
+    }
+
+    /// <summary>
+    /// <see cref="ChildRegistry.RegisterFamily"/> from JSON now (<see cref="RepopulateApi.RegisterFamily"/>): null when registered, else why not.
+    /// </summary>
+    public string? RegisterFamily(World world, string source, string json)
+    {
+        var (tree, error) = FamilyTree.Parse(json);
+        if (tree is null) return error;
+
+        error = ChildRegistry.RegisterFamily(Book, world, source, tree, FamilySettings.Current.GrowthDays, world.GameHours);
+        log(error is null ? $"{source} registered a family tree of {tree.People.Count}" : $"{source}'s family tree refused: {error}");
+        return error;
+    }
+
+    /// <summary>
+    /// <see cref="ChildRegistry.SetParents"/> (<see cref="RepopulateApi.SetChildParents"/>).
+    /// </summary>
+    public bool SetChildParents(World world, CharacterId child, CharacterId birthParent, CharacterId otherParent) =>
+        ChildRegistry.SetParents(Book, world, child, birthParent, otherParent);
+
+    /// <summary>
+    /// <see cref="ChildRegistry.GrowUp"/> with the setting's growing days (<see cref="RepopulateApi.GrowUp"/>).
+    /// </summary>
+    public bool GrowUp(World world, CharacterId child) =>
+        ChildRegistry.GrowUp(Book, world, child, FamilySettings.Current.GrowthDays, world.GameHours);
+
+    /// <summary>
+    /// <see cref="ChildRegistry.AgeDays"/> now (<see cref="RepopulateApi.ChildAgeDays"/>).
+    /// </summary>
+    public double? ChildAgeDays(World world, CharacterId child) => ChildRegistry.AgeDays(Book, world, child, world.GameHours);
 
     #endregion
 
     #region Growing up
 
     /// <summary>
-    /// Moves each child's height toward its adult height and marks it grown at the end.
+    /// Moves each child's height toward its adult height and marks it grown at the end. A child still named as its child record (one from a game
+    /// saved before children got names) gets a random name.
     /// </summary>
     void Growth(World world, FamilySettings settings, double now)
     {
@@ -596,9 +1165,18 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         {
             if (line.Grown || world.LastingIds.Find(line.Child) is not { IsNone: false } child || !world.Characters.IsAlive(child)) continue;
 
+            GiveName(world, child, line.Child);
             float progress = (float)Math.Clamp((now - line.Born) / (Math.Max(1, settings.GrowthDays) * 24.0), 0, 1);
-            if (progress >= 1) line.Grown = true;
-            if (!line.Grown && progress - line.Shown < GrowthStep) continue;
+            if (progress >= 1 && !line.Grown)
+            {
+                line.Grown = true;
+                Rename(world, child);
+                GrewUp.Enqueue(child);
+            }
+
+            if (line.Body.Count > 0 && world.Characters.Cold(child.Slot) is { } cold) ChildHead.Show(cold, line.Grown ? 1 : progress);
+            bool older = !line.Grown && ToddlerBody.Older(line) && Upgrade(world, child, line);
+            if (!older && !line.Grown && progress - line.Shown < GrowthStep) continue;
 
             line.Shown = progress;
             SetHeight(world, child, line, progress);
@@ -606,24 +1184,302 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
+    /// Moves a child growing from an older toddler body onto the current one (<see cref="ToddlerBody.Upgrade"/>); whether it could.
+    /// </summary>
+    bool Upgrade(World world, CharacterId child, Lineage line)
+    {
+        if (LookOf(world, child) is not { } look) return false;
+
+        ToddlerBody.Upgrade(line, look);
+        log($"{LogName.Of(world, line.Child)} grows from the newer toddler look");
+        return true;
+    }
+
+    /// <summary>
+    /// Growing children the character editor changed since the last check (<see cref="ToddlerEdits"/>); not saved: a load gives every child its
+    /// grown look's size for its progress anyway.
+    /// </summary>
+    readonly HashSet<LastingId> _edited = [];
+
+    /// <summary>
+    /// Brings each growing child the editor changed back to its size for how far it has grown, taking what the player moved in the growing
+    /// sliders as the look it grows up to.
+    /// </summary>
+    void Reshape(World world)
+    {
+        foreach (var id in _edited.OrderBy(i => i.Value).ToArray())
+        {
+            if (Book.Lineages.GetValueOrDefault(id) is not { Grown: false } line || Resolve(world, id) is not { } child) continue;
+            if (LookOf(world, child) is not { } edited) continue;
+
+            var race = world.Characters.Cold(child.Slot)?.Appearance?.Race;
+            var shown = race is not null ? data.Appearances?.Sanitize(ToddlerEdits.Now(line, edited), race) : null;
+            ToddlerEdits.Retarget(line, edited, shown);
+            SetHeight(world, child, line, line.Shown);
+            log($"{LogName.Of(world, id)} was edited: kept at its growing size");
+        }
+
+        _edited.Clear();
+    }
+
+    /// <summary>
+    /// Gives a child who just stood up a random name from the game's lists for its sex, as a named recruit gets, instead of its child record's
+    /// ("Shek child").
+    /// </summary>
+    void GiveName(World world, CharacterId child, LastingId id)
+    {
+        if (world.Characters.Cold(child.Slot) is not { } cold || data.Db.Find(cold.RecordId) is not { } record) return;
+
+        bool female = cold.Appearance?.Female ?? false;
+        ulong roll = Rng.Hash(world.Seed, id.Value, purpose, NameSalt);
+        if (ChildName(cold.Name, record.Name, data.Appearances is { } looks ? n => looks.RandomName(female, n) : _ => null, roll) is { } name)
+            cold.Name = name;
+    }
+
+    /// <summary>
+    /// The name a child who just stood up takes: one <paramref name="pick"/> gives by <paramref name="roll"/> while it still has its child record's
+    /// (<paramref name="record"/>), else null (it has a name already, or the game has no names).
+    /// </summary>
+    public static string? ChildName(string name, string record, Func<ulong, string?> pick, ulong roll) =>
+        string.Equals(name, record, StringComparison.Ordinal) && pick(roll) is { Length: > 0 } picked ? picked : null;
+
+    /// <summary>
+    /// Gives a grown child its race's name when it still has its child record's ("Wolfkin child"); a name the player gave stays.
+    /// </summary>
+    void Rename(World world, CharacterId child)
+    {
+        if (world.Characters.Cold(child.Slot) is not { } cold || data.Db.Find(cold.RecordId) is not { } record) return;
+
+        string race = record.GetReferences("race") is [var first, ..] ? data.Db.Find(first.TargetStringId)?.Name ?? "" : "";
+        if (GrownName(cold.Name, record.Name, race) is not { } name) return;
+
+        log($"{LogName.Of(world, world.LastingIds.GetOrGive(child))} grew up: now {name}");
+        cold.Name = name;
+    }
+
+    /// <summary>
+    /// The name a grown child takes: its race's (<paramref name="race"/>) while it still has its child record's (<paramref name="record"/>),
+    /// else null (the player named it, or there is no race name).
+    /// </summary>
+    public static string? GrownName(string name, string record, string race) =>
+        race.Length > 0 && string.Equals(name, record, StringComparison.Ordinal) ? race : null;
+
+    /// <summary>
     /// How far growing up moves between two look edits (a twentieth: about every day and a half of thirty).
     /// </summary>
     const float GrowthStep = 0.05f;
 
     /// <summary>
-    /// Sets the child's height for <paramref name="progress"/>.
+    /// Sets the child's height and body for <paramref name="progress"/>: past the editor's limits while it grows, as an edit once grown.
     /// </summary>
     void SetHeight(World world, CharacterId child, Lineage line, float progress)
     {
         if (float.IsNaN(line.StartHeight) || float.IsNaN(line.AdultHeight) || LookOf(world, child) is not { } look) return;
 
         look.Floats[Inheritance.HeightSlider] = Inheritance.Height(line.StartHeight, line.AdultHeight, progress);
-        Edit(world, child, look);
+        foreach (var (slider, (start, adult)) in line.Body) look.Floats[slider] = ToddlerBody.At(start, adult, progress);
+        if (progress >= 1) GrownLook(world, child, line, look);
+        else Childlike(world, child, line, look);
+        if (progress >= 1) Edit(world, child, look);
+        else if (line.Body.Count > 0) Give(world, child, Inheritance.Beardless(look));
+        else Edit(world, child, Inheritance.Beardless(look));
     }
 
     #endregion
 
+    #region Toddlers
+
+    /// <summary>
+    /// The salt of a first steps stumble's rolls.
+    /// </summary>
+    const ulong StumbleSalt = 0x5254_5753_5455_4D42;
+
+    /// <summary>
+    /// The children the first steps speed cap is on (not saved: the engine does not save caps, and the next check sets them again).
+    /// </summary>
+    readonly HashSet<CharacterId> _firstSteps = [];
+
+    /// <summary>
+    /// The tick each child in its first steps stumbles next, once walking (not saved: a load rolls it again).
+    /// </summary>
+    readonly Dictionary<CharacterId, long> _nextStumble = [];
+
+    /// <summary>
+    /// The tick each stumbling child's stumble clip ends.
+    /// </summary>
+    readonly Dictionary<CharacterId, long> _stumbleUntil = [];
+
+    /// <summary>
+    /// Keeps the Toddler effect on each growing child and First steps on each still walking up to speed or stumbling after standing up, then
+    /// caps their speed and trips them up (docs/repopulate-the-wasteland.md "Growing up").
+    /// </summary>
+    void Toddlers(World world, FamilySettings settings, double now)
+    {
+        var stepping = new SortedDictionary<int, (CharacterId Child, LastingId Id, double Hours, bool Stumbles)>();
+        foreach (var line in Book.Lineages.Values)
+        {
+            if (world.LastingIds.Find(line.Child) is not { IsNone: false } child || !world.Characters.IsAlive(child)) continue;
+
+            float athletics = world.Characters.Cold(child.Slot)?.Stats?.Athletics ?? 0;
+            bool stumbles = !line.Grown && Toddler.Stumbles(line.Born, now, settings.FirstStepsDays, athletics);
+            double walkUp = line.Grown ? 0 : Toddler.WalkUpLeft(line.Born, now, settings.WalkUpDays);
+            double first = Math.Max(walkUp, stumbles ? Toddler.FirstStepsLeft(line.Born, now, settings.FirstStepsDays) : 0);
+            Keep(world, child, Toddler.Effect, line.Grown ? 0 : Toddler.GrowingLeft(line.Born, now, settings.GrowthDays));
+            Keep(world, child, Toddler.FirstSteps, first);
+            if (first > 0) stepping[child.Slot] = (child, line.Child, now - line.Born, stumbles);
+        }
+
+        var steppingNow = stepping.Values.Select(s => s.Child).ToHashSet();
+        foreach (var who in _firstSteps.Where(c => !steppingNow.Contains(c)).ToArray()) StopSteps(world, who);
+        foreach (var (child, id, hours, stumbles) in stepping.Values) Step(world, settings, child, id, hours, stumbles);
+    }
+
+    /// <summary>
+    /// Puts <paramref name="effect"/> on for the hours left, or takes it off with none left.
+    /// </summary>
+    static void Keep(World world, CharacterId who, StatusEffect effect, double hours)
+    {
+        bool on = effect.On(world, who) is not null;
+        if (hours > 0 && !on) effect.Apply(world, who, hours);
+        else if (hours <= 0 && on) effect.Remove(world, who);
+    }
+
+    /// <summary>
+    /// One check of a child's first steps: a stumble when one is due, it still stumbles and it walks, and its speed cap (none at all while it
+    /// stumbles), <paramref name="hours"/> after it stood up.
+    /// </summary>
+    void Step(World world, FamilySettings settings, CharacterId who, LastingId id, double hours, bool stumbles)
+    {
+        var cold = world.Characters.Cold(who.Slot)!;
+        long tick = world.Tick;
+        _firstSteps.Add(who);
+
+        bool stumbling = _stumbleUntil.TryGetValue(who, out long until) && tick <= until;
+        if (!stumbling) _stumbleUntil.Remove(who);
+        if (!stumbles) _nextStumble.Remove(who);
+        else if (!_nextStumble.ContainsKey(who)) _nextStumble[who] = NextStumble(world, id, tick);
+        if (stumbles && !stumbling && tick >= _nextStumble[who] && Stumble(world, who, id, cold, tick))
+        {
+            stumbling = true;
+            _nextStumble[who] = NextStumble(world, id, tick);
+        }
+
+        float cap = Toddler.Cap(world.Characters.Next[who.Slot].MaxSpeed, hours, settings.WalkUpDays);
+        cold.SpeedCaps.Set(Toddler.CapKey, stumbling ? 0 : cap);
+    }
+
+    /// <summary>
+    /// The tick of the stumble after <paramref name="tick"/>: 10 to 30 seconds on, rolled from the child and the tick.
+    /// </summary>
+    long NextStumble(World world, LastingId id, long tick)
+    {
+        float seconds = Toddler.SecondsToStumble(Roll(world, id.Value, StumbleSalt, (int)(tick & int.MaxValue)));
+        return tick + Math.Max(1, (long)MathF.Ceiling(seconds / world.TickSeconds));
+    }
+
+    /// <summary>
+    /// Trips the child up when it may stumble: the engine's light hit reaction from the front, played as a mod clip for its length while the
+    /// speed cap stops it. False when it may not, or no clip fits.
+    /// </summary>
+    bool Stumble(World world, CharacterId who, LastingId id, CharacterCold cold, long tick)
+    {
+        float speed = world.Characters.Next[who.Slot].Velocity.Length();
+        bool standing = cold.Medical is { Standing: true };
+        if (!Toddler.MayStumble(standing, cold.InSomething != HeldState.None, !cold.CarriedBy.IsNone, cold.InCombat, speed)) return false;
+        if (cold.ModClip is { } playing && playing.Until >= tick) return false;
+        if (world.SystemOf<CombatSystem>()?.StumbleChooser is not { } choose || world.SystemOf<Meitou.Simulation.Movement.AnimationSystem>()?.Library is not { } library)
+            return false;
+
+        var parts = cold.Medical!.Parts.Select(p => p.Template.StringId).ToArray();
+        if (parts.Length == 0) return false;
+        int start = (int)(Roll(world, id.Value, StumbleSalt + 1, (int)(tick & int.MaxValue)) * parts.Length) % parts.Length;
+        float roll = Roll(world, id.Value, StumbleSalt + 2, (int)(tick & int.MaxValue));
+        if (Toddler.Stumble(parts, start, part => choose(cold, part, false, 0, roll)) is not { } clip) return false;
+
+        long end = tick + Math.Max(1, (long)MathF.Ceiling(clip.Seconds / world.TickSeconds));
+        cold.ModClip = new Meitou.Simulation.Carriers.ModClip(library.Definitions[clip.Clip].Name, end);
+        _stumbleUntil[who] = end;
+        return true;
+    }
+
+    /// <summary>
+    /// Ends a child's first steps: its speed cap and stumble clock go.
+    /// </summary>
+    void StopSteps(World world, CharacterId who)
+    {
+        _firstSteps.Remove(who);
+        _nextStumble.Remove(who);
+        _stumbleUntil.Remove(who);
+        if (world.Characters.TryResolveNext(who, out int slot)) world.Characters.Cold(slot)?.SpeedCaps.Remove(Toddler.CapKey);
+    }
+
+    #endregion
+
+    #region Postpartum
+
+    /// <summary>
+    /// Keeps each birth parent's Postpartum effect for the setting's hours after the birth, putting it back when something took it off early
+    /// (a bathhouse soak) unless the setting lets baths clear it; then holds everyone who has it at <see cref="Postpartum.MoveFactor"/> of their
+    /// top speed.
+    /// </summary>
+    void Recovery(World world, FamilySettings settings, double now)
+    {
+        if (!settings.BathsClearPostpartum)
+        {
+            foreach (var (parent, left) in Postpartum.Recovering(Book.Deliveries(), now, settings.PostpartumHours).Values)
+            {
+                if (Resolve(world, parent) is { } who && Postpartum.Effect.On(world, who) is null) Postpartum.Effect.Apply(world, who, left);
+            }
+        }
+
+        var recovering = new HashSet<CharacterId>();
+        foreach (var birth in Book.Deliveries())
+        {
+            if (Resolve(world, birth.BirthParent) is { } who && world.Characters.Cold(who.Slot) is { } cold && Postpartum.On(cold))
+                recovering.Add(who);
+        }
+
+        foreach (var who in _capped.Where(c => !recovering.Contains(c)).ToArray()) Uncap(world, who);
+        foreach (var who in recovering.OrderBy(c => c.Slot))
+        {
+            float top = world.Characters.Next[who.Slot].MaxSpeed;
+            world.Characters.Cold(who.Slot)!.SpeedCaps.Set(Postpartum.CapKey, Postpartum.Cap(top));
+            _capped.Add(who);
+        }
+
+        _postpartum = recovering.ToFrozenSet();
+    }
+
+    /// <summary>
+    /// Takes the postpartum speed cap off <paramref name="who"/>.
+    /// </summary>
+    void Uncap(World world, CharacterId who)
+    {
+        _capped.Remove(who);
+        if (world.Characters.TryResolveNext(who, out int slot)) world.Characters.Cold(slot)?.SpeedCaps.Remove(Postpartum.CapKey);
+    }
+
+    public float Rate(World world, in CombatSpeedAsk ask) => Postpartum.Rate(ask.Kind, ask.Rate, _postpartum.Contains(ask.Character));
+
+    #endregion
+
     #region Published views
+
+    /// <summary>
+    /// Keeps a growing child's part health in step with its maximum (<see cref="Growing.FleshAfter"/>): the part filter lowers the maximum,
+    /// but the health a child stood up with is an adult's.
+    /// </summary>
+    void ScaleHealth(World world, CharacterId child, float factor)
+    {
+        if (world.Characters.Cold(child.Slot)?.Medical is not { } medical) return;
+
+        float? was = _scaled.TryGetValue(child, out float f) ? f : null;
+        if (was == factor) return;
+
+        foreach (var part in medical.Parts) part.Flesh = Growing.FleshAfter(part.Flesh, part.StoredMaxHp, was, factor);
+        if (factor >= 1) _scaled.Remove(child);
+        else _scaled[child] = factor;
+    }
 
     /// <summary>
     /// Publishes the learners and the children's health factors for the filters.
@@ -640,6 +1496,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             float progress = (float)Math.Clamp((now - line.Born) / (Math.Max(1, settings.GrowthDays) * 24.0), 0, 1);
             float factor = Growing.HealthFactor(settings.NewbornHealthPercent, progress);
             if (factor < 1) frail[child] = factor;
+            ScaleHealth(world, child, factor);
         }
 
         _learning = learning.ToFrozenSet();
@@ -661,6 +1518,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             if (world.Tick >= end || Resolve(world, id) is not { } who) continue;
 
             names.Add(NameOf(world, who));
+            _lying.Add(who);
         }
 
         return names;
@@ -726,16 +1584,20 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             Conception.RoleOf(Book, races, PartnerOf(world, who, id)),
             animations.Find(couple?.Animation)?.Id,
             NameOf(world, who),
-            RaceName(world, who));
+            RaceName(world, who),
+            couple is null ? null : _staging.GetValueOrDefault((couple.A.Value, couple.B.Value)),
+            couple is null ? null : couple.Off.ToFrozenSet(StringComparer.Ordinal),
+            couple is null ? null : couple.Swapped.ToFrozenSet(StringComparer.Ordinal));
     }
 
     /// <summary>
     /// A relative by lasting id: name and whether alive, as far as the world still knows them.
     /// </summary>
-    static Relative RelativeOf(World world, LastingId id)
+    Relative RelativeOf(World world, LastingId id)
     {
         var who = world.LastingIds.Find(id);
-        return new Relative(id, who, who.IsNone ? "" : NameOf(world, who), !who.IsNone && world.Characters.IsAlive(who));
+        string name = who.IsNone ? Book.Names.GetValueOrDefault(id) ?? "" : NameOf(world, who);
+        return new Relative(id, who, name, !who.IsNone && world.Characters.IsAlive(who));
     }
 
     /// <summary>
@@ -757,6 +1619,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         p.DaysLeft is { } days ? $"pregnant, {days} days left" : null,
         p.GrowingDaysLeft is { } grow ? $"growing up, {grow} days left" : null,
     }.Where(s => s is not null));
+
+    /// <summary>
+    /// A text's FNV-1a hash (the same on every machine, unlike <see cref="string.GetHashCode()"/>).
+    /// </summary>
+    internal static ulong Fnv(string text)
+    {
+        ulong h = 0xcbf29ce484222325;
+        foreach (char ch in text) h = (h ^ ch) * 0x100000001b3;
+        return h;
+    }
 
     /// <summary>
     /// Whether a living parent stands within <see cref="LearningReach"/> of the child.
@@ -784,12 +1656,23 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public void Ready(World world, bool fromSave)
     {
         var settings = FamilySettings.Current;
+
+        // A save may hold a pregnancy whose parent counts as a child now: it ends before anything of it is shown.
+        SeeOutsideChildren(world);
+        EndChildPregnancies(world);
         foreach (var p in Book.Pregnancies.Values)
         {
             if (world.LastingIds.Find(p.Carrier) is { IsNone: false } carrier)
                 ShowStage(world, carrier, Stages.StageAt(Stages.Progress(p.Conceived, world.GameHours, settings.PregnancyDays)), settings.Penalties);
         }
 
+        _capped.Clear();
+        _scaled.Clear();
+        _firstSteps.Clear();
+        _nextStumble.Clear();
+        _stumbleUntil.Clear();
+        Nursery.Loaded();
+        Recovery(world, settings, world.GameHours);
         Publish(world, settings, world.GameHours);
     }
 
@@ -806,10 +1689,37 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             hasher.Add((long)c.B.Value);
             hasher.Add(c.Trying);
             hasher.Add(c.RolledDay);
+            foreach (string id in c.Off.Order(StringComparer.Ordinal)) hasher.Add(Fnv(id));
+            hasher.Add(c.Off.Count);
+            foreach (string id in c.Swapped.Order(StringComparer.Ordinal)) hasher.Add(Fnv(id));
+            hasher.Add(c.Swapped.Count);
         }
 
         hasher.Add(Book.Pregnancies.Count);
         hasher.Add(Book.Lineages.Count);
+        hasher.Add(Book.Babies.Count);
+        foreach (var b in Book.Babies.Values.OrderBy(b => b.Key)) hasher.Add(b.Crib is null ? 0UL : Fnv(b.Crib));
+    }
+
+    #endregion
+
+    #region Bed clothes
+
+    /// <summary>
+    /// Each couple of two grown partners living in the world, with who sires and who births (<see cref="Conception.BirthClipFirst"/>, as their
+    /// couple animation places them): the partners bed clothes are for (<see cref="BedClothesSystem"/>). A growing child is never one.
+    /// </summary>
+    public IEnumerable<(LastingId Id, CharacterId Who, BedRole Role)> BedPartners(World world)
+    {
+        foreach (var couple in Book.Couples)
+        {
+            if (Book.IsChild(couple.A) || Book.IsChild(couple.B)) continue;
+            if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b) continue;
+
+            bool aBirths = Conception.BirthClipFirst(Book, races, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B));
+            yield return (couple.A, a, aBirths ? BedRole.Birth : BedRole.Sire);
+            yield return (couple.B, b, aBirths ? BedRole.Sire : BedRole.Birth);
+        }
     }
 
     #endregion
@@ -821,7 +1731,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     static StatusEffect Effect(string id, string name, float factor) => new(id, name)
     {
-        Description = "Expecting a child. The family window shows the days left.",
+        Description = ModText.Get("Expecting a child. The family window shows the days left."),
         Terms = factor >= 1
             ? []
             :
@@ -861,7 +1771,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// The character's name, or "Someone".
     /// </summary>
     static string NameOf(World world, CharacterId who) =>
-        !who.IsNone && world.Characters.TryResolveNext(who, out int s) && world.Characters.Cold(s) is { Name.Length: > 0 } c ? c.Name : "Someone";
+        !who.IsNone && world.Characters.TryResolveNext(who, out int s) && world.Characters.Cold(s) is { Name.Length: > 0 } c ? c.Name : ModText.Get("Someone");
 
     /// <summary>
     /// The name of the character's race, or "".
@@ -879,6 +1789,56 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         !who.IsNone && world.Characters.TryResolveNext(who, out int s) && world.Characters.Cold(s)?.Appearance?.Body?.Record is { } look
             ? Meitou.Data.Characters.CharacterDraft.Copy(look)
             : null;
+
+    /// <summary>
+    /// The parent the child <paramref name="key"/> favours, rolled once per child.
+    /// </summary>
+    Parent Favoured(World world, ulong key) => Roll(world, key, FavourSalt, 0) < 0.5f ? Parent.Birth : Parent.Other;
+
+    /// <summary>
+    /// A roll in [0, 1) for the child <paramref name="key"/>, the salt and the index.
+    /// </summary>
+    float Roll(World world, ulong key, ulong salt, int i) => Rng.Float(Rng.Hash(world.Seed, key, purpose, salt ^ (ulong)i));
+
+    /// <summary>
+    /// Whether <paramref name="id"/> under <paramref name="key"/> survives the engine's look check for <paramref name="race"/> and the look's sex
+    /// (a head or hair the race doesn't offer would become its first head or none); false without the install's looks.
+    /// </summary>
+    bool Fits(FcsRecord look, string key, string id, GameRecord race)
+    {
+        var proposed = Meitou.Data.Characters.CharacterDraft.Copy(look);
+        proposed.Strings[key] = id;
+        return data.Appearances?.Sanitize(proposed, race)?.Strings.GetValueOrDefault(key) == id;
+    }
+
+    /// <summary>
+    /// Keeps a growing child's <paramref name="look"/> to a child's head and hair (<see cref="ChildLooks.Childlike"/>), picked from what its race
+    /// offers its sex by rolls of its own; whether it changed the look. Nothing without the child's race.
+    /// </summary>
+    bool Childlike(World world, CharacterId child, Lineage line, FcsRecord look)
+    {
+        if (world.Characters.Cold(child.Slot)?.Appearance?.Race is not { } race) return false;
+
+        bool female = look.Bools.TryGetValue("sex female", out bool f) && f;
+        return ChildLooks.Childlike(look, line, key => Offered(race, key, female), (key, id) => Fits(look, key, id, race),
+            i => Roll(world, line.Child.Value, ChildLookSalt, i));
+    }
+
+    /// <summary>
+    /// Gives a grown child's <paramref name="look"/> back the head and hair it inherited (<see cref="ChildLooks.Grown"/>).
+    /// </summary>
+    void GrownLook(World world, CharacterId child, Lineage line, FcsRecord look)
+    {
+        if (world.Characters.Cold(child.Slot)?.Appearance?.Race is not { } race) return;
+
+        ChildLooks.Grown(look, line, (key, id) => Fits(look, key, id, race));
+    }
+
+    /// <summary>
+    /// The heads <paramref name="race"/> offers the sex, or its hair styles, by string id.
+    /// </summary>
+    static IEnumerable<string> Offered(GameRecord race, string key, bool female) =>
+        race.GetReferences(key == ChildLooks.HeadKey ? female ? "heads female" : "heads male" : "hairs").Select(r => r.TargetStringId);
 
     static float HeightOf(World world, CharacterId who) =>
         LookOf(world, who)?.Floats.TryGetValue(Inheritance.HeightSlider, out float h) == true ? h : float.NaN;

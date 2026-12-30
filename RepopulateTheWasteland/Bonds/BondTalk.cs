@@ -112,6 +112,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
     {
         Bodies(members, now);
         var busy = Busy(speech);
+        var held = Encouragement.Held(book, world.Seed, Encouragement.Slot(now, settings.SmallTalkGapHours), purpose);
         float talk = settings.TalkMetres * 10f;
         for (int i = 0; i < members.Count; i++)
         {
@@ -123,7 +124,11 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
                 if (book.Find(a.Lasting, b.Lasting) is not { } bond || busy.Contains(a.Id) || busy.Contains(b.Id)) continue;
                 if (speech.IsInConversation(a.Id) || speech.IsInConversation(b.Id)) continue;
 
-                var pair = new Pair(bond, Low(a, b), High(a, b), moment);
+                var pair = new Pair(bond, Low(a, b), High(a, b), moment)
+                {
+                    Encouraged = book.Encouraged.Contains(key),
+                    MayChat = Encouragement.MayChat(held, a.Lasting, b.Lasting),
+                };
                 if (Speak(world, speech, pair, settings, now) is { } chain)
                 {
                     _chains[key] = (chain, a.Id, b.Id);
@@ -208,7 +213,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
             return Play(world, speech, pair, beat, pair.Arc!.Pair, m => m.Temper.ToString());
         }
 
-        if (!pair.Moment.Together || now - pair.Bond.LastChat < settings.SmallTalkGapHours) return null;
+        if (!pair.MayChat || !pair.Moment.Together || now - pair.Bond.LastChat < settings.SmallTalkGapHours) return null;
 
         return Chat(world, speech, pair, settings, today, now);
     }
@@ -278,28 +283,30 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
 
         bool couple = bond.PairedDay >= 0;
         var level = BondRules.LevelOf(bond.Days, settings.CourtingDays, couple);
-        if (!couple && !MayTalkBefore(bond, level, settings, today)) return null;
+        if (!couple && !MayTalkBefore(bond, level, settings, today, pair.Encouraged)) return null;
 
         if (RaceAllowed(pair, today) && Pick(world, pair, lines.RaceFor(pair.Low.Kin, pair.High.Kin), bond.UsedRace, level) is { } race)
         {
             bond.RaceToday++;
-            return Said(pair, couple, today, now, Play(world, speech, pair, race.Lines, RaceNames(pair), m => m.Kin.ToString()));
+            return Said(pair, couple || pair.Encouraged, today, now, Play(world, speech, pair, race.Lines, RaceNames(pair), m => m.Kin.ToString()));
         }
 
         if (couple && bond.ChatsToday >= ChatsAfter) return null;
         if (Pick(world, pair, lines.ChatsFor(pair.Low.Temper, pair.High.Temper), bond.UsedChats, level) is not { } chat) return null;
 
         bond.ChatsToday++;
-        return Said(pair, couple, today, now, Play(world, speech, pair, chat.Lines, TemperNames(pair), m => m.Temper.ToString()));
+        return Said(pair, couple || pair.Encouraged, today, now, Play(world, speech, pair, chat.Lines, TemperNames(pair), m => m.Temper.ToString()));
     }
 
     /// <summary>
-    /// Whether a pair not yet a couple may chat now: Close or better, nothing said today, and the squad under the setting's chats a day.
+    /// Whether a pair not yet a couple may chat now: nothing said today, and Close or better with the squad under the setting's chats a day,
+    /// unless the player encouraged them.
     /// </summary>
-    bool MayTalkBefore(Bond bond, BondLevel level, FamilySettings settings, long today)
+    bool MayTalkBefore(Bond bond, BondLevel level, FamilySettings settings, long today, bool encouraged)
     {
         int had = _before.Day == today ? _before.Chats : 0;
-        return AllowsBefore(level, bond.ChatsToday + bond.RaceToday, had, settings.ChatsBeforePairing);
+        int pairToday = bond.ChatsToday + bond.RaceToday;
+        return encouraged ? pairToday == 0 : AllowsBefore(level, pairToday, had, settings.ChatsBeforePairing);
     }
 
     /// <summary>
@@ -310,12 +317,13 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         level >= TalkBefore && pairToday == 0 && squadToday < cap;
 
     /// <summary>
-    /// Notes a chat played, counting it against the squad's day when the pair is not yet a couple; returns the chain.
+    /// Notes a chat played, counting it against the squad's day unless <paramref name="uncounted"/> (a couple, or an encouraged pair); returns
+    /// the chain.
     /// </summary>
-    int? Said(Pair pair, bool couple, long today, double now, int? chain)
+    int? Said(Pair pair, bool uncounted, long today, double now, int? chain)
     {
         pair.Bond.LastChat = now;
-        if (!couple) _before = (today, (_before.Day == today ? _before.Chats : 0) + 1);
+        if (!uncounted) _before = (today, (_before.Day == today ? _before.Chats : 0) + 1);
         return chain;
     }
 
@@ -372,6 +380,21 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
     #region Playing
 
     /// <summary>
+    /// Whom a speaker turns to face for its line: the other of the pair, unless it lies in a bed or is held in a seat, cage or the like, where
+    /// turning it would twist its body out of the pose it is held in (a couple's clip in a double bed).
+    /// </summary>
+    public static CharacterId Facing(Meitou.Simulation.Locks.HeldState held, CharacterId other) =>
+        held == Meitou.Simulation.Locks.HeldState.None ? other : CharacterId.None;
+
+    /// <summary>
+    /// What <paramref name="who"/> is held in (none when gone).
+    /// </summary>
+    static Meitou.Simulation.Locks.HeldState HeldIn(World world, CharacterId who) =>
+        world.Characters.TryResolveNext(who, out int slot) && world.Characters.Cold(slot) is { } cold
+            ? cold.InSomething
+            : Meitou.Simulation.Locks.HeldState.None;
+
+    /// <summary>
     /// Starts the chain of <paramref name="said"/>, each line by its speaker (<see cref="Speaker"/>), a Hive speaker's in its own words.
     /// </summary>
     static int? Play(World world, DialogueSystem speech, Pair pair, IReadOnlyList<BondLine> said, IReadOnlyList<string> names,
@@ -382,8 +405,8 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         {
             var who = Speaker(pair, line.Speaker, names, name);
             var other = who.Id == pair.Low.Id ? pair.High : pair.Low;
-            var options = new SpeechOptions { Logged = true, Facing = other.Id };
-            turns.Add(new SpeechTurn(who.Id, line.For(who.Kin == Kin.Hive)) { Options = options, PauseAfter = Pause });
+            var options = new SpeechOptions { Logged = true, Facing = Facing(HeldIn(world, who.Id), other.Id) };
+            turns.Add(new SpeechTurn(who.Id, BondText.Get(line.For(who.Kin == Kin.Hive))) { Options = options, PauseAfter = Pause });
         }
 
         int chain = speech.StartChain(world, turns);
@@ -441,4 +464,14 @@ public sealed class Pair(Bond bond, BondMember low, BondMember high, Moment mome
     /// The couple's arc, once looked up.
     /// </summary>
     public BondArc? Arc { get; set; }
+
+    /// <summary>
+    /// Whether the player encouraged the pair (<see cref="Encouragement"/>).
+    /// </summary>
+    public bool Encouraged { get; init; }
+
+    /// <summary>
+    /// Whether neither holds this chat slot for someone else (<see cref="Encouragement.MayChat"/>).
+    /// </summary>
+    public bool MayChat { get; init; } = true;
 }

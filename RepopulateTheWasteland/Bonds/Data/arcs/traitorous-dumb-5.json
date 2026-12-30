@@ -1,0 +1,340 @@
+{
+ "pair": [
+  "Traitorous",
+  "Dumb"
+ ],
+ "arc": "the-cook",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made soup. Do you want some?",
+     "hive": "This one made soup. Do you want some?"
+    },
+    {
+     "s": "A",
+     "t": "What's in it?"
+    },
+    {
+     "s": "B",
+     "t": "Water. Meat. A boot."
+    },
+    {
+     "s": "A",
+     "t": "A boot?"
+    },
+    {
+     "s": "B",
+     "t": "For flavour. My mum always did it.",
+     "hive": "For flavour. This one's mum always did it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I ate the soup.",
+     "hive": "This one ate the soup."
+    },
+    {
+     "s": "B",
+     "t": "Was it good?"
+    },
+    {
+     "s": "A",
+     "t": "It was. The boot did something."
+    },
+    {
+     "s": "B",
+     "t": "Leather makes it rich."
+    },
+    {
+     "s": "A",
+     "t": "I'm not going to tell anyone I said that.",
+     "hive": "This one is not going to tell anyone it said that."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I think you could be a cook. A real one. In a bar.",
+     "hive": "This one thinks you could be a cook. A real one. In a bar."
+    },
+    {
+     "s": "B",
+     "t": "Nobody would hire me.",
+     "hive": "Nobody would hire this one."
+    },
+    {
+     "s": "A",
+     "t": "I'd hire you. If I owned a bar.",
+     "hive": "This one would hire you. If it owned a bar."
+    },
+    {
+     "s": "B",
+     "t": "Do you own a bar?"
+    },
+    {
+     "s": "A",
+     "t": "Not yet."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That bar's looking for a cook. Go and ask."
+    },
+    {
+     "s": "B",
+     "t": "What do I say?",
+     "hive": "What does this one say?"
+    },
+    {
+     "s": "A",
+     "t": "Say you can make soup out of anything. Even a boot."
+    },
+    {
+     "s": "B",
+     "t": "That's true.",
+     "hive": "That is true."
+    },
+    {
+     "s": "A",
+     "t": "The best lies are true. That's the secret.",
+     "hive": "The best lies are true. That is the secret."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if a bar asks if I can cook?",
+      "hive": "What if a bar asks if this one can cook?"
+     },
+     {
+      "s": "A",
+      "t": "You say yes. Then you make the boot soup."
+     },
+     {
+      "s": "B",
+      "t": "What if they don't have a boot?"
+     },
+     {
+      "s": "A",
+      "t": "I'll steal one.",
+      "hive": "This one will steal one."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I made you something special. Bread with honey.",
+     "hive": "This one made you something special. Bread with honey."
+    },
+    {
+     "s": "A",
+     "t": "Where did you get honey?"
+    },
+    {
+     "s": "B",
+     "t": "I swapped my spare socks for it.",
+     "hive": "This one swapped its spare socks for it."
+    },
+    {
+     "s": "A",
+     "t": "You traded socks for honey for me.",
+     "hive": "You traded socks for honey for this one."
+    },
+    {
+     "s": "B",
+     "t": "My feet are cold but you're happy.",
+     "hive": "This one's feet are cold but you are happy."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Nobody's ever cooked for me. My whole life I stole my food.",
+     "hive": "Nobody has ever cooked for this one. Its whole life it stole its food."
+    },
+    {
+     "s": "B",
+     "t": "Every meal?"
+    },
+    {
+     "s": "A",
+     "t": "Every meal. It always tasted like running."
+    },
+    {
+     "s": "B",
+     "t": "That's why I make you soup. So you can eat slow.",
+     "hive": "That is why this one makes you soup. So you can eat slow."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're hurt. Sit down. I'll make you soup.",
+     "hive": "You are hurt. Sit down. This one will make you soup."
+    },
+    {
+     "s": "A",
+     "t": "Soup won't fix a cut."
+    },
+    {
+     "s": "B",
+     "t": "Soup fixes everything. My mum said so.",
+     "hive": "Soup fixes everything. This one's mum said so."
+    },
+    {
+     "s": "A",
+     "t": "Did she have medical training?"
+    },
+    {
+     "s": "B",
+     "t": "She had soup."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If you get hurt, I'll make you my mum's healing soup.",
+      "hive": "If you get hurt, this one will make you its mum's healing soup."
+     },
+     {
+      "s": "A",
+      "t": "What's in that one?"
+     },
+     {
+      "s": "B",
+      "t": "Same as normal. But I say nice things while I stir.",
+      "hive": "Same as normal. But this one says nice things while it stirs."
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I stole you a pot. A big iron one.",
+     "hive": "This one stole you a pot. A big iron one."
+    },
+    {
+     "s": "B",
+     "t": "You stole it?"
+    },
+    {
+     "s": "A",
+     "t": "From a rich man who never cooks. It's better in your hands."
+    },
+    {
+     "s": "B",
+     "t": "That's a nice stealing."
+    },
+    {
+     "s": "A",
+     "t": "It's the nicest thing I've ever stolen.",
+     "hive": "It is the nicest thing this one has ever stolen."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The squad says my soup is the best part of the day.",
+     "hive": "The squad says this one's soup is the best part of the day."
+    },
+    {
+     "s": "A",
+     "t": "It is."
+    },
+    {
+     "s": "B",
+     "t": "It's because of your pot."
+    },
+    {
+     "s": "A",
+     "t": "It's because of you. The pot just holds it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When we're old, I'll cook and you'll steal the ingredients.",
+     "hive": "When we are old, this one will cook and you will steal the ingredients."
+    },
+    {
+     "s": "A",
+     "t": "That's a good plan."
+    },
+    {
+     "s": "B",
+     "t": "And we'll eat slow. Every meal. Together."
+    },
+    {
+     "s": "A",
+     "t": "Every meal. No running. I promise.",
+     "hive": "Every meal. No running. This one promises."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

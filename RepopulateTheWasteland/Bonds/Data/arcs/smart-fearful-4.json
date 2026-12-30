@@ -1,0 +1,351 @@
+{
+ "pair": [
+  "Smart",
+  "Fearful"
+ ],
+ "arc": "the-numbers",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How many bandits were there? In that fight?"
+    },
+    {
+     "s": "A",
+     "t": "Fourteen."
+    },
+    {
+     "s": "B",
+     "t": "It felt like a hundred."
+    },
+    {
+     "s": "A",
+     "t": "Fear makes numbers bigger. It's a known thing."
+    },
+    {
+     "s": "B",
+     "t": "Is it?"
+    },
+    {
+     "s": "A",
+     "t": "There's a whole chapter on it in a Holy Nation book."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can you count for me? In fights?",
+     "hive": "Can you count for this one? In fights?"
+    },
+    {
+     "s": "A",
+     "t": "Count what?"
+    },
+    {
+     "s": "B",
+     "t": "How many are left. So I know it's getting smaller.",
+     "hive": "How many are left. So this one knows it is getting smaller."
+    },
+    {
+     "s": "A",
+     "t": "I can do that. I'll shout the numbers.",
+     "hive": "This one can do that. It will shout the numbers."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been practising. Counting enemies fast.",
+     "hive": "This one has been practising. Counting enemies fast."
+    },
+    {
+     "s": "B",
+     "t": "How?"
+    },
+    {
+     "s": "A",
+     "t": "I count birds. Every flock that flies over.",
+     "hive": "This one counts birds. Every flock that flies over."
+    },
+    {
+     "s": "B",
+     "t": "That's very strange.",
+     "hive": "That is very strange."
+    },
+    {
+     "s": "A",
+     "t": "It's very useful."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Nine! Six! Three! Done!"
+    },
+    {
+     "s": "B",
+     "t": "I heard you. Every number.",
+     "hive": "This one heard you. Every number."
+    },
+    {
+     "s": "A",
+     "t": "Did it help?"
+    },
+    {
+     "s": "B",
+     "t": "When you said three, I wasn't scared any more.",
+     "hive": "When you said three, this one was not scared any more."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we next fight, will you count? Loudly?"
+     },
+     {
+      "s": "A",
+      "t": "As loud as I can.",
+      "hive": "As loud as this one can."
+     },
+     {
+      "s": "B",
+      "t": "Even if the others laugh?"
+     },
+     {
+      "s": "A",
+      "t": "Let them. You'll be the one not scared."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you want to learn? To count fast?"
+    },
+    {
+     "s": "B",
+     "t": "Me?",
+     "hive": "This one?"
+    },
+    {
+     "s": "A",
+     "t": "Watch the crowd. Count the red shirts."
+    },
+    {
+     "s": "B",
+     "t": "Seven. Eight. Eleven."
+    },
+    {
+     "s": "A",
+     "t": "There are eleven. You're good at this."
+    },
+    {
+     "s": "B",
+     "t": "I'm good at this!",
+     "hive": "This one is good at this!"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "You could learn to count fast. Like me.",
+      "hive": "You could learn to count fast. Like this one."
+     },
+     {
+      "s": "B",
+      "t": "I'd panic.",
+      "hive": "This one would panic."
+     },
+     {
+      "s": "A",
+      "t": "Counting stops panic. That's why I do it.",
+      "hive": "Counting stops panic. That is why this one does it."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Why does counting help you?"
+    },
+    {
+     "s": "A",
+     "t": "When I was a slave, I counted the days. Every one. Four hundred and twelve.",
+     "hive": "When this one was a slave, it counted the days. Every one. Four hundred and twelve."
+    },
+    {
+     "s": "B",
+     "t": "That's a lot.",
+     "hive": "That is a lot."
+    },
+    {
+     "s": "A",
+     "t": "Counting made them end. One at a time."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You were down. I counted for you. Out loud. Seven, four, two, none.",
+     "hive": "You were down. This one counted for you. Out loud. Seven, four, two, none."
+    },
+    {
+     "s": "A",
+     "t": "I heard. Somewhere. I heard you.",
+     "hive": "This one heard. Somewhere. It heard you."
+    },
+    {
+     "s": "B",
+     "t": "The others heard too. They fought better."
+    },
+    {
+     "s": "A",
+     "t": "You were our counter."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever down in a fight, can you count?",
+      "hive": "If this one is ever down in a fight, can you count?"
+     },
+     {
+      "s": "B",
+      "t": "Out loud?"
+     },
+     {
+      "s": "A",
+      "t": "Out loud. For everyone."
+     },
+     {
+      "s": "B",
+      "t": "I'll try. I'll be shaking.",
+      "hive": "This one will try. It will be shaking."
+     },
+     {
+      "s": "A",
+      "t": "Shaking numbers still count."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I counted the stars last night. I got to six hundred and fell asleep.",
+     "hive": "This one counted the stars last night. It got to six hundred and fell asleep."
+    },
+    {
+     "s": "A",
+     "t": "Counting helps you sleep too?"
+    },
+    {
+     "s": "B",
+     "t": "I think it's because you taught me. I hear your voice.",
+     "hive": "This one thinks it is because you taught it. It hears your voice."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "How many days since we met?"
+    },
+    {
+     "s": "B",
+     "t": "Fifty eight."
+    },
+    {
+     "s": "A",
+     "t": "You've been counting?"
+    },
+    {
+     "s": "B",
+     "t": "Of course. They're the good numbers.",
+     "hive": "Of course. They are the good numbers."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I want to keep counting. Days with you. Forever.",
+     "hive": "This one wants to keep counting. Days with you. Forever."
+    },
+    {
+     "s": "A",
+     "t": "That's a very big number."
+    },
+    {
+     "s": "B",
+     "t": "I'm not scared of big numbers any more.",
+     "hive": "This one is not scared of big numbers any more."
+    },
+    {
+     "s": "A",
+     "t": "Then let's make it the biggest one in the Wastes."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

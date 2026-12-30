@@ -100,6 +100,22 @@ public sealed class BedRecordsTests
     }
 
     [Fact]
+    public void The_double_bed_has_a_mattress_frame_between_its_nodes_pillows_at_minus_x()
+    {
+        var game = Game();
+        Built(game);
+
+        var frame = BedRecords.Frame(game)!;
+
+        Assert.Equal(Ids.DoubleBed, frame.Building);
+        Assert.Equal(new Vector3(0, 6, 0), frame.SurfaceCentre);
+        Assert.Equal(1.68f, frame.WidthMetres);
+        Assert.Equal(2f, frame.LengthMetres);
+        Assert.Equal(BedNode + new Vector3(0, BedRecords.LieRaise, 0), frame.Centre);
+        Assert.Equal((-Vector3.UnitX, Vector3.UnitY), (frame.Pillows, frame.Up));
+    }
+
+    [Fact]
     public void The_double_bed_keeps_its_look_and_takes_the_beds_work_and_cost()
     {
         var game = Game();
@@ -128,13 +144,15 @@ public sealed class BedRecordsTests
     }
 
     [Fact]
-    public void The_double_bed_is_known_from_the_start()
+    public void The_double_bed_is_taught_by_the_family_planning_research()
     {
         var game = Game();
+        var bed = BedRecords.Build(game);
 
-        var unlock = BedRecords.Build(game).Single(r => r.StringId == Ids.DefaultStart);
+        var research = Assert.Single(FamilyResearch.Build(game, bed));
 
-        Assert.Equal([Ids.DoubleBed], unlock.References["enable buildings"].Select(r => r.TargetStringId));
+        Assert.Equal([Ids.DoubleBed], research.References["enable buildings"].Select(r => r.TargetStringId));
+        Assert.DoesNotContain(bed, r => r.RecordType == Meitou.Data.Fcs.FcsRecordType.Research);
     }
 
     [Fact]

@@ -1,0 +1,359 @@
+{
+ "pair": [
+  "Honorable",
+  "Traitorous"
+ ],
+ "arc": "the-wanted-poster",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a poster in the last town with your face on it."
+    },
+    {
+     "s": "B",
+     "t": "Flattering likeness?",
+     "hive": "Flattering likeness of this one?"
+    },
+    {
+     "s": "A",
+     "t": "Two thousand cats. For theft and desertion."
+    },
+    {
+     "s": "B",
+     "t": "Only two thousand? I'm insulted.",
+     "hive": "Only two thousand? This one is insulted."
+    },
+    {
+     "s": "A",
+     "t": "I'm not turning you in. I want to know if it's true.",
+     "hive": "This one is not turning you in. It wants to know if it is true."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The theft is true. The desertion is a story they tell so they don't look stupid.",
+     "hive": "The theft is true. The desertion is a story they tell so they do not look stupid."
+    },
+    {
+     "s": "A",
+     "t": "What did you steal?"
+    },
+    {
+     "s": "B",
+     "t": "The pay chest. The captain had been skimming it for a year. I just skimmed it all at once.",
+     "hive": "The pay chest. The captain had been skimming it for a year. This one just skimmed it all at once."
+    },
+    {
+     "s": "A",
+     "t": "And where did it go?"
+    },
+    {
+     "s": "B",
+     "t": "That's the part you won't believe.",
+     "hive": "That is the part you will not believe."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Go on then. Where did the pay chest go?"
+    },
+    {
+     "s": "B",
+     "t": "Back to the soldiers. Every man got his three months. The captain got the poster made."
+    },
+    {
+     "s": "A",
+     "t": "So you're a thief who stole for honest men."
+    },
+    {
+     "s": "B",
+     "t": "I took my cut first. Let's not make me a saint.",
+     "hive": "This one took its cut first. Let us not make it a saint."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Keep your hood up. There's a bounty hunter at the bar."
+    },
+    {
+     "s": "B",
+     "t": "I saw him. He's looking at you, not me.",
+     "hive": "This one saw him. He is looking at you, not this one."
+    },
+    {
+     "s": "A",
+     "t": "Why me?"
+    },
+    {
+     "s": "B",
+     "t": "Because you look like the sort who'd turn me in. He's waiting to see if you do.",
+     "hive": "Because you look like the sort who would turn this one in. He is waiting to see if you do."
+    },
+    {
+     "s": "A",
+     "t": "Then let's give him a long wait."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If a bounty hunter ever comes for me, what will you do?",
+      "hive": "If a bounty hunter ever comes for this one, what will you do?"
+     },
+     {
+      "s": "A",
+      "t": "Ask him what the charge is. Then tell him the rest of the story."
+     },
+     {
+      "s": "B",
+      "t": "He won't care about the rest of the story.",
+      "hive": "He will not care about the rest of the story."
+     },
+     {
+      "s": "A",
+      "t": "Then I'll care loud enough for both of us.",
+      "hive": "Then this one will care loud enough for both of us."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That wasn't bandits. That was the bounty hunter's friends."
+    },
+    {
+     "s": "A",
+     "t": "I know. I recognised the scarf.",
+     "hive": "This one knows. It recognised the scarf."
+    },
+    {
+     "s": "B",
+     "t": "You fought them anyway. For a wanted thief."
+    },
+    {
+     "s": "A",
+     "t": "For you. The poster's wrong about you, and I'm not letting a poster win.",
+     "hive": "For you. The poster is wrong about you, and this one is not letting a poster win."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If they come for you with steel, I won't stand aside. You know that?",
+      "hive": "If they come for you with steel, this one will not stand aside. You know that?"
+     },
+     {
+      "s": "B",
+      "t": "I didn't. I do now.",
+      "hive": "This one did not. It does now."
+     },
+     {
+      "s": "A",
+      "t": "Good. Now you can stop sleeping with a knife under your arm."
+     },
+     {
+      "s": "B",
+      "t": "Let's not go mad."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Nobody has ever taken my side before. Not once.",
+     "hive": "Nobody has ever taken this one's side before. Not once."
+    },
+    {
+     "s": "A",
+     "t": "Not your soldiers?"
+    },
+    {
+     "s": "B",
+     "t": "They took the money. Then they took the reward for pointing out which way I ran.",
+     "hive": "They took the money. Then they took the reward for pointing out which way this one ran."
+    },
+    {
+     "s": "A",
+     "t": "That's ugly."
+    },
+    {
+     "s": "B",
+     "t": "It's normal. You're the ugly one. You're not normal at all.",
+     "hive": "It is normal. You are the strange one. You are not normal at all."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. The hunter's dead. I didn't want that.",
+     "hive": "You are awake. The hunter is dead. This one did not want that."
+    },
+    {
+     "s": "B",
+     "t": "He'd have taken me in alive. Mostly.",
+     "hive": "He would have taken this one in alive. Mostly."
+    },
+    {
+     "s": "A",
+     "t": "I tried to talk first."
+    },
+    {
+     "s": "B",
+     "t": "I know. I heard you. Nobody's ever argued for me while I bled.",
+     "hive": "This one knows. It heard you. Nobody has ever argued for it while it bled."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm ever caught, will you come for me?",
+      "hive": "If this one is ever caught, will you come for it?"
+     },
+     {
+      "s": "A",
+      "t": "With a lawyer first. Then with a sword."
+     },
+     {
+      "s": "B",
+      "t": "The United Cities doesn't have lawyers. It has nobles."
+     },
+     {
+      "s": "A",
+      "t": "Then just the sword."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I wrote to the garrison. Told them what the captain did.",
+     "hive": "This one wrote to the garrison. Told them what the captain did."
+    },
+    {
+     "s": "B",
+     "t": "You what?"
+    },
+    {
+     "s": "A",
+     "t": "They won't care. But now it's written down somewhere that isn't a poster."
+    },
+    {
+     "s": "B",
+     "t": "You're mad. You know that?"
+    },
+    {
+     "s": "A",
+     "t": "It's the truth. The truth should be written down somewhere."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I took down the poster in the last town. Kept it.",
+     "hive": "This one took down the poster in the last town. Kept it."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "So I remember what I was before. Before someone thought I was worth defending.",
+     "hive": "So this one remembers what it was before. Before someone thought it was worth defending."
+    },
+    {
+     "s": "A",
+     "t": "You were always worth it. You just had bad company."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I want to give you something. My real name. Not the one on the poster.",
+     "hive": "This one wants to give you something. Its real name. Not the one on the poster."
+    },
+    {
+     "s": "A",
+     "t": "You don't have to."
+    },
+    {
+     "s": "B",
+     "t": "I want to. Nobody else has it. Nobody else ever will.",
+     "hive": "This one wants to. Nobody else has it. Nobody else ever will."
+    },
+    {
+     "s": "A",
+     "t": "Then I'll keep it the way I keep my word. Forever.",
+     "hive": "Then this one will keep it the way it keeps its word. Forever."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

@@ -1,0 +1,342 @@
+{
+ "pair": [
+  "Dumb",
+  "Fearful"
+ ],
+ "arc": "the-noise",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you hear that? Outside?"
+    },
+    {
+     "s": "A",
+     "t": "Hear what?"
+    },
+    {
+     "s": "B",
+     "t": "A noise. A scratching noise."
+    },
+    {
+     "s": "A",
+     "t": "I'll go look.",
+     "hive": "This one will go look."
+    },
+    {
+     "s": "B",
+     "t": "No! Don't go!",
+     "hive": "No! Do not go!"
+    },
+    {
+     "s": "A",
+     "t": "Then I'll look from here. I don't see anything.",
+     "hive": "Then this one will look from here. It does not see anything."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There it is again. The scratching."
+    },
+    {
+     "s": "A",
+     "t": "It's a bonedog. Scratching its ear.",
+     "hive": "It is a bonedog. Scratching its ear."
+    },
+    {
+     "s": "B",
+     "t": "How do you know?"
+    },
+    {
+     "s": "A",
+     "t": "Because I can see it. It's right there. It's got a funny face.",
+     "hive": "Because this one can see it. It is right there. It has got a funny face."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been listening for noises. All day. For you.",
+     "hive": "This one has been listening for noises. All day. For you."
+    },
+    {
+     "s": "B",
+     "t": "What did you hear?"
+    },
+    {
+     "s": "A",
+     "t": "Wind. A bird. Someone dropping a pan."
+    },
+    {
+     "s": "B",
+     "t": "That's all?",
+     "hive": "That is all?"
+    },
+    {
+     "s": "A",
+     "t": "That's all. Nothing scary."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I heard them coming. Before anyone. The bandits.",
+     "hive": "This one heard them coming. Before anyone. The bandits."
+    },
+    {
+     "s": "A",
+     "t": "You did! You shouted!"
+    },
+    {
+     "s": "B",
+     "t": "I'm always listening. I'm always scared.",
+     "hive": "This one is always listening. It is always scared."
+    },
+    {
+     "s": "A",
+     "t": "You saved us. Being scared saved us."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I hear something in a fight, will you listen?",
+      "hive": "If this one hears something in a fight, will you listen?"
+     },
+     {
+      "s": "A",
+      "t": "I'll always listen. You hear better than me.",
+      "hive": "This one will always listen. You hear better than it does."
+     },
+     {
+      "s": "B",
+      "t": "I hear everything. It's tiring.",
+      "hive": "This one hears everything. It is tiring."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The town's too loud for you. I can tell.",
+     "hive": "The town is too loud for you. This one can tell."
+    },
+    {
+     "s": "B",
+     "t": "How?"
+    },
+    {
+     "s": "A",
+     "t": "You're holding your ears."
+    },
+    {
+     "s": "B",
+     "t": "I didn't notice.",
+     "hive": "This one did not notice."
+    },
+    {
+     "s": "A",
+     "t": "Let's go somewhere quiet. Behind the bar. There's a yard."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Towns are so loud. I can't think.",
+      "hive": "Towns are so loud. This one cannot think."
+     },
+     {
+      "s": "A",
+      "t": "Then don't think. Just hold my hand. I'll do the walking.",
+      "hive": "Then do not think. Just hold this one's hand. It will do the walking."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to hide in a cupboard. When I was small. Listening.",
+     "hive": "This one used to hide in a cupboard. When it was small. Listening."
+    },
+    {
+     "s": "A",
+     "t": "For what?"
+    },
+    {
+     "s": "B",
+     "t": "For my uncle's boots. If they were heavy, he was drunk.",
+     "hive": "For its uncle's boots. If they were heavy, he was drunk."
+    },
+    {
+     "s": "A",
+     "t": "I'll walk light. Always.",
+     "hive": "This one will walk light. Always."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I heard you breathing. All night. I kept counting the breaths.",
+     "hive": "You are awake. This one heard you breathing. All night. It kept counting the breaths."
+    },
+    {
+     "s": "A",
+     "t": "How many?"
+    },
+    {
+     "s": "B",
+     "t": "I lost count. At a thousand. But they kept coming.",
+     "hive": "This one lost count. At a thousand. But they kept coming."
+    },
+    {
+     "s": "A",
+     "t": "That's a lot of breaths."
+    },
+    {
+     "s": "B",
+     "t": "They were the best noise I've ever heard.",
+     "hive": "They were the best noise this one has ever heard."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever hurt, listen to me breathe. Then you'll know I'm alright.",
+      "hive": "If this one is ever hurt, listen to it breathe. Then you will know it is alright."
+     },
+     {
+      "s": "B",
+      "t": "What if you stop?"
+     },
+     {
+      "s": "A",
+      "t": "I won't. I'm very good at breathing.",
+      "hive": "This one will not. It is very good at breathing."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I learned a whistle. Listen. Two short and one long.",
+     "hive": "This one learned a whistle. Listen. Two short and one long."
+    },
+    {
+     "s": "B",
+     "t": "What's it for?"
+    },
+    {
+     "s": "A",
+     "t": "So you know it's me. Coming. Not anyone scary.",
+     "hive": "So you know it is this one. Coming. Not anyone scary."
+    },
+    {
+     "s": "B",
+     "t": "That's the best noise.",
+     "hive": "That is the best noise."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I heard your whistle all day. Every time you came back.",
+     "hive": "This one heard your whistle all day. Every time you came back."
+    },
+    {
+     "s": "A",
+     "t": "Were you scared?"
+    },
+    {
+     "s": "B",
+     "t": "Never. Not once. The whistle meant you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Do you know what noise I like best now?",
+     "hive": "Do you know what noise this one likes best now?"
+    },
+    {
+     "s": "A",
+     "t": "My whistle?",
+     "hive": "This one's whistle?"
+    },
+    {
+     "s": "B",
+     "t": "Your heart. When I lie on your chest. It's slow and big.",
+     "hive": "Your heart. When this one lies on your chest. It is slow and big."
+    },
+    {
+     "s": "A",
+     "t": "It's slow because I'm calm. Because you're there.",
+     "hive": "It is slow because this one is calm. Because you are there."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

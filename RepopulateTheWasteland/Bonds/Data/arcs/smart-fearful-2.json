@@ -1,0 +1,352 @@
+{
+ "pair": [
+  "Smart",
+  "Fearful"
+ ],
+ "arc": "the-supplies",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "How much food do we have? Exactly?",
+     "hive": "How much food does the squad have? Exactly?"
+    },
+    {
+     "s": "A",
+     "t": "Eleven days. Twelve if nobody eats the dried fish."
+    },
+    {
+     "s": "B",
+     "t": "Nobody eats the dried fish."
+    },
+    {
+     "s": "A",
+     "t": "Then twelve."
+    },
+    {
+     "s": "B",
+     "t": "Twelve. That's good. I like knowing.",
+     "hive": "Twelve. That is good. This one likes knowing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can you tell me every night? How many days?",
+     "hive": "Can you tell this one every night? How many days?"
+    },
+    {
+     "s": "A",
+     "t": "Every night?"
+    },
+    {
+     "s": "B",
+     "t": "It helps me sleep. Knowing.",
+     "hive": "It helps this one sleep. Knowing."
+    },
+    {
+     "s": "A",
+     "t": "Then every night. Eleven days. Now go to sleep."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've made a list. Everything we carry. Food, water, bandages.",
+     "hive": "This one has made a list. Everything we carry. Food, water, bandages."
+    },
+    {
+     "s": "B",
+     "t": "Can I see it?",
+     "hive": "Can this one see it?"
+    },
+    {
+     "s": "A",
+     "t": "It's yours. I made it for you.",
+     "hive": "It is yours. This one made it for you."
+    },
+    {
+     "s": "B",
+     "t": "Nobody's ever made me a list before.",
+     "hive": "Nobody has ever made this one a list before."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We lost bandages. In the fight. Six of them."
+    },
+    {
+     "s": "A",
+     "t": "I know. I've updated the list.",
+     "hive": "This one knows. It has updated the list."
+    },
+    {
+     "s": "B",
+     "t": "How many left?"
+    },
+    {
+     "s": "A",
+     "t": "Fourteen. Enough."
+    },
+    {
+     "s": "B",
+     "t": "Fourteen's enough.",
+     "hive": "Fourteen is enough."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if we lose supplies in a fight?"
+     },
+     {
+      "s": "A",
+      "t": "Then we buy more. Or find more. The list tells us what to look for."
+     },
+     {
+      "s": "B",
+      "t": "The list makes it less scary."
+     },
+     {
+      "s": "A",
+      "t": "That's what lists are for.",
+      "hive": "That is what lists are for."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can we buy extra? Just in case?"
+    },
+    {
+     "s": "A",
+     "t": "How much extra?"
+    },
+    {
+     "s": "B",
+     "t": "Double."
+    },
+    {
+     "s": "A",
+     "t": "Double is heavy."
+    },
+    {
+     "s": "B",
+     "t": "I'll carry it. I don't mind heavy. I mind empty.",
+     "hive": "This one will carry it. It does not mind heavy. It minds empty."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we reach a town, can we buy more than we need?"
+     },
+     {
+      "s": "A",
+      "t": "How much more?"
+     },
+     {
+      "s": "B",
+      "t": "Enough that I stop counting.",
+      "hive": "Enough that this one stops counting."
+     },
+     {
+      "s": "A",
+      "t": "I don't think that amount exists for you.",
+      "hive": "This one does not think that amount exists for you."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you need to know? How much we have?"
+    },
+    {
+     "s": "B",
+     "t": "When I was small, we ran out. Of everything. Two of my brothers starved.",
+     "hive": "When this one was small, its family ran out. Of everything. Two of its brothers starved."
+    },
+    {
+     "s": "A",
+     "t": "I'm so sorry.",
+     "hive": "This one is so sorry."
+    },
+    {
+     "s": "B",
+     "t": "I just never want to be surprised. By empty.",
+     "hive": "This one just never wants to be surprised. By empty."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I've used four bandages on you. Ten left.",
+     "hive": "You are awake. This one has used four bandages on you. Ten left."
+    },
+    {
+     "s": "B",
+     "t": "Ten. That's still enough.",
+     "hive": "Ten. That is still enough."
+    },
+    {
+     "s": "A",
+     "t": "You're counting even now?"
+    },
+    {
+     "s": "B",
+     "t": "I'm counting you. You're still here. That's the important one.",
+     "hive": "This one is counting you. You are still here. That is the important one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm hurt, will you still tell me how many days of food?",
+      "hive": "If this one is hurt, will you still tell it how many days of food?"
+     },
+     {
+      "s": "A",
+      "t": "First thing. Before I bandage you.",
+      "hive": "First thing. Before this one bandages you."
+     },
+     {
+      "s": "B",
+      "t": "Bandage first, maybe."
+     },
+     {
+      "s": "A",
+      "t": "Fine. Bandage, then food."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've added something to the list.",
+     "hive": "This one has added something to the list."
+    },
+    {
+     "s": "B",
+     "t": "What?"
+    },
+    {
+     "s": "A",
+     "t": "You. At the top. Most important thing we carry."
+    },
+    {
+     "s": "B",
+     "t": "I'm not a supply.",
+     "hive": "This one is not a supply."
+    },
+    {
+     "s": "A",
+     "t": "You're the only one I'd never trade.",
+     "hive": "You are the only one this one would never trade."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I didn't ask you how many days last night. Did you notice?",
+     "hive": "This one did not ask you how many days last night. Did you notice?"
+    },
+    {
+     "s": "A",
+     "t": "I noticed. I was going to tell you anyway.",
+     "hive": "This one noticed. It was going to tell you anyway."
+    },
+    {
+     "s": "B",
+     "t": "I didn't need it. I knew you'd keep count.",
+     "hive": "This one did not need it. It knew you would keep count."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Fourteen days of food. Twenty bandages. One you."
+    },
+    {
+     "s": "B",
+     "t": "And one you."
+    },
+    {
+     "s": "A",
+     "t": "And one me. That's enough. That's always enough.",
+     "hive": "And one this one. That is enough. That is always enough."
+    },
+    {
+     "s": "B",
+     "t": "It's more than I ever had.",
+     "hive": "It is more than this one ever had."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

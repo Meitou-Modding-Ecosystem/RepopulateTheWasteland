@@ -1,0 +1,357 @@
+{
+ "pair": [
+  "Fearful",
+  "Fearful"
+ ],
+ "arc": "the-safe-house",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been looking for a safe place. In every town.",
+     "hive": "This one has been looking for a safe place. In every town."
+    },
+    {
+     "s": "B",
+     "t": "Me too. Have you found one?",
+     "hive": "This one too. Have you found one?"
+    },
+    {
+     "s": "A",
+     "t": "Not yet. They're all too loud. Or too open."
+    },
+    {
+     "s": "B",
+     "t": "Or too close to a bar."
+    },
+    {
+     "s": "A",
+     "t": "Bars are the worst."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What would a safe house look like? For you?"
+    },
+    {
+     "s": "A",
+     "t": "Thick walls. One door. A window I can see out of but nobody can see in."
+    },
+    {
+     "s": "B",
+     "t": "That's a fort.",
+     "hive": "That is a fort."
+    },
+    {
+     "s": "A",
+     "t": "A small fort. For one. Or two."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found a place. A little stone hut. Outside the town. Nobody uses it.",
+     "hive": "This one found a place. A little stone hut. Outside the town. Nobody uses it."
+    },
+    {
+     "s": "A",
+     "t": "How many doors?"
+    },
+    {
+     "s": "B",
+     "t": "One."
+    },
+    {
+     "s": "A",
+     "t": "Windows?"
+    },
+    {
+     "s": "B",
+     "t": "One. Small. High up."
+    },
+    {
+     "s": "A",
+     "t": "That's perfect.",
+     "hive": "That is perfect."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That's the hut? Can we go in?",
+     "hive": "That is the hut? Can we go in?"
+    },
+    {
+     "s": "B",
+     "t": "It's ours. Nobody's claimed it.",
+     "hive": "It is ours. Nobody has claimed it."
+    },
+    {
+     "s": "A",
+     "t": "Ours. I've never had a place that was ours.",
+     "hive": "Ours. This one has never had a place that was ours."
+    },
+    {
+     "s": "B",
+     "t": "Neither have I.",
+     "hive": "Neither has this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If we ever find a safe house, can it be ours? Both of ours?"
+     },
+     {
+      "s": "B",
+      "t": "I'd like that.",
+      "hive": "This one would like that."
+     },
+     {
+      "s": "A",
+      "t": "Even if I'm scared all the time in it?",
+      "hive": "Even if this one is scared all the time in it?"
+     },
+     {
+      "s": "B",
+      "t": "Especially then. That's what it's for.",
+      "hive": "Especially then. That is what it is for."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We were nearly killed. Again."
+    },
+    {
+     "s": "A",
+     "t": "I kept thinking about the hut. The whole time.",
+     "hive": "This one kept thinking about the hut. The whole time."
+    },
+    {
+     "s": "B",
+     "t": "Me too. I thought, I want to go home.",
+     "hive": "This one too. It thought, it wants to go home."
+    },
+    {
+     "s": "A",
+     "t": "Home. We said home."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When it's bad, I think about our safe house.",
+      "hive": "When it is bad, this one thinks about our safe house."
+     },
+     {
+      "s": "B",
+      "t": "Does it help?"
+     },
+     {
+      "s": "A",
+      "t": "A little. Knowing there's a door that only we can open."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've never felt safe. Not once. Not since I was small.",
+     "hive": "This one has never felt safe. Not once. Not since it was small."
+    },
+    {
+     "s": "A",
+     "t": "Not even now?"
+    },
+    {
+     "s": "B",
+     "t": "Now's the closest."
+    },
+    {
+     "s": "A",
+     "t": "Me too. It's not the hut. It's you.",
+     "hive": "This one too. It is not the hut. It is you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I couldn't get you to the hut. It was too far.",
+     "hive": "You are awake. This one could not get you to the hut. It was too far."
+    },
+    {
+     "s": "A",
+     "t": "Where am I?",
+     "hive": "Where is this one?"
+    },
+    {
+     "s": "B",
+     "t": "In a ditch. I covered it with branches. Like a little hut.",
+     "hive": "In a ditch. This one covered it with branches. Like a little hut."
+    },
+    {
+     "s": "A",
+     "t": "You made a safe house. Out of a ditch."
+    },
+    {
+     "s": "B",
+     "t": "For you I would.",
+     "hive": "For you this one would."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever hurt far from the hut, what do we do?",
+      "hive": "If this one is ever hurt far from the hut, what do we do?"
+     },
+     {
+      "s": "B",
+      "t": "I'll make a new one. Wherever we are.",
+      "hive": "This one will make a new one. Wherever we are."
+     },
+     {
+      "s": "A",
+      "t": "Out of what?"
+     },
+     {
+      "s": "B",
+      "t": "Whatever's there. Branches. Rocks. Me.",
+      "hive": "Whatever is there. Branches. Rocks. This one."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've realised something. A safe house isn't a place.",
+     "hive": "This one has realised something. A safe house is not a place."
+    },
+    {
+     "s": "B",
+     "t": "What is it?"
+    },
+    {
+     "s": "A",
+     "t": "It's whoever you hide with."
+    },
+    {
+     "s": "B",
+     "t": "Then we're each other's safe house."
+    },
+    {
+     "s": "A",
+     "t": "Wherever we go."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I put a lock on the hut. Two keys. One for each of us.",
+     "hive": "This one put a lock on the hut. Two keys. One for each of us."
+    },
+    {
+     "s": "A",
+     "t": "What if one of us loses the key?"
+    },
+    {
+     "s": "B",
+     "t": "Then the other lets them in."
+    },
+    {
+     "s": "A",
+     "t": "Always?"
+    },
+    {
+     "s": "B",
+     "t": "Always."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "When this is all over, the fighting, the walking. Let's live there."
+    },
+    {
+     "s": "B",
+     "t": "In the hut?"
+    },
+    {
+     "s": "A",
+     "t": "In the hut. One door, one window, two of us."
+    },
+    {
+     "s": "B",
+     "t": "That's the safest place in the world.",
+     "hive": "That is the safest place in the world."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

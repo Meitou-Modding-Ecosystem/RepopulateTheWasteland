@@ -1,0 +1,351 @@
+{
+ "pair": [
+  "Honorable",
+  "Traitorous"
+ ],
+ "arc": "the-kind-lie",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You told that farmer his son died bravely."
+    },
+    {
+     "s": "A",
+     "t": "He did."
+    },
+    {
+     "s": "B",
+     "t": "He died running. I was there.",
+     "hive": "He died running. This one was there."
+    },
+    {
+     "s": "A",
+     "t": "He died. That's the brave part. Everyone does it eventually, and he did it young."
+    },
+    {
+     "s": "B",
+     "t": "That's almost a lie. I'm impressed.",
+     "hive": "That is almost a lie. This one is impressed."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking about the farmer. I shouldn't have said it like that.",
+     "hive": "This one has been thinking about the farmer. It should not have said it like that."
+    },
+    {
+     "s": "B",
+     "t": "You gave a grieving man something to hold. That's what lies are for.",
+     "hive": "You gave a grieving man something to hold. That is what lies are for."
+    },
+    {
+     "s": "A",
+     "t": "Lies are for cheating people."
+    },
+    {
+     "s": "B",
+     "t": "Most of them. Not the best ones."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Teach me something. How do you never lie?",
+     "hive": "Teach this one something. How do you never lie?"
+    },
+    {
+     "s": "A",
+     "t": "I pick what I say. You can always find something true to say."
+    },
+    {
+     "s": "B",
+     "t": "Even when the truth would hurt?"
+    },
+    {
+     "s": "A",
+     "t": "Especially then. You just have to look harder for the right true thing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I tried your way today. The cook asked if her stew was good."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "I said it was very hot. Which it was."
+    },
+    {
+     "s": "A",
+     "t": "That's not bad."
+    },
+    {
+     "s": "B",
+     "t": "She hit me with the ladle anyway.",
+     "hive": "She hit this one with the ladle anyway."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "That woman's asking if anyone's seen her husband. Hungry bandits took him."
+    },
+    {
+     "s": "B",
+     "t": "We saw what was left of the camp."
+    },
+    {
+     "s": "A",
+     "t": "I know. I can't say it.",
+     "hive": "This one knows. It cannot say it."
+    },
+    {
+     "s": "B",
+     "t": "Let me. I'm better at this part than you.",
+     "hive": "Let this one. It is better at this part than you."
+    },
+    {
+     "s": "A",
+     "t": "Don't lie to her."
+    },
+    {
+     "s": "B",
+     "t": "I won't. I'll just hold her hand while I tell her.",
+     "hive": "This one will not. It will just hold her hand while it tells her."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "There's going to be a day someone asks me something I can't answer kindly.",
+      "hive": "There is going to be a day someone asks this one something it cannot answer kindly."
+     },
+     {
+      "s": "B",
+      "t": "Then let me answer it.",
+      "hive": "Then let this one answer it."
+     },
+     {
+      "s": "A",
+      "t": "You'd lie."
+     },
+     {
+      "s": "B",
+      "t": "I'd be gentle. You keep confusing those two.",
+      "hive": "This one would be gentle. You keep confusing those two."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My mother used to tell me the Second Empire would come back and make us all rich.",
+     "hive": "This one's mother used to say the Second Empire would come back and make us all rich."
+    },
+    {
+     "s": "A",
+     "t": "Did you believe her?"
+    },
+    {
+     "s": "B",
+     "t": "Until I was nine. Then I realised she was lying so I'd sleep.",
+     "hive": "Until this one was nine. Then it realised she was lying so it would sleep."
+    },
+    {
+     "s": "A",
+     "t": "Did you hate her for it?"
+    },
+    {
+     "s": "B",
+     "t": "No. I slept. That was the point.",
+     "hive": "No. This one slept. That was the point."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're alright. You took a bad cut, but you're alright."
+    },
+    {
+     "s": "A",
+     "t": "Am I? Truly?",
+     "hive": "Is this one? Truly?"
+    },
+    {
+     "s": "B",
+     "t": "You'll have a scar like a cave mouth. Truly."
+    },
+    {
+     "s": "A",
+     "t": "That's an honest answer."
+    },
+    {
+     "s": "B",
+     "t": "I'm learning. You're a terrible influence.",
+     "hive": "This one is learning. You are a terrible influence."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever dying, I want the truth. Not a kind lie.",
+      "hive": "If this one is ever dying, it wants the truth. Not a kind lie."
+     },
+     {
+      "s": "B",
+      "t": "I'll give you the truth. I'll just say it nicely.",
+      "hive": "This one will give you the truth. It will just say it nicely."
+     },
+     {
+      "s": "A",
+      "t": "How nicely?"
+     },
+     {
+      "s": "B",
+      "t": "So nicely you'll think it's a compliment.",
+      "hive": "So nicely you will think it is a compliment."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I lied today.",
+     "hive": "This one lied today."
+    },
+    {
+     "s": "B",
+     "t": "You? What about?"
+    },
+    {
+     "s": "A",
+     "t": "The new one asked if he'd be a good fighter. I said yes."
+    },
+    {
+     "s": "B",
+     "t": "He's hopeless."
+    },
+    {
+     "s": "A",
+     "t": "I know. But he'll train harder now. Maybe it'll come true.",
+     "hive": "This one knows. But he will train harder now. Maybe it will come true."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "So we've met in the middle. You lie a little and I lie a little less.",
+     "hive": "So we have met in the middle. You lie a little and this one lies a little less."
+    },
+    {
+     "s": "A",
+     "t": "I'm not sure that's a virtue.",
+     "hive": "This one is not sure that is a virtue."
+    },
+    {
+     "s": "B",
+     "t": "It's a marriage of convenience."
+    },
+    {
+     "s": "A",
+     "t": "It's a good one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Ask me something. Anything. I'll answer true.",
+     "hive": "Ask this one something. Anything. It will answer true."
+    },
+    {
+     "s": "A",
+     "t": "Do you care about me?",
+     "hive": "Do you care about this one?"
+    },
+    {
+     "s": "B",
+     "t": "More than I've cared about anything that couldn't be sold.",
+     "hive": "More than this one has cared about anything that could not be sold."
+    },
+    {
+     "s": "A",
+     "t": "That's the kindest true thing anyone's said to me.",
+     "hive": "That is the kindest true thing anyone has said to this one."
+    },
+    {
+     "s": "B",
+     "t": "I had a lot of practice finding it.",
+     "hive": "This one had a lot of practice finding it."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

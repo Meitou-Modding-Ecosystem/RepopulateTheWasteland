@@ -1,0 +1,346 @@
+{
+ "pair": [
+  "Brave",
+  "Fearful"
+ ],
+ "arc": "the-first-swing",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You didn't swing once. That whole fight."
+    },
+    {
+     "s": "B",
+     "t": "I held my sword. Does that count?",
+     "hive": "This one held its sword. Does that count?"
+    },
+    {
+     "s": "A",
+     "t": "Holding a sword isn't fighting."
+    },
+    {
+     "s": "B",
+     "t": "It's more than I did last time.",
+     "hive": "It is more than this one did last time."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "What stops you? When you go to swing?"
+    },
+    {
+     "s": "B",
+     "t": "I think about what happens if I miss. Then I think about what happens if I hit.",
+     "hive": "This one thinks about what happens if it misses. Then it thinks about what happens if it hits."
+    },
+    {
+     "s": "A",
+     "t": "And?"
+    },
+    {
+     "s": "B",
+     "t": "Both are scary."
+    },
+    {
+     "s": "A",
+     "t": "Then stop thinking. Just swing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here. Swing at me. Wooden sword.",
+     "hive": "Here. Swing at this one. Wooden sword."
+    },
+    {
+     "s": "B",
+     "t": "I'll hurt you.",
+     "hive": "This one will hurt you."
+    },
+    {
+     "s": "A",
+     "t": "You won't. I'll block.",
+     "hive": "You will not. This one will block."
+    },
+    {
+     "s": "B",
+     "t": "What if you don't?"
+    },
+    {
+     "s": "A",
+     "t": "Then I'll have a bruise and you'll have a swing. Both good."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I swung! I swung once!",
+     "hive": "This one swung! It swung once!"
+    },
+    {
+     "s": "A",
+     "t": "I saw! You hit him!"
+    },
+    {
+     "s": "B",
+     "t": "On the arm! He dropped his club!"
+    },
+    {
+     "s": "A",
+     "t": "That's your first! Your first real swing!"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Next fight, I'm going to swing. Just once.",
+      "hive": "Next fight, this one is going to swing. Just once."
+     },
+     {
+      "s": "A",
+      "t": "Just once is a start."
+     },
+     {
+      "s": "B",
+      "t": "Will you watch?"
+     },
+     {
+      "s": "A",
+      "t": "I'll watch and I'll cheer. Loudly.",
+      "hive": "This one will watch and it will cheer. Loudly."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want to get you a proper sword. One that fits your hand.",
+     "hive": "This one wants to get you a proper sword. One that fits your hand."
+    },
+    {
+     "s": "B",
+     "t": "My old one's fine."
+    },
+    {
+     "s": "A",
+     "t": "Your old one's too heavy. That's half the problem."
+    },
+    {
+     "s": "B",
+     "t": "You think?"
+    },
+    {
+     "s": "A",
+     "t": "I know. Swing this one. See?"
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Your sword's too heavy for you. We should get a lighter one."
+     },
+     {
+      "s": "B",
+      "t": "Would that help?"
+     },
+     {
+      "s": "A",
+      "t": "It'd help you swing faster. Before you start thinking."
+     },
+     {
+      "s": "B",
+      "t": "Thinking is my problem.",
+      "hive": "Thinking is this one's problem."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The first time I tried to fight, I froze. My friend died in front of me.",
+     "hive": "The first time this one tried to fight, it froze. Its friend died in front of it."
+    },
+    {
+     "s": "A",
+     "t": "That's not your fault."
+    },
+    {
+     "s": "B",
+     "t": "Everyone said it was. I said it was.",
+     "hive": "Everyone said it was. This one said it was."
+    },
+    {
+     "s": "A",
+     "t": "Not me. I'll never say it.",
+     "hive": "Not this one. It will never say it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I swung. Again and again. I didn't stop.",
+     "hive": "You are awake. This one swung. Again and again. It did not stop."
+    },
+    {
+     "s": "A",
+     "t": "You did?"
+    },
+    {
+     "s": "B",
+     "t": "You went down. I didn't freeze. I just swung.",
+     "hive": "You went down. This one did not freeze. It just swung."
+    },
+    {
+     "s": "A",
+     "t": "That's the bravest thing anyone's ever done for me.",
+     "hive": "That is the bravest thing anyone has ever done for this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I ever go down, what will you do?",
+      "hive": "If this one ever goes down, what will you do?"
+     },
+     {
+      "s": "B",
+      "t": "I don't know. I'm scared I'll freeze.",
+      "hive": "This one does not know. It is scared it will freeze."
+     },
+     {
+      "s": "A",
+      "t": "You won't. I know you won't.",
+      "hive": "You will not. This one knows you will not."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been counting my swings. Forty three. Since we met.",
+     "hive": "This one has been counting its swings. Forty three. Since we met."
+    },
+    {
+     "s": "A",
+     "t": "Forty three more than before."
+    },
+    {
+     "s": "B",
+     "t": "Forty three more than ever."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The new recruit froze today. Like you used to."
+    },
+    {
+     "s": "B",
+     "t": "I told him about my first swing. And you.",
+     "hive": "This one told him about its first swing. And you."
+    },
+    {
+     "s": "A",
+     "t": "What did you say about me?"
+    },
+    {
+     "s": "B",
+     "t": "That you'll wait. Till he's ready."
+    },
+    {
+     "s": "A",
+     "t": "Did he swing?"
+    },
+    {
+     "s": "B",
+     "t": "Not yet. But he will."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You never gave up on me. Not once.",
+     "hive": "You never gave up on this one. Not once."
+    },
+    {
+     "s": "A",
+     "t": "You never gave up on yourself. I just stood next to you.",
+     "hive": "You never gave up on yourself. This one just stood next to you."
+    },
+    {
+     "s": "B",
+     "t": "That was enough."
+    },
+    {
+     "s": "A",
+     "t": "It always will be."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "pair": [
+  "Smart",
+  "Smart"
+ ],
+ "arc": "the-ruins",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The ruin we passed. The writing on the door. Did you see it?"
+    },
+    {
+     "s": "B",
+     "t": "Old Empire script. I copied it down.",
+     "hive": "Old Empire script. This one copied it down."
+    },
+    {
+     "s": "A",
+     "t": "So did I. Let's compare.",
+     "hive": "So did this one. Let's compare."
+    },
+    {
+     "s": "B",
+     "t": "Yours has a word mine doesn't. Look."
+    },
+    {
+     "s": "A",
+     "t": "Or yours is missing one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've been staring at the script all night. It says door of the second something.",
+     "hive": "This one has been staring at the script all night. It says door of the second something."
+    },
+    {
+     "s": "A",
+     "t": "Second sun. I'm sure of it.",
+     "hive": "Second sun. This one is sure of it."
+    },
+    {
+     "s": "B",
+     "t": "There's no second sun."
+    },
+    {
+     "s": "A",
+     "t": "Not now. Maybe there was."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I want to go back. To the ruin. Open the door.",
+     "hive": "This one wants to go back. To the ruin. Open the door."
+    },
+    {
+     "s": "A",
+     "t": "It's sealed. And probably full of security spiders."
+    },
+    {
+     "s": "B",
+     "t": "Probably. But what if it isn't?"
+    },
+    {
+     "s": "A",
+     "t": "You sound like a fool."
+    },
+    {
+     "s": "B",
+     "t": "I sound like a scholar. They're very close."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Security spiders. Four of them. I told you.",
+     "hive": "Security spiders. Four of them. This one told you."
+    },
+    {
+     "s": "B",
+     "t": "You did. But now the door's open."
+    },
+    {
+     "s": "A",
+     "t": "Is it?"
+    },
+    {
+     "s": "B",
+     "t": "The fight shook it loose. Come and look."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If there are security spiders in that ruin, we'll need a plan."
+     },
+     {
+      "s": "B",
+      "t": "Spiders are blind in the dark. Their sensors read heat."
+     },
+     {
+      "s": "A",
+      "t": "How do you know that?"
+     },
+     {
+      "s": "B",
+      "t": "I read it. In a book I'm not supposed to have.",
+      "hive": "This one read it. In a book it is not supposed to have."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The second sun. Look at the mural. Two suns over a city."
+    },
+    {
+     "s": "A",
+     "t": "Two suns. I was right.",
+     "hive": "Two suns. This one was right."
+    },
+    {
+     "s": "B",
+     "t": "You were half right. The second sun is a machine."
+    },
+    {
+     "s": "A",
+     "t": "A machine sun."
+    },
+    {
+     "s": "B",
+     "t": "A lamp the size of a city."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I can't sleep. A machine sun. What were they?",
+     "hive": "This one cannot sleep. A machine sun. What were they?"
+    },
+    {
+     "s": "B",
+     "t": "People like us. Who wanted more light."
+    },
+    {
+     "s": "A",
+     "t": "And look what happened to them."
+    },
+    {
+     "s": "B",
+     "t": "That's the part I can't stop thinking about.",
+     "hive": "That is the part this one cannot stop thinking about."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. A spider caught you. In the lower hall.",
+     "hive": "You are awake. A spider caught you. In the lower hall."
+    },
+    {
+     "s": "A",
+     "t": "Did you finish reading the mural?"
+    },
+    {
+     "s": "B",
+     "t": "I stopped reading. I carried you out.",
+     "hive": "This one stopped reading. It carried you out."
+    },
+    {
+     "s": "A",
+     "t": "You stopped reading. For me.",
+     "hive": "You stopped reading. For this one."
+    },
+    {
+     "s": "B",
+     "t": "There are other murals. There's only one you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If something ever happens to me in a ruin, finish the reading first.",
+      "hive": "If something ever happens to this one in a ruin, finish the reading first."
+     },
+     {
+      "s": "B",
+      "t": "No."
+     },
+     {
+      "s": "A",
+      "t": "It's important."
+     },
+     {
+      "s": "B",
+      "t": "You're more important. I'll come back for the reading.",
+      "hive": "You are more important. This one will come back for the reading."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been writing it all down. The ruin. The machine sun.",
+     "hive": "This one has been writing it all down. The ruin. The machine sun."
+    },
+    {
+     "s": "B",
+     "t": "So have I. In my own book.",
+     "hive": "So has this one. In its own book."
+    },
+    {
+     "s": "A",
+     "t": "We should combine them. One book. Two hands."
+    },
+    {
+     "s": "B",
+     "t": "We'll argue about every page."
+    },
+    {
+     "s": "A",
+     "t": "That's the best part."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I found another ruin on the map. Same symbol. Two suns.",
+     "hive": "This one found another ruin on the map. Same symbol. Two suns."
+    },
+    {
+     "s": "A",
+     "t": "Another one?"
+    },
+    {
+     "s": "B",
+     "t": "There could be a dozen. A whole network."
+    },
+    {
+     "s": "A",
+     "t": "That's a life's work."
+    },
+    {
+     "s": "B",
+     "t": "Then let's spend a life on it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Our book. I wrote the title on the cover.",
+     "hive": "Our book. This one wrote the title on the cover."
+    },
+    {
+     "s": "B",
+     "t": "What does it say?"
+    },
+    {
+     "s": "A",
+     "t": "The Second Sun. By two people who wouldn't stop arguing."
+    },
+    {
+     "s": "B",
+     "t": "That's not a proper title."
+    },
+    {
+     "s": "A",
+     "t": "It's the truest title I could think of.",
+     "hive": "It is the truest title this one could think of."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

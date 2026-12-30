@@ -1,0 +1,353 @@
+{
+ "pair": [
+  "Fearful",
+  "Fearful"
+ ],
+ "arc": "the-noise-outside",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Did you hear that?"
+    },
+    {
+     "s": "A",
+     "t": "Yes. I'm glad you did too.",
+     "hive": "Yes. This one is glad you did too."
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because usually I'm the only one who hears things. Then everyone says I'm imagining them.",
+     "hive": "Because usually this one is the only one who hears things. Then everyone says it is imagining them."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "There it is again. Outside."
+    },
+    {
+     "s": "A",
+     "t": "Should we look?"
+    },
+    {
+     "s": "B",
+     "t": "No."
+    },
+    {
+     "s": "A",
+     "t": "No. Good. I agree.",
+     "hive": "No. Good. This one agrees."
+    },
+    {
+     "s": "B",
+     "t": "We'll just listen. Together."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I checked outside this morning. Tracks. A bonedog.",
+     "hive": "This one checked outside this morning. Tracks. A bonedog."
+    },
+    {
+     "s": "B",
+     "t": "Just a bonedog?"
+    },
+    {
+     "s": "A",
+     "t": "Just a bonedog. A small one."
+    },
+    {
+     "s": "B",
+     "t": "We were scared of a small bonedog all night."
+    },
+    {
+     "s": "A",
+     "t": "We were scared together. That's better than alone.",
+     "hive": "We were scared together. That is better than alone."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You heard them first. The raiders."
+    },
+    {
+     "s": "A",
+     "t": "And you believed me. You didn't say I was imagining it.",
+     "hive": "And you believed this one. You did not say it was imagining it."
+    },
+    {
+     "s": "B",
+     "t": "I heard them too. Second.",
+     "hive": "This one heard them too. Second."
+    },
+    {
+     "s": "A",
+     "t": "We warned the squad. Together. They believed both of us."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if we hear something in a fight? And nobody believes us?"
+     },
+     {
+      "s": "A",
+      "t": "Then we'll say it together. Louder."
+     },
+     {
+      "s": "B",
+      "t": "Two scared people are harder to ignore."
+     },
+     {
+      "s": "A",
+      "t": "That's our plan.",
+      "hive": "That is our plan."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The town's full of noises. I can't sort them out.",
+     "hive": "The town is full of noises. This one cannot sort them out."
+    },
+    {
+     "s": "B",
+     "t": "I'll take the left side. You take the right. We'll listen in halves.",
+     "hive": "This one will take the left side. You take the right. We will listen in halves."
+    },
+    {
+     "s": "A",
+     "t": "That's very clever.",
+     "hive": "That is very clever."
+    },
+    {
+     "s": "B",
+     "t": "It's very tiring. But clever.",
+     "hive": "It is very tiring. But clever."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "Towns are too loud. Too many things to hear."
+     },
+     {
+      "s": "A",
+      "t": "Let's split them. Left and right."
+     },
+     {
+      "s": "B",
+      "t": "Half each?"
+     },
+     {
+      "s": "A",
+      "t": "Half each. Then it's only half as scary.",
+      "hive": "Half each. Then it is only half as scary."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "My village was raided at night. I heard them coming. Nobody listened.",
+     "hive": "This one's village was raided at night. It heard them coming. Nobody listened."
+    },
+    {
+     "s": "B",
+     "t": "What happened?"
+    },
+    {
+     "s": "A",
+     "t": "I hid. They didn't.",
+     "hive": "This one hid. They did not."
+    },
+    {
+     "s": "B",
+     "t": "That's why you listen so hard.",
+     "hive": "That is why you listen so hard."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I didn't hear them coming. I'm sorry.",
+     "hive": "You are awake. This one did not hear them coming. It is sorry."
+    },
+    {
+     "s": "B",
+     "t": "Neither did I.",
+     "hive": "Neither did this one."
+    },
+    {
+     "s": "A",
+     "t": "I sat by you all night. Listening. For both of us.",
+     "hive": "This one sat by you all night. Listening. For both of us."
+    },
+    {
+     "s": "B",
+     "t": "Did you hear anything?"
+    },
+    {
+     "s": "A",
+     "t": "Just you breathing. It was the best noise."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If you're ever hurt, I'll listen for both of us.",
+      "hive": "If you are ever hurt, this one will listen for both of us."
+     },
+     {
+      "s": "B",
+      "t": "All night?"
+     },
+     {
+      "s": "A",
+      "t": "Every night. Till you can listen again."
+     },
+     {
+      "s": "B",
+      "t": "You'll be so tired."
+     },
+     {
+      "s": "A",
+      "t": "I'm always tired. It's fine.",
+      "hive": "This one is always tired. It is fine."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I slept through a noise last night. First time ever.",
+     "hive": "This one slept through a noise last night. First time ever."
+    },
+    {
+     "s": "A",
+     "t": "I heard it. I stayed awake. You looked so peaceful.",
+     "hive": "This one heard it. It stayed awake. You looked so peaceful."
+    },
+    {
+     "s": "B",
+     "t": "You let me sleep?",
+     "hive": "You let this one sleep?"
+    },
+    {
+     "s": "A",
+     "t": "I took the watch. Just for you.",
+     "hive": "This one took the watch. Just for you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Let's take turns. Every night. One listens, one sleeps."
+    },
+    {
+     "s": "B",
+     "t": "Then we'll both get some sleep."
+    },
+    {
+     "s": "A",
+     "t": "Half a night each. Better than none."
+    },
+    {
+     "s": "B",
+     "t": "Better than none."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've never trusted anyone to listen for me. Before you.",
+     "hive": "This one has never trusted anyone to listen for it. Before you."
+    },
+    {
+     "s": "A",
+     "t": "Neither have I.",
+     "hive": "Neither has this one."
+    },
+    {
+     "s": "B",
+     "t": "Two scared people. Taking turns."
+    },
+    {
+     "s": "A",
+     "t": "Keeping each other safe. Half a night at a time."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

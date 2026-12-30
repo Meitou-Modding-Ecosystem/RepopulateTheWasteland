@@ -1,0 +1,363 @@
+{
+ "pair": [
+  "Smart",
+  "Dumb"
+ ],
+ "arc": "the-invention",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I invented something. A spoon with a fork on the end.",
+     "hive": "This one invented something. A spoon with a fork on the end."
+    },
+    {
+     "s": "A",
+     "t": "That already exists."
+    },
+    {
+     "s": "B",
+     "t": "Does it?"
+    },
+    {
+     "s": "A",
+     "t": "In the United Cities. It's called a spork."
+    },
+    {
+     "s": "B",
+     "t": "Oh. Mine's better. It's got a knife on the other end.",
+     "hive": "Oh. This one's is better. It has got a knife on the other end."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Show me the spoon fork knife.",
+     "hive": "Show this one the spoon fork knife."
+    },
+    {
+     "s": "B",
+     "t": "Here."
+    },
+    {
+     "s": "A",
+     "t": "It's actually quite good."
+    },
+    {
+     "s": "B",
+     "t": "You sound surprised."
+    },
+    {
+     "s": "A",
+     "t": "I am. I didn't think of it.",
+     "hive": "This one is. It did not think of it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've got another idea. A water skin with two holes. One for each person.",
+     "hive": "This one has got another idea. A water skin with two holes. One for each person."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "So we can drink at the same time. Then nobody waits."
+    },
+    {
+     "s": "A",
+     "t": "That's madness."
+    },
+    {
+     "s": "B",
+     "t": "It's sharing.",
+     "hive": "It is sharing."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My knife spoon worked! I stabbed a bandit with the knife end.",
+     "hive": "This one's knife spoon worked! It stabbed a bandit with the knife end."
+    },
+    {
+     "s": "A",
+     "t": "Then what?"
+    },
+    {
+     "s": "B",
+     "t": "Then I ate my dinner with the other end.",
+     "hive": "Then this one ate its dinner with the other end."
+    },
+    {
+     "s": "A",
+     "t": "You didn't clean it?"
+    },
+    {
+     "s": "B",
+     "t": "I wiped it on the bandit.",
+     "hive": "This one wiped it on the bandit."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "I want to invent something for fights. A shield that's also a bed.",
+      "hive": "This one wants to invent something for fights. A shield that is also a bed."
+     },
+     {
+      "s": "A",
+      "t": "Why a bed?"
+     },
+     {
+      "s": "B",
+      "t": "So when you're tired after, you can lie on it."
+     },
+     {
+      "s": "A",
+      "t": "That's actually not terrible."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I showed your spoon to a smith. He wants to make a hundred."
+    },
+    {
+     "s": "B",
+     "t": "A hundred spoons?"
+    },
+    {
+     "s": "A",
+     "t": "He'll pay you. Five cats each."
+    },
+    {
+     "s": "B",
+     "t": "I'm an inventor!",
+     "hive": "This one is an inventor!"
+    },
+    {
+     "s": "A",
+     "t": "You're an inventor."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "You should sell your spoon. To a smith."
+     },
+     {
+      "s": "B",
+      "t": "Would anyone want it?"
+     },
+     {
+      "s": "A",
+      "t": "Everyone eats. Everyone stabs. It's perfect.",
+      "hive": "Everyone eats. Everyone stabs. It is perfect."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "My dad said I was useless. Couldn't farm, couldn't fight.",
+     "hive": "This one's dad said it was useless. Could not farm, could not fight."
+    },
+    {
+     "s": "A",
+     "t": "He was wrong."
+    },
+    {
+     "s": "B",
+     "t": "I didn't know that till you.",
+     "hive": "This one did not know that till you."
+    },
+    {
+     "s": "A",
+     "t": "You invent things. That's rarer than farming.",
+     "hive": "You invent things. That is rarer than farming."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. I propped you up with your shield bed.",
+     "hive": "You are awake. This one propped you up with your shield bed."
+    },
+    {
+     "s": "B",
+     "t": "It worked?"
+    },
+    {
+     "s": "A",
+     "t": "It worked. You slept on it for a day."
+    },
+    {
+     "s": "B",
+     "t": "I told you it was good.",
+     "hive": "This one told you it was good."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm ever hurt, use my shield bed. That's what it's for.",
+      "hive": "If this one is ever hurt, use its shield bed. That is what it is for."
+     },
+     {
+      "s": "A",
+      "t": "It's not built yet."
+     },
+     {
+      "s": "B",
+      "t": "Then we should build it. Just in case."
+     },
+     {
+      "s": "A",
+      "t": "Alright. I'll draw the plan. You do the clever bits.",
+      "hive": "Alright. This one will draw the plan. You do the clever bits."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I drew your shield bed properly. With measurements.",
+     "hive": "This one drew your shield bed properly. With measurements."
+    },
+    {
+     "s": "B",
+     "t": "It looks real now."
+    },
+    {
+     "s": "A",
+     "t": "It is real. It's your idea. I just made it neat.",
+     "hive": "It is real. It is your idea. This one just made it neat."
+    },
+    {
+     "s": "B",
+     "t": "We're a good team. My ideas, your neat.",
+     "hive": "We are a good team. This one's ideas, your neat."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've had my best idea ever.",
+     "hive": "This one has had its best idea ever."
+    },
+    {
+     "s": "A",
+     "t": "What is it?"
+    },
+    {
+     "s": "B",
+     "t": "A house. For two. With a bed that's also a shield.",
+     "hive": "A house. For two. With a bed that is also a shield."
+    },
+    {
+     "s": "A",
+     "t": "That's just a house."
+    },
+    {
+     "s": "B",
+     "t": "It's our house. That's the invention.",
+     "hive": "It is our house. That is the invention."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking about your house invention.",
+     "hive": "This one has been thinking about your house invention."
+    },
+    {
+     "s": "B",
+     "t": "Is it stupid?"
+    },
+    {
+     "s": "A",
+     "t": "It's the best idea you've ever had. I want to build it.",
+     "hive": "It is the best idea you have ever had. This one wants to build it."
+    },
+    {
+     "s": "B",
+     "t": "With me?",
+     "hive": "With this one?"
+    },
+    {
+     "s": "A",
+     "t": "Only with you. It doesn't work without you.",
+     "hive": "Only with you. It does not work without you."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

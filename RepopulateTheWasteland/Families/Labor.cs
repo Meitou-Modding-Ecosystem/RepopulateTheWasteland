@@ -1,3 +1,5 @@
+using GutenStructure.Localisation;
+
 namespace RepopulateTheWasteland.Families;
 
 /// <summary>
@@ -34,7 +36,7 @@ public static class Labor
     public static string Notice(IReadOnlyList<string> names) => names.Count switch
     {
         0 => "",
-        1 => $"{names[0]} is going into labor!",
-        _ => $"{string.Join(", ", names.Take(names.Count - 1))} and {names[^1]} are going into labor!",
+        1 => ModText.Format("{1} is going into labor!", names[0]),
+        _ => ModText.Format("{1} and {2} are going into labor!", string.Join(", ", names.Take(names.Count - 1)), names[^1]),
     };
 }

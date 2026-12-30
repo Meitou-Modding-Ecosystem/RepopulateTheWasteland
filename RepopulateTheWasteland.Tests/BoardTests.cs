@@ -15,46 +15,42 @@ namespace RepopulateTheWasteland.Tests;
 public sealed class BoardTests
 {
     /// <summary>
-    /// The research costs one science book and 2 hours at level 1, and unlocks whichever boards the import made; none without boards.
+    /// The Family Planning research costs no books and 2 hours at level 1 (any bench), and teaches whichever boards the import made with the
+    /// buildings and jars the mod made; none with nothing to teach.
     /// </summary>
     [Fact]
-    public void ResearchUnlocksTheBoards()
+    public void TheFamilyPlanningResearchIsFreeAtAnyBenchAndTeachesEverything()
     {
         var db = new GameDatabase();
-        Assert.Empty(BoardRecords.Build(db));
+        Assert.Empty(FamilyResearch.Build(db, []));
 
-        var file = new FcsFile();
-        file.Records.Add(new FcsRecord { StringId = Ids.WastelandBoard, Flags = 0x10, Name = "Board", RecordType = FcsRecordType.Building });
-        file.Records.Add(new FcsRecord { StringId = Ids.ScienceBook, Flags = 0x10, Name = "Book", RecordType = FcsRecordType.Item });
-        db.Apply(file, "test.mod");
-
-        var research = Assert.Single(BoardRecords.Build(db));
-        Assert.Equal(Ids.BoardResearch, research.StringId);
-        Assert.Equal(FcsRecordType.Research, research.RecordType);
-        Assert.Equal((1, 2), (research.Ints["level"], research.Ints["time"]));
-        Assert.Equal(Ids.WastelandBoard, Assert.Single(research.References["enable buildings"]).TargetStringId);
-        var cost = Assert.Single(research.References["cost"]);
-        Assert.Equal((Ids.ScienceBook, 1), (cost.TargetStringId, cost.Value0));
-    }
-
-    /// <summary>
-    /// The research enables every board the import made, the Spring one included.
-    /// </summary>
-    [Fact]
-    public void ResearchEnablesEveryBoard()
-    {
-        var db = new GameDatabase();
         var file = new FcsFile();
         foreach (var board in Ids.Boards)
             file.Records.Add(new FcsRecord { StringId = board, Flags = 0x10, Name = "Board", RecordType = FcsRecordType.Building });
-        file.Records.Add(new FcsRecord { StringId = Ids.ScienceBook, Flags = 0x10, Name = "Book", RecordType = FcsRecordType.Item });
         db.Apply(file, "test.mod");
+        FcsRecord[] made =
+        [
+            new() { StringId = Ids.DoubleBed, Flags = 0x10, Name = "Double Bed", RecordType = FcsRecordType.Building },
+            new() { StringId = Ids.Crib, Flags = 0x10, Name = "Crib", RecordType = FcsRecordType.Building },
+            new() { StringId = Ids.BabyFoodCactus, Flags = 0x10, Name = "Jar", RecordType = FcsRecordType.Item },
+            new() { StringId = Ids.Newborn, Flags = 0x10, Name = "Baby", RecordType = FcsRecordType.Item },
+            new() { StringId = Ids.CribFunction, Flags = 0x10, Name = "Crib", RecordType = FcsRecordType.BuildingFunctionality },
+        ];
 
-        var research = Assert.Single(BoardRecords.Build(db));
+        var research = Assert.Single(FamilyResearch.Build(db, made));
 
-        Assert.Contains(Ids.SpringBoard, Ids.Boards);
-        Assert.Equal(Ids.Boards, research.References["enable buildings"].Select(r => r.TargetStringId));
+        Assert.Equal((Ids.FamilyResearch, FcsRecordType.Research, "Family Planning"), (research.StringId, research.RecordType, research.Name));
+        Assert.Equal((1, 2), (research.Ints["level"], research.Ints["time"]));
+        Assert.False(research.References.ContainsKey("cost"));
+        Assert.Equal([.. Ids.Boards, Ids.DoubleBed, Ids.Crib], research.References["enable buildings"].Select(r => r.TargetStringId));
+        Assert.Equal([Ids.BabyFoodCactus], research.References["enable item"].Select(r => r.TargetStringId));
     }
+
+    /// <summary>
+    /// The research keeps the boards' research id, so a game that finished that knows everything at once.
+    /// </summary>
+    [Fact]
+    public void TheFamilyPlanningResearchKeepsTheBoardsResearchId() => Assert.Equal("10-" + Ids.FileName, Ids.FamilyResearch);
 
     /// <summary>
     /// Each board's id is the record the structure import makes from its block in <c>Structures/ids.json</c>, and its model ships, and its settings put it in the one build menu group.
@@ -77,7 +73,7 @@ public sealed class BoardTests
     /// <summary>
     /// The repository root, found from the test's output folder.
     /// </summary>
-    static string Root()
+    internal static string Root()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland", "meitou.json"))) dir = dir.Parent;
@@ -137,6 +133,56 @@ public sealed class BoardTests
         Assert.Equal("Ana: Courting", BoardWindow.PersonText(view, ana, bo));
         Assert.Equal("Ana: Strangers", BoardWindow.PersonText(view, ana, new CharacterId(3, 0)));
         Assert.True(view.Find(bo, ana.Id)!.CanPair);
+    }
+
+    /// <summary>
+    /// With the setting off only a Courting pair can be paired; with it on any two people can, strangers too, but never a couple again.
+    /// </summary>
+    [Fact]
+    public void PairAnyLevelLetsTheBoardPairStrangers()
+    {
+        var ana = new CharacterId(1, 0);
+        var bo = new CharacterId(2, 0);
+        var cy = new CharacterId(3, 0);
+        var dee = new CharacterId(4, 0);
+        BondRow[] rows =
+        [
+            new(ana, bo, "Ana", "Bo", BondLevel.Friendly, 4, 10, BondSource.Fight, false),
+            new(cy, dee, "Cy", "Dee", BondLevel.Partners, 12, 10, BondSource.Bath, true),
+        ];
+        var off = new BondView(rows);
+        var on = new BondView(rows) { PairAnyLevel = true };
+
+        Assert.False(off.CanPair(ana, bo));
+        Assert.False(off.CanPair(ana, cy));
+        Assert.True(on.CanPair(ana, bo));
+        Assert.True(on.CanPair(ana, cy));
+        Assert.False(on.CanPair(cy, dee));
+    }
+
+    /// <summary>
+    /// The courting line says the pair can pair now when the setting lets them before courting.
+    /// </summary>
+    [Fact]
+    public void CourtingLineNamesTheSetting()
+    {
+        Assert.Equal("Courting: ready to pair", BoardWindow.CourtingLine(10, 10, false));
+        Assert.Equal("Courting: ready to pair", BoardWindow.CourtingLine(12, 10, true));
+        Assert.Equal("Courting in 6 more bond days", BoardWindow.CourtingLine(4, 10, false));
+        Assert.Equal("Courting in 6 more bond days, but they can pair now", BoardWindow.CourtingLine(4, 10, true));
+    }
+
+    /// <summary>
+    /// The pair rule: Courting's days, or any days with the setting on; off by default.
+    /// </summary>
+    [Fact]
+    public void MayPairAtCourtingOrWithTheSetting()
+    {
+        Assert.False(BondRules.MayPair(0, 10, false));
+        Assert.False(BondRules.MayPair(9, 10, false));
+        Assert.True(BondRules.MayPair(10, 10, false));
+        Assert.True(BondRules.MayPair(0, 10, true));
+        Assert.False(new FamilySettings().PairAnyLevel);
     }
 
     /// <summary>

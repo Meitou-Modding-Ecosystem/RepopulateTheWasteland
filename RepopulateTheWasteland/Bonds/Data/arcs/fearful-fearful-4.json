@@ -1,0 +1,376 @@
+{
+ "pair": [
+  "Fearful",
+  "Fearful"
+ ],
+ "arc": "the-brave-day",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I want to try something. A brave day.",
+     "hive": "This one wants to try something. A brave day."
+    },
+    {
+     "s": "B",
+     "t": "A what?"
+    },
+    {
+     "s": "A",
+     "t": "One day where we don't hide. From anything."
+    },
+    {
+     "s": "B",
+     "t": "That's terrifying.",
+     "hive": "That is terrifying."
+    },
+    {
+     "s": "A",
+     "t": "I know. Will you try it with me?",
+     "hive": "This one knows. Will you try it with it?"
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "When's the brave day?"
+    },
+    {
+     "s": "A",
+     "t": "Tomorrow."
+    },
+    {
+     "s": "B",
+     "t": "Tomorrow?"
+    },
+    {
+     "s": "A",
+     "t": "If I wait, I'll talk myself out of it.",
+     "hive": "If this one waits, it will talk itself out of it."
+    },
+    {
+     "s": "B",
+     "t": "Fine. Tomorrow. Together."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I talked to the cook. I've been scared of him for a month.",
+     "hive": "This one talked to the cook. It has been scared of him for a month."
+    },
+    {
+     "s": "B",
+     "t": "What did he say?"
+    },
+    {
+     "s": "A",
+     "t": "He said good morning."
+    },
+    {
+     "s": "B",
+     "t": "That's all?",
+     "hive": "That is all?"
+    },
+    {
+     "s": "A",
+     "t": "That's all. I was scared of good morning for a month.",
+     "hive": "That is all. This one was scared of good morning for a month."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I didn't hide. In the fight. Brave day.",
+     "hive": "This one did not hide. In the fight. Brave day."
+    },
+    {
+     "s": "A",
+     "t": "Neither did I.",
+     "hive": "Neither did this one."
+    },
+    {
+     "s": "B",
+     "t": "I was shaking the whole time.",
+     "hive": "This one was shaking the whole time."
+    },
+    {
+     "s": "A",
+     "t": "So was I. We shook together. And we didn't hide."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if there's a fight on the brave day?"
+     },
+     {
+      "s": "A",
+      "t": "Then we don't hide."
+     },
+     {
+      "s": "B",
+      "t": "Even if it's big?"
+     },
+     {
+      "s": "A",
+      "t": "Even then. We stand next to each other. And shake."
+     },
+     {
+      "s": "B",
+      "t": "Shaking is allowed?"
+     },
+     {
+      "s": "A",
+      "t": "Shaking is required."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I asked a stranger for directions. On my own.",
+     "hive": "This one asked a stranger for directions. On its own."
+    },
+    {
+     "s": "B",
+     "t": "You did?"
+    },
+    {
+     "s": "A",
+     "t": "My voice cracked. He was very nice about it.",
+     "hive": "This one's voice cracked. He was very nice about it."
+    },
+    {
+     "s": "B",
+     "t": "I bought something. Without asking you first.",
+     "hive": "This one bought something. Without asking you first."
+    },
+    {
+     "s": "A",
+     "t": "What?"
+    },
+    {
+     "s": "B",
+     "t": "Two sweet buns. One for you."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "In the next town, I'll talk to a stranger. Brave day rules.",
+      "hive": "In the next town, this one will talk to a stranger. Brave day rules."
+     },
+     {
+      "s": "B",
+      "t": "And I'll buy something. By myself.",
+      "hive": "And this one will buy something. By itself."
+     },
+     {
+      "s": "A",
+      "t": "That's very brave.",
+      "hive": "That is very brave."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "We made it. The whole brave day."
+    },
+    {
+     "s": "A",
+     "t": "I'm exhausted.",
+     "hive": "This one is exhausted."
+    },
+    {
+     "s": "B",
+     "t": "Me too. Being brave is so tiring.",
+     "hive": "This one too. Being brave is so tiring."
+    },
+    {
+     "s": "A",
+     "t": "Brave people must be tired all the time."
+    },
+    {
+     "s": "B",
+     "t": "Maybe that's why they're so loud."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I fought for you. Properly. Not hiding.",
+     "hive": "You are awake. This one fought for you. Properly. Not hiding."
+    },
+    {
+     "s": "A",
+     "t": "Was it a brave day?"
+    },
+    {
+     "s": "B",
+     "t": "It was a brave minute. That's all it took.",
+     "hive": "It was a brave minute. That is all it took."
+    },
+    {
+     "s": "A",
+     "t": "You were brave for me?",
+     "hive": "You were brave for this one?"
+    },
+    {
+     "s": "B",
+     "t": "I didn't even think. I just did it.",
+     "hive": "This one did not even think. It just did it."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever hurt, will you be brave for me?",
+      "hive": "If this one is ever hurt, will you be brave for it?"
+     },
+     {
+      "s": "B",
+      "t": "For a whole day?"
+     },
+     {
+      "s": "A",
+      "t": "For a minute. That's all I'd need.",
+      "hive": "For a minute. That is all this one would need."
+     },
+     {
+      "s": "B",
+      "t": "I can do a minute.",
+      "hive": "This one can do a minute."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Let's have a brave day every week."
+    },
+    {
+     "s": "B",
+     "t": "Every week?"
+    },
+    {
+     "s": "A",
+     "t": "Just one. The rest we can hide."
+    },
+    {
+     "s": "B",
+     "t": "That's a good balance.",
+     "hive": "That is a good balance."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The squad's noticed. They say we're braver than we used to be."
+    },
+    {
+     "s": "A",
+     "t": "Are we?"
+    },
+    {
+     "s": "B",
+     "t": "One day a week. That's more than before."
+    },
+    {
+     "s": "A",
+     "t": "That's a lot more than before.",
+     "hive": "That is a lot more than before."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Do you know why I can be brave? On brave days?",
+     "hive": "Do you know why this one can be brave? On brave days?"
+    },
+    {
+     "s": "B",
+     "t": "Why?"
+    },
+    {
+     "s": "A",
+     "t": "Because you're shaking next to me.",
+     "hive": "Because you are shaking next to this one."
+    },
+    {
+     "s": "B",
+     "t": "That's why I can too.",
+     "hive": "That is why this one can too."
+    },
+    {
+     "s": "A",
+     "t": "Then let's never stop shaking together."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

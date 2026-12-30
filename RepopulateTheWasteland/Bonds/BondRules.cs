@@ -1,3 +1,5 @@
+using GutenStructure.Localisation;
+
 namespace RepopulateTheWasteland.Bonds;
 
 /// <summary>
@@ -32,6 +34,12 @@ public static class BondRules
     }
 
     /// <summary>
+    /// Whether a pair with <paramref name="days"/> bond days may be paired: Courting at <paramref name="courting"/>, or any level when
+    /// <paramref name="anyLevel"/> (the setting).
+    /// </summary>
+    public static bool MayPair(int days, int courting, bool anyLevel) => anyLevel || LevelOf(days, courting, false) >= BondLevel.Courting;
+
+    /// <summary>
     /// Gives <paramref name="bond"/> a bond day for <paramref name="day"/> from <paramref name="source"/>; false when that day gave one already.
     /// </summary>
     public static bool Credit(Bond bond, long day, BondSource source)
@@ -60,14 +68,29 @@ public static class BondRules
     public static long ArcDay(long today, long pairedDay) => today - pairedDay + 1;
 
     /// <summary>
+    /// The arc a couple starts (docs/repopulate-the-wasteland.md "Bond talk"): of <paramref name="arcs"/>, those the pair has played least
+    /// (<paramref name="played"/>), then those no other couple is playing (<paramref name="inUse"/>), then the lowest <paramref name="roll"/>,
+    /// so two couples of the same personalities hear different arcs; null when there are none.
+    /// </summary>
+    public static string? PickArc(IReadOnlyList<BondArc> arcs, Func<BondArc, int> played, Func<string, bool> inUse, Func<string, ulong> roll)
+    {
+        return arcs
+            .OrderBy(played)
+            .ThenBy(arc => inUse(arc.Id) ? 1 : 0)
+            .ThenBy(arc => roll(arc.Id))
+            .ThenBy(arc => arc.Id, StringComparer.Ordinal)
+            .FirstOrDefault()?.Id;
+    }
+
+    /// <summary>
     /// What the pair's level reads as on the board.
     /// </summary>
     public static string Name(BondLevel level) => level switch
     {
-        BondLevel.Friendly => "Friendly",
-        BondLevel.Close => "Close",
-        BondLevel.Courting => "Courting",
-        BondLevel.Partners => "Partners",
-        _ => "Strangers",
+        BondLevel.Friendly => ModText.Mark("Friendly"),
+        BondLevel.Close => ModText.Mark("Close"),
+        BondLevel.Courting => ModText.Mark("Courting"),
+        BondLevel.Partners => ModText.Mark("Partners"),
+        _ => ModText.Mark("Strangers"),
     };
 }

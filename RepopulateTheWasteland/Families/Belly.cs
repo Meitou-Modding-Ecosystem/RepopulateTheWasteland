@@ -7,8 +7,8 @@ namespace RepopulateTheWasteland.Families;
 
 /// <summary>
 /// The visible belly (docs/repopulate-the-wasteland.md "Belly"): look bulges in front of the lower spine that grows in steps through the
-/// pregnancy. It uses the engine's look bulges (<c>CharacterCold.LookBulges</c>, MeitouClientSandbox, not yet upstream), found by reflection: on a
-/// game without them the belly is not shown and nothing else changes.
+/// pregnancy. It uses the mod's own look bulge layer (<c>ModContext.AddLookBulges</c>, Meitou 0.34.0), found by reflection so older Meitou
+/// releases still load the mod: there the belly is not shown and nothing else changes.
 /// </summary>
 public static class Belly
 {
@@ -48,19 +48,38 @@ public static class Belly
     public const double Hidden = 1.0 / 6;
 
     /// <summary>
-    /// The engine's <c>CharacterCold.LookBulges</c>, null on a game without look bulges.
+    /// The mod's own bulge layer (<c>ModContext.AddLookBulges</c>), null until <see cref="Register"/> found one.
     /// </summary>
-    static readonly PropertyInfo? Property = typeof(CharacterCold).GetProperty("LookBulges");
+    static BulgeLayer? s_layer;
 
     /// <summary>
     /// The engine's <c>LookBulge</c> type, null on a game without look bulges.
     /// </summary>
-    static readonly Type? BulgeType = Property?.PropertyType.GetGenericArguments().FirstOrDefault();
+    static Type? BulgeType => s_layer?.BulgeType;
 
     /// <summary>
     /// Whether this game can show the belly.
     /// </summary>
-    public static bool Available => Property is not null && BulgeType is not null;
+    public static bool Available => s_layer is not null;
+
+    /// <summary>
+    /// Takes the mod's own bulge layer when the game has them (<c>ModContext.AddLookBulges</c>, found by reflection), rounding its strength to
+    /// <see cref="Steps"/>. Call it from <c>Initialize</c>; on a game without layers the belly does nothing.
+    /// </summary>
+    public static void Register(object context)
+    {
+        var add = context.GetType().GetMethod("AddLookBulges", Type.EmptyTypes);
+        Use(add?.Invoke(context, null));
+    }
+
+    /// <summary>
+    /// Draws the belly through <paramref name="layer"/> (null: no belly), when it has the layer calls; tests hand in a stand-in.
+    /// </summary>
+    internal static void Use(object? layer)
+    {
+        s_layer = layer is null ? null : BulgeLayer.Of(layer);
+        s_layer?.SetSteps(Steps);
+    }
 
     /// <summary>
     /// The belly's size step at <paramref name="progress"/> of the pregnancy: 0 (none) until <see cref="Hidden"/>, then up to <see cref="Steps"/>
@@ -84,23 +103,42 @@ public static class Belly
     /// </summary>
     public static void Show(CharacterCold cold, int step)
     {
-        if (!Available) return;
+        if (s_layer is not { } layer) return;
 
-        int now = Current(cold);
-        if (now == step) return;
-
-        Property!.SetValue(cold, step == 0 ? Empty() : List(step));
+        step = Math.Clamp(step, 0, Steps);
+        if (Current(cold) != step) ShowLayered(layer, cold, step);
     }
 
     /// <summary>
-    /// The step <paramref name="cold"/> shows now: read back from its first bulge's push, 0 for none.
+    /// The step <paramref name="cold"/> shows now (0 for none, -1 for bulges the belly did not set).
     /// </summary>
-    static int Current(CharacterCold cold)
-    {
-        if (Property!.GetValue(cold) is not IList { Count: > 0 } list) return 0;
-        if (list[0] is not { } bulge || BulgeType!.GetProperty("Push")?.GetValue(bulge) is not float push) return -1;
+    internal static int Current(CharacterCold cold) => s_layer is { } layer ? CurrentLayered(layer, cold) : 0;
 
-        return list.Count == Shapes.Length ? (int)Math.Round(push / Shapes[0].FullPush * Steps) : -1;
+    /// <summary>
+    /// Shows <paramref name="step"/> through the mod's layer: the full-term bulges once, scaled by the layer's strength, so each step only
+    /// changes the strength.
+    /// </summary>
+    static void ShowLayered(BulgeLayer layer, CharacterCold cold, int step)
+    {
+        if (step == 0)
+        {
+            layer.Clear(cold);
+            return;
+        }
+
+        if (layer.Count(cold) != Shapes.Length) layer.Set(cold, List(Steps));
+        layer.SetStrength(cold, (float)step / Steps);
+    }
+
+    /// <summary>
+    /// The step the mod's layer shows on <paramref name="cold"/>: its strength in steps, 0 with no bulges.
+    /// </summary>
+    static int CurrentLayered(BulgeLayer layer, CharacterCold cold)
+    {
+        int count = layer.Count(cold);
+        if (count == 0) return 0;
+
+        return count == Shapes.Length ? (int)Math.Round(layer.StrengthOf(cold) * Steps) : -1;
     }
 
     /// <summary>

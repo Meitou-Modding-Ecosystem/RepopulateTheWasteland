@@ -1,0 +1,367 @@
+{
+ "pair": [
+  "Honorable",
+  "Smart"
+ ],
+ "arc": "the-map",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You've been drawing a map. Badly."
+    },
+    {
+     "s": "A",
+     "t": "I've been recording where we've been. Every town, every camp.",
+     "hive": "This one has been recording where we have been. Every town, every camp."
+    },
+    {
+     "s": "B",
+     "t": "The scale is wrong. The Hub isn't next to Stack."
+    },
+    {
+     "s": "A",
+     "t": "It feels next to Stack."
+    },
+    {
+     "s": "B",
+     "t": "Feelings aren't distances. Let me help.",
+     "hive": "Feelings are not distances. Let this one help."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why does it matter if the map's right? We know where we've been."
+    },
+    {
+     "s": "B",
+     "t": "Because one day someone will need it, and they won't have us.",
+     "hive": "Because one day someone will need it, and they will not have us."
+    },
+    {
+     "s": "A",
+     "t": "You think we'll die out here?"
+    },
+    {
+     "s": "B",
+     "t": "I think everyone does. A good map outlives the person who drew it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You walk exactly the same length each step. Did you know that?"
+    },
+    {
+     "s": "A",
+     "t": "I was drilled to march. Years of it.",
+     "hive": "This one was drilled to march. Years of it."
+    },
+    {
+     "s": "B",
+     "t": "That makes you a perfect measuring stick. Count your steps from here to that rock."
+    },
+    {
+     "s": "A",
+     "t": "Two hundred and twelve."
+    },
+    {
+     "s": "B",
+     "t": "Perfect. You're my new favourite tool.",
+     "hive": "Perfect. You are this one's new favourite tool."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "They came from the north gully. It's not on our map."
+    },
+    {
+     "s": "A",
+     "t": "It is now. I marked it while you were fighting.",
+     "hive": "It is now. This one marked it while you were fighting."
+    },
+    {
+     "s": "B",
+     "t": "You stopped to draw in the middle of a fight?"
+    },
+    {
+     "s": "A",
+     "t": "I counted steps while I fought. I drew afterwards."
+    },
+    {
+     "s": "B",
+     "t": "That's the most romantic thing anyone's done for me.",
+     "hive": "That is the most romantic thing anyone has done for this one."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Every place we fight, I want it marked. So nobody walks into it blind again.",
+      "hive": "Every place we fight, this one wants it marked. So nobody walks into it blind again."
+     },
+     {
+      "s": "B",
+      "t": "A map of dangers."
+     },
+     {
+      "s": "A",
+      "t": "A map of warnings. It's kinder."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "A cartographer here wants to buy our map. Two thousand cats."
+    },
+    {
+     "s": "A",
+     "t": "Is it worth that?"
+    },
+    {
+     "s": "B",
+     "t": "It's worth more. But money keeps us alive."
+    },
+    {
+     "s": "A",
+     "t": "Then copy it. Sell the copy. Keep the original."
+    },
+    {
+     "s": "B",
+     "t": "Why the original?"
+    },
+    {
+     "s": "A",
+     "t": "Because your handwriting's on it. That's worth more than two thousand."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we ever sell our map, we keep the first one. Agreed?"
+     },
+     {
+      "s": "A",
+      "t": "Agreed. Your handwriting stays with us."
+     },
+     {
+      "s": "B",
+      "t": "And your bad scale."
+     },
+     {
+      "s": "A",
+      "t": "My honest scale.",
+      "hive": "This one's honest scale."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Draw me somewhere you've never been.",
+     "hive": "Draw this one somewhere you have never been."
+    },
+    {
+     "s": "B",
+     "t": "That's not how maps work."
+    },
+    {
+     "s": "A",
+     "t": "Try."
+    },
+    {
+     "s": "B",
+     "t": "Here. A lake with clean water. A house with a roof. No ash, no acid. Just quiet."
+    },
+    {
+     "s": "A",
+     "t": "Where is it?"
+    },
+    {
+     "s": "B",
+     "t": "Nowhere yet. Maybe somewhere we find together."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I put you on the map. Right here, where you fell."
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "Because if you'd died here, I'd have wanted everyone to know. Now I want everyone to know you didn't.",
+     "hive": "Because if you had died here, this one would have wanted everyone to know. Now it wants everyone to know you did not."
+    },
+    {
+     "s": "A",
+     "t": "Mark it with a cross."
+    },
+    {
+     "s": "B",
+     "t": "I'll mark it with a heart. I'm sentimental.",
+     "hive": "This one will mark it with a heart. It is sentimental."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I ever fall somewhere, don't mark it. Just keep walking.",
+      "hive": "If this one ever falls somewhere, do not mark it. Just keep walking."
+     },
+     {
+      "s": "B",
+      "t": "I'll mark it and keep walking.",
+      "hive": "This one will mark it and keep walking."
+     },
+     {
+      "s": "A",
+      "t": "That's not what I asked.",
+      "hive": "That is not what this one asked."
+     },
+     {
+      "s": "B",
+      "t": "It's what I'm offering.",
+      "hive": "It is what this one is offering."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The map's nearly full. Every place we've been."
+    },
+    {
+     "s": "A",
+     "t": "There's still the far east. The Ashlands."
+    },
+    {
+     "s": "B",
+     "t": "Nobody comes back from the Ashlands."
+    },
+    {
+     "s": "A",
+     "t": "Then we'd be the first to draw it."
+    },
+    {
+     "s": "B",
+     "t": "You're mad. I love it.",
+     "hive": "You are mad. This one loves it."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I wrote something on the back of the map. You can read it when I'm gone.",
+     "hive": "This one wrote something on the back of the map. You can read it when it is gone."
+    },
+    {
+     "s": "B",
+     "t": "I read it this morning."
+    },
+    {
+     "s": "A",
+     "t": "That's not fair."
+    },
+    {
+     "s": "B",
+     "t": "You knew I'd read it. You're honest, not stupid.",
+     "hive": "You knew this one would read it. You are honest, not stupid."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "What you wrote. Did you mean it?"
+    },
+    {
+     "s": "A",
+     "t": "Every word. I don't write things I don't mean.",
+     "hive": "Every word. This one does not write things it does not mean."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll write my answer next to it.",
+     "hive": "Then this one will write its answer next to it."
+    },
+    {
+     "s": "A",
+     "t": "What will it say?"
+    },
+    {
+     "s": "B",
+     "t": "The same. In a better hand. With the scale right."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

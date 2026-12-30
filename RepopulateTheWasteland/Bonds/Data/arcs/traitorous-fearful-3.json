@@ -1,0 +1,356 @@
+{
+ "pair": [
+  "Traitorous",
+  "Fearful"
+ ],
+ "arc": "the-hiding-place",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Where were you? In the fight?"
+    },
+    {
+     "s": "A",
+     "t": "Behind the rocks. Where were you?"
+    },
+    {
+     "s": "B",
+     "t": "Under the cart."
+    },
+    {
+     "s": "A",
+     "t": "Good spot. I'd have chosen that.",
+     "hive": "Good spot. This one would have chosen that."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Is it bad? That we both hide?"
+    },
+    {
+     "s": "A",
+     "t": "It's smart. The ones who don't hide are the ones we bury."
+    },
+    {
+     "s": "B",
+     "t": "The others don't think it's smart.",
+     "hive": "The others do not think it is smart."
+    },
+    {
+     "s": "A",
+     "t": "The others are going to die heroic deaths. We'll die old."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've got a list. The best hiding spots in every town we've been to.",
+     "hive": "This one has got a list. The best hiding spots in every town we have been to."
+    },
+    {
+     "s": "B",
+     "t": "I've got one too!",
+     "hive": "This one has got one too!"
+    },
+    {
+     "s": "A",
+     "t": "Show me yours."
+    },
+    {
+     "s": "B",
+     "t": "Only if you show me yours.",
+     "hive": "Only if you show this one yours."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "That's on my list. The well. You can hang on the rope inside.",
+     "hive": "That is on this one's list. The well. You can hang on the rope inside."
+    },
+    {
+     "s": "A",
+     "t": "That's on mine too!",
+     "hive": "That is on this one's too!"
+    },
+    {
+     "s": "B",
+     "t": "Really?"
+    },
+    {
+     "s": "A",
+     "t": "I hid there for six hours once. From a Shek.",
+     "hive": "This one hid there for six hours once. From a Shek."
+    },
+    {
+     "s": "B",
+     "t": "I hid there for a day. From my uncle.",
+     "hive": "This one hid there for a day. From its uncle."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What's the best hiding place you've ever found?",
+      "hive": "What is the best hiding place you have ever found?"
+     },
+     {
+      "s": "A",
+      "t": "Inside a dead beak thing. For a night."
+     },
+     {
+      "s": "B",
+      "t": "That's disgusting.",
+      "hive": "That is disgusting."
+     },
+     {
+      "s": "A",
+      "t": "It was warm, though."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I hid. And I saw them going for you. So I came out.",
+     "hive": "This one hid. And it saw them going for you. So it came out."
+    },
+    {
+     "s": "A",
+     "t": "You came out of hiding? For me?",
+     "hive": "You came out of hiding? For this one?"
+    },
+    {
+     "s": "B",
+     "t": "I threw a rock. It hit one of them."
+    },
+    {
+     "s": "A",
+     "t": "You threw a rock and saved me. That's the bravest thing I've seen.",
+     "hive": "You threw a rock and saved this one. That is the bravest thing it has seen."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If they go for you while I'm hiding, I don't know what I'd do.",
+      "hive": "If they go for you while this one is hiding, it does not know what it would do."
+     },
+     {
+      "s": "A",
+      "t": "Stay hidden."
+     },
+     {
+      "s": "B",
+      "t": "I don't think I could.",
+      "hive": "This one does not think it could."
+     },
+     {
+      "s": "A",
+      "t": "Then throw something. From the hiding place. Best of both."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Your uncle. You hid from him for a day."
+    },
+    {
+     "s": "B",
+     "t": "He drank. When he drank, he hit. I learned every hiding place in town.",
+     "hive": "He drank. When he drank, he hit. This one learned every hiding place in town."
+    },
+    {
+     "s": "A",
+     "t": "Where is he now?"
+    },
+    {
+     "s": "B",
+     "t": "I don't know. I ran when I was twelve.",
+     "hive": "This one does not know. It ran when it was twelve."
+    },
+    {
+     "s": "A",
+     "t": "Good."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I dragged you into my hiding place.",
+     "hive": "You are awake. This one dragged you into its hiding place."
+    },
+    {
+     "s": "A",
+     "t": "Under the cart?"
+    },
+    {
+     "s": "B",
+     "t": "Under the cart. Nobody found us."
+    },
+    {
+     "s": "A",
+     "t": "You've never shared a hiding place."
+    },
+    {
+     "s": "B",
+     "t": "I've never had anyone worth sharing it with.",
+     "hive": "This one has never had anyone worth sharing it with."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever down, can I hide in your spot?",
+      "hive": "If this one is ever down, can it hide in your spot?"
+     },
+     {
+      "s": "B",
+      "t": "There's only room for one.",
+      "hive": "There is only room for one."
+     },
+     {
+      "s": "A",
+      "t": "Oh."
+     },
+     {
+      "s": "B",
+      "t": "We'll squeeze. I'd rather squeeze.",
+      "hive": "We will squeeze. This one would rather squeeze."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've made a new list. Hiding places big enough for two.",
+     "hive": "This one has made a new list. Hiding places big enough for two."
+    },
+    {
+     "s": "B",
+     "t": "How many?"
+    },
+    {
+     "s": "A",
+     "t": "Eleven so far. Every town."
+    },
+    {
+     "s": "B",
+     "t": "That's the most romantic list anyone's ever made.",
+     "hive": "That is the most romantic list anyone has ever made."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I didn't hide today. In the fight. I stood with you.",
+     "hive": "This one did not hide today. In the fight. It stood with you."
+    },
+    {
+     "s": "A",
+     "t": "I noticed. I didn't hide either.",
+     "hive": "This one noticed. It did not hide either."
+    },
+    {
+     "s": "B",
+     "t": "Why not?"
+    },
+    {
+     "s": "A",
+     "t": "Because you were standing. And I didn't want to hide from you.",
+     "hive": "Because you were standing. And this one did not want to hide from you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I think I've found the best hiding place. Ever.",
+     "hive": "This one thinks it has found the best hiding place. Ever."
+    },
+    {
+     "s": "A",
+     "t": "Where?"
+    },
+    {
+     "s": "B",
+     "t": "Right here. Next to you."
+    },
+    {
+     "s": "A",
+     "t": "That's not a hiding place."
+    },
+    {
+     "s": "B",
+     "t": "It's where I feel safest. That's what a hiding place is.",
+     "hive": "It is where this one feels safest. That is what a hiding place is."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

@@ -1,8 +1,9 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Modding;
 using Meitou.Simulation;
-using Meitou.Simulation.Factions;
 using Meitou.Simulation.Combat;
+using Meitou.Simulation.Factions;
 using Meitou.Simulation.Population;
 using RepopulateTheWasteland.Families;
 
@@ -21,6 +22,11 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// Salt of the roll that picks which of two alike characters speaks the "A" lines.
     /// </summary>
     const ulong SideSalt = 0x5254_5753_4944_4500;
+
+    /// <summary>
+    /// Salt of the roll that orders a couple's arcs.
+    /// </summary>
+    const ulong ArcSalt = 0x5254_5741_5243_0000;
 
     /// <summary>
     /// Every pair's bond.
@@ -64,6 +70,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         foreach (var command in commands)
         {
             if (command is BondDebugCommand debug) world.Post(AddPoints(world, debug));
+            else if (command is EncourageCommand encourage) Encourage(world, encourage);
         }
 
         if (world.Tick % FamilySystem.CheckTicks != 0) return;
@@ -81,18 +88,36 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         {
             Squads = BondView.SquadsOf(squads, members),
             CourtingDays = settings.CourtingDays,
+            PairAnyLevel = settings.PairAnyLevel,
+            Encouraged = BondView.EncouragedOf(Book, members),
         };
     }
 
     /// <summary>
-    /// Whether the board may pair <paramref name="a"/> and <paramref name="b"/>: they are Courting, or a couple already.
+    /// Encourages two living characters (making their bond, so they can talk before any bond day), or ends their encouragement.
+    /// </summary>
+    void Encourage(World world, EncourageCommand command)
+    {
+        if (!world.Characters.IsAlive(command.A) || !world.Characters.IsAlive(command.B) || command.A == command.B) return;
+
+        var a = world.LastingIds.GetOrGive(command.A);
+        var b = world.LastingIds.GetOrGive(command.B);
+        if (command.On) Bond(world, a, b);
+        Book.Encourage(a, b, command.On);
+        log($"encouraged {LogName.Of(world, a)} and {LogName.Of(world, b)}: {command.On}");
+    }
+
+    /// <summary>
+    /// Whether the board may pair <paramref name="a"/> and <paramref name="b"/>: they are Courting (any level with the setting), or a couple
+    /// already.
     /// </summary>
     public bool CanPair(LastingId a, LastingId b)
     {
         if (families.Book.CoupleOf(a)?.Has(b) == true) return true;
 
         int days = Book.Find(a, b)?.Days ?? 0;
-        return BondRules.LevelOf(days, FamilySettings.Current.CourtingDays, false) >= BondLevel.Courting;
+        var settings = FamilySettings.Current;
+        return BondRules.MayPair(days, settings.CourtingDays, settings.PairAnyLevel);
     }
 
     #endregion
@@ -122,7 +147,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         if (level > bond.Told && Told(level, cold.Name, otherName) is { } message) world.Post(message);
         bond.Told = level;
 
-        log($"debug bond {bond.A.Value}-{bond.B.Value}: {debug.Points:+#;-#;0} to {bond.Days} days");
+        log($"debug bond {LogName.Of(world, bond.A)} and {LogName.Of(world, bond.B)}: {debug.Points:+#;-#;0} to {bond.Days} days");
         return $"{cold.Name} and {otherName}: {bond.Days} bond days ({BondRules.Name(level)}).";
     }
 
@@ -143,7 +168,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
             var bond = Bond(world, couple.A, couple.B);
             paired.Add(BondBook.Key(couple.A, couple.B));
             if (bond.PairedDay < 0) Paired(bond, today, now);
-            if (bond.Arc is null) StartArc(bond, members);
+            if (bond.Arc is null) StartArc(world, bond, members);
         }
 
         foreach (var (key, bond) in Book.Bonds)
@@ -171,9 +196,9 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// <summary>
     /// Gives the couple its arc once both are in the world and one is written for them, noting it for both.
     /// </summary>
-    void StartArc(Bond bond, List<BondMember> members)
+    void StartArc(World world, Bond bond, List<BondMember> members)
     {
-        if (ChooseArc(bond, members) is not { } arc) return;
+        if (ChooseArc(world, bond, members) is not { } arc) return;
 
         bond.Arc = arc;
         Book.Had(bond.A, arc);
@@ -181,20 +206,30 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     }
 
     /// <summary>
-    /// The pair's arc: of the arcs for their personalities, the first neither has played, else the one they have played least; null while the
-    /// pair has no arc yet (either is not in the world, or no arc is written for them).
+    /// The pair's arc (<see cref="BondRules.PickArc"/>), rolled per pair and arc; null while the pair has no arc yet (either is not in the
+    /// world, or no arc is written for them).
     /// </summary>
-    string? ChooseArc(Bond bond, List<BondMember> members)
+    string? ChooseArc(World world, Bond bond, List<BondMember> members)
     {
         if (members.Find(m => m.Lasting == bond.A) is not { Id.IsNone: false } a || members.Find(m => m.Lasting == bond.B) is not { Id.IsNone: false } b)
             return null;
 
-        var arcs = lines.ArcsFor(a.Temper, b.Temper);
-        if (arcs.Count == 0) return null;
+        var inUse = Book.Bonds.Values
+            .Where(other => other != bond && other.Arc is not null)
+            .Select(other => other.Arc!)
+            .ToHashSet(StringComparer.Ordinal);
+        ulong pair = bond.A.Value ^ (bond.B.Value * 31);
+        return BondRules.PickArc(lines.ArcsFor(a.Temper, b.Temper), arc => Played(bond, arc), inUse.Contains,
+            id => Rng.Hash(world.Seed, pair ^ Rng.StableHash(id), purpose, ArcSalt));
+    }
 
-        int Played(BondArc arc) => (Book.ArcsHad.GetValueOrDefault(bond.A)?.Contains(arc.Id) == true ? 1 : 0)
+    /// <summary>
+    /// How many of the pair have played <paramref name="arc"/> before.
+    /// </summary>
+    int Played(Bond bond, BondArc arc)
+    {
+        return (Book.ArcsHad.GetValueOrDefault(bond.A)?.Contains(arc.Id) == true ? 1 : 0)
             + (Book.ArcsHad.GetValueOrDefault(bond.B)?.Contains(arc.Id) == true ? 1 : 0);
-        return arcs.OrderBy(Played).ThenBy(arc => arc.Id, StringComparer.Ordinal).First().Id;
     }
 
     /// <summary>
@@ -340,7 +375,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
 
         bond.Told = level;
         if (Told(level, a.Name, b.Name) is { } message) world.Post(message);
-        log($"bond {bond.A.Value}-{bond.B.Value}: {BondRules.Name(level)} after {bond.Days} days");
+        log($"bond {LogName.Of(world, bond.A)} and {LogName.Of(world, bond.B)}: {BondRules.Name(level)} after {bond.Days} days");
     }
 
     /// <summary>
@@ -348,9 +383,9 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// </summary>
     static string? Told(BondLevel level, string a, string b) => level switch
     {
-        BondLevel.Friendly => $"{a} and {b} have become friends.",
-        BondLevel.Close => $"{a} and {b} have grown close.",
-        BondLevel.Courting => $"{a} and {b} are courting. A Family Planning Board can now pair them.",
+        BondLevel.Friendly => ModText.Format("{1} and {2} have become friends.", a, b),
+        BondLevel.Close => ModText.Format("{1} and {2} have grown close.", a, b),
+        BondLevel.Courting => ModText.Format("{1} and {2} are courting. A Family Planning Board can now pair them.", a, b),
         _ => null,
     };
 
@@ -389,6 +424,13 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
             hasher.Add(bond.Days);
             hasher.Add(bond.NextBeat);
         }
+
+        hasher.Add(Book.Encouraged.Count);
+        foreach (var (a, b) in Book.Encouraged)
+        {
+            hasher.Add((long)a);
+            hasher.Add((long)b);
+        }
     }
 
     #endregion
@@ -414,3 +456,8 @@ sealed class SharedFight
     /// </summary>
     public bool Counted;
 }
+
+/// <summary>
+/// Encourages two characters on the board (<see cref="Encouragement"/>), or (<paramref name="On"/> false) ends it.
+/// </summary>
+public sealed record EncourageCommand(CharacterId A, CharacterId B, bool On) : SimCommand;

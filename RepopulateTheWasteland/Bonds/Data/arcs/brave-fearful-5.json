@@ -1,0 +1,370 @@
+{
+ "pair": [
+  "Brave",
+  "Fearful"
+ ],
+ "arc": "the-shield",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "B",
+     "t": "Can I fight behind you? Just behind?",
+     "hive": "Can this one fight behind you? Just behind?"
+    },
+    {
+     "s": "A",
+     "t": "Why?"
+    },
+    {
+     "s": "B",
+     "t": "You're big. Things hit you first."
+    },
+    {
+     "s": "A",
+     "t": "That's not a compliment.",
+     "hive": "That is not a compliment."
+    },
+    {
+     "s": "B",
+     "t": "It's a very big compliment. To me.",
+     "hive": "It is a very big compliment. To this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I've been thinking. You need a shield.",
+     "hive": "This one has been thinking. You need a shield."
+    },
+    {
+     "s": "B",
+     "t": "I've got you.",
+     "hive": "This one has got you."
+    },
+    {
+     "s": "A",
+     "t": "I can't be everywhere.",
+     "hive": "This one cannot be everywhere."
+    },
+    {
+     "s": "B",
+     "t": "You could try."
+    },
+    {
+     "s": "A",
+     "t": "I'll get you a shield. And I'll try.",
+     "hive": "This one will get you a shield. And it will try."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here. A shield. Lift it."
+    },
+    {
+     "s": "B",
+     "t": "It's heavy.",
+     "hive": "It is heavy."
+    },
+    {
+     "s": "A",
+     "t": "It's light. You're weak. Both can change.",
+     "hive": "It is light. You are weak. Both can change."
+    },
+    {
+     "s": "B",
+     "t": "That's rude.",
+     "hive": "That is rude."
+    },
+    {
+     "s": "A",
+     "t": "It's true. I'll train you.",
+     "hive": "It is true. This one will train you."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The shield! It stopped an arrow!"
+    },
+    {
+     "s": "A",
+     "t": "I saw! Right in the middle!"
+    },
+    {
+     "s": "B",
+     "t": "It was coming for my face!",
+     "hive": "It was coming for this one's face!"
+    },
+    {
+     "s": "A",
+     "t": "And now it's in your shield. Keep it. As a souvenir."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if the shield isn't big enough? In a fight?",
+      "hive": "What if the shield is not big enough? In a fight?"
+     },
+     {
+      "s": "A",
+      "t": "Then crouch."
+     },
+     {
+      "s": "B",
+      "t": "That's your advice? Crouch?",
+      "hive": "That is your advice? Crouch?"
+     },
+     {
+      "s": "A",
+      "t": "Crouching is very underrated."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I got your shield painted. Look.",
+     "hive": "This one got your shield painted. Look."
+    },
+    {
+     "s": "B",
+     "t": "That's a bonedog.",
+     "hive": "That is a bonedog."
+    },
+    {
+     "s": "A",
+     "t": "It's a lion. The painter said so."
+    },
+    {
+     "s": "B",
+     "t": "It's a very sad lion."
+    },
+    {
+     "s": "A",
+     "t": "It's a lion who's been scared. But it's still a lion."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "Your shield needs a picture. Something fierce."
+     },
+     {
+      "s": "B",
+      "t": "Like what?"
+     },
+     {
+      "s": "A",
+      "t": "A lion. Or a beak thing. Something scared things run from."
+     },
+     {
+      "s": "B",
+      "t": "What if I want something kind?",
+      "hive": "What if this one wants something kind?"
+     },
+     {
+      "s": "A",
+      "t": "Then a kind lion."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I've never had anything of my own. Not a shield. Not a sword. Not a bed.",
+     "hive": "This one has never had anything of its own. Not a shield. Not a sword. Not a bed."
+    },
+    {
+     "s": "A",
+     "t": "Never?"
+    },
+    {
+     "s": "B",
+     "t": "I was a slave. Slaves don't own things."
+    },
+    {
+     "s": "A",
+     "t": "You own a shield now. With a sad lion."
+    },
+    {
+     "s": "B",
+     "t": "It's the best thing I own.",
+     "hive": "It is the best thing this one owns."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You're awake. I stood over you. With my shield. Till the fight was done.",
+     "hive": "You are awake. This one stood over you. With its shield. Till the fight was done."
+    },
+    {
+     "s": "A",
+     "t": "You did?"
+    },
+    {
+     "s": "B",
+     "t": "Nobody touched you. Nobody."
+    },
+    {
+     "s": "A",
+     "t": "You were my shield.",
+     "hive": "You were this one's shield."
+    },
+    {
+     "s": "B",
+     "t": "I was. For once.",
+     "hive": "This one was. For once."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "If I'm ever down, stand over me. With your shield.",
+      "hive": "If this one is ever down, stand over it. With your shield."
+     },
+     {
+      "s": "B",
+      "t": "Me? Standing over you?",
+      "hive": "This one? Standing over you?"
+     },
+     {
+      "s": "A",
+      "t": "You. You're stronger now. I've seen it.",
+      "hive": "You. You are stronger now. This one has seen it."
+     }
+    ]
+   },
+   "down": "A"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You haven't fought behind me in ten days.",
+     "hive": "You have not fought behind this one in ten days."
+    },
+    {
+     "s": "B",
+     "t": "I've been fighting beside you. With my shield.",
+     "hive": "This one has been fighting beside you. With its shield."
+    },
+    {
+     "s": "A",
+     "t": "I know. I like it better.",
+     "hive": "This one knows. It likes it better."
+    },
+    {
+     "s": "B",
+     "t": "So do I.",
+     "hive": "So does this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The new recruit asked to fight behind me. Because I've got a shield.",
+     "hive": "The new recruit asked to fight behind this one. Because it has got a shield."
+    },
+    {
+     "s": "A",
+     "t": "What did you say?"
+    },
+    {
+     "s": "B",
+     "t": "I said yes. And I'll get him a shield. And train him.",
+     "hive": "This one said yes. And it will get him a shield. And train him."
+    },
+    {
+     "s": "A",
+     "t": "You've become me."
+    },
+    {
+     "s": "B",
+     "t": "A smaller you. With a sad lion."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You were my shield. Now I'm yours too.",
+     "hive": "You were this one's shield. Now it is yours too."
+    },
+    {
+     "s": "A",
+     "t": "Two shields. Back to back."
+    },
+    {
+     "s": "B",
+     "t": "Nothing gets through."
+    },
+    {
+     "s": "A",
+     "t": "Nothing ever will."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

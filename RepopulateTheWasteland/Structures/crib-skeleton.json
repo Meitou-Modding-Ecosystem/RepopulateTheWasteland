@@ -1,0 +1,3 @@
+// The Skeleton Crib's look only: the mod's data phase makes the buildable Skeleton Crib from it, the Crib in all but its look
+// (RepopulateTheWasteland/Records/ChildhoodRecords.cs). Its long side lies along X, as the model comes; 0.81 m tall makes it as long as the Crib.
+{ "name": "Skeleton Crib model", "height": 0.81, "placement": "both", "createsTown": false, "research": "none", "category": "INTERIOR" }

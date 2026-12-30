@@ -1,0 +1,345 @@
+{
+ "pair": [
+  "Traitorous",
+  "Smart"
+ ],
+ "arc": "the-card-game",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Play a hand with me. Dice or cards, your pick."
+    },
+    {
+     "s": "B",
+     "t": "Cards. Dice are random. Cards are maths."
+    },
+    {
+     "s": "A",
+     "t": "Cards are cheating, if you do it right."
+    },
+    {
+     "s": "B",
+     "t": "Then I'll watch your hands while I count.",
+     "hive": "Then this one will watch your hands while it counts."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You palmed the red king. Twice."
+    },
+    {
+     "s": "A",
+     "t": "And you counted every card I didn't palm. You knew what I had."
+    },
+    {
+     "s": "B",
+     "t": "So we both cheated."
+    },
+    {
+     "s": "A",
+     "t": "And it ended in a draw. That's never happened to me.",
+     "hive": "And it ended in a draw. That has never happened to this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "There's a game in the next town. High stakes. Merchants."
+    },
+    {
+     "s": "B",
+     "t": "You want to cheat merchants."
+    },
+    {
+     "s": "A",
+     "t": "I want us to cheat merchants. You count, I palm. We'd be unbeatable."
+    },
+    {
+     "s": "B",
+     "t": "That's a mathematically sound plan."
+    },
+    {
+     "s": "A",
+     "t": "Is that a yes?"
+    },
+    {
+     "s": "B",
+     "t": "That's a mathematically sound yes."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The fat one's bluffing. He touches his ear.",
+     "hive": "The fat one is bluffing. He touches his ear."
+    },
+    {
+     "s": "A",
+     "t": "How long have you been watching?"
+    },
+    {
+     "s": "B",
+     "t": "Since we walked in. The thin one has three kings. The woman's out of money."
+    },
+    {
+     "s": "A",
+     "t": "I think I love you.",
+     "hive": "This one thinks it loves you."
+    },
+    {
+     "s": "B",
+     "t": "Focus on your hands."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "A",
+      "t": "When we find the right game, I'll want signals. For what you've counted."
+     },
+     {
+      "s": "B",
+      "t": "Touch your left ear for high cards. Your nose for low."
+     },
+     {
+      "s": "A",
+      "t": "And for when I should run?"
+     },
+     {
+      "s": "B",
+      "t": "I'll just grab your arm.",
+      "hive": "This one will just grab your arm."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The thin one caught you palming."
+    },
+    {
+     "s": "A",
+     "t": "He caught me palming one card. He didn't catch the six others.",
+     "hive": "He caught this one palming one card. He did not catch the six others."
+    },
+    {
+     "s": "B",
+     "t": "That's not the comfort you think it is. We had to fight our way out."
+    },
+    {
+     "s": "A",
+     "t": "We had to fight our way out with all their money. Small difference."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What happens if they catch you cheating?"
+     },
+     {
+      "s": "A",
+      "t": "Usually a fight. Sometimes a knife. Once a man bit me.",
+      "hive": "Usually a fight. Sometimes a knife. Once a man bit this one."
+     },
+     {
+      "s": "B",
+      "t": "Bit you?"
+     },
+     {
+      "s": "A",
+      "t": "He was a very sore loser."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Why do you count everything?"
+    },
+    {
+     "s": "B",
+     "t": "Because when I was a child, things disappeared. Food. Money. People. Counting was the only way to know.",
+     "hive": "Because when this one was a child, things disappeared. Food. Money. People. Counting was the only way to know."
+    },
+    {
+     "s": "A",
+     "t": "Know what?"
+    },
+    {
+     "s": "B",
+     "t": "What I had left.",
+     "hive": "What this one had left."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I counted our winnings. Four hundred and eighty cats.",
+     "hive": "This one counted our winnings. Four hundred and eighty cats."
+    },
+    {
+     "s": "A",
+     "t": "And how many did I hide in my sleeve?"
+    },
+    {
+     "s": "B",
+     "t": "Sixty. So five hundred and forty."
+    },
+    {
+     "s": "A",
+     "t": "You knew?"
+    },
+    {
+     "s": "B",
+     "t": "I count everything.",
+     "hive": "This one counts everything."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "Here. The sixty. I don't want to hide things from you.",
+     "hive": "Here. The sixty. This one does not want to hide things from you."
+    },
+    {
+     "s": "B",
+     "t": "You've never given back money in your life."
+    },
+    {
+     "s": "A",
+     "t": "I've never had someone count me before.",
+     "hive": "This one has never had someone count it before."
+    },
+    {
+     "s": "B",
+     "t": "I count you every morning. You're always there.",
+     "hive": "This one counts you every morning. You are always there."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I took a hit for you. Did you count it?"
+    },
+    {
+     "s": "B",
+     "t": "Three hits. I counted all three."
+    },
+    {
+     "s": "A",
+     "t": "Three? It felt like one."
+    },
+    {
+     "s": "B",
+     "t": "You were brave. And bad at counting."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If we're ever in a fight, I'll count the enemy. You count your bruises.",
+      "hive": "If we are ever in a fight, this one will count the enemy. You count your bruises."
+     },
+     {
+      "s": "A",
+      "t": "I'll lose count of the bruises."
+     },
+     {
+      "s": "B",
+      "t": "Then I'll count those too.",
+      "hive": "Then this one will count those too."
+     }
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I counted something today. The days since we met.",
+     "hive": "This one counted something today. The days since we met."
+    },
+    {
+     "s": "A",
+     "t": "How many?"
+    },
+    {
+     "s": "B",
+     "t": "Enough that I stopped worrying you'll disappear.",
+     "hive": "Enough that this one stopped worrying you will disappear."
+    },
+    {
+     "s": "A",
+     "t": "I won't. Keep counting.",
+     "hive": "This one will not. Keep counting."
+    },
+    {
+     "s": "B",
+     "t": "I'll count forever, then.",
+     "hive": "This one will count forever, then."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

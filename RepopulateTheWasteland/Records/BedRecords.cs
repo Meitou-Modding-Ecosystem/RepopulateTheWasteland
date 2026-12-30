@@ -1,4 +1,5 @@
 using System.Numerics;
+using GutenStructure.Localisation;
 using Meitou.Data;
 using Meitou.Data.Fcs;
 
@@ -29,20 +30,42 @@ public static class BedRecords
     public const float LieRaise = 0;
 
     /// <summary>
-    /// The Double Bed and the change to <c>_Default Start</c> that unlocks it; none when the data lacks the look (tests and tools that read
+    /// The Double Bed (taught by <see cref="FamilyResearch"/>); none when the data lacks the look (tests and tools that read
     /// the game without the deployed mod) or the game Bed.
     /// </summary>
     public static IReadOnlyList<FcsRecord> Build(GameDatabase game)
     {
         if (game.Find(Ids.DoubleBedLook) is not { Type: FcsRecordType.Building } look || GameBed(game) is not { } bed) return [];
 
-        return [DoubleBed(look, bed), Unlock()];
+        return [DoubleBed(look, bed)];
+    }
+
+    /// <summary>
+    /// The Double Bed's mattress frame (docs/depending-on-repopulate-the-wasteland.md "Bed frames"): centred between its two use nodes, at their
+    /// height (SurfaceCentre gives the mattress top separately), the pillows toward -X (its sleepers lie with their heads at -X); null without the bed
+    /// or its nodes.
+    /// </summary>
+    public static Families.BedFrame? Frame(GameDatabase game)
+    {
+        if (game.Find(Ids.DoubleBed) is not { } bed) return null;
+
+        var nodes = bed.Instances.Values.Where(i => i.Target == Ids.UseNode).Select(i => i.Position).ToArray();
+        if (nodes.Length == 0) return null;
+
+        var centre = nodes.Aggregate(System.Numerics.Vector3.Zero, (sum, n) => sum + n) / nodes.Length;
+        return new Families.BedFrame(Ids.DoubleBed, centre, -System.Numerics.Vector3.UnitX, System.Numerics.Vector3.UnitY)
+        {
+            // Keep the historical node origin. Reserve a rectangle inside the model's rounded mattress edges.
+            SurfaceCentre = new Vector3(0, 6, 0),
+            WidthMetres = 1.68f,
+            LengthMetres = 2f,
+        };
     }
 
     /// <summary>
     /// The game Bed by id, else the first BUILDING named Bed with a use node; null without.
     /// </summary>
-    static GameRecord? GameBed(GameDatabase game) =>
+    internal static GameRecord? GameBed(GameDatabase game) =>
         game.Find(Ids.GameBed) is { Type: FcsRecordType.Building } byId
             ? byId
             : game.OfType(FcsRecordType.Building)
@@ -55,7 +78,7 @@ public static class BedRecords
     /// </summary>
     static FcsRecord DoubleBed(GameRecord look, GameRecord bed)
     {
-        var record = Copy(look, Ids.DoubleBed, "Double Bed");
+        var record = Copy(look, Ids.DoubleBed, ModText.Get("Double Bed"));
         CopyLinks(bed, record, "functionality");
         CopyLinks(bed, record, "construction");
         if (bed.Ints.TryGetValue("build materials", out int bulk)) record.Ints["build materials"] = bulk;
@@ -64,7 +87,7 @@ public static class BedRecords
         record.Ints["max operators"] = Sleepers;
         record.Bools[Families.BedKeys.DoubleBed] = true;
         record.Strings["building category"] = look.GetString("building category") is { Length: > 0 } c ? c : "INTERIOR";
-        record.Strings["Description"] = "A wide bed for two. Couples who share it may start a family.";
+        record.Strings["Description"] = ModText.Get("A wide bed for two. Couples who share it may start a family.");
         AddNodes(bed, record);
         return record;
     }
@@ -91,19 +114,9 @@ public static class BedRecords
     }
 
     /// <summary>
-    /// The change to <c>_Default Start</c> that lists the Double Bed in its <c>enable buildings</c>, so the bed is known from the start.
-    /// </summary>
-    static FcsRecord Unlock()
-    {
-        var record = new FcsRecord { StringId = Ids.DefaultStart, Flags = 0x11, RecordType = FcsRecordType.Research };
-        record.References["enable buildings"] = [new FcsReference(Ids.DoubleBed, 0, 0, 0)];
-        return record;
-    }
-
-    /// <summary>
     /// A new record under <paramref name="id"/> with every field and link of <paramref name="model"/>.
     /// </summary>
-    static FcsRecord Copy(GameRecord model, string id, string name)
+    internal static FcsRecord Copy(GameRecord model, string id, string name)
     {
         var record = new FcsRecord { StringId = id, Flags = 0x10, Name = name, RecordType = model.Type };
         foreach (var (key, value) in model.Bools) record.Bools[key] = value;
@@ -120,6 +133,6 @@ public static class BedRecords
     /// <summary>
     /// Sets <paramref name="list"/> of <paramref name="record"/> to a copy of <paramref name="from"/>'s links in that list.
     /// </summary>
-    static void CopyLinks(GameRecord from, FcsRecord record, string list) =>
+    internal static void CopyLinks(GameRecord from, FcsRecord record, string list) =>
         record.References[list] = [.. from.GetReferences(list).Select(l => new FcsReference(l.TargetStringId, l.Values.Value0, l.Values.Value1, l.Values.Value2))];
 }

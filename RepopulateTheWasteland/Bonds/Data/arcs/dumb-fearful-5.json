@@ -1,0 +1,359 @@
+{
+ "pair": [
+  "Dumb",
+  "Fearful"
+ ],
+ "arc": "the-pet-beak",
+ "beats": [
+  {
+   "n": 1,
+   "day": 1,
+   "trigger": "Paired",
+   "lines": [
+    {
+     "s": "A",
+     "t": "I found an egg. A big one. In a nest.",
+     "hive": "This one found an egg. A big one. In a nest."
+    },
+    {
+     "s": "B",
+     "t": "That's a beak thing egg.",
+     "hive": "That is a beak thing egg."
+    },
+    {
+     "s": "A",
+     "t": "I'm going to keep it.",
+     "hive": "This one is going to keep it."
+    },
+    {
+     "s": "B",
+     "t": "It'll grow up and eat us!",
+     "hive": "It will grow up and eat us!"
+    },
+    {
+     "s": "A",
+     "t": "Not if it loves us."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 2,
+   "day": 1,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The egg's in our bed."
+    },
+    {
+     "s": "A",
+     "t": "It needs to be warm."
+    },
+    {
+     "s": "B",
+     "t": "I'm scared it'll hatch on me.",
+     "hive": "This one is scared it will hatch on it."
+    },
+    {
+     "s": "A",
+     "t": "Then it'll love you first. Babies love the first thing they see.",
+     "hive": "Then it will love you first. Babies love the first thing they see."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 3,
+   "day": 3,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "It's cracking! Look!",
+     "hive": "It is cracking! Look!"
+    },
+    {
+     "s": "B",
+     "t": "Don't let it see me!",
+     "hive": "Do not let it see this one!"
+    },
+    {
+     "s": "A",
+     "t": "Too late. It's looking right at you."
+    },
+    {
+     "s": "B",
+     "t": "It's so small. It's got a tiny beak.",
+     "hive": "It is so small. It has got a tiny beak."
+    },
+    {
+     "s": "A",
+     "t": "It loves you. Look."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 4,
+   "day": 4,
+   "trigger": "Fight",
+   "lines": [
+    {
+     "s": "B",
+     "t": "The baby beak bit a bandit! On the toe!"
+    },
+    {
+     "s": "A",
+     "t": "It's protecting you!"
+    },
+    {
+     "s": "B",
+     "t": "It's protecting me?",
+     "hive": "It is protecting this one?"
+    },
+    {
+     "s": "A",
+     "t": "You're its mum. Or dad. You're its something.",
+     "hive": "You are its mum. Or dad. You are its something."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "What if there's a fight and the baby gets hurt?",
+      "hive": "What if there is a fight and the baby gets hurt?"
+     },
+     {
+      "s": "A",
+      "t": "Keep it in your pack."
+     },
+     {
+      "s": "B",
+      "t": "It'll bite my pack.",
+      "hive": "It will bite this one's pack."
+     },
+     {
+      "s": "A",
+      "t": "That's alright. Packs are cheap.",
+      "hive": "That is alright. Packs are cheap."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "day": 5,
+   "trigger": "Town",
+   "lines": [
+    {
+     "s": "A",
+     "t": "People are staring at the beak thing."
+    },
+    {
+     "s": "B",
+     "t": "It's only small.",
+     "hive": "It is only small."
+    },
+    {
+     "s": "A",
+     "t": "It's following you like a duckling."
+    },
+    {
+     "s": "B",
+     "t": "Is that bad?"
+    },
+    {
+     "s": "A",
+     "t": "It's the best thing I've ever seen.",
+     "hive": "It is the best thing this one has ever seen."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "When we go into towns, people will be scared of the baby."
+     },
+     {
+      "s": "A",
+      "t": "Let them. You're not."
+     },
+     {
+      "s": "B",
+      "t": "I'm not. I don't know when that happened.",
+      "hive": "This one is not. It does not know when that happened."
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "day": 6,
+   "trigger": "Bed",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I used to be scared of beak things more than anything.",
+     "hive": "This one used to be scared of beak things more than anything."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now one sleeps on my feet. And I'm not scared.",
+     "hive": "Now one sleeps on this one's feet. And it is not scared."
+    },
+    {
+     "s": "A",
+     "t": "Because it loves you."
+    },
+    {
+     "s": "B",
+     "t": "Because you gave it to me.",
+     "hive": "Because you gave it to this one."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 7,
+   "day": 7,
+   "trigger": "Downed",
+   "lines": [
+    {
+     "s": "A",
+     "t": "You're awake. The baby beak wouldn't leave you. It sat on your chest.",
+     "hive": "You are awake. The baby beak would not leave you. It sat on your chest."
+    },
+    {
+     "s": "B",
+     "t": "Did it bite the medic?"
+    },
+    {
+     "s": "A",
+     "t": "Only once. Gently."
+    },
+    {
+     "s": "B",
+     "t": "Good baby."
+    }
+   ],
+   "fallback": {
+    "trigger": "Together",
+    "lines": [
+     {
+      "s": "B",
+      "t": "If I'm hurt, will you look after the baby?",
+      "hive": "If this one is hurt, will you look after the baby?"
+     },
+     {
+      "s": "A",
+      "t": "I'll feed it and talk to it. And tell it you're coming back.",
+      "hive": "This one will feed it and talk to it. And tell it you are coming back."
+     },
+     {
+      "s": "B",
+      "t": "It won't understand.",
+      "hive": "It will not understand."
+     },
+     {
+      "s": "A",
+      "t": "It understands more than you think."
+     }
+    ]
+   },
+   "down": "B"
+  },
+  {
+   "n": 8,
+   "day": 8,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "A",
+     "t": "The baby beak's not a baby any more. It's taller than my knee.",
+     "hive": "The baby beak is not a baby any more. It is taller than this one's knee."
+    },
+    {
+     "s": "B",
+     "t": "It still sleeps on my feet.",
+     "hive": "It still sleeps on this one's feet."
+    },
+    {
+     "s": "A",
+     "t": "Your feet must be very flat by now."
+    },
+    {
+     "s": "B",
+     "t": "I don't mind.",
+     "hive": "This one does not mind."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 9,
+   "day": 9,
+   "trigger": "Together",
+   "lines": [
+    {
+     "s": "B",
+     "t": "I named it. The beak thing.",
+     "hive": "This one named it. The beak thing."
+    },
+    {
+     "s": "A",
+     "t": "What's its name?"
+    },
+    {
+     "s": "B",
+     "t": "Brave. Because it made me brave.",
+     "hive": "Brave. Because it made this one brave."
+    },
+    {
+     "s": "A",
+     "t": "That's a good name.",
+     "hive": "That is a good name."
+    }
+   ],
+   "fallback": null
+  },
+  {
+   "n": 10,
+   "day": 10,
+   "trigger": "Bond",
+   "lines": [
+    {
+     "s": "B",
+     "t": "You gave me a beak thing. The thing I was most scared of.",
+     "hive": "You gave this one a beak thing. The thing it was most scared of."
+    },
+    {
+     "s": "A",
+     "t": "And now?"
+    },
+    {
+     "s": "B",
+     "t": "Now it's family. Like you.",
+     "hive": "Now it is family. Like you."
+    },
+    {
+     "s": "A",
+     "t": "You and me and Brave.",
+     "hive": "You and this one and Brave."
+    },
+    {
+     "s": "B",
+     "t": "The strangest family in the Wastes."
+    }
+   ],
+   "fallback": null
+  }
+ ]
+}

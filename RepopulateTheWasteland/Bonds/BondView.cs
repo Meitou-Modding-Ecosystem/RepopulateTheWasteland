@@ -47,6 +47,50 @@ public sealed record BondView(IReadOnlyList<BondRow> Rows)
     public int CourtingDays { get; init; } = 10;
 
     /// <summary>
+    /// Whether the board pairs any two people whatever their bond (the setting).
+    /// </summary>
+    public bool PairAnyLevel { get; init; }
+
+    /// <summary>
+    /// Whether the board can pair <paramref name="a"/> and <paramref name="b"/> now: not a couple already, and Courting or the setting on.
+    /// </summary>
+    public bool CanPair(CharacterId a, CharacterId b)
+    {
+        var row = Find(a, b);
+        if (row is { Couple: true }) return false;
+
+        return PairAnyLevel || row?.CanPair == true;
+    }
+
+    /// <summary>
+    /// Whom each encouraged character in the world is encouraged with (<see cref="Encouragement"/>).
+    /// </summary>
+    public IReadOnlyDictionary<CharacterId, CharacterId> Encouraged { get; init; } = new Dictionary<CharacterId, CharacterId>();
+
+    /// <summary>
+    /// Whom <paramref name="who"/> is encouraged with, none for no one.
+    /// </summary>
+    public CharacterId EncouragedWith(CharacterId who) => Encouraged.GetValueOrDefault(who, CharacterId.None);
+
+    /// <summary>
+    /// The encouraged pairs whose two are both in the world, both ways round.
+    /// </summary>
+    public static IReadOnlyDictionary<CharacterId, CharacterId> EncouragedOf(BondBook book, List<BondMember> members)
+    {
+        var byId = members.ToDictionary(m => m.Lasting, m => m.Id);
+        var encouraged = new Dictionary<CharacterId, CharacterId>();
+        foreach (var (a, b) in book.Encouraged)
+        {
+            if (!byId.TryGetValue(new(a), out var ca) || !byId.TryGetValue(new(b), out var cb)) continue;
+
+            encouraged[ca] = cb;
+            encouraged[cb] = ca;
+        }
+
+        return encouraged;
+    }
+
+    /// <summary>
     /// The row of the pair <paramref name="a"/> and <paramref name="b"/> either way round, null when they have no bond day and are not a couple.
     /// </summary>
     public BondRow? Find(CharacterId a, CharacterId b) => Rows.FirstOrDefault(r => (r.A == a && r.B == b) || (r.A == b && r.B == a));
