@@ -32,7 +32,7 @@ public static class RaceRecords
     public static IReadOnlyList<FcsRecord> RegisterVanilla(GameDatabase game)
     {
         var hive = HiveRaces(game);
-        var playable = Playable(game)
+        var playable = RaceLists.Playable(game)
             .Where(r => LoadOrder.BaseFiles.Contains(r.DefinedBy) && !r.Bools.ContainsKey(OffspringKeys.Registered));
         var restricted = hive.Where(r => !r.Bools.ContainsKey(OffspringKeys.Registered) || !r.Bools.ContainsKey(OffspringKeys.Restricted));
         return
@@ -47,38 +47,15 @@ public static class RaceRecords
     /// <summary>
     /// A change to each playable RACE any mod defines that no key has decided on (<see cref="OffspringKeys.Registered"/> unset), registering
     /// it with the default roles; robots (<see cref="OffspringKeys.Robot"/>), child races (<see cref="OffspringKeys.IsChildRace"/>) and animal
-    /// races (<see cref="AnimalRaces"/>) are left out. Made in the late data pass, once every mod has added its races.
+    /// races (<see cref="RaceLists.AnimalRaces"/>) are left out. Made in the late data pass, once every mod has added its races.
     /// </summary>
-    public static IReadOnlyList<FcsRecord> RegisterDefaults(GameDatabase game)
-    {
-        var animals = AnimalRaces(game);
-        return
-        [
-            .. Playable(game)
-                .Where(r => !r.Bools.ContainsKey(OffspringKeys.Registered) && !r.GetBool(OffspringKeys.Robot))
-                .Where(r => !OffspringKeys.IsChildRace(r) && !animals.Contains(r.StringId))
-                .DistinctBy(r => r.StringId)
-                .OrderBy(r => r.StringId, StringComparer.Ordinal)
-                .Select(r => Registered(r, false)),
-        ];
-    }
-
-    /// <summary>
-    /// The races the character editor offers, as <see cref="PlayableRaces.Of(GameDatabase)"/> finds them, read afresh: the engine keeps its list
-    /// per database for good, so asked during the data phases it would miss races mods add after this one, for itself and for the editor.
-    /// </summary>
-    static IEnumerable<GameRecord> Playable(GameDatabase game) =>
-        game.OfType(FcsRecordType.RaceGroup)
-            .SelectMany(g => g.GetReferences("races"))
-            .Select(r => game.Find(r.TargetStringId))
-            .OfType<GameRecord>()
-            .Where(r => r.Type == FcsRecordType.Race && r.GetBool("playable", true) && r.GetPath("editor limits").Length > 0);
-
-    /// <summary>
-    /// The RACE string ids an ANIMAL_CHARACTER names: animals, never people, whatever else their records say.
-    /// </summary>
-    public static HashSet<string> AnimalRaces(GameDatabase game) =>
-        [.. game.OfType(FcsRecordType.AnimalCharacter).SelectMany(a => a.GetReferences("race")).Select(r => r.TargetStringId)];
+    public static IReadOnlyList<FcsRecord> RegisterDefaults(GameDatabase game) =>
+    [
+        .. RaceLists.People(game)
+            .Where(r => !r.Bools.ContainsKey(OffspringKeys.Registered) && !r.GetBool(OffspringKeys.Robot) && !OffspringKeys.IsChildRace(r))
+            .OrderBy(r => r.StringId, StringComparer.Ordinal)
+            .Select(r => Registered(r, false)),
+    ];
 
     /// <summary>
     /// The base game's Hive races in the data: <see cref="HiveGroup"/>'s members and <see cref="OtherHiveRaces"/>.
@@ -90,14 +67,23 @@ public static class RaceRecords
     }
 
     /// <summary>
-    /// One child CHARACTER per registered race without one of its own (<see cref="RaceBook.ChildRecordOf"/>): that race only, half girls.
+    /// One child CHARACTER per race that has or may have children without one of its own (<see cref="RaceBook.ChildRecordOf"/>): every
+    /// registered race and every race the Races tab lists, so one the player turns on has children at once; that race only, half girls. A
+    /// child race gets none.
     /// </summary>
-    public static IReadOnlyList<FcsRecord> Children(GameDatabase game) =>
-    [
-        .. RaceBook.FromData(game).All
-            .Where(r => r.ChildRecord is null && game.Find(r.Race) is { Type: FcsRecordType.Race })
-            .Select(r => Child(game.Find(r.Race)!)),
-    ];
+    public static IReadOnlyList<FcsRecord> Children(GameDatabase game)
+    {
+        var book = RaceBook.FromData(game);
+        var own = book.All.Where(r => r.ChildRecord is not null).Select(r => r.Race).ToHashSet(StringComparer.Ordinal);
+        return
+        [
+            .. book.All.Select(r => r.Race).Concat(book.Listed.Select(r => r.Id))
+                .Distinct(StringComparer.Ordinal)
+                .Where(id => !own.Contains(id) && !book.IsChildRace(id) && game.Find(id) is { Type: FcsRecordType.Race })
+                .Order(StringComparer.Ordinal)
+                .Select(id => Child(game.Find(id)!)),
+        ];
+    }
 
     /// <summary>
     /// The change that registers <paramref name="race"/>.

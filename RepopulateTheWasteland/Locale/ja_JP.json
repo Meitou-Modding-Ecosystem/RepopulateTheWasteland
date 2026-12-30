@@ -338,5 +338,21 @@
   "Open the character editor to change their looks.": "キャラクターエディターを開いて見た目を変えよう。",
   "Edit looks": "見た目を編集",
   "Give the child a name.": "子どもに名前を付けよう。",
-  "You can change their looks once they are grown.": "見た目は大人になってから変えられる。"
+  "You can change their looks once they are grown.": "見た目は大人になってから変えられる。",
+  "Races": "種族",
+  "Every race from every mod: choose which have children and who can sire or carry. Your choices count in every save. Opens in a game.": "すべてのMODのすべての種族：子を持てる種族と、父になれる者・産める者を選ぶ。選択はすべてのセーブに適用される。ゲーム中に開く。",
+  "Race choices": "種族の選択",
+  "No races loaded.": "読み込まれた種族はない。",
+  "Race": "種族",
+  "Mod": "MOD",
+  "Children": "子",
+  "Men sire": "男が父になる",
+  "Men carry": "男が産む",
+  "Women sire": "女が父になる",
+  "Women carry": "女が産む",
+  "never": "なし",
+  "A child race never has children.": "子どもの種族は子を持たない。",
+  "default: yes": "既定：はい",
+  "default: no": "既定：いいえ",
+  "Click to cycle the default, yes and no.": "クリックで既定、はい、いいえを切り替える。"
 }

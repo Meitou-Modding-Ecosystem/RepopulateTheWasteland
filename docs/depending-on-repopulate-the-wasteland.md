@@ -12,7 +12,7 @@ race.Bools["rtw offspring"] = true;    // or: register a race the default leaves
 ```
 
 No dependency is needed: without this mod the keys do nothing. Repopulate The Wasteland makes the race's child record in its late data pass.
-A child race never has children, whatever its keys say.
+A child race never has children, whatever its keys say. A player's own choices on the board's Races tab override your keys.
 
 ## A code mod's race
 

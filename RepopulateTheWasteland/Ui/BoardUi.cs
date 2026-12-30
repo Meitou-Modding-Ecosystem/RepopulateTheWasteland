@@ -31,6 +31,7 @@ public sealed class BoardUi(Func<FamilySystem?> families, Func<BondSystem?> bond
         registration.AddKeyInput(Key);
         _window.Register(registration);
         FamilySettings.OpenAnimationsList = () => _window.Open(BoardWindow.Tab.Animations);
+        FamilySettings.OpenRacesList = () => _window.Open(BoardWindow.Tab.Races);
     }
 
     /// <summary>
