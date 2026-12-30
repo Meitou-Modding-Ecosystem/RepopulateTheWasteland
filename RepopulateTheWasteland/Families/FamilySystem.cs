@@ -136,6 +136,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public IReadOnlyList<string> InLabor { get; private set; } = [];
 
     /// <summary>
+    /// Draws the partners of a couple animation and the carriers in labor without the weapons on their back and hip.
+    /// </summary>
+    public Sheaths Sheaths { get; } = new(data, cold => CharacterRefresh.Refresh(data, cold, CharacterRefreshKind.Equipment));
+
+    /// <summary>
+    /// Who plays one of the mod's lying clips this check (a couple animation, labor): <see cref="Sheaths"/> hides their weapons.
+    /// </summary>
+    readonly HashSet<CharacterId> _lying = [];
+
+    /// <summary>
     /// The pregnancy effects by stage, with and without penalties.
     /// </summary>
     public static readonly StatusEffect Pregnant = Effect("rtw.pregnant", ModText.Get("Pregnant"), 1),
@@ -256,6 +266,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     void Check(World world)
     {
         Feeders.Step(world);
+        _lying.Clear();
 
         SeeOutsideChildren(world);
         var settings = FamilySettings.Current;
@@ -268,6 +279,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         Toddlers(world, settings, now);
         Nursery.Check(world, settings, now, AgeUp);
         Publish(world, settings, now);
+        Sheaths.Keep(world, _lying);
     }
 
     /// <summary>
@@ -638,6 +650,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var (sireDrawn, birthDrawn) = Drawn(world, sire, placement.Frame, play);
         world.Characters.Cold(sire.Slot)!.ModClip = ModClips.Make(play.SireClip, until, together.Start, play.Rate, sireDrawn);
         world.Characters.Cold(birth.Slot)!.ModClip = ModClips.Make(play.BirthClip, until, together.Start, play.Rate, birthDrawn);
+        _lying.Add(sire);
+        _lying.Add(birth);
         Sounds.Keep(key, play.Sounds, sire, birth, until);
     }
 
@@ -1402,6 +1416,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             if (world.Tick >= end || Resolve(world, id) is not { } who) continue;
 
             names.Add(NameOf(world, who));
+            _lying.Add(who);
         }
 
         return names;

@@ -142,6 +142,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   ends its couple and is refused for either parent of a pregnancy (`ChildRegistry.Register`); a couple a save still holds with a child in it
   plays no animation or sounds and tries for no child (`FamilyBook.BothGrown`), and such a save's pregnancy with a child parent ends with no
   birth, as the save loads and at every check after. A growing child in bed only sleeps.
+- While a couple animation or labor plays, the weapons worn on the back (a crossbow too) and at the hip are left out of the drawn look so they
+  don't stick through a partner or the bed (`Families/Sheaths.cs`): they stay worn, and the player's own hidden slots stay hidden. Set at each
+  family check, built again when the engine rebuilds the look (gear changed), given back at the first check after the clip; not saved. Needs
+  Meitou 0.38.0 (the engine's look builder, by reflection); older games show the weapons.
 - Every pregnancy starts through one door, `FamilyBook.Conceive`, which refuses a child as either parent (and a missing parent or one
   character twice); a debug row's move of a pregnancy (`FamilyBook.Reschedule`) refuses one too. Just before the night's roll and the debug
   row's conception, both partners are looked at again for the signs below.
@@ -311,6 +315,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   worker takes a jar from the nearest store of the crib's outpost (within 125 m of a crib in none) when they carry none, walks to the crib
   and feeds the baby. A stop counts as reached within its reach on its floor (1.5 m up or down, the engine's reach of a
   machine in a building) while the worker is still walking: a store's centre lies inside its mesh.
+- A worker with Feed babies among their jobs keeps the baby food they carry: the game's carry-off of carried goods (Ditch all resources)
+  leaves it with them (`Families/JarKeeper.cs`, the engine's ditch item filter, made by reflection), so an opened jar feeds the next meal
+  instead of going back to the store. Needs Meitou 0.54.0; on older games the jar goes back as before.
 - Babies of games saved before 0.40.0 start with a full belly.
 
 ## Standing up

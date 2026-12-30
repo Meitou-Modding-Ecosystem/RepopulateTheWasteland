@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.47.0",
+    "lines": [
+      "Weapons worn on the back or hip are hidden while a couple animation or labor plays, so they no longer poke through a partner or the bed.",
+      "A worker on Feed babies keeps the opened jar for the next meal instead of carrying it back to storage (Meitou 0.54.0 or newer)."
+    ]
+  },
+  {
     "version": "0.46.0",
     "lines": [
       "The nightly animation choice now respects sleeping surfaces. Packs can reserve a pair for furniture such as a couch without affecting ordinary beds."
