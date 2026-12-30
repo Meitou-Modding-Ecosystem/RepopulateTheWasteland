@@ -89,10 +89,25 @@ public enum DebugAction
     /// check; on anyone else it stays until the game is loaded).
     /// </summary>
     Belly,
+
+    /// <summary>
+    /// EXPERIMENT: gives the character the look variant named in <see cref="DebugCommand.Text"/> (<see cref="ChildLookExperiment"/>).
+    /// </summary>
+    Experiment,
+
+    /// <summary>
+    /// EXPERIMENT: puts back the look the character had before its first variant.
+    /// </summary>
+    ExperimentOff,
+
+    /// <summary>
+    /// EXPERIMENT: writes the character's look sliders to the log.
+    /// </summary>
+    ExperimentDump,
 }
 
 /// <summary>
 /// A debug row's request for one character (the carrier, their partner, or a child).
 /// </summary>
-public sealed record DebugCommand(CharacterId Who, DebugAction Action, double Days = 0) : SimCommand;
+public sealed record DebugCommand(CharacterId Who, DebugAction Action, double Days = 0, string Text = "") : SimCommand;
 

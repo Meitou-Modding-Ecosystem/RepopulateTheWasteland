@@ -356,6 +356,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             DebugAction.NewNight => NewNight(Book, who) ? $"{name}'s couple gets a new night: they roll at the next check in bed." : $"{name} has no couple.",
             DebugAction.Belly => DebugBelly(world, who, name),
             DebugAction.BabyReady => DebugBabyReady(settings, who, name, now),
+            DebugAction.Experiment or DebugAction.ExperimentOff or DebugAction.ExperimentDump => DebugExperiment(world, who, name, debug),
             _ => DebugMove(settings, who, name, debug, now),
         };
     }
@@ -1106,6 +1107,50 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         if (world.Characters.Cold(child.Slot) is { } cold && ToddlerBody.Apply(data, cold, look)) return;
         Edit(world, child, look);
+    }
+
+    /// <summary>
+    /// EXPERIMENT: a look variant on <paramref name="who"/>, the look before it back, or its sliders logged (<see cref="ChildLookExperiment"/>).
+    /// </summary>
+    string DebugExperiment(World world, LastingId who, string name, DebugCommand debug)
+    {
+        var id = world.LastingIds.Find(who);
+        if (!world.Characters.TryResolveNext(id, out int slot) || world.Characters.Cold(slot) is not { } cold || LookOf(world, id) is not { } look)
+            return $"{name} has no look.";
+
+        if (debug.Action == DebugAction.ExperimentDump)
+        {
+            log(ChildLookExperiment.Describe(cold, look));
+            return $"{name}'s sliders are in the log.";
+        }
+
+        if (debug.Action == DebugAction.ExperimentOff)
+        {
+            ChildLookExperiment.Draw(cold, null, 0);
+            if (ChildLookExperiment.Forget(slot) is { } kept) Give(world, id, kept);
+            return $"{name} has the look back.";
+        }
+
+        return ExperimentVariant(world, who, id, slot, cold, name, look, debug.Text);
+    }
+
+    /// <summary>
+    /// Gives the variant named in <paramref name="field"/> to the character, from its look before any variant.
+    /// </summary>
+    string ExperimentVariant(World world, LastingId who, CharacterId id, int slot, CharacterCold cold, string name, FcsRecord look, string field)
+    {
+        var (variants, error) = ChildLookExperiment.Load();
+        if (variants is null) return error!;
+
+        var (key, progress) = ChildLookExperiment.Parse(field);
+        if (!variants.TryGetValue(key, out var variant)) return $"No variant {key}; the file has {string.Join(", ", variants.Keys)}.";
+
+        var changed = ChildLookExperiment.Sliders(ChildLookExperiment.Original(slot, look), variant, progress);
+        if (variant.Childlike && progress < 1) Childlike(world, id, new Lineage(who, default, default, 0), changed);
+        Give(world, id, Inheritance.Beardless(changed));
+        ChildLookExperiment.Draw(cold, variant, progress);
+        log($"look experiment {key}@{progress:0.##} on {name}: {variant.Note}");
+        return $"{name}: variant {key} at {progress:0.##}.";
     }
 
     #endregion

@@ -1,0 +1,37 @@
+// Child look experiment: variants for the F10 row "Families: look experiment (variant@progress)", applied to the selected characters.
+// body: sliders set outright (100 neutral). face: offsets on the character's own face sliders. bulges: look bulges in model units from the bone
+// (+Z forward, +Y up, direction [0,0,0] pushes every way). Every variant also gives a plain head and short hair unless "childlike" is false.
+{
+  "variants": {
+    "1a": {
+      "note": "Before: the shipped toddler body (Chubby)",
+      "body": { "Height": 55, "Leg length": 88, "Frame": 80, "Shoulders": 75, "Arm bulk": 120, "Legs bulk": 120, "Stomach": 135, "Waist": 115,
+        "Hands": 70, "Feet": 70, "Neck length": 70 }
+    },
+    "1b": {
+      "note": "Soft: limbs at plain bulk, rounder belly, narrow shoulders",
+      "body": { "Height": 55, "Leg length": 88, "Frame": 75, "Shoulders": 70, "Arm bulk": 100, "Legs bulk": 105, "Stomach": 125, "Waist": 110,
+        "Hands": 70, "Feet": 70, "Neck length": 70 }
+    },
+    "1c": {
+      "note": "Slim: thin limbs, small belly",
+      "body": { "Height": 55, "Leg length": 88, "Frame": 70, "Shoulders": 65, "Arm bulk": 85, "Legs bulk": 90, "Stomach": 112, "Waist": 100,
+        "Hands": 70, "Feet": 70, "Neck length": 70 }
+    },
+    "1d": {
+      "note": "Very slim: thinnest limbs, to see how far bulk hides muscle from stats",
+      "body": { "Height": 55, "Leg length": 88, "Frame": 65, "Shoulders": 60, "Arm bulk": 70, "Legs bulk": 75, "Stomach": 108, "Waist": 98,
+        "Hands": 68, "Feet": 68, "Neck length": 70 }
+    },
+    "1e": {
+      "note": "Round: soft limbs, big belly",
+      "body": { "Height": 55, "Leg length": 86, "Frame": 80, "Shoulders": 68, "Arm bulk": 110, "Legs bulk": 115, "Stomach": 140, "Waist": 120,
+        "Hands": 68, "Feet": 70, "Neck length": 65 }
+    },
+    "1f": {
+      "note": "Soft with a bigger head (Head size 112)",
+      "body": { "Height": 55, "Leg length": 88, "Frame": 75, "Shoulders": 70, "Arm bulk": 100, "Legs bulk": 105, "Stomach": 125, "Waist": 110,
+        "Hands": 70, "Feet": 70, "Neck length": 70, "Head size": 112 }
+    }
+  }
+}

@@ -116,6 +116,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         _log = context.LogError;
         FamilySettings.Current = new FamilySettings();
         Belly.Register(context);
+        ChildLookExperiment.Register(context, context.Folder);
         var settings = context.AddSettings(FamilySettings.Current);
         WhatsNewWindow.Add(context, settings);
         var choices = settings.Settings.FirstOrDefault(s => s.Key == nameof(FamilySettings.AnimationChoices));

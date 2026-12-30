@@ -27,16 +27,19 @@ public static class DebugRows
         context.AddDebugCommand("Families: grow child (days)", c => Send(c, DebugAction.Grow, Days(c.Field)), hasField: true);
         context.AddDebugCommand("Families: end wait after birth", c => Send(c, DebugAction.EndWait, 0));
         context.AddDebugCommand("Families: show full belly (test)", c => Send(c, DebugAction.Belly, 0));
+        context.AddDebugCommand("Families: look experiment (variant@progress)", c => Send(c, DebugAction.Experiment, 0, c.Field), hasField: true);
+        context.AddDebugCommand("Families: look experiment off", c => Send(c, DebugAction.ExperimentOff, 0));
+        context.AddDebugCommand("Families: look experiment (log sliders)", c => Send(c, DebugAction.ExperimentDump, 0));
     }
 
     /// <summary>
     /// Queues the row's command for each selected character.
     /// </summary>
-    static string Send(DebugCommandContext c, DebugAction action, double days)
+    static string Send(DebugCommandContext c, DebugAction action, double days, string text = "")
     {
         if (c.Selected.Count == 0) return "Select a character first.";
 
-        foreach (var who in c.Selected) c.Enqueue(new DebugCommand(who, action, days) { Tick = c.Tick });
+        foreach (var who in c.Selected) c.Enqueue(new DebugCommand(who, action, days, text) { Tick = c.Tick });
         return action is DebugAction.Advance or DebugAction.Grow ? $"Sent: {days:0.#} days." : "Sent.";
     }
 
