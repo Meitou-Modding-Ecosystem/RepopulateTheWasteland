@@ -8,9 +8,8 @@ Repopulate The Wasteland is a Meitou code mod and does not run on the original K
 [h2]Bonds[/h2][list][*]Your characters bond by sharing the wasteland: fighting the same fight, training at dummies together, resting or sleeping near each other, arriving in a town together, and patching each other up.
 [*]A pair gains at most one bond day a day, and not every day, so friendships take time. Bonds never fade.
 [*]Levels: Strangers, Friendly, Close, Courting and Partners. A notice tells you when a pair grows closer.
-[*]A soak together in the Bathhouse mod's tubs counts too, if you have it.[/list]
 [h2]They talk[/h2][list][*]Close pairs chat now and then, and couples talk through a story of their own as the days go by: five ten part arcs for every pairing of Kenshi's six hidden personalities.
-[*]Small talk and race talk on top: what a Shek thinks of a Greenlander, what a Hiver makes of a Skeleton. Hivers speak as hivers do.
+[*]Small talk and race talk on top: characters discuss how they feel about other races and respond to real events in your squad.
 [*]Over eight thousand new lines, written for the mod, in the dialogue log as your people walk, work and fight.[/list]
 [h2]The Family Planning Board[/h2][list][*]Research Family Planning at any research bench (2 hours, no books) to build it in one of three looks, along with the double bed, cribs and the baby food fire. It is where you plan your squad's people.
 [*]See every pair's level, how their personalities and races get along, and what last brought them closer.
