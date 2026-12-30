@@ -70,7 +70,7 @@ public static class CoupleClipLinks
     /// <summary>
     /// The Kenshi install the game runs from, found by Meitou's own rules, else from where the mod sits; null when none is found.
     /// </summary>
-    static GameInstall? InstallOf(string modFolder)
+    internal static GameInstall? InstallOf(string modFolder)
     {
         if (GameInstall.Locate() is { } located) return located;
 

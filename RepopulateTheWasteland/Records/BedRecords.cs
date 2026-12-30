@@ -30,19 +30,19 @@ public static class BedRecords
     public const float LieRaise = 0;
 
     /// <summary>
-    /// The Double Bed and the change to <c>_Default Start</c> that unlocks it; none when the data lacks the look (tests and tools that read
+    /// The Double Bed (taught by <see cref="FamilyResearch"/>); none when the data lacks the look (tests and tools that read
     /// the game without the deployed mod) or the game Bed.
     /// </summary>
     public static IReadOnlyList<FcsRecord> Build(GameDatabase game)
     {
         if (game.Find(Ids.DoubleBedLook) is not { Type: FcsRecordType.Building } look || GameBed(game) is not { } bed) return [];
 
-        return [DoubleBed(look, bed), Unlock(Ids.DoubleBed)];
+        return [DoubleBed(look, bed)];
     }
 
     /// <summary>
     /// The Double Bed's mattress frame (docs/depending-on-repopulate-the-wasteland.md "Bed frames"): centred between its two use nodes, at their
-    /// height (the mattress top itself is not measured), the pillows toward -X (its sleepers lie with their heads at -X); null without the bed
+    /// height (SurfaceCentre gives the mattress top separately), the pillows toward -X (its sleepers lie with their heads at -X); null without the bed
     /// or its nodes.
     /// </summary>
     public static Families.BedFrame? Frame(GameDatabase game)
@@ -53,7 +53,13 @@ public static class BedRecords
         if (nodes.Length == 0) return null;
 
         var centre = nodes.Aggregate(System.Numerics.Vector3.Zero, (sum, n) => sum + n) / nodes.Length;
-        return new Families.BedFrame(Ids.DoubleBed, centre, -System.Numerics.Vector3.UnitX, System.Numerics.Vector3.UnitY);
+        return new Families.BedFrame(Ids.DoubleBed, centre, -System.Numerics.Vector3.UnitX, System.Numerics.Vector3.UnitY)
+        {
+            // Keep the historical node origin. Reserve a rectangle inside the model's rounded mattress edges.
+            SurfaceCentre = new Vector3(0, 6, 0),
+            WidthMetres = 1.68f,
+            LengthMetres = 2f,
+        };
     }
 
     /// <summary>
@@ -105,17 +111,6 @@ public static class BedRecords
             var spot = at + new Vector3(0, 0, side * SideOffset / own);
             record.Instances.Add(new FcsInstance { Id = id, Target = Ids.UseNode, Position = spot, Rotation = node.Rotation });
         }
-    }
-
-    /// <summary>
-    /// The change to <c>_Default Start</c> that lists <paramref name="building"/> in its <c>enable buildings</c>, so it is known from the start
-    /// (a data change adds its references to the record's, so each building's unlock stands on its own).
-    /// </summary>
-    internal static FcsRecord Unlock(string building)
-    {
-        var record = new FcsRecord { StringId = Ids.DefaultStart, Flags = 0x11, RecordType = FcsRecordType.Research };
-        record.References["enable buildings"] = [new FcsReference(building, 0, 0, 0)];
-        return record;
     }
 
     /// <summary>

@@ -104,7 +104,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         var b = world.LastingIds.GetOrGive(command.B);
         if (command.On) Bond(world, a, b);
         Book.Encourage(a, b, command.On);
-        log($"encouraged {a.Value} and {b.Value}: {command.On}");
+        log($"encouraged {LogName.Of(world, a)} and {LogName.Of(world, b)}: {command.On}");
     }
 
     /// <summary>
@@ -147,7 +147,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         if (level > bond.Told && Told(level, cold.Name, otherName) is { } message) world.Post(message);
         bond.Told = level;
 
-        log($"debug bond {bond.A.Value}-{bond.B.Value}: {debug.Points:+#;-#;0} to {bond.Days} days");
+        log($"debug bond {LogName.Of(world, bond.A)} and {LogName.Of(world, bond.B)}: {debug.Points:+#;-#;0} to {bond.Days} days");
         return $"{cold.Name} and {otherName}: {bond.Days} bond days ({BondRules.Name(level)}).";
     }
 
@@ -375,7 +375,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
 
         bond.Told = level;
         if (Told(level, a.Name, b.Name) is { } message) world.Post(message);
-        log($"bond {bond.A.Value}-{bond.B.Value}: {BondRules.Name(level)} after {bond.Days} days");
+        log($"bond {LogName.Of(world, bond.A)} and {LogName.Of(world, bond.B)}: {BondRules.Name(level)} after {bond.Days} days");
     }
 
     /// <summary>

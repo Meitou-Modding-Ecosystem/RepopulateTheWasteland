@@ -73,12 +73,12 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     /// <summary>
     /// The parent who birthed it.
     /// </summary>
-    public LastingId BirthParent { get; } = birthParent;
+    public LastingId BirthParent { get; set; } = birthParent;
 
     /// <summary>
     /// The other parent.
     /// </summary>
-    public LastingId OtherParent { get; } = otherParent;
+    public LastingId OtherParent { get; set; } = otherParent;
 
     /// <summary>
     /// Game hours of the birth.
@@ -119,6 +119,29 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     public Dictionary<string, (float Start, float Adult)> Body { get; } = [];
 
     /// <summary>
+    /// The id of the mod that registered this child through <see cref="RepopulateApi"/>; null for a child born here (layout 6).
+    /// </summary>
+    public string? Source { get; set; }
+
+    /// <summary>
+    /// The age in game days the registering mod holds this child at, re-applied each check so it does not grow here; NaN while this mod ages it
+    /// (layout 6).
+    /// </summary>
+    public double HeldAge { get; set; } = double.NaN;
+
+    /// <summary>
+    /// The head it inherited, given back once it is grown while it shows a plain one (<see cref="ChildLooks"/>); null until it is first kept to a
+    /// child's head (layout 8).
+    /// </summary>
+    public string? GrownHead { get; set; }
+
+    /// <summary>
+    /// The hair it inherited, given back once it is grown while it shows a short style (<see cref="ChildLooks"/>); null until it is first kept to
+    /// a child's hair (layout 8).
+    /// </summary>
+    public string? GrownHair { get; set; }
+
+    /// <summary>
     /// Whether <paramref name="id"/> is one of its parents.
     /// </summary>
     public bool IsParent(LastingId id) => !id.IsNone && (BirthParent == id || OtherParent == id);
@@ -143,7 +166,7 @@ public sealed class FamilyBook
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 5;
+    public const int SaveVersion = 8;
 
     /// <summary>
     /// The couples.
@@ -151,9 +174,11 @@ public sealed class FamilyBook
     public List<Couple> Couples { get; } = [];
 
     /// <summary>
-    /// The pregnancies by carrier.
+    /// The pregnancies by carrier. Only <see cref="Conceive"/> starts one, and it refuses a child: nothing else writes here but a save.
     /// </summary>
-    public Dictionary<LastingId, Expecting> Pregnancies { get; } = [];
+    public IReadOnlyDictionary<LastingId, Expecting> Pregnancies => _pregnancies;
+
+    readonly Dictionary<LastingId, Expecting> _pregnancies = [];
 
     /// <summary>
     /// Every child born, by child.
@@ -169,6 +194,22 @@ public sealed class FamilyBook
     /// The key the next baby born gets.
     /// </summary>
     public ulong NextBaby { get; set; } = 1;
+
+    /// <summary>
+    /// The counter of the lasting ids given to relatives another mod registered who are not in the world (<see cref="ChildRegistry.Unknown"/>,
+    /// layout 6).
+    /// </summary>
+    public uint NextUnknown { get; set; } = 1;
+
+    /// <summary>
+    /// The lasting ids given to relatives another mod registered by a key of its own, by <c>source + "\n" + key</c> (layout 6).
+    /// </summary>
+    public Dictionary<string, LastingId> Absent { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// The names other mods gave relatives who may not be in the world (dead, or never met), shown when the character can't be found (layout 6).
+    /// </summary>
+    public Dictionary<LastingId, string> Names { get; } = [];
 
     /// <summary>
     /// Game hours until which a parent can't conceive (the wait after a birth).
@@ -214,12 +255,73 @@ public sealed class FamilyBook
     /// Every birth: each child's (at its delivery) and each baby's not yet aged up.
     /// </summary>
     public IEnumerable<Delivery> Deliveries() =>
-        Lineages.Values.Select(l => new Delivery(l.BirthParent, l.Delivered)).Concat(Babies.Values.Select(b => new Delivery(b.BirthParent, b.Born)));
+        Lineages.Values
+            .Where(l => l.Source is null)
+            .Select(l => new Delivery(l.BirthParent, l.Delivered))
+            .Concat(Babies.Values.Select(b => new Delivery(b.BirthParent, b.Born)));
 
     /// <summary>
-    /// Whether <paramref name="id"/> is a child not yet grown.
+    /// Characters that may be children from outside this mod (<see cref="Families.OutsideChildren"/>), found again at every family check and
+    /// not saved.
     /// </summary>
-    public bool IsChild(LastingId id) => Lineages.TryGetValue(id, out var line) && !line.Grown;
+    public HashSet<LastingId> Outside { get; } = [];
+
+    /// <summary>
+    /// Whether <paramref name="id"/> is a child not yet grown: this mod's, one another mod registered, or one that may be another mod's.
+    /// </summary>
+    public bool IsChild(LastingId id) => Lineages.TryGetValue(id, out var line) && !line.Grown || Outside.Contains(id);
+
+    /// <summary>
+    /// Whether neither partner of <paramref name="couple"/> is a growing child, born here, registered or another mod's: only then does the
+    /// couple lie together, play an animation or its sounds, or try for a child. A couple paired before one of them was registered as a child
+    /// stays in the book but does none of it.
+    /// </summary>
+    public bool BothGrown(Couple couple) => !IsChild(couple.A) && !IsChild(couple.B);
+
+    /// <summary>
+    /// Whether <paramref name="id"/> is either parent of a pregnancy.
+    /// </summary>
+    public bool Expecting(LastingId id) => !id.IsNone && Pregnancies.Values.Any(p => p.Carrier == id || p.Other == id);
+
+    /// <summary>
+    /// The one door to a pregnancy: starts <paramref name="p"/> unless either parent is missing, both are one character, either is a child
+    /// (<see cref="IsChild"/>) or the carrier already carries. Returns whether it started.
+    /// </summary>
+    public bool Conceive(Expecting p)
+    {
+        if (!MayConceive(p) || _pregnancies.ContainsKey(p.Carrier)) return false;
+
+        _pregnancies[p.Carrier] = p;
+        return true;
+    }
+
+    /// <summary>
+    /// Moves the conception time of the carrier's pregnancy (a debug row). Returns false, and changes nothing, when there is none or a parent
+    /// is a child.
+    /// </summary>
+    public bool Reschedule(LastingId carrier, double conceived)
+    {
+        if (!_pregnancies.TryGetValue(carrier, out var p) || !MayConceive(p)) return false;
+
+        _pregnancies[carrier] = p with { Conceived = conceived };
+        return true;
+    }
+
+    /// <summary>
+    /// Ends the carrier's pregnancy (a birth, or one a child is part of). Returns whether there was one.
+    /// </summary>
+    public bool EndPregnancy(LastingId carrier) => _pregnancies.Remove(carrier);
+
+    /// <summary>
+    /// The pregnancies a child is part of as either parent: each is ended at once (a save from before a parent counted as a child).
+    /// </summary>
+    public IEnumerable<Expecting> ChildPregnancies() => Pregnancies.Values.Where(p => !MayConceive(p)).OrderBy(p => p.Carrier.Value);
+
+    /// <summary>
+    /// Whether <paramref name="p"/>'s parents are two grown characters.
+    /// </summary>
+    bool MayConceive(Expecting p) =>
+        !p.Carrier.IsNone && !p.Other.IsNone && p.Carrier != p.Other && !IsChild(p.Carrier) && !IsChild(p.Other);
 
     #endregion
 
@@ -299,6 +401,59 @@ public sealed class FamilyBook
 
         WriteBabies(w);
         WriteBodies(w);
+        WriteRegistered(w);
+        WriteHunger(w);
+        WriteGrownLooks(w);
+    }
+
+    /// <summary>
+    /// Writes the absent relatives (counter, keys and names) and each line another mod registered: who registered it and the age it is held at (layout 6).
+    /// </summary>
+    void WriteRegistered(BinaryWriter w)
+    {
+        w.Write(NextUnknown);
+        w.Write(Absent.Count);
+        foreach (var (key, id) in Absent.OrderBy(a => a.Key, StringComparer.Ordinal))
+        {
+            w.Write(key);
+            w.Write(id.Value);
+        }
+
+        w.Write(Names.Count);
+        foreach (var (id, name) in Names.OrderBy(n => n.Key.Value))
+        {
+            w.Write(id.Value);
+            w.Write(name);
+        }
+
+        var registered = Lineages.Values.Where(l => l.Source is not null || !double.IsNaN(l.HeldAge)).ToList();
+        w.Write(registered.Count);
+        foreach (var l in registered)
+        {
+            w.Write(l.Child.Value);
+            w.Write(l.Source ?? "");
+            w.Write(l.HeldAge);
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteRegistered"/> wrote.
+    /// </summary>
+    void ReadRegistered(BinaryReader r)
+    {
+        NextUnknown = r.ReadUInt32();
+        for (int n = r.ReadInt32(); n > 0; n--) Absent[r.ReadString()] = new LastingId(r.ReadUInt64());
+        for (int n = r.ReadInt32(); n > 0; n--) Names[new LastingId(r.ReadUInt64())] = r.ReadString();
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var child = new LastingId(r.ReadUInt64());
+            string source = r.ReadString();
+            double held = r.ReadDouble();
+            if (!Lineages.TryGetValue(child, out var line)) continue;
+
+            line.Source = source.Length > 0 ? source : null;
+            line.HeldAge = held;
+        }
     }
 
     /// <summary>
@@ -388,6 +543,72 @@ public sealed class FamilyBook
     }
 
     /// <summary>
+    /// Writes each baby's food: the hours of it in its belly and the hours it has gone hungry (layout 7).
+    /// </summary>
+    void WriteHunger(BinaryWriter w)
+    {
+        w.Write(Babies.Count);
+        foreach (var b in Babies.Values.OrderBy(b => b.Key))
+        {
+            w.Write(b.Key);
+            w.Write(b.Fed);
+            w.Write(b.Unfed);
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteHunger"/> wrote. A baby of an older save keeps a full belly and no time hungry (its <see cref="Baby"/> defaults).
+    /// </summary>
+    void ReadHunger(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            ulong key = r.ReadUInt64();
+            double fed = r.ReadDouble(), unfed = r.ReadDouble();
+            if (!Babies.TryGetValue(key, out var baby)) continue;
+
+            (baby.Fed, baby.Unfed) = (fed, unfed);
+        }
+    }
+
+    /// <summary>
+    /// Writes the head and hair each growing child gets back once grown (layout 8): only the lines that keep one.
+    /// </summary>
+    void WriteGrownLooks(BinaryWriter w)
+    {
+        var kept = Lineages.Values.Where(l => l.GrownHead is not null || l.GrownHair is not null).OrderBy(l => l.Child.Value).ToList();
+        w.Write(kept.Count);
+        foreach (var l in kept)
+        {
+            w.Write(l.Child.Value);
+            w.Write(l.GrownHead is not null);
+            w.Write(l.GrownHead ?? "");
+            w.Write(l.GrownHair is not null);
+            w.Write(l.GrownHair ?? "");
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteGrownLooks"/> wrote. A child of an older save keeps none and is kept to a child's head and hair at its next
+    /// growth step.
+    /// </summary>
+    void ReadGrownLooks(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var child = new LastingId(r.ReadUInt64());
+            bool hasHead = r.ReadBoolean();
+            string head = r.ReadString();
+            bool hasHair = r.ReadBoolean();
+            string hair = r.ReadString();
+            if (!Lineages.TryGetValue(child, out var line)) continue;
+
+            line.GrownHead = hasHead ? head : null;
+            line.GrownHair = hasHair ? hair : null;
+        }
+    }
+
+    /// <summary>
     /// Replaces the book with what <paramref name="stream"/> holds; a layout from a newer version leaves it empty.
     /// </summary>
     public void Read(Stream stream)
@@ -412,7 +633,8 @@ public sealed class FamilyBook
         for (int n = r.ReadInt32(); n > 0; n--)
         {
             var p = new Expecting(new(r.ReadUInt64()), new(r.ReadUInt64()), r.ReadDouble());
-            Pregnancies[p.Carrier] = p;
+            // Read before the lineages, so no child is known yet: Ready ends any pregnancy a child is part of.
+            _pregnancies[p.Carrier] = p;
         }
 
         for (int n = r.ReadInt32(); n > 0; n--)
@@ -426,6 +648,9 @@ public sealed class FamilyBook
         for (int n = r.ReadInt32(); n > 0; n--) Overrides[new(r.ReadUInt64())] = new RoleOverride(Tri(r.ReadByte()), Tri(r.ReadByte()));
         if (version >= 3) ReadBabies(r, version);
         if (version >= 5) ReadBodies(r);
+        if (version >= 6) ReadRegistered(r);
+        if (version >= 7) ReadHunger(r);
+        if (version >= 8) ReadGrownLooks(r);
     }
 
     /// <summary>
@@ -434,12 +659,15 @@ public sealed class FamilyBook
     public void Clear()
     {
         Couples.Clear();
-        Pregnancies.Clear();
+        _pregnancies.Clear();
         Lineages.Clear();
         RestUntil.Clear();
         Overrides.Clear();
         Babies.Clear();
         NextBaby = 1;
+        NextUnknown = 1;
+        Absent.Clear();
+        Names.Clear();
     }
 
     static byte Tri(bool? value) => value switch { null => 0, true => 1, false => 2 };

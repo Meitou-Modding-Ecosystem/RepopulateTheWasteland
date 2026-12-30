@@ -18,6 +18,26 @@ namespace RepopulateTheWasteland.Families;
 public sealed record BedFrame(string Building, Vector3 Centre, Vector3 Pillows, Vector3 Up)
 {
     /// <summary>
+    /// Surface kind matched by placement callbacks. Existing frames describe a mattress.
+    /// </summary>
+    public string Surface { get; init; } = "mattress";
+
+    /// <summary>
+    /// Centre of the usable top in building coordinates, before scale. Null uses Centre, the original placement origin.
+    /// </summary>
+    public Vector3? SurfaceCentre { get; init; }
+
+    /// <summary>
+    /// Usable width across the surface in metres before building scale. Null when unspecified.
+    /// </summary>
+    public float? WidthMetres { get; init; }
+
+    /// <summary>
+    /// Usable length along the surface in metres before building scale. Null when unspecified.
+    /// </summary>
+    public float? LengthMetres { get; init; }
+
+    /// <summary>
     /// The frame's axes, orthonormal and right-handed: X across the mattress (<c>Up × Pillows</c>), Y up, Z toward the pillows.
     /// </summary>
     public (Vector3 Across, Vector3 Up, Vector3 Pillows) Axes()
@@ -66,6 +86,11 @@ public sealed record CouplePlacement(string Building, BedFrame? Frame, PlacedPar
     /// Whether the player's choices will exchange the clips and roots after placement. A rig-specific pair can decline before either plays.
     /// </summary>
     public bool Swapped { get; internal init; }
+
+    /// <summary>
+    /// Scale applied by the engine to the building, including its surface dimensions.
+    /// </summary>
+    public float BuildingScale { get; init; } = 1;
 }
 
 /// <summary>
@@ -90,9 +115,17 @@ public sealed record CouplePlay(string SireClip, string BirthClip)
     public float? Rate { get; init; }
 
     /// <summary>
-    /// This play with the parts traded: each clip and its root go to the other partner.
+    /// The sounds played while the clips play (null: the animation's <see cref="CoupleAnimation.Sounds"/>).
     /// </summary>
-    public CouplePlay Swapped() => this with { SireClip = BirthClip, BirthClip = SireClip, SireRoot = BirthRoot, BirthRoot = SireRoot };
+    public AnimationSounds? Sounds { get; init; }
+
+    /// <summary>
+    /// This play with the parts traded: each clip, its root and the sounds at it go to the other partner.
+    /// </summary>
+    public CouplePlay Swapped() => this with
+    {
+        SireClip = BirthClip, BirthClip = SireClip, SireRoot = BirthRoot, BirthRoot = SireRoot, Sounds = Sounds?.Swapped(),
+    };
 }
 
 /// <summary>
@@ -121,26 +154,56 @@ public static class CoupleStaging
     /// As <see cref="Resolve(CoupleAnimation, CouplePlacement)"/>; <paramref name="swapped"/> (the player's choice) gives the sire clip to the
     /// one who births and the birth clip to the one who sires.
     /// </summary>
-    public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement, bool swapped)
-    {
-        CouplePlay? play;
-        try
-        {
-            if (placement.Swapped != swapped) placement = placement with { Swapped = swapped };
-            play = animation.Place is { } place ? place(placement) : new CouplePlay(animation.SireClip, animation.BirthClip);
-        }
-        catch (Exception e)
-        {
-            return (null, ModText.Format("its placement failed ({1})", e.GetType().Name));
-        }
+    public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement, bool swapped) =>
+        Resolve(animation, placement, swapped, forced: false);
 
+    /// <summary>
+    /// As <see cref="Resolve(CoupleAnimation, CouplePlacement, bool)"/>; <paramref name="forced"/> (the player put the animation on this furniture,
+    /// <see cref="AnimationBook.Forced"/>) plays it on a surface it is not made for: its placement is shown the bed as the surface it is made
+    /// for, and where that still gives nothing (or fails) the pair plays its own two clips at the partners' use nodes, however that looks.
+    /// </summary>
+    public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement, bool swapped, bool forced)
+    {
+        if ((swapped && !animation.AllowSwap) || (!forced && !AnimationBook.MadeFor(animation, placement.Frame?.Surface ?? "mattress")))
+            return (null, ModText.Get("not for this bed or pair"));
+
+        if (placement.Swapped != swapped) placement = placement with { Swapped = swapped };
+        var (play, failed) = Placed(animation, forced ? AsMadeFor(animation, placement) : placement);
+        if (forced && play is null) (play, failed) = (new CouplePlay(animation.SireClip, animation.BirthClip), null);
+        if (failed is not null) return (null, ModText.Format("its placement failed ({1})", failed));
         if (play is null) return (null, ModText.Get("not for this bed or pair"));
+        if (play.Sounds is null && animation.Sounds is not null) play = play with { Sounds = animation.Sounds };
         if (swapped) play = play.Swapped();
         if (!placement.HasClip(play.SireClip)) return (null, ModText.Format("clip {1} is missing", play.SireClip));
         if (!placement.HasClip(play.BirthClip)) return (null, ModText.Format("clip {1} is missing", play.BirthClip));
 
         return (play, null);
     }
+
+    /// <summary>
+    /// The animation's clips for <paramref name="placement"/>: its placement's, else its own two; null with the exception's name when the
+    /// placement throws.
+    /// </summary>
+    static (CouplePlay? Play, string? Failed) Placed(CoupleAnimation animation, CouplePlacement placement)
+    {
+        try
+        {
+            return (animation.Place is { } place ? place(placement) : new CouplePlay(animation.SireClip, animation.BirthClip), null);
+        }
+        catch (Exception e)
+        {
+            return (null, e.GetType().Name);
+        }
+    }
+
+    /// <summary>
+    /// <paramref name="placement"/> with its bed's frame marked as the surface <paramref name="animation"/> is made for, so a placement that
+    /// checks the surface still tries its own lining up on furniture the player put it on.
+    /// </summary>
+    static CouplePlacement AsMadeFor(CoupleAnimation animation, CouplePlacement placement) =>
+        animation.Surface is { } surface && placement.Frame is { } frame && frame.Surface != surface
+            ? placement with { Frame = frame with { Surface = surface } }
+            : placement;
 
     /// <summary>
     /// <paramref name="world"/> (a point) and <paramref name="yaw"/> in the frame of a bed placed at <paramref name="at"/> turned by

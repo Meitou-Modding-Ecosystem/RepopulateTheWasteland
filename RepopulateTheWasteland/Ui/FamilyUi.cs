@@ -3,6 +3,7 @@ using GutenStructure.Localisation;
 using Meitou.Game.Ui;
 using Meitou.Modding;
 using Meitou.Simulation;
+using Meitou.Simulation.Editing;
 using RepopulateTheWasteland.Families;
 
 namespace RepopulateTheWasteland.Ui;
@@ -17,14 +18,14 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     /// <summary>
     /// Window sizes and spacing, pixels.
     /// </summary>
-    const float Width = 420, Margin = 16, Row = 24, PopupHeight = 130, NoticeWidth = 1000;
+    const float Width = 420, Margin = 16, Row = 24, PopupHeight = 130, NamePopupHeight = 170, NoticeWidth = 1000;
 
     public string Id => "families";
 
     /// <summary>
     /// The registered styles and actions.
     /// </summary>
-    string _gold = "", _dim = "", _panel = "", _title = "", _text = "", _button = "", _close = "", _name = "", _later = "";
+    string _gold = "", _dim = "", _panel = "", _title = "", _text = "", _button = "", _close = "", _name = "", _later = "", _typing = "", _edit = "", _editLater = "";
 
     /// <summary>
     /// The character the family window shows; none while closed.
@@ -37,6 +38,16 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     CharacterId _born = CharacterId.None;
 
     /// <summary>
+    /// The name typed in the birth pop-up; null until it shows the child's name.
+    /// </summary>
+    string? _typed;
+
+    /// <summary>
+    /// The grown child the editor pop-up is for; none while closed.
+    /// </summary>
+    CharacterId _grown = CharacterId.None;
+
+    /// <summary>
     /// The character editor's sire and birth boxes.
     /// </summary>
     readonly EditorRoles _roles = new(system);
@@ -47,7 +58,10 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
         _roles.Register(registration);
         _close = registration.RegisterAction("families-close", _ => _shown = CharacterId.None);
         _name = registration.RegisterAction("families-name", _ => NameChild());
-        _later = registration.RegisterAction("families-later", _ => _born = CharacterId.None);
+        _later = registration.RegisterAction("families-later", _ => CloseBirth());
+        _typing = registration.RegisterAction("families-name-text", a => _typed = a.Text);
+        _edit = registration.RegisterAction("families-edit", _ => EditGrown());
+        _editLater = registration.RegisterAction("families-edit-later", _ => _grown = CharacterId.None);
         registration.AddCharacterPanelLines(Lines);
         registration.AddCharacterStatus(Status);
         string control = registration.RegisterControl("families", Overlay);
@@ -91,10 +105,12 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     {
         if (!_roles.Opened.IsNone && !context.Interface.IsOpen(ModScreen.CharacterEditor)) _roles.Opened = CharacterId.None;
         if (_born.IsNone && system()?.Births.TryDequeue(out var child) == true) _born = child;
+        if (_born.IsNone && _grown.IsNone && system()?.GrewUp.TryDequeue(out var grown) == true) _grown = grown;
 
         var shown = new List<UiNode>();
         if (LaborNotice() is { } notice) shown.Add(notice);
         if (!_born.IsNone) shown.Add(BirthPopup());
+        else if (!_grown.IsNone) shown.Add(GrownPopup());
         else if (!_shown.IsNone && system()?.View.Of(_shown) is { } person) shown.Add(Window(person));
 
         var root = new UiNode("families") { Pickable = false, Visible = shown.Count > 0 };
@@ -118,28 +134,81 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     }
 
     /// <summary>
-    /// The pop-up after a birth: a button that opens the character editor on the child to name them.
+    /// The pop-up when a child stands up: a box with its name to keep or change. Its looks wait until it is grown (<see cref="GrownPopup"/>): the
+    /// character editor knows only grown bodies.
     /// </summary>
     UiNode BirthPopup()
     {
-        var panel = Panel(PopupHeight);
-        panel.Children.Add(Label("families-born", ModText.Get("A child is born"), Margin, 12, Width - Margin * 2, 28, _title));
-        panel.Children.Add(Label("families-born-text", ModText.Get("Open the character editor to give the child a name."), Margin, 44, Width - Margin * 2,
-            Row, _text));
-        panel.Children.Add(Button("families-name-button", ModText.Get("Name the child"), Margin, 82, 180, _name));
-        panel.Children.Add(Button("families-later-button", ModText.Get("Later"), Width - Margin - 100, 82, 100, _later));
+        if (_typed is null && system()?.View.Of(_born)?.Name is { Length: > 0 } name) _typed = name;
+
+        var panel = Panel(NamePopupHeight);
+        panel.Children.Add(Label("families-born", ModText.Get("A child stands up"), Margin, 12, Width - Margin * 2, 28, _title));
+        panel.Children.Add(Label("families-born-text", ModText.Get("Give the child a name."), Margin, 44, Width - Margin * 2, Row, _text));
+        panel.Children.Add(Label("families-born-later", ModText.Get("You can change their looks once they are grown."), Margin, 44 + Row,
+            Width - Margin * 2, Row, _text));
+        panel.Children.Add(new UiNode("families-name-box", UiNodeKind.TextBox)
+        {
+            Placement = new UiPlacement(Width - Margin * 2, 28, Left: Margin, Top: 84),
+            Text = _typed ?? "",
+            Action = _typing,
+            MaxLength = MaxName,
+        });
+        panel.Children.Add(Button("families-name-button", ModText.Get("Done"), Margin, 122, 120, _name));
+        panel.Children.Add(Button("families-later-button", ModText.Get("Later"), Width - Margin - 100, 122, 100, _later));
         return panel;
     }
 
     /// <summary>
-    /// Opens the character editor on the child; the pop-up stays while the editor can't open yet.
+    /// The longest name the box takes.
+    /// </summary>
+    const int MaxName = 32;
+
+    /// <summary>
+    /// Gives the child the typed name (a rename only, its looks untouched) and closes the pop-up.
     /// </summary>
     void NameChild()
     {
-        if (!context.Interface.OpenScreen(ModScreen.CharacterEditor, ScreenTarget.Of(_born))) return;
+        if (NameToGive(_typed, system()?.View.Of(_born)?.Name) is { } name)
+            context.Enqueue(new EditCharacter(_born, null, name, EditKind.Recruit) { Tick = context.Tick });
+        CloseBirth();
+    }
 
-        _roles.Opened = _born;
+    /// <summary>
+    /// The name to give from what was typed: trimmed, and null when empty or unchanged from <paramref name="current"/>.
+    /// </summary>
+    public static string? NameToGive(string? typed, string? current) =>
+        typed?.Trim() is { Length: > 0 } name && name != current ? name : null;
+
+    void CloseBirth()
+    {
         _born = CharacterId.None;
+        _typed = null;
+    }
+
+    /// <summary>
+    /// The pop-up when a child has grown up: a button that opens the character editor on them, now within the grown limits.
+    /// </summary>
+    UiNode GrownPopup()
+    {
+        string name = system()?.View.Of(_grown)?.Name ?? "";
+        var panel = Panel(PopupHeight);
+        panel.Children.Add(Label("families-grown", ModText.Format("{1} has grown up", name), Margin, 12, Width - Margin * 2, 28, _title));
+        panel.Children.Add(Label("families-grown-text", ModText.Get("Open the character editor to change their looks."), Margin, 44,
+            Width - Margin * 2, Row, _text));
+        panel.Children.Add(Button("families-edit-button", ModText.Get("Edit looks"), Margin, 82, 180, _edit));
+        panel.Children.Add(Button("families-edit-later-button", ModText.Get("Later"), Width - Margin - 100, 82, 100, _editLater));
+        return panel;
+    }
+
+    /// <summary>
+    /// Opens the character editor on the grown child; the pop-up stays while the editor can't open yet.
+    /// </summary>
+    void EditGrown()
+    {
+        if (!context.Interface.OpenScreen(ModScreen.CharacterEditor, ScreenTarget.Of(_grown))) return;
+
+        _roles.Opened = _grown;
+        _grown = CharacterId.None;
     }
 
     /// <summary>

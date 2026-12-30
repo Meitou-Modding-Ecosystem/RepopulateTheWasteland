@@ -7,7 +7,7 @@ signed in to the Steam account that will own the item.
 The commands use these values. Set them once per PowerShell window:
 
 ```powershell
-$Repo = "TheIvoryDisaster/RepopulateTheWasteland"
+$Repo = "Meitou-Modding-Ecosystem/RepopulateTheWasteland"
 $Slug = "repopulate-the-wasteland"
 $Mod = "RepopulateTheWasteland"
 $Version = "0.1.0"
@@ -25,7 +25,7 @@ $SteamUser = "your Steam account name"
 | `$SteamUser` | The name you sign in to Steam with, as given to the Workshop Watcher installer. | Your Steam login. |
 
 A release's tag is `$Slug-v$Version` (`repopulate-the-wasteland-v0.1.0`) and its ZIP is `$Mod-$Version.zip` (`RepopulateTheWasteland-0.1.0.zip`), so the ZIP
-downloads from that tag's release. The repository is private, so downloads need your GitHub sign-in (`gh`) and the watcher needs a token.
+downloads from that tag's release. While the repository is private, downloads need your GitHub sign-in (`gh`) and the watcher needs a token.
 
 ## 1. Release the mod
 
@@ -40,8 +40,8 @@ Follow [Install](https://github.com/TheIvoryDisaster/GutenStructure/blob/main/do
 guide. The installer downloads steamcmd to `%LOCALAPPDATA%\WorkshopWatcher\steamcmd` and signs it in to your Steam account. When it asks
 `Add a mod to watch now?`, answer `n`: the item doesn't exist yet. Skip this if Workshop Watcher is already installed.
 
-The repository is private: save a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) with read-only
-**Contents** access to it, once per PC (`powershell -ExecutionPolicy Bypass -File $Watcher set-token`).
+While the repository is private, save a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) whose resource
+owner is Meitou-Modding-Ecosystem, with read-only **Contents** access to it, once per PC (`powershell -ExecutionPolicy Bypass -File $Watcher set-token`).
 
 ## 3. Prepare the item's files
 
@@ -126,9 +126,11 @@ On the item's page in Steam:
 2. The full description is `docs/workshop/description.txt` (Steam BBCode, no double quotes or backslashes, at most 8000 characters, no
    `Requires MeitouClient` line: the watcher adds it from `gameVersion`). Workshop Watcher puts it on the page at each upload; to show it
    sooner, paste it into the page's description.
-3. If the mod needs another Workshop mod (for example Rivalry Core), add it under **Add/Remove Required Items**. Subscribers are then
+3. The page's pictures and animations are in `docs/workshop/`. Add them under
+   **Add/edit images & videos**: the watcher doesn't upload them.
+4. If the mod needs another Workshop mod (for example Rivalry Core), add it under **Add/Remove Required Items**. Subscribers are then
    asked to subscribe to it too. With the dependency in `meitou.json` `dependencies`, the launcher's Arrange puts it first in the load order.
-4. Change the visibility to **Public** when the page is ready.
+5. Change the visibility to **Public** when the page is ready.
 
 ## 7. Watch the item
 

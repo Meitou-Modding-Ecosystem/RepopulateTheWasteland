@@ -32,6 +32,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     readonly AnimationBook _animations = new();
 
     /// <summary>
+    /// Logs an error to this mod's log, once <see cref="Initialize"/> has run.
+    /// </summary>
+    Action<string>? _log;
+
+    /// <summary>
     /// The buildings that count as double beds: the data's, then code mods'.
     /// </summary>
     BedBook _beds = new();
@@ -68,26 +73,34 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     {
         var bed = BedRecords.Build(context.Data);
         foreach (var record in bed) context.Apply(record);
-        var board = BoardRecords.Build(context.Data);
-        foreach (var record in board) context.Apply(record);
         foreach (var record in BoardRecords.Translated(context.Data)) context.Apply(record);
         var childhood = ChildhoodRecords.Build(context.Data);
         foreach (var record in childhood) context.Apply(record);
+        var food = FoodRecords.Build(context.Data);
+        foreach (var record in food) context.Apply(record);
+        var research = FamilyResearch.Build(context.Data, [.. bed, .. childhood, .. food]);
+        foreach (var record in research) context.Apply(record);
         foreach (var record in RaceRecords.RegisterVanilla(context.Data)) context.Apply(record);
         foreach (var record in CoupleClipRecords.Build()) context.Apply(record);
 
         context.Log(bed.Count > 0 ? "double bed added" : "double bed skipped: its model or the game Bed is missing");
-        context.Log(board.Count > 0 ? "family planning board research added" : "family planning board skipped: its models are missing");
+        context.Log(research.Count > 0
+            ? $"family planning research teaches {string.Join(", ", research[0].References.Values.SelectMany(r => r).Select(r => r.TargetStringId))}"
+            : "family planning research skipped: nothing to teach");
         context.Log($"childhood records: {string.Join(", ", childhood.Where(r => r.Flags == 0x10).Select(r => r.Name))}");
+        context.Log($"baby food records: {string.Join(", ", food.Select(r => r.Flags == 0x10 ? r.Name : "+" + r.StringId))}");
     }
 
     /// <summary>
-    /// Once every mod has registered its races in the data: a child record for each, an ANIMATION record for each clip only a disabled
+    /// Once every mod has added its races to the data: every playable race no key decided on registered (<see cref="RaceRecords.RegisterDefaults"/>),
+    /// a child record for each registered race, an ANIMATION record for each clip only a disabled
     /// technique names, so couple and labor clips play (<see cref="HeldClipRecords"/>), and every couple animation file linked to every race on
     /// the game's human skeletons (<see cref="CoupleClipLinks"/>).
     /// </summary>
     public void EditLateData(ModDataContext context)
     {
+        var defaults = RaceRecords.RegisterDefaults(context.Data);
+        foreach (var record in defaults) context.Apply(record);
         var children = RaceRecords.Children(context.Data);
         foreach (var record in children) context.Apply(record);
         var held = HeldClipRecords.Build(context.Data);
@@ -95,7 +108,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         var links = CoupleClipLinks.Build(context.Data, CoupleClipLinks.MeshSkeletons(context.Folder));
         foreach (var record in links) context.Apply(record);
 
-        context.Log($"{children.Count} races can have children");
+        context.Log($"{defaults.Count} modded races registered by default, {children.Count} races can have children");
         context.Log($"{held.Count} technique clips can be held");
         context.Log($"{links.Count(r => r.RecordType == Meitou.Data.Fcs.FcsRecordType.Race)} races linked to couple animation files");
     }
@@ -103,8 +116,10 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     public void Initialize(ModContext context)
     {
         ModText.Register(context);
+        _log = context.LogError;
         FamilySettings.Current = new FamilySettings();
         Belly.Register(context);
+        ChildHead.Register(context);
         var settings = context.AddSettings(FamilySettings.Current);
         WhatsNewWindow.Add(context, settings);
         var choices = settings.Settings.FirstOrDefault(s => s.Key == nameof(FamilySettings.AnimationChoices));
@@ -112,6 +127,12 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         {
             if (choices is not null) choices.Set(text);
             else FamilySettings.Current.AnimationChoices = text;
+        };
+        var windowSize = settings.Settings.FirstOrDefault(s => s.Key == nameof(FamilySettings.WindowSize));
+        FamilySettings.SaveWindowSize = size =>
+        {
+            if (windowSize is not null) windowSize.Set(size);
+            else FamilySettings.Current.WindowSize = size;
         };
         _races = RaceBook.FromData(context.Data);
         _beds = BedBook.FromData(context.Data);
@@ -125,6 +146,8 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             Postpartum.Effect, Toddler.Effect, Toddler.FirstSteps])
             context.AddStatusEffect(effect);
         PostpartumWork.Register(context);
+        context.AddJobType(FeedJob.Type, FeedJob.Name);
+        context.AddJobOffer(FeedJob.Offer());
 
         var purpose = context.RngPurpose;
         context.AddSystem("families", build => _latest = new FamilySystem(build.Data, build.Find<PopulationSystem>(), _races, _animations, purpose,
@@ -132,8 +155,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             LaborClip = laborClip, Beds = _beds, Frames = _frames,
             BuildingScale = id => data.Find(id)?.GetFloat("scale", 1) is > 0 and var s ? s : 1,
             ClipExists = name => clips.GetOrAdd(name, n => OwnClips.Has(data, n)),
+            AdultMinHeight = AdultHeights.Of(data, context.Folder),
+            PostSound = (sounds, name, at) => PostSound(sounds.Mod ?? context, name, at, sounds.Volume),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
+        if (JarKeeper.Filter() is not null) context.AddSystem("jar-keeper", _ => JarKeeper.Filter()!, SystemAnchor.End);
         var sizes = BedClothes.Sizes(data);
         context.AddSystem("bed-clothes", build => _clothes = new BedClothesSystem(build.Data, BedClothesWorld.Of(_latest!, build.Data), sizes, context.Log),
             SystemAnchor.End);
@@ -147,7 +173,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         context.AddKeyAction("families.window", ModText.Mark("Family window"), key => family.Toggle(key.Selected.FirstOrDefault()));
         context.AddUi(new BoardUi(() => _latest, () => _bonds, context));
         context.AddUi(new CribUi(() => _latest));
-        var cribs = new CribDrawing(() => _latest, CribDrawing.MeshOf(data));
+        var cribs = new CribDrawing(() => _latest, CribDrawing.MeshesOf(data));
         context.AddFrame(frame => cribs.Draw(frame, context.Meshes));
         var (arcs, chats, race) = _lines.Counts;
         context.Log($"bond talk: {arcs} arcs, {chats} small talks, {race} race exchanges");
@@ -177,6 +203,16 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     }
 
     /// <summary>
+    /// Plays a couple animation's sound at <paramref name="at"/> through <paramref name="mod"/>'s context (a <c>.wav</c> is a path under its
+    /// folder), returning what stops it by fade seconds; null when nothing was queued.
+    /// </summary>
+    static Action<float>? PostSound(ModContext mod, string name, System.Numerics.Vector3 at, float volume)
+    {
+        if (!mod.PostSound(name, EffectAnchor.At(at), out var handle, volume) || !handle.Queued) return null;
+        return fade => handle.Stop(fade);
+    }
+
+    /// <summary>
     /// The bond system of a world being built, over the family system just built for it, gating its pairing.
     /// </summary>
     BondSystem Bonds(SystemBuildContext build, RngPurpose purpose, ModContext context)
@@ -190,11 +226,18 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     public void RegisterRace(RaceOffspring race) => _races.Register(race);
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    public void AddCoupleAnimation(CoupleAnimation animation) =>
-        _animations.Register(animation.Source is { Length: > 0 } ? animation : animation with
+    public void AddCoupleAnimation(CoupleAnimation animation)
+    {
+        var source = animation.Source is { Length: > 0 } ? animation.Source : ModSource.Of(System.Reflection.Assembly.GetCallingAssembly());
+        var sounds = animation.Sounds;
+        if (sounds?.Problem() is { } problem)
         {
-            Source = ModSource.Of(System.Reflection.Assembly.GetCallingAssembly()),
-        });
+            _log?.Invoke($"couple animation {animation.Id} from {source}: {problem}; it plays without sounds");
+            sounds = null;
+        }
+
+        _animations.Register(animation with { Source = source, Sounds = sounds });
+    }
 
     public void AddDoubleBed(string building) => _beds.Add(building);
 

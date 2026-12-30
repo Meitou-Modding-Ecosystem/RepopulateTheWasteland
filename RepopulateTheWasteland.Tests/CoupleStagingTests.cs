@@ -23,12 +23,40 @@ public sealed class CoupleStagingTests
         has ?? (_ => true));
 
     /// <summary>
+    /// An animation the player put on furniture it is not made for plays there: its placement is shown the bed as the surface it is made for,
+    /// and where it still declines or throws, the pair's own clips play. Unforced, it stays off that furniture.
+    /// </summary>
+    [Fact]
+    public void ForcedFurnitureStillPlays()
+    {
+        var couch = Placement() with { Frame = Frame with { Surface = "couch" } };
+        var mattressOnly = new CoupleAnimation("m.spoon", "Spoon", "big", "little")
+        {
+            Place = p => p.Frame?.Surface == "mattress" ? new CouplePlay("lined_big", "lined_little") : null,
+        };
+        Assert.Null(CoupleStaging.Resolve(mattressOnly, couch, swapped: false, forced: false).Play);
+        Assert.Equal(new CouplePlay("lined_big", "lined_little"), CoupleStaging.Resolve(mattressOnly, couch, swapped: false, forced: true).Play);
+
+        var declining = mattressOnly with { Place = _ => null };
+        Assert.Equal(new CouplePlay("big", "little"), CoupleStaging.Resolve(declining, couch, swapped: false, forced: true).Play);
+        var failing = mattressOnly with { Place = _ => throw new InvalidOperationException() };
+        Assert.Equal(new CouplePlay("big", "little"), CoupleStaging.Resolve(failing, couch, swapped: false, forced: true).Play);
+        Assert.Equal("clip little is missing", CoupleStaging.Resolve(declining, Placement(c => c != "little") with { Frame = couch.Frame },
+            swapped: false, forced: true).Why);
+    }
+
+    /// <summary>
     /// Without a placement the pair's own clips play; with one, its choice; a decline, a throw or a missing clip leaves both sleeping, with why.
     /// </summary>
     [Fact]
     public void PlaysBothOrNeither()
     {
         var plain = new CoupleAnimation("m.spoon", "Spoon", "big", "little");
+        var couch = Placement() with { Frame = Frame with { Surface = "couch" } };
+        Assert.Null(CoupleStaging.Resolve(plain, couch).Play);
+        Assert.Null(CoupleStaging.Resolve(plain with { Surface = "couch" }, Placement()).Play);
+        Assert.NotNull(CoupleStaging.Resolve(plain with { Surface = "couch" }, couch).Play);
+        Assert.NotNull(CoupleStaging.Resolve(plain with { Surface = null }, couch).Play);
         Assert.Equal(new CouplePlay("big", "little"), CoupleStaging.Resolve(plain, Placement()).Play);
 
         var sided = plain with { Place = p => p.Sire.InFrame!.Value.X > 0 ? new CouplePlay("big_right", "little_left") : new("big_left", "little_right") };
@@ -55,6 +83,13 @@ public sealed class CoupleStagingTests
         };
         Assert.Null(CoupleStaging.Resolve(fixedRoles, p, swapped: true).Play);
         Assert.False(p.Swapped);
+        var locked = new CoupleAnimation("fixed", "Fixed", "a", "b") { AllowSwap = false };
+        Assert.Null(CoupleStaging.Resolve(locked, p, swapped: true).Play);
+        Assert.Equal(new CouplePlay("a", "b"), CoupleStaging.Resolve(locked, p).Play);
+        Assert.Equal("mattress", p.Frame!.Surface);
+        Assert.Null(p.Frame.SurfaceCentre);
+        Assert.Null(p.Frame.WidthMetres);
+        Assert.Equal(1f, p.BuildingScale);
         Assert.Equal(new CouplePlay("a", "b"), CoupleStaging.Resolve(fixedRoles, p).Play);
         var flexible = fixedRoles with { Place = _ => new CouplePlay("a", "b") };
         Assert.Equal(new CouplePlay("b", "a"), CoupleStaging.Resolve(flexible, p, swapped: true).Play);

@@ -58,7 +58,7 @@ public sealed class FamiliesTests
         Assert.False(Conception.BirthClipFirst(book, races, a, b));
         Assert.False(Conception.BirthClipFirst(book, races, a with { Race = "unknown" }, b));
 
-        book.Pregnancies[Dad] = new Expecting(Dad, Mum, 0);
+        Assert.True(book.Conceive(new Expecting(Dad, Mum, 0)));
         Assert.False(Conception.BirthClipFirst(book, races, a, b));
         Assert.True(Conception.BirthClipFirst(book, races, b, a));
     }
@@ -183,7 +183,7 @@ public sealed class FamiliesTests
         Assert.Equal(Refusal.Resting, Conception.Check(book, races, couple, mum, dad, 50, 0, true).Refusal);
         Assert.Equal(Refusal.None, Conception.Check(book, races, couple, mum, dad, 100, 0, true).Refusal);
 
-        book.Pregnancies[Mum] = new Expecting(Mum, Dad, 0);
+        Assert.True(book.Conceive(new Expecting(Mum, Dad, 0)));
         Assert.Equal(Refusal.Pregnant, Conception.Check(book, races, couple, mum, dad, 100, 0, true).Refusal);
 
         couple.Trying = false;
@@ -337,6 +337,17 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
+    /// A child inherits no Athletics, however fit its parents, so its first steps are not cut short at age up; other stats still inherit.
+    /// </summary>
+    [Fact]
+    public void AthleticsIsNeverInherited()
+    {
+        Assert.Equal(0f, Inheritance.SkillOf(Meitou.Data.Gameplay.Bodies.StatsEnumerated.Athletics, 100, 100));
+        Assert.Equal(40f, Inheritance.SkillOf(Meitou.Data.Gameplay.Bodies.StatsEnumerated.Strength, 100, 100), 3);
+        Assert.Contains(Meitou.Data.Gameplay.Bodies.StatsEnumerated.Athletics, Inheritance.Stats());
+    }
+
+    /// <summary>
     /// The look takes values between the parents', the one parent's where only one has a key, and the child's own otherwise.
     /// </summary>
     [Fact]
@@ -475,23 +486,79 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
-    /// A child stands up with the chosen toddler body (look 3, "Chubby"): short and short-legged, round-bellied, soft-limbed, flat-chested.
+    /// A child stands up with the chosen toddler body (variant 5e): short and short-legged, slim and soft, big-headed, flat-chested.
     /// </summary>
     [Fact]
     public void AChildStandsUpWithTheToddlerBody()
     {
         Assert.Equal(new Dictionary<string, float>
         {
-            ["Height"] = 55, ["Leg length"] = 88, ["Frame"] = 80, ["Shoulders"] = 75, ["Arm bulk"] = 120, ["Legs bulk"] = 120, ["Stomach"] = 135,
-            ["Waist"] = 115, ["Hands"] = 70, ["Feet"] = 70, ["Neck length"] = 70, ["Breast size"] = 0,
+            ["Height"] = 55, ["Leg length"] = 88, ["Frame"] = 72, ["Shoulders"] = 68, ["Arm bulk"] = 92, ["Legs bulk"] = 98, ["Stomach"] = 118,
+            ["Waist"] = 105, ["Hands"] = 70, ["Feet"] = 70, ["Neck length"] = 70, ["Head size"] = 120, ["Chest"] = 80, ["Hips"] = 92,
+            ["Breast size"] = 40, ["Breast height"] = 100, ["Breast spacing"] = 100,
         }, ToddlerBody.Start.OrderBy(s => s.Key).ToDictionary());
 
         var look = new FcsRecord { StringId = "c", RecordType = FcsRecordType.Character };
         look.Floats["Stomach"] = 90;
         look.Floats["Head size"] = 104;
+        look.Floats["Eye colour"] = 3;
         var toddler = ToddlerBody.Toddler(look);
-        Assert.Equal(135, toddler.Floats["Stomach"]);
-        Assert.Equal(104, toddler.Floats["Head size"]);
+        Assert.Equal(118, toddler.Floats["Stomach"]);
+        Assert.Equal(120, toddler.Floats["Head size"]);
+        Assert.Equal(3, toddler.Floats["Eye colour"]);
+    }
+
+    /// <summary>
+    /// The toddler's sliders grow to the adult's: the body's where the adult look has them (a man's has no bust sliders), height, head size,
+    /// chest and hips always (from 100 when the look leaves them out), and the face poses from the adult's moved by the toddler's offsets.
+    /// </summary>
+    [Fact]
+    public void AToddlerGrowsItsBodyAndFaceToTheAdults()
+    {
+        var man = new FcsRecord { StringId = "m", RecordType = FcsRecordType.Character };
+        man.Floats["Arm bulk"] = 118;
+        man.Floats["big_eyes"] = 0.35f;
+
+        var growing = ToddlerBody.Growing(man);
+
+        Assert.Equal((92f, 118f), growing["Arm bulk"]);
+        Assert.Equal((120f, 100f), growing["Head size"]);
+        Assert.Equal((80f, 100f), growing["Chest"]);
+        Assert.False(growing.ContainsKey("Breast size"));
+        Assert.False(growing.ContainsKey("Leg length"));
+        Assert.Equal(0.35f + 0.9f, growing["big_eyes"].Start, 4);
+        Assert.Equal(0.35f, growing["big_eyes"].Adult);
+        Assert.Equal((-0.9f, 0f), growing["long_nose"]);
+        Assert.Equal(ToddlerBody.Face.Keys.Order(), growing.Keys.Where(k => k == k.ToLowerInvariant()).Order());
+    }
+
+    /// <summary>
+    /// A child growing from the older Chubby body moves onto the current one: what it grew keeps its adult value from the current toddler's
+    /// start, and the new sliders grow from the toddler's to the look it has now (which they never changed). It is moved only once.
+    /// </summary>
+    [Fact]
+    public void AChildOnTheOlderToddlerBodyMovesOntoTheCurrentOne()
+    {
+        var line = new Lineage(Kid, default, default, 0);
+        line.Body["Arm bulk"] = (120, 110);
+        line.Body["Breast size"] = (0, 130);
+        var now = new FcsRecord { StringId = "k", RecordType = FcsRecordType.Character };
+        now.Floats["Arm bulk"] = 115;
+        now.Floats["Breast size"] = 65;
+        now.Floats["Head size"] = 97;
+        now.Floats["wide_cheeks"] = 0.2f;
+        Assert.True(ToddlerBody.Older(line));
+
+        ToddlerBody.Upgrade(line, now);
+
+        Assert.Equal((92f, 110f), line.Body["Arm bulk"]);
+        Assert.Equal((40f, 130f), line.Body["Breast size"]);
+        Assert.Equal((120f, 97f), line.Body["Head size"]);
+        Assert.Equal(0.95f, line.Body["wide_cheeks"].Start, 4);
+        Assert.Equal(0.2f, line.Body["wide_cheeks"].Adult);
+        Assert.False(line.Body.ContainsKey("Height"));
+        Assert.False(ToddlerBody.Older(line));
+        Assert.False(ToddlerBody.Older(new Lineage(Kid, default, default, 0)));
     }
 
     /// <summary>
@@ -549,7 +616,7 @@ public sealed class FamiliesTests
         couple.Animation = "cuddle";
         couple.Off.Add("hug");
         couple.Swapped.UnionWith(["cuddle", "spoon"]);
-        book.Pregnancies[Mum] = new Expecting(Mum, Dad, 12.5);
+        Assert.True(book.Conceive(new Expecting(Mum, Dad, 12.5)));
         book.Lineages[Kid] = new Lineage(Kid, Mum, Dad, 3) { StartHeight = 0.1f, AdultHeight = 0.9f, Shown = 0.4f };
         book.Lineages[Kid].Body["Leg length"] = (88, 104);
         book.Lineages[Kid].Body["Stomach"] = (135, 95);
@@ -634,6 +701,99 @@ public sealed class FamiliesTests
         try
         {
             Assert.NotNull(races.Find("3-race"));
+        }
+        finally
+        {
+            FamilySettings.Current.SkeletonsAndHive = false;
+        }
+    }
+
+    /// <summary>
+    /// A playable RACE (on a race group, with editor limits) of the given name.
+    /// </summary>
+    static FcsRecord PlayableRace(string id, string name)
+    {
+        var race = new FcsRecord { StringId = id, Flags = 0x10, Name = name, RecordType = FcsRecordType.Race };
+        race.Filenames["editor limits"] = "data/editor/" + id + ".xml";
+        return race;
+    }
+
+    /// <summary>
+    /// A modded database: a person race, a robot, a child race, an animal's race, an opted-out race (all playable), and a person race the
+    /// editor doesn't offer.
+    /// </summary>
+    static GameDatabase ModdedRaceData()
+    {
+        var person = PlayableRace("10-mod", "Leoma");
+        var robot = PlayableRace("11-mod", "Beepbot");
+        robot.Bools[OffspringKeys.Robot] = true;
+        var child = PlayableRace("12-mod", "Leoma Child");
+        var animal = PlayableRace("13-mod", "Bonedog");
+        var optedOut = PlayableRace("14-mod", "Wraith");
+        optedOut.Bools[OffspringKeys.Registered] = false;
+        var hidden = new FcsRecord { StringId = "15-mod", Flags = 0x10, Name = "Ghost", RecordType = FcsRecordType.Race };
+        var group = new FcsRecord { StringId = "16-mod", Flags = 0x10, Name = "Modded", RecordType = FcsRecordType.RaceGroup };
+        group.References["races"] = [.. new[] { person, robot, child, animal, optedOut, hidden }.Select(r => new FcsReference(r.StringId, 0, 0, 0))];
+        var dog = new FcsRecord { StringId = "17-mod", Flags = 0x10, Name = "Bonedog", RecordType = FcsRecordType.AnimalCharacter };
+        dog.References["race"] = [new FcsReference(animal.StringId, 0, 0, 0)];
+        var file = new FcsFile();
+        file.Records.AddRange([person, robot, child, animal, optedOut, hidden, group, dog]);
+        var db = new GameDatabase();
+        db.Apply(file, "modded.mod");
+        return db;
+    }
+
+    /// <summary>
+    /// Every playable race of any mod has children by default, with men siring and women carrying; robots, child races, animals' races, a race
+    /// whose key says no and a race the editor doesn't offer are left out.
+    /// </summary>
+    [Fact]
+    public void ModdedPlayableRacesHaveChildrenByDefault()
+    {
+        var db = ModdedRaceData();
+
+        var change = Assert.Single(RaceRecords.RegisterDefaults(db));
+        Assert.Equal("10-mod", change.StringId);
+        Assert.True(change.Bools[OffspringKeys.Registered]);
+        Assert.False(change.Bools.ContainsKey(OffspringKeys.Restricted));
+
+        var after = new FcsFile();
+        after.Records.Add(change);
+        db.Apply(after, "repopulate.mod");
+        var races = RaceBook.FromData(db);
+        var leoma = Assert.Single(races.All);
+        Assert.Equal(OffspringRole.Sire, leoma.Male);
+        Assert.Equal(OffspringRole.Birth, leoma.Female);
+        Assert.Contains(RaceRecords.Children(db), c => c.StringId == RaceBook.ChildPrefix + "10-mod");
+        Assert.Empty(RaceRecords.RegisterDefaults(db));
+    }
+
+    /// <summary>
+    /// A child race never has children: not by its own keys, not by a code mod, not with the Skeletons and Hive setting on, and it gets no
+    /// child record.
+    /// </summary>
+    [Fact]
+    public void ChildRacesNeverHaveChildren()
+    {
+        var child = PlayableRace("20-mod", "Shek Child");
+        child.Bools[OffspringKeys.Registered] = true;
+        var file = new FcsFile();
+        file.Records.Add(child);
+        var db = new GameDatabase();
+        db.Apply(file, "kids.mod");
+
+        var races = RaceBook.FromData(db);
+        races.Register(new RaceOffspring("20-mod", OffspringRole.Sire, OffspringRole.Birth));
+        races.Register(new RaceOffspring("21-toddler", OffspringRole.Sire, OffspringRole.Birth));
+
+        Assert.True(races.IsChildRace("20-mod"));
+        Assert.Empty(races.All);
+        Assert.Empty(RaceRecords.Children(db));
+        FamilySettings.Current.SkeletonsAndHive = true;
+        try
+        {
+            Assert.Null(races.Find("20-mod"));
+            Assert.Null(races.Find("21-toddler"));
         }
         finally
         {
