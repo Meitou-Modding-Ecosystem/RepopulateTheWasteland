@@ -1,0 +1,397 @@
+# Heads with face paint, tattoos, makeup or scars painted into their face texture, by string id (one per line, # starts a comment).
+# A growing child never shows one: it is given a plain head of its race and sex until it is grown (docs/repopulate-the-wasteland.md
+# "Growing up"). Judged by eye from each head's texture.
+
+# Base game: eye makeup (HumanFemale03).
+42339-changes_otto.mod
+# Base game: cannibal skull and blood paint.
+5443-lights_otto.mod
+5444-lights_otto.mod
+50524-rebirth.mod
+50525-rebirth.mod
+
+# Faces+ (Workshop): Greenlander skull face paint.
+65087-Faces+.mod
+65146-Faces+.mod
+65186-Faces+.mod
+65267-Faces+.mod
+65334-Faces+.mod
+65342-Faces+.mod
+65350-Faces+.mod
+65358-Faces+.mod
+65394-Faces+.mod
+65402-Faces+.mod
+65410-Faces+.mod
+65446-Faces+.mod
+65461-Faces+.mod
+65470-Faces+.mod
+65478-Faces+.mod
+1533977-Faces+.mod
+1535106-Faces+.mod
+65094-Faces+.mod
+65150-Faces+.mod
+65190-Faces+.mod
+65274-Faces+.mod
+65306-Faces+.mod
+65314-Faces+.mod
+65322-Faces+.mod
+65330-Faces+.mod
+65366-Faces+.mod
+65374-Faces+.mod
+65382-Faces+.mod
+65439-Faces+.mod
+65455-Faces+.mod
+65485-Faces+.mod
+65493-Faces+.mod
+1533970-Faces+.mod
+1535114-Faces+.mod
+# Faces+: Greenlander black eye band.
+65105-Faces+.mod
+65152-Faces+.mod
+65187-Faces+.mod
+65268-Faces+.mod
+65335-Faces+.mod
+65343-Faces+.mod
+65351-Faces+.mod
+65387-Faces+.mod
+65395-Faces+.mod
+65403-Faces+.mod
+65411-Faces+.mod
+65447-Faces+.mod
+65462-Faces+.mod
+65471-Faces+.mod
+65479-Faces+.mod
+1533978-Faces+.mod
+1535107-Faces+.mod
+65103-Faces+.mod
+65151-Faces+.mod
+65191-Faces+.mod
+65275-Faces+.mod
+65307-Faces+.mod
+65315-Faces+.mod
+65323-Faces+.mod
+65359-Faces+.mod
+65367-Faces+.mod
+65375-Faces+.mod
+65383-Faces+.mod
+65440-Faces+.mod
+65456-Faces+.mod
+65486-Faces+.mod
+65494-Faces+.mod
+1533971-Faces+.mod
+1535115-Faces+.mod
+# Faces+: Greenlander cheek scars and tattoo.
+65091-Faces+.mod
+65147-Faces+.mod
+65155-Faces+.mod
+65211-Faces+.mod
+65302-Faces+.mod
+65311-Faces+.mod
+65319-Faces+.mod
+65327-Faces+.mod
+65363-Faces+.mod
+65371-Faces+.mod
+65379-Faces+.mod
+65436-Faces+.mod
+65452-Faces+.mod
+65482-Faces+.mod
+65490-Faces+.mod
+1533967-Faces+.mod
+1535111-Faces+.mod
+# Faces+: Greenlander eye makeup.
+65083-Faces+.mod
+65084-Faces+.mod
+65086-Faces+.mod
+65107-Faces+.mod
+65143-Faces+.mod
+65145-Faces+.mod
+65158-Faces+.mod
+65185-Faces+.mod
+65205-Faces+.mod
+65207-Faces+.mod
+65266-Faces+.mod
+65270-Faces+.mod
+65331-Faces+.mod
+65333-Faces+.mod
+65337-Faces+.mod
+65339-Faces+.mod
+65341-Faces+.mod
+65345-Faces+.mod
+65347-Faces+.mod
+65349-Faces+.mod
+65353-Faces+.mod
+65355-Faces+.mod
+65357-Faces+.mod
+65389-Faces+.mod
+65391-Faces+.mod
+65393-Faces+.mod
+65397-Faces+.mod
+65399-Faces+.mod
+65401-Faces+.mod
+65405-Faces+.mod
+65407-Faces+.mod
+65409-Faces+.mod
+65413-Faces+.mod
+65442-Faces+.mod
+65445-Faces+.mod
+65449-Faces+.mod
+65458-Faces+.mod
+65460-Faces+.mod
+65465-Faces+.mod
+65467-Faces+.mod
+65469-Faces+.mod
+65473-Faces+.mod
+65475-Faces+.mod
+65477-Faces+.mod
+1533972-Faces+.mod
+1533974-Faces+.mod
+1533976-Faces+.mod
+1535101-Faces+.mod
+1535103-Faces+.mod
+1535105-Faces+.mod
+# Faces+: Scorchlander eye makeup.
+65192-Faces+.mod
+65160-Faces+.mod
+65165-Faces+.mod
+65168-Faces+.mod
+65214-Faces+.mod
+65262-Faces+.mod
+65283-Faces+.mod
+65286-Faces+.mod
+65428-Faces+.mod
+65496-Faces+.mod
+65501-Faces+.mod
+65504-Faces+.mod
+1533859-Faces+.mod
+1533862-Faces+.mod
+1533867-Faces+.mod
+1533870-Faces+.mod
+# Faces+: Scorchlander white claw paint.
+65161-Faces+.mod
+65169-Faces+.mod
+65263-Faces+.mod
+65424-Faces+.mod
+65497-Faces+.mod
+65505-Faces+.mod
+1533863-Faces+.mod
+1533871-Faces+.mod
+65173-Faces+.mod
+65181-Faces+.mod
+65259-Faces+.mod
+65430-Faces+.mod
+65509-Faces+.mod
+65517-Faces+.mod
+1533855-Faces+.mod
+1533879-Faces+.mod
+# Faces+: Scorchlander white eye band.
+65162-Faces+.mod
+65170-Faces+.mod
+65264-Faces+.mod
+65425-Faces+.mod
+65498-Faces+.mod
+65506-Faces+.mod
+1533864-Faces+.mod
+1533872-Faces+.mod
+65174-Faces+.mod
+65182-Faces+.mod
+65260-Faces+.mod
+65431-Faces+.mod
+65510-Faces+.mod
+65518-Faces+.mod
+1533856-Faces+.mod
+1533880-Faces+.mod
+# Faces+: Shek white fang marks.
+65122-Faces+.mod
+65194-Faces+.mod
+65222-Faces+.mod
+65301-Faces+.mod
+65519-Faces+.mod
+65524-Faces+.mod
+65116-Faces+.mod
+65197-Faces+.mod
+65423-Faces+.mod
+65296-Faces+.mod
+65525-Faces+.mod
+65530-Faces+.mod
+# Faces+: cannibal skull and blood paint.
+65095-Faces+.mod
+65096-Faces+.mod
+65097-Faces+.mod
+65098-Faces+.mod
+65099-Faces+.mod
+65100-Faces+.mod
+65101-Faces+.mod
+65102-Faces+.mod
+# Faces+: Hive two stripes.
+1533908-Faces+.mod
+1533909-Faces+.mod
+1533910-Faces+.mod
+1533911-Faces+.mod
+1533922-Faces+.mod
+1533923-Faces+.mod
+1533924-Faces+.mod
+1533925-Faces+.mod
+1533906-Faces+.mod
+1533884-Faces+.mod
+1533885-Faces+.mod
+1533887-Faces+.mod
+1533892-Faces+.mod
+1533893-Faces+.mod
+1533894-Faces+.mod
+1533895-Faces+.mod
+1533933-Faces+.mod
+1533934-Faces+.mod
+1533935-Faces+.mod
+1533936-Faces+.mod
+1533947-Faces+.mod
+1533948-Faces+.mod
+1533949-Faces+.mod
+1533950-Faces+.mod
+# Faces+: Hive X mark.
+1533912-Faces+.mod
+1533913-Faces+.mod
+1533914-Faces+.mod
+1533915-Faces+.mod
+1533926-Faces+.mod
+1533927-Faces+.mod
+1533928-Faces+.mod
+1533929-Faces+.mod
+1533886-Faces+.mod
+1533896-Faces+.mod
+1533897-Faces+.mod
+1533898-Faces+.mod
+1533899-Faces+.mod
+1533900-Faces+.mod
+1533901-Faces+.mod
+1533902-Faces+.mod
+1533903-Faces+.mod
+1533937-Faces+.mod
+1533938-Faces+.mod
+1533939-Faces+.mod
+1533940-Faces+.mod
+1533951-Faces+.mod
+1533952-Faces+.mod
+1533953-Faces+.mod
+1533954-Faces+.mod
+
+# Faces Add-on (Workshop): Hive two stripes.
+1533859-FacesAdd01.mod
+1533860-FacesAdd01.mod
+1533861-FacesAdd01.mod
+1533862-FacesAdd01.mod
+1533863-FacesAdd01.mod
+1533914-FacesAdd01.mod
+1533915-FacesAdd01.mod
+1533916-FacesAdd01.mod
+1533917-FacesAdd01.mod
+1533918-FacesAdd01.mod
+1533887-FacesAdd01.mod
+1533888-FacesAdd01.mod
+1533889-FacesAdd01.mod
+1533890-FacesAdd01.mod
+1533891-FacesAdd01.mod
+1533929-FacesAdd01.mod
+1533930-FacesAdd01.mod
+1533931-FacesAdd01.mod
+1533932-FacesAdd01.mod
+1533933-FacesAdd01.mod
+1533873-FacesAdd01.mod
+1533874-FacesAdd01.mod
+1533875-FacesAdd01.mod
+1533876-FacesAdd01.mod
+1533877-FacesAdd01.mod
+1533944-FacesAdd01.mod
+1533945-FacesAdd01.mod
+1533946-FacesAdd01.mod
+1533947-FacesAdd01.mod
+1533948-FacesAdd01.mod
+# Faces Add-on: Hive X mark.
+1533864-FacesAdd01.mod
+1533865-FacesAdd01.mod
+1533866-FacesAdd01.mod
+1533867-FacesAdd01.mod
+1533868-FacesAdd01.mod
+1533919-FacesAdd01.mod
+1533920-FacesAdd01.mod
+1533921-FacesAdd01.mod
+1533922-FacesAdd01.mod
+1533923-FacesAdd01.mod
+1533892-FacesAdd01.mod
+1533893-FacesAdd01.mod
+1533894-FacesAdd01.mod
+1533895-FacesAdd01.mod
+1533896-FacesAdd01.mod
+1533934-FacesAdd01.mod
+1533935-FacesAdd01.mod
+1533936-FacesAdd01.mod
+1533937-FacesAdd01.mod
+1533938-FacesAdd01.mod
+1533878-FacesAdd01.mod
+1533879-FacesAdd01.mod
+1533880-FacesAdd01.mod
+1533881-FacesAdd01.mod
+1533882-FacesAdd01.mod
+1533949-FacesAdd01.mod
+1533950-FacesAdd01.mod
+1533951-FacesAdd01.mod
+1533952-FacesAdd01.mod
+1533953-FacesAdd01.mod
+
+# Mediocre Faces (Workshop): eye makeup.
+65079-Mediocre Faces.mod
+65082-Mediocre Faces.mod
+65083-Mediocre Faces.mod
+65085-Mediocre Faces.mod
+65090-Mediocre Faces.mod
+65091-Mediocre Faces.mod
+65092-Mediocre Faces.mod
+65093-Mediocre Faces.mod
+65094-Mediocre Faces.mod
+65095-Mediocre Faces.mod
+65096-Mediocre Faces.mod
+65097-Mediocre Faces.mod
+65098-Mediocre Faces.mod
+65099-Mediocre Faces.mod
+65100-Mediocre Faces.mod
+65101-Mediocre Faces.mod
+
+# Northern Hivers (Workshop): tribal red.
+2757400-Northern Hivers.mod
+2757401-Northern Hivers.mod
+2757402-Northern Hivers.mod
+2757403-Northern Hivers.mod
+2757404-Northern Hivers.mod
+2757405-Northern Hivers.mod
+2757407-Northern Hivers.mod
+2757408-Northern Hivers.mod
+2757409-Northern Hivers.mod
+2757410-Northern Hivers.mod
+2757411-Northern Hivers.mod
+2757412-Northern Hivers.mod
+2757413-Northern Hivers.mod
+2757414-Northern Hivers.mod
+2757415-Northern Hivers.mod
+2757416-Northern Hivers.mod
+2757417-Northern Hivers.mod
+2757418-Northern Hivers.mod
+
+# ShekSub and Shek Sub 2 (Workshop): Dra'ak and Kezok fang marks.
+65107-ShekSub.mod
+65108-ShekSub.mod
+65109-ShekSub.mod
+65110-ShekSub.mod
+65111-ShekSub.mod
+65112-ShekSub.mod
+65113-ShekSub.mod
+65114-ShekSub.mod
+1531919-Shek Sub 2.mod
+1531920-Shek Sub 2.mod
+1531921-Shek Sub 2.mod
+1531922-Shek Sub 2.mod
+1531938-Shek Sub 2.mod
+1531939-Shek Sub 2.mod
+1531940-Shek Sub 2.mod
+1531941-Shek Sub 2.mod
+
+# Bugmaster Evolved (Workshop): blood and makeup.
+5007296-Bugmaster- Evolved.mod
