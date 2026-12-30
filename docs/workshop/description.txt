@@ -65,8 +65,8 @@ Repopulate The Wasteland is free software under the GPL 3.0 or later. Everything
 
 [i]Once they've bonded...[/i]
 
-[b]Traitorous:[/b] I've lied to nobles, slavers and a whole patrol of paladins.
-[b]Dumb:[/b] Was it fun?
-[b]Traitorous:[/b] Every time. But I don't lie to you. You're the only one.
-[b]Dumb:[/b] Then I'll be the only one forever.
-[b]Traitorous:[/b] Deal. And that's one deal I'll never wriggle out of.
+[b]Dumb:[/b] Do you know what the luckiest thing that's ever happened to me is?
+[b]Traitorous:[/b] The river stone?
+[b]Dumb:[/b] You. You stole from me and then you stayed.
+[b]Traitorous:[/b] That's not luck. That's me being a very bad thief.
+[b]Dumb:[/b] Bad thief. Good you.
