@@ -18,9 +18,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     #region Layout
 
     /// <summary>
-    /// The window's size, pixels.
+    /// The window's size in design units: screen pixels at a <see cref="WindowZoom"/> scale of 1.
     /// </summary>
-    public const float Width = 900, Height = 600;
+    public const float Width = 1120, Height = 660;
 
     /// <summary>
     /// The margin, the tabs' top, the list's top and a row's height.
@@ -28,15 +28,21 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     const float Margin = 16, TabsTop = 52, ListTop = 100, RowHeight = 32;
 
     /// <summary>
-    /// The window's top edge, in pixels from the top of the screen: centred, its bottom row (Encourage them, Pair as a couple) lay under the
-    /// game's message strip above the command bar on a 900 pixel screen.
+    /// The window's top edge, in design units from the top of the screen (less where the screen is too short to hold it there): centred, its
+    /// bottom row (Encourage them, Pair as a couple) lay under the game's message strip above the command bar on a 900 pixel screen.
     /// </summary>
     public const float WindowTop = 40;
 
     /// <summary>
     /// Rows a page holds.
     /// </summary>
-    public const int PageRows = 13;
+    public const int PageRows = 15;
+
+    /// <summary>
+    /// The width of the animation lists beside the furniture panel, and the panel's left edge and width (docs/repopulate-the-wasteland.md
+    /// "Furniture for each animation").
+    /// </summary>
+    public const float ListWidth = 692, PanelLeft = Margin + ListWidth + 16, PanelWidth = Width - Margin - PanelLeft;
 
     /// <summary>
     /// The tabs.
@@ -91,12 +97,27 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// <summary>
     /// The registered styles and action.
     /// </summary>
-    string _window = "", _title = "", _text = "", _dim = "", _button = "", _active = "", _action = "";
+    string _window = "", _title = "", _text = "", _dim = "", _button = "", _active = "", _row = "", _rowOn = "", _action = "";
 
     /// <summary>
     /// Nodes made this frame, for unique ids.
     /// </summary>
     int _made;
+
+    /// <summary>
+    /// The window's zoom this frame (<see cref="WindowZoom"/>).
+    /// </summary>
+    WindowZoom _zoom = new(1, 1, true, true);
+
+    /// <summary>
+    /// Each registered text style's own text scale, multiplied by the player's size.
+    /// </summary>
+    readonly Dictionary<string, float> _textScales = [];
+
+    /// <summary>
+    /// The animation whose furniture the panel shows (null: the first).
+    /// </summary>
+    string? _furnitureFor;
 
     /// <summary>
     /// Opens the window, or closes it.
@@ -144,24 +165,44 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         if (!IsOpen || families() is not { } family) return new UiNode("rtw-board") { Visible = false };
 
         _made = 0;
+        _zoom = WindowZoom.Of(frame, Width, Height, FamilySettings.Current.WindowSize / 100f);
         var rows = Rows(family, bonds()?.View ?? BondView.Empty);
         int pages = Math.Max(1, (rows.Count + PageRows - 1) / PageRows);
         _page = Math.Clamp(_page, 0, pages - 1);
 
-        var panel = new UiNode("rtw-board-window")
-        {
-            Placement = new UiPlacement(Width, Height, Left: new UiLength(-Width / 2, 0.5f), Top: new UiLength(WindowTop, 0)),
-            Style = _window,
-        };
+        var panel = new UiNode("rtw-board-window") { Placement = Placed(frame.Viewport.Height), Style = _window };
         panel.Children.Add(Label(ModText.Get("Family planning"), Margin, 12, 400, 30, _title));
+        SizeButtons(panel);
         panel.Children.Add(Button("×", "close", Width - Margin - 32, 12, 32));
         Tabs(panel);
         if (_tab == Tab.Bonds) BondsTab(panel, bonds()?.View ?? BondView.Empty, family.View);
         else Page(panel, rows, pages);
+        if (ShowsFurniture) FurniturePanel(panel, family);
 
         var root = new UiNode("rtw-board") { Pickable = false };
         root.Children.Add(panel);
         return root;
+    }
+
+    /// <summary>
+    /// The window's place at this frame's zoom: across the middle of the screen, <see cref="WindowTop"/> from its top or less where the screen is
+    /// too short to hold it there.
+    /// </summary>
+    UiPlacement Placed(float screenHeight)
+    {
+        float width = Width * _zoom.Scale, height = Height * _zoom.Scale;
+        float top = Math.Max(0, Math.Min(WindowTop * _zoom.Scale, screenHeight - height));
+        return new UiPlacement(width, height, Left: new UiLength(-width / 2, 0.5f), Top: new UiLength(top, 0));
+    }
+
+    /// <summary>
+    /// The window's − and + size buttons, left of its close button: − down to the smallest size, + until it fills the screen.
+    /// </summary>
+    void SizeButtons(UiNode panel)
+    {
+        float left = Width - Margin - 32 - 2 * 36;
+        panel.Children.Add(Button("−", "size|-1", left, 12, 32, _zoom.CanShrink, ModText.Get("Make the window smaller")));
+        panel.Children.Add(Button("+", "size|1", left + 36, 12, 32, _zoom.CanGrow, ModText.Get("Make the window larger, up to the whole screen")));
     }
 
     /// <summary>
@@ -182,7 +223,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// </summary>
     void Page(UiNode panel, List<Row> rows, int pages)
     {
-        if (rows.Count == 0) panel.Children.Add(Label(Empty(_tab), Margin, ListTop, Width - Margin * 2, RowHeight, _dim));
+        if (rows.Count == 0) panel.Children.Add(Label(Empty(_tab), Margin, ListTop, ShowsFurniture ? ListWidth : Width - Margin * 2, RowHeight, _dim));
 
         var shown = rows.Skip(_page * PageRows).Take(PageRows).ToList();
         for (int i = 0; i < shown.Count; i++) AddRow(panel, shown[i], ListTop + i * RowHeight);
@@ -199,21 +240,33 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// </summary>
     void AddRow(UiNode panel, Row row, float y)
     {
-        float x = Margin;
+        AddRow(panel, row, Margin, y);
+    }
+
+    /// <summary>
+    /// One row's cells from <paramref name="left"/>: a cell with an argument is a button (one that picks a line is drawn as a row, lit when it is
+    /// the one picked), any other a label.
+    /// </summary>
+    void AddRow(UiNode panel, Row row, float left, float y)
+    {
+        float x = left;
         foreach (var cell in row.Cells)
         {
             var (text, tooltip) = Fitted(cell);
+            string? style = cell.Pick ? cell.Picked ? _rowOn : _row : null;
             panel.Children.Add(cell.Argument is { } argument
-                ? Button(text, argument, x, y + 2, cell.Width - 8, cell.Enabled, tooltip)
-                : Label(text, x, y, cell.Width - 8, RowHeight, _text, tooltip));
+                ? Button(text, argument, x, y + 2, cell.Width - 8, cell.Enabled, tooltip, style)
+                : Label(text, x, y, cell.Width - 8, RowHeight, cell.Dim ? _dim : _text, tooltip));
             x += cell.Width;
         }
     }
 
     /// <summary>
-    /// A text's width estimate per character, pixels (the HUD font at the board's size, measured on its rows), and the room a cell keeps.
+    /// A text's width estimate per character in design units (the HUD font at the board's size, measured on its rows), and the room a cell keeps.
     /// </summary>
-    const float CharWidth = 8, CellRoom = 16;
+    public const float CharWidth = 8;
+
+    const float CellRoom = 16;
 
     /// <summary>
     /// A cell's text cut to its width with "..." and, when cut, the whole text leading its tooltip.
@@ -255,7 +308,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// <summary>
     /// The width of a side's squad list and of the pair panel between them, pixels.
     /// </summary>
-    const float SideWidth = 270, CentreLeft = Margin + SideWidth + 16, CentreWidth = Width - 2 * (Margin + SideWidth + 16);
+    const float SideWidth = 330, CentreLeft = Margin + SideWidth + 16, CentreWidth = Width - 2 * (Margin + SideWidth + 16);
 
     /// <summary>
     /// Each side's chosen squad id (-1: the first squad), the person picked on it, and the side whose squad list is open (-1: none).
@@ -299,8 +352,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
 
         var list = new UiNode($"rtw-board-side{side}", UiNodeKind.ScrollView)
         {
-            Placement = new UiPlacement(SideWidth, Height - ListTop - 40 - Margin, Left: x, Top: ListTop + 40),
-            ScrollStep = RowHeight,
+            Placement = _zoom.At(x, ListTop + 40, SideWidth, Height - ListTop - 40 - Margin),
+            ScrollStep = RowHeight * _zoom.Scale,
         };
         if (_open == side) SquadButtons(list, view, side);
         else PeopleButtons(list, view, squad, side);
@@ -486,7 +539,23 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// <summary>
     /// A cell: its text and width, and for a button its action's argument, whether it is enabled and its tooltip.
     /// </summary>
-    public sealed record Cell(string Text, float Width, string? Argument = null, bool Enabled = true, string Tooltip = "");
+    public sealed record Cell(string Text, float Width, string? Argument = null, bool Enabled = true, string Tooltip = "")
+    {
+        /// <summary>
+        /// Whether the button picks a line (drawn as a row, left aligned), and whether it is the line picked.
+        /// </summary>
+        public bool Pick { get; init; }
+
+        /// <summary>
+        /// Whether the button's line is the one picked (<see cref="Pick"/>).
+        /// </summary>
+        public bool Picked { get; init; }
+
+        /// <summary>
+        /// Whether a label is drawn dim.
+        /// </summary>
+        public bool Dim { get; init; }
+    }
 
     /// <summary>
     /// A row of cells.
@@ -501,9 +570,10 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         Tab.People => People(family.View),
         Tab.Bonds => [],
         Tab.Couples when !_couple.IsNone && family.View.Of(_couple) is { Partner: { } partner } person =>
-            CoupleAnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf, _couple, person, partner.Name),
+            CoupleAnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf, _couple, person, partner.Name,
+                FurnitureFor(family.Animations)?.Id),
         Tab.Couples => Couples(family),
-        Tab.Animations => AnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf),
+        Tab.Animations => AnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf, FurnitureFor(family.Animations)?.Id),
         _ => FamilyRows(family.View),
     };
 
@@ -560,7 +630,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// One row per couple animation: its name, the mod it comes from, its clips by part (as swapped), and buttons to turn it on or off and to swap.
     /// </summary>
     public static List<Row> AnimationRows(AnimationBook book, AnimationChoices choices, Func<string, bool> clipExists,
-        Func<CoupleAnimation, string> source)
+        Func<CoupleAnimation, string> source, string? picked = null)
     {
         var rows = new List<Row>();
         foreach (var animation in book.All)
@@ -569,7 +639,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             string details = Details(animation, swapped, clipExists, source(animation));
             rows.Add(new Row(
             [
-                .. AboutCells(animation, swapped, clipExists, source(animation), details),
+                .. AboutCells(animation, swapped, clipExists, source(animation), details, animation.Id == picked),
                 new Cell(on ? ModText.Get("On") : ModText.Get("Off"), OnWidth, $"aoff|{animation.Id}",
                     Tooltip: ModText.Get("Click to turn it on or off for everyone.") + $"\n{details}"),
                 SwapCell(animation, swapped, $"aswap|{animation.Id}", SwapEveryone, details),
@@ -586,9 +656,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             : new Cell(ModText.Get("Swap parts"), SwapWidth, Enabled: false, Tooltip: details);
 
     /// <summary>
-    /// The widths of an animation row's cells: name, mod, on/off and swap (868 together, the list's width).
+    /// The widths of an animation row's cells: name, mod, on/off and swap (<see cref="ListWidth"/> together).
     /// </summary>
-    const float NameWidth = 290, SourceWidth = 250, OnWidth = 150, SwapWidth = 178;
+    const float NameWidth = 240, SourceWidth = 200, OnWidth = 110, SwapWidth = 142;
 
     /// <summary>
     /// What the swap button does, for everyone and for one couple.
@@ -597,13 +667,18 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         SwapCouple = ModText.Mark("Click to give the sire's clip to the partner who births and the birth clip to the one who sires, for this couple.");
 
     /// <summary>
-    /// An animation's name (marked when a clip is missing) and mod, each with the details as its tooltip.
+    /// An animation's name (marked when a clip is missing), a button that shows its furniture in the panel, and its mod, each with the details
+    /// as its tooltip.
     /// </summary>
-    static Cell[] AboutCells(CoupleAnimation animation, bool swapped, Func<string, bool> clipExists, string source, string details)
+    static Cell[] AboutCells(CoupleAnimation animation, bool swapped, Func<string, bool> clipExists, string source, string details, bool picked)
     {
         bool missing = !clipExists(animation.SireClip) || !clipExists(animation.BirthClip);
         string name = (missing ? ModText.Format("{1} (clip missing)", animation.Name) : animation.Name) + (swapped ? ModText.Get(", swapped") : "");
-        return [new Cell(name, NameWidth, Tooltip: details), new Cell(ModText.Format("from {1}", source), SourceWidth, Tooltip: details)];
+        return
+        [
+            new Cell(name, NameWidth, $"afor|{animation.Id}", Tooltip: details + "\n" + ModText.Get("Click to see the furniture it can use.")) { Pick = true, Picked = picked },
+            new Cell(ModText.Format("from {1}", source), SourceWidth, Tooltip: details),
+        ];
     }
 
     /// <summary>
@@ -633,11 +708,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// it off or on and swap its parts for this couple. One turned off in the settings stays off whatever the couple's choice.
     /// </summary>
     public static List<Row> CoupleAnimationRows(AnimationBook book, AnimationChoices choices, Func<string, bool> clipExists,
-        Func<CoupleAnimation, string> source, CharacterId who, PersonView person, string partner)
+        Func<CoupleAnimation, string> source, CharacterId who, PersonView person, string partner, string? picked = null)
     {
         var rows = new List<Row>
         {
-            new([new Cell(ModText.Format("{1} and {2}: animations in a Double Bed, one picked each night", person.Name, partner), 728),
+            new([new Cell(ModText.Format("{1} and {2}: animations in a Double Bed, one picked each night", person.Name, partner), ListWidth - 140),
                 new Cell(ModText.Get("Back"), 140, "back")]),
         };
         var off = person.AnimationsOff ?? new HashSet<string>();
@@ -650,7 +725,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             string arg = $"canim|{Arg(who)}|{animation.Id}";
             rows.Add(new Row(
             [
-                .. AboutCells(animation, swap, clipExists, source(animation), details),
+                .. AboutCells(animation, swap, clipExists, source(animation), details, animation.Id == picked),
                 new Cell(settingsOff ? ModText.Get("Off in settings") : on ? ModText.Get("On") : ModText.Get("Off"), OnWidth, $"{arg}|0", !settingsOff,
                     (settingsOff ? ModText.Get("Turned off for everyone in the settings.") : ModText.Get("Click to let this couple use it or not."))
                     + $"\n{details}"),
@@ -685,6 +760,148 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         if (FamilySettings.SaveChoices is { } save) save(changed.Format());
         else FamilySettings.Current.AnimationChoices = changed.Format();
     }
+
+    #endregion
+
+    #region Furniture panel
+
+    /// <summary>
+    /// A piece of furniture couples lie together on: its BUILDING string id, the name it shows, the surface its bed frame names (mattress when
+    /// it has none) and whether the loaded game has its record.
+    /// </summary>
+    public sealed record Furniture(string Building, string Name, string Surface, bool Loaded);
+
+    /// <summary>
+    /// The width of the panel's rows (its scroll bar beside them), and of a furniture row's cells: its name and the button with what the
+    /// animation does there.
+    /// </summary>
+    const float PanelRowWidth = PanelWidth - 18, FurnitureNameWidth = 190, FurnitureStateWidth = PanelRowWidth - FurnitureNameWidth;
+
+    /// <summary>
+    /// Whether the furniture panel shows beside the list: on the Animations tab and on one couple's animations.
+    /// </summary>
+    bool ShowsFurniture => _tab == Tab.Animations || (_tab == Tab.Couples && !_couple.IsNone);
+
+    /// <summary>
+    /// The animation the panel shows: the one picked, else the first.
+    /// </summary>
+    CoupleAnimation? FurnitureFor(AnimationBook book) => book.Find(_furnitureFor) ?? book.All.FirstOrDefault();
+
+    /// <summary>
+    /// The panel right of the list: every double bed and other furniture the loaded mods add, with whether the picked animation plays there.
+    /// </summary>
+    void FurniturePanel(UiNode panel, FamilySystem family)
+    {
+        if (FurnitureFor(family.Animations) is not { } animation) return;
+
+        var list = new UiNode("rtw-board-furniture", UiNodeKind.ScrollView)
+        {
+            Placement = _zoom.At(PanelLeft, ListTop, PanelWidth, Height - ListTop - Margin),
+            ScrollStep = RowHeight * _zoom.Scale,
+        };
+        var rows = FurnitureRows(animation, FurnitureOf(family), family.Animations.Choices(),
+            family.ClipExists(animation.SireClip) && family.ClipExists(animation.BirthClip));
+        for (int i = 0; i < rows.Count; i++) AddRow(list, rows[i], 0, i * RowHeight);
+        panel.Children.Add(list);
+    }
+
+    /// <summary>
+    /// The furniture couples lie together on, by name: every BUILDING counted as a double bed, with its frame's surface.
+    /// </summary>
+    List<Furniture> FurnitureOf(FamilySystem family) =>
+    [
+        .. family.Beds.All
+            .Select(building => (building, record: context.Data.Find(building)))
+            .Select(b => new Furniture(b.building, b.record?.Name is { Length: > 0 } name ? name : b.building,
+                family.Frames.Find(b.building)?.Surface ?? "mattress", b.record is not null))
+            .OrderBy(f => f.Name, StringComparer.Ordinal)
+            .ThenBy(f => f.Building, StringComparer.Ordinal),
+    ];
+
+    /// <summary>
+    /// The panel's rows for <paramref name="animation"/>: a heading, what it is made for, then each piece of furniture with what the animation
+    /// does there and a button to turn it on or off there whatever its surface says (<see cref="AnimationChoices.Furniture"/>).
+    /// </summary>
+    public static List<Row> FurnitureRows(CoupleAnimation animation, IReadOnlyList<Furniture> furniture, AnimationChoices choices, bool clipsLoaded)
+    {
+        var rows = new List<Row>
+        {
+            new([new Cell(ModText.Format("Furniture for {1}", animation.Name), PanelRowWidth)]),
+            new([new Cell(animation.Surface is { } made ? ModText.Format("Made for: {1}", SurfaceName(made)) : ModText.Get("Made for: any furniture"),
+                PanelRowWidth, Tooltip: ModText.Get("Click a piece's state to let this animation try it, or keep it off. Furniture it is not made for may look wrong or not play.")) { Dim = true }]),
+        };
+        if (!clipsLoaded) rows.Add(new Row([new Cell(ModText.Get("Its clips are missing, so it plays nowhere."), PanelRowWidth) { Dim = true }]));
+        if (furniture.Count == 0) rows.Add(new Row([new Cell(ModText.Get("No double beds are loaded."), PanelRowWidth) { Dim = true }]));
+
+        foreach (var piece in furniture) rows.Add(FurnitureRow(animation, piece, choices));
+        return rows;
+    }
+
+    /// <summary>
+    /// One piece of furniture's row: its name, and the animation's state there as a button that flips it.
+    /// </summary>
+    static Row FurnitureRow(CoupleAnimation animation, Furniture piece, AnimationChoices choices)
+    {
+        bool made = AnimationBook.MadeFor(animation, piece.Surface);
+        bool? pick = choices.Furniture(animation.Id, piece.Building);
+        bool on = pick ?? made;
+        string state = (pick, on) switch
+        {
+            (not null, true) => ModText.Get("On (your pick)"),
+            (not null, false) => ModText.Get("Off (your pick)"),
+            (null, true) => ModText.Get("Works"),
+            _ => ModText.Get("Not made for it"),
+        };
+        string about = ModText.Format("{1} ({2}), surface: {3}", piece.Name, piece.Building, SurfaceName(piece.Surface));
+        string name = piece.Loaded ? piece.Name : ModText.Format("{1} (not loaded)", piece.Name);
+        string hint = on
+            ? ModText.Get("Click to keep this animation off this furniture.")
+            : ModText.Get("Click to let this animation try this furniture. It may look wrong or not play.");
+        return new Row(
+        [
+            new Cell(name, FurnitureNameWidth, Tooltip: about),
+            new Cell(state, FurnitureStateWidth, $"fpick|{animation.Id}|{piece.Building}", piece.Loaded, $"{hint}\n{about}")
+                { Pick = true, Picked = on },
+        ]);
+    }
+
+    /// <summary>
+    /// A surface's name for the panel: the last part of its id (rtw.extensions.couch: couch).
+    /// </summary>
+    public static string SurfaceName(string surface)
+    {
+        string last = surface[(surface.LastIndexOf('.') + 1)..];
+        return last.Length > 0 ? last : surface;
+    }
+
+    /// <summary>
+    /// Flips whether <paramref name="id"/> plays on <paramref name="building"/> and keeps the choice in the settings: back to what its surface says
+    /// when that is what the player now wants.
+    /// </summary>
+    void PickFurniture(string id, string building)
+    {
+        if (families() is not { } family || family.Animations.Find(id) is not { } animation) return;
+
+        string surface = family.Frames.Find(building)?.Surface ?? "mattress";
+        var choices = FamilySettings.Current.Choices;
+        bool wanted = !family.Animations.Fits(animation, building, surface);
+        var changed = choices.WithFurniture(id, building, wanted == AnimationBook.MadeFor(animation, surface) ? null : wanted);
+        if (FamilySettings.SaveChoices is { } save) save(changed.Format());
+        else FamilySettings.Current.AnimationChoices = changed.Format();
+    }
+
+    /// <summary>
+    /// Keeps the player's window size in the settings.
+    /// </summary>
+    static void SaveSize(int percent)
+    {
+        if (FamilySettings.SaveWindowSize is { } save) save(percent);
+        else FamilySettings.Current.WindowSize = percent;
+    }
+
+    #endregion
+
+    #region Family rows
 
     /// <summary>
     /// The pregnancies and the growing children, a child with a button to name it.
@@ -788,6 +1005,15 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             case "aoff" or "aswap":
                 Choose(parts[0], parts[1]);
                 break;
+            case "afor":
+                _furnitureFor = parts[1];
+                break;
+            case "fpick" when parts.Length >= 3:
+                PickFurniture(parts[1], parts[2]);
+                break;
+            case "size" when int.TryParse(parts[1], out int step):
+                SaveSize(WindowZoom.Stepped(_zoom.Percent, step));
+                break;
             default:
                 Act(parts);
                 break;
@@ -847,13 +1073,30 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     void Styles(UiRegistration r)
     {
         _window = r.RegisterStyle("rtw-board-window", new UiStyle { Background = new Vector4(0.07f, 0.07f, 0.06f, 0.96f) });
-        _title = r.RegisterStyle("rtw-board-title", Text(new Vector4(0.95f, 0.85f, 0.55f, 1), 1.15f));
-        _text = r.RegisterStyle("rtw-board-text", Text(new Vector4(0.92f, 0.92f, 0.88f, 1), 0.95f));
-        _dim = r.RegisterStyle("rtw-board-dim", Text(new Vector4(0.68f, 0.68f, 0.64f, 1), 0.9f));
-        _button = r.RegisterStyle("rtw-board-button", ButtonStyle(new Vector4(0.24f, 0.21f, 0.16f, 1)));
-        _active = r.RegisterStyle("rtw-board-active", ButtonStyle(new Vector4(0.42f, 0.35f, 0.22f, 1)));
+        _title = Style(r, "rtw-board-title", Text(new Vector4(0.95f, 0.85f, 0.55f, 1), 1.15f));
+        _text = Style(r, "rtw-board-text", Text(new Vector4(0.92f, 0.92f, 0.88f, 1), 0.95f));
+        _dim = Style(r, "rtw-board-dim", Text(new Vector4(0.68f, 0.68f, 0.64f, 1), 0.9f));
+        _button = Style(r, "rtw-board-button", ButtonStyle(new Vector4(0.24f, 0.21f, 0.16f, 1)));
+        _active = Style(r, "rtw-board-active", ButtonStyle(new Vector4(0.42f, 0.35f, 0.22f, 1)));
+        _row = Style(r, "rtw-board-row", ButtonStyle(new Vector4(0.12f, 0.11f, 0.09f, 1)) with { TextAlign = "Left VCenter" });
+        _rowOn = Style(r, "rtw-board-row-on", ButtonStyle(new Vector4(0.42f, 0.35f, 0.22f, 1)) with { TextAlign = "Left VCenter" });
         _action = r.RegisterAction("rtw-board-act", Dispatch);
     }
+
+    /// <summary>
+    /// Registers a style and keeps its text scale for the player's size (<see cref="TextScale"/>).
+    /// </summary>
+    string Style(UiRegistration r, string name, UiStyle style)
+    {
+        string key = r.RegisterStyle(name, style);
+        _textScales[key] = style.TextScale;
+        return key;
+    }
+
+    /// <summary>
+    /// A node's text scale at the player's size: null at 100% (the style's own), else the style's times the size.
+    /// </summary>
+    float? TextScale(string style) => _zoom.Size == 1 ? null : _textScales.GetValueOrDefault(style, 1) * _zoom.Size;
 
     static UiStyle Text(Vector4 colour, float scale) => new() { Text = colour, TextScale = scale, TextAlign = "Left VCenter" };
 
@@ -869,9 +1112,10 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
 
     UiNode Label(string text, float x, float y, float w, float h, string style, string tooltip = "") => new($"rtw-board-l{_made++}", UiNodeKind.Label)
     {
-        Placement = new UiPlacement(w, h, Left: x, Top: y),
+        Placement = _zoom.At(x, y, w, h),
         Text = text,
         Style = style,
+        TextScale = TextScale(style),
         Tooltip = tooltip,
         Pickable = tooltip.Length > 0,
     };
@@ -879,9 +1123,10 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     UiNode Button(string text, string argument, float x, float y, float w, bool enabled = true, string tooltip = "", string? style = null) =>
         new($"rtw-board-b{_made++}", UiNodeKind.Button)
         {
-            Placement = new UiPlacement(w, 28, Left: x, Top: y),
+            Placement = _zoom.At(x, y, w, 28),
             Text = text,
             Style = style ?? _button,
+            TextScale = TextScale(style ?? _button),
             Action = _action,
             Argument = argument,
             Enabled = enabled,

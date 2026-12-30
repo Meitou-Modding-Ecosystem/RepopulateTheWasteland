@@ -124,6 +124,12 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             if (choices is not null) choices.Set(text);
             else FamilySettings.Current.AnimationChoices = text;
         };
+        var windowSize = settings.Settings.FirstOrDefault(s => s.Key == nameof(FamilySettings.WindowSize));
+        FamilySettings.SaveWindowSize = size =>
+        {
+            if (windowSize is not null) windowSize.Set(size);
+            else FamilySettings.Current.WindowSize = size;
+        };
         _races = RaceBook.FromData(context.Data);
         _beds = BedBook.FromData(context.Data);
         int shared = SharedBeds.Register(context, _beds.All, context.LogError);

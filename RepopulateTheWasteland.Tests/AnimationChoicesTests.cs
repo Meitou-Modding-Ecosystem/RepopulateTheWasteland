@@ -113,7 +113,7 @@ public sealed class AnimationChoicesTests
         Assert.Equal(["aoff|my.hug", "aswap|my.hug"], rows[1].Cells.Skip(2).Select(c => c.Argument));
         Assert.Contains("The one who sires plays little", rows[0].Cells[0].Tooltip);
         Assert.Contains("hug_b (missing from the game)", rows[1].Cells[1].Tooltip);
-        Assert.All(rows, r => Assert.Equal(868, r.Cells.Sum(c => c.Width)));
+        Assert.All(rows, r => Assert.Equal(BoardWindow.ListWidth, r.Cells.Sum(c => c.Width)));
         Assert.All(rows.SelectMany(r => r.Cells), c => Assert.Equal(c.Text, BoardWindow.Fitted(c).Text));
     }
 
@@ -168,7 +168,7 @@ public sealed class AnimationChoicesTests
         Assert.Equal(["Spooning, swapped", "from Kenshi Animations", "On", "Swapped"], rows[1].Cells.Select(c => c.Text));
         Assert.Equal(["canim|3.1|rtw.spooning|0", "canim|3.1|rtw.spooning|1"], rows[1].Cells.Skip(2).Select(c => c.Argument));
         Assert.Equal(("Off in settings", false), (rows[2].Cells[2].Text, rows[2].Cells[2].Enabled));
-        Assert.All(rows.Skip(1), r => Assert.Equal(868, r.Cells.Sum(c => c.Width)));
+        Assert.All(rows.Skip(1), r => Assert.Equal(BoardWindow.ListWidth, r.Cells.Sum(c => c.Width)));
     }
 
     /// <summary>
@@ -220,5 +220,77 @@ public sealed class AnimationChoicesTests
         all.Register(portable);
         Assert.Same(portable, all.Tonight(couple, 0, "couch"));
         Assert.Same(portable, all.Tonight(couple, 0, "hammock"));
+    }
+    /// <summary>
+    /// The player's furniture picks round-trip as text beside the other choices, set back to the surface's rule with null, and junk is ignored.
+    /// </summary>
+    [Fact]
+    public void FurniturePicksRoundTrip()
+    {
+        var choices = AnimationChoices.None.Toggled("my.hug")
+            .WithFurniture("rtw.spooning", "9-couch.mod", true)
+            .WithFurniture("my.hug", "1-bed.mod", false);
+        Assert.Equal("off=my.hug;fon=rtw.spooning>9-couch.mod;foff=my.hug>1-bed.mod", choices.Format());
+
+        var parsed = AnimationChoices.Parse(choices.Format());
+        Assert.Equal(choices.Format(), parsed.Format());
+        Assert.True(parsed.Furniture("rtw.spooning", "9-couch.mod"));
+        Assert.False(parsed.Furniture("my.hug", "1-bed.mod"));
+        Assert.Null(parsed.Furniture("my.hug", "9-couch.mod"));
+        Assert.Null(parsed.Furniture("my.hug", null));
+        Assert.Equal("off=my.hug", parsed.WithFurniture("rtw.spooning", "9-couch.mod", null).WithFurniture("my.hug", "1-bed.mod", null).Format());
+        Assert.Equal("", AnimationChoices.Parse("fon=nopair,>x,y>;foff=").Format());
+    }
+
+    /// <summary>
+    /// A furniture pick decides the nightly roll on that building alone: an animation turned on for a couch it is not made for plays there and
+    /// counts as forced, one kept off a bed it is made for never plays there, and other furniture keeps the surface's rule.
+    /// </summary>
+    [Fact]
+    public void FurniturePicksDecideTheNightlyRoll()
+    {
+        var couple = new Couple(new(1), new(2));
+        var choices = AnimationChoices.None
+            .WithFurniture(Spoon.Id, "9-couch.mod", true)
+            .WithFurniture(Hug.Id, "1-bed.mod", false);
+        var book = Book(choices);
+
+        Assert.Same(Spoon, book.Tonight(couple, 1, "couch", "9-couch.mod"));
+        Assert.Null(book.Tonight(couple, 1, "couch", "8-other-couch.mod"));
+        Assert.True(book.Forced(Spoon, "9-couch.mod", "couch"));
+        Assert.False(book.Forced(Spoon, "1-bed.mod", "mattress"));
+
+        for (ulong roll = 0; roll < 4; roll++) Assert.Same(Spoon, book.Tonight(couple, roll, "mattress", "1-bed.mod"));
+        Assert.Same(Hug, book.Tonight(couple, 1, "mattress", "2-bed.mod"));
+        Assert.Same(Hug, book.Tonight(couple, 1, null, "2-bed.mod"));
+        Assert.Same(Spoon, book.Tonight(couple, 1, null, "1-bed.mod"));
+    }
+
+    /// <summary>
+    /// The furniture panel lists each piece with what the animation does there: works where it is made for, not where it is not, and the
+    /// player's pick marked as theirs; a piece the game did not load can't be picked.
+    /// </summary>
+    [Fact]
+    public void FurniturePanelShowsEachPiece()
+    {
+        BoardWindow.Furniture bed = new("1-bed.mod", "Double Bed", "mattress", true), couch = new("9-couch.mod", "Couch", "rtw.extensions.couch", true),
+            gone = new("7-gone.mod", "7-gone.mod", "mattress", false);
+        var choices = AnimationChoices.None.WithFurniture(Spoon.Id, couch.Building, true);
+
+        var rows = BoardWindow.FurnitureRows(Spoon, [bed, couch, gone], choices, clipsLoaded: true);
+        Assert.Equal("Furniture for Spooning", rows[0].Cells[0].Text);
+        Assert.Equal("Made for: mattress", rows[1].Cells[0].Text);
+        Assert.Equal(("Works", "On (your pick)"), (rows[2].Cells[1].Text, rows[3].Cells[1].Text));
+        Assert.Equal("fpick|rtw.spooning|9-couch.mod", rows[3].Cells[1].Argument);
+        Assert.Equal("7-gone.mod (not loaded)", rows[4].Cells[0].Text);
+        Assert.False(rows[4].Cells[1].Enabled);
+
+        var couchOnly = Hug with { Surface = "rtw.extensions.couch" };
+        var picks = AnimationChoices.None.WithFurniture(couchOnly.Id, couch.Building, false);
+        var hug = BoardWindow.FurnitureRows(couchOnly, [bed, couch], picks, clipsLoaded: false);
+        Assert.Equal("Made for: couch", hug[1].Cells[0].Text);
+        Assert.Equal("Its clips are missing, so it plays nowhere.", hug[2].Cells[0].Text);
+        Assert.Equal(("Not made for it", "Off (your pick)"), (hug[3].Cells[1].Text, hug[4].Cells[1].Text));
+        Assert.Equal("Made for: any furniture", BoardWindow.FurnitureRows(Hug with { Surface = null }, [], picks, true)[1].Cells[0].Text);
     }
 }

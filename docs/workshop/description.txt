@@ -29,7 +29,7 @@ Repopulate The Wasteland is a Meitou code mod and does not run on the original K
 [*]The crib comes in four looks, the same in all else: the plain crib, a bone crib, a Hiver crib and a skeleton crib. Babies have their own models too. The baby carrier uses a placeholder look from the base game for now.[/list]
 [h2]Races[/h2][list][*]Every playable race of the base game can have children. Skeletons and Hive only with a setting, off by default.
 [*]Other mods can register their own races, add double beds and add couple animations.[/list]
-[h2]Settings[/h2]Pregnancy length, days in the baby carrier, growing up, chance per night, the wait between births, pregnancy penalties, the belly, labor, recovery, how fast bonds form, how often people talk, and more. Every couple animation can be turned off or swapped.
+[h2]Settings[/h2]Pregnancy length, days in the baby carrier, growing up, chance per night, the wait between births, pregnancy penalties, the belly, labor, recovery, how fast bonds form, how often people talk, and more. Every couple animation can be turned off or swapped, and tried on furniture from other mods.
 
 [h2]Other mods[/h2][list][*]Children of Kenshi for Meitou refuses to run beside Repopulate The Wasteland: whichever of the two is lower in your mod list does not start. To keep Repopulate The Wasteland, put it above Children of Kenshi, or switch Children of Kenshi off.
 [*]Children from other mods, such as Children of Kenshi and Happy Families, count as children here too. Only grown characters can be a couple or have children.[/list]

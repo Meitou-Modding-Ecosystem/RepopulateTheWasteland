@@ -595,7 +595,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         var pb = PartnerOf(world, b, couple.B);
         bool aBirths = Conception.BirthClipFirst(Book, races, pa, pb);
         var placement = PlacementOf(world, a, b, pa, pb, aBirths);
-        var animation = animations.Tonight(couple, NightRoll(world, couple), placement?.Frame?.Surface ?? "mattress");
+        string surface = placement?.Frame?.Surface ?? "mattress";
+        var animation = animations.Tonight(couple, NightRoll(world, couple), surface, placement?.Building);
         couple.Animation = animation?.Id;
         if (animation is null)
         {
@@ -605,7 +606,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         }
 
         var (play, why) = placement is null ? (null, ModText.Get("no bed found")) : CoupleStaging.Resolve(animation, placement,
-            animations.IsSwapped(couple, animation.Id));
+            animations.IsSwapped(couple, animation.Id), animations.Forced(animation, placement.Building, surface));
         if (play is null)
         {
             _staging[key] = why;

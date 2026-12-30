@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.48.0",
+    "lines": [
+      "The Family planning window is larger, grows with your screen and text, and has − and + buttons to resize it.",
+      "A furniture panel beside the animation lists shows which furniture each couple animation works on. Click a piece to let an animation try furniture from another mod, or keep it off a bed."
+    ]
+  },
+  {
     "version": "0.47.0",
     "lines": [
       "Weapons worn on the back or hip are hidden while a couple animation or labor plays, so they no longer poke through a partner or the bed.",

@@ -38,11 +38,54 @@ public sealed record CoupleAnimation(string Id, string Name, string SireClip, st
 }
 
 /// <summary>
-/// The player's choices for couple animations, kept as text in <see cref="FamilySettings.AnimationChoices"/>: the ids turned off and the ids
-/// whose sire and birth clips are swapped (<c>off=a,b;swap=c</c>).
+/// The player's choices for couple animations, kept as text in <see cref="FamilySettings.AnimationChoices"/>: the ids turned off, the ids
+/// whose sire and birth clips are swapped, and the furniture the player let an animation use or kept it off whatever its surface says
+/// (<c>off=a,b;swap=c;fon=a&gt;bed;foff=c&gt;bed</c>, docs/repopulate-the-wasteland.md "Furniture for each animation").
 /// </summary>
 public sealed record AnimationChoices(IReadOnlySet<string> Off, IReadOnlySet<string> Swapped)
 {
+    /// <summary>
+    /// The furniture pairs (<see cref="Pair"/>) the player turned on for an animation made for another surface.
+    /// </summary>
+    public IReadOnlySet<string> FurnitureOn { get; init; } = new HashSet<string>();
+
+    /// <summary>
+    /// The furniture pairs (<see cref="Pair"/>) the player kept an animation off, whatever its surface says.
+    /// </summary>
+    public IReadOnlySet<string> FurnitureOff { get; init; } = new HashSet<string>();
+
+    /// <summary>
+    /// An animation and a BUILDING as one entry of <see cref="FurnitureOn"/> or <see cref="FurnitureOff"/>.
+    /// </summary>
+    public static string Pair(string animation, string building) => animation + ">" + building;
+
+    /// <summary>
+    /// The player's pick for <paramref name="animation"/> on <paramref name="building"/>: true on, false off, null as its surface says.
+    /// </summary>
+    public bool? Furniture(string animation, string? building)
+    {
+        if (building is null) return null;
+
+        string pair = Pair(animation, building);
+        if (FurnitureOn.Contains(pair)) return true;
+        return FurnitureOff.Contains(pair) ? false : null;
+    }
+
+    /// <summary>
+    /// These choices with the player's pick for <paramref name="animation"/> on <paramref name="building"/> set to <paramref name="pick"/>
+    /// (null: back to what its surface says).
+    /// </summary>
+    public AnimationChoices WithFurniture(string animation, string building, bool? pick)
+    {
+        string pair = Pair(animation, building);
+        HashSet<string> on = new(FurnitureOn, StringComparer.Ordinal), off = new(FurnitureOff, StringComparer.Ordinal);
+        on.Remove(pair);
+        off.Remove(pair);
+        if (pick == true) on.Add(pair);
+        else if (pick == false) off.Add(pair);
+        return this with { FurnitureOn = on, FurnitureOff = off };
+    }
+
     /// <summary>
     /// No choices: every animation on, none swapped.
     /// </summary>
@@ -54,17 +97,23 @@ public sealed record AnimationChoices(IReadOnlySet<string> Off, IReadOnlySet<str
     public static AnimationChoices Parse(string? text)
     {
         HashSet<string> off = new(StringComparer.Ordinal), swapped = new(StringComparer.Ordinal);
+        HashSet<string> furnitureOn = new(StringComparer.Ordinal), furnitureOff = new(StringComparer.Ordinal);
         foreach (string part in (text ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
         {
             string[] pair = part.Split('=', 2);
             if (pair.Length < 2) continue;
 
             var ids = pair[1].Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            if (pair[0].Trim() == "off") off.UnionWith(ids);
-            else if (pair[0].Trim() == "swap") swapped.UnionWith(ids);
+            switch (pair[0].Trim())
+            {
+                case "off": off.UnionWith(ids); break;
+                case "swap": swapped.UnionWith(ids); break;
+                case "fon": furnitureOn.UnionWith(ids.Where(IsPair)); break;
+                case "foff": furnitureOff.UnionWith(ids.Where(IsPair)); break;
+            }
         }
 
-        return new AnimationChoices(off, swapped);
+        return new AnimationChoices(off, swapped) { FurnitureOn = furnitureOn, FurnitureOff = furnitureOff };
     }
 
     /// <summary>
@@ -75,7 +124,18 @@ public sealed record AnimationChoices(IReadOnlySet<string> Off, IReadOnlySet<str
         var parts = new List<string>();
         if (Off.Count > 0) parts.Add("off=" + string.Join(",", Off.Order(StringComparer.Ordinal)));
         if (Swapped.Count > 0) parts.Add("swap=" + string.Join(",", Swapped.Order(StringComparer.Ordinal)));
+        if (FurnitureOn.Count > 0) parts.Add("fon=" + string.Join(",", FurnitureOn.Order(StringComparer.Ordinal)));
+        if (FurnitureOff.Count > 0) parts.Add("foff=" + string.Join(",", FurnitureOff.Order(StringComparer.Ordinal)));
         return string.Join(";", parts);
+    }
+
+    /// <summary>
+    /// Whether <paramref name="text"/> names an animation and a building (<see cref="Pair"/>).
+    /// </summary>
+    static bool IsPair(string text)
+    {
+        int at = text.IndexOf('>');
+        return at > 0 && at < text.Length - 1;
     }
 
     /// <summary>
@@ -147,11 +207,17 @@ public sealed class AnimationBook
     /// <summary>
     /// Limit the nightly roll to the bed's surface before invoking any placement callback. Null keeps the unrestricted lookup.
     /// </summary>
-    public CoupleAnimation? Tonight(Couple couple, ulong roll, string? surface)
+    public CoupleAnimation? Tonight(Couple couple, ulong roll, string? surface) => Tonight(couple, roll, surface, null);
+
+    /// <summary>
+    /// Limit the nightly roll to the animations that fit the bed (<see cref="Fits"/>): its surface, or the player's pick for its BUILDING
+    /// <paramref name="building"/>. A null surface keeps the unrestricted lookup, but for furniture the player kept an animation off.
+    /// </summary>
+    public CoupleAnimation? Tonight(Couple couple, ulong roll, string? surface, string? building)
     {
-        var off = Choices().Off;
-        bool Eligible(CoupleAnimation a) => (surface is null || a.Surface is null || a.Surface == surface)
-            && !off.Contains(a.Id) && !couple.Off.Contains(a.Id);
+        var choices = Choices();
+        bool Eligible(CoupleAnimation a) => (surface is null ? choices.Furniture(a.Id, building) != false : Fits(a, building, surface, choices))
+            && !choices.Off.Contains(a.Id) && !couple.Off.Contains(a.Id);
 
         int count = 0;
         foreach (var animation in _all)
@@ -163,6 +229,27 @@ public sealed class AnimationBook
             if (Eligible(animation) && pick-- == 0) return animation;
         return null;
     }
+
+    /// <summary>
+    /// Whether <paramref name="animation"/> is made for a bed of <paramref name="surface"/>: its own surface, or one for every surface.
+    /// </summary>
+    public static bool MadeFor(CoupleAnimation animation, string surface) => animation.Surface is null || animation.Surface == surface;
+
+    /// <summary>
+    /// Whether <paramref name="animation"/> may play on the BUILDING <paramref name="building"/> of <paramref name="surface"/>: the player's
+    /// pick for it when they made one, else whether it is made for that surface (<see cref="MadeFor"/>).
+    /// </summary>
+    public bool Fits(CoupleAnimation animation, string? building, string surface) => Fits(animation, building, surface, Choices());
+
+    static bool Fits(CoupleAnimation animation, string? building, string surface, AnimationChoices choices) =>
+        choices.Furniture(animation.Id, building) ?? MadeFor(animation, surface);
+
+    /// <summary>
+    /// Whether the player put <paramref name="animation"/> on furniture it is not made for: it then plays there anyway
+    /// (<see cref="CoupleStaging.Resolve(CoupleAnimation, CouplePlacement, bool, bool)"/>).
+    /// </summary>
+    public bool Forced(CoupleAnimation animation, string? building, string surface) =>
+        !MadeFor(animation, surface) && Choices().Furniture(animation.Id, building) == true;
 
     /// <summary>
     /// Whether <paramref name="couple"/> plays <paramref name="animation"/> with its parts swapped: by the settings or for them, not both.

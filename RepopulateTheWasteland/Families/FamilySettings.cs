@@ -216,6 +216,19 @@ public sealed class FamilySettings
     internal static Action<string>? SaveChoices { get; set; }
 
     /// <summary>
+    /// How large the Family Planning Board is drawn, percent, on top of the size that fits the player's text (its − and + buttons set it, up to
+    /// what fills the screen; <see cref="Ui.WindowZoom"/>).
+    /// </summary>
+    [Setting("Family planning window size (%)", Hint = "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.",
+        Min = Ui.WindowZoom.MinSize, Max = Ui.WindowZoom.MaxSize, Step = Ui.WindowZoom.Step)]
+    public int WindowSize { get; set; } = Ui.WindowZoom.DefaultSize;
+
+    /// <summary>
+    /// Keeps a new window size: through the settings group once registered (so it is saved), else on this object.
+    /// </summary>
+    internal static Action<int>? SaveWindowSize { get; set; }
+
+    /// <summary>
     /// The mod version whose What's new window the player closed ("" for none; GutenStructure docs/whats-new.md). Never shown in the menu.
     /// </summary>
     [Setting("What's new seen at", VisibleWhen = nameof(HideSeenVersion))]

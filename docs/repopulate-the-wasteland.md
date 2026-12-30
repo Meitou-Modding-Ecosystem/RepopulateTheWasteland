@@ -29,16 +29,19 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   Looks: `Structures/wasteland-board.glb` (block 1), `Structures/independent-board.glb` (block 2) and `Structures/spring-board.glb`
   (block 3, an easel 2.56 m wide), textures shrunk to 1024, all 1.9 m tall.
   The three share the build menu group Family Planning Board: one entry whose left and right arrows cycle the looks.
-- Its panel button **Family planning** opens the board's window (Esc closes), 40 pixels from the top of the screen so its bottom row stays
-  clear of the game's message strip, with four tabs (`Ui/BoardWindow.cs`):
+- Its panel button **Family planning** opens the board's window (Esc closes), 40 design units from the top of the screen (less on a screen too
+  short for it) so its bottom row stays clear of the game's message strip, with five tabs (`Ui/BoardWindow.cs`). It is drawn 1120 by 660
+  design units, scaled with the player's text (the engine draws text at the screen's size) and by the setting **Family planning window size
+  (%)**, which its **−** and **+** buttons beside the close button also change (50 to 300%, never past the screen; `Ui/WindowZoom.cs`, the
+  same rule as the Storage mod's window).
 
   | Tab | Shows | Actions |
   | --- | --- | --- |
   | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
   | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner, any encouragement | **Encourage them** / **Stop encouraging**; **Pair as a couple**, once courting (any level with the setting) |
-  | Couples | each couple: trying, bed animation | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
+  | Couples | each couple: trying, bed animation; a couple's animations beside the furniture panel | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
-  | Animations | every couple animation, the mod it comes from, its clips by part | **On/Off** and **Swap parts** for everyone (Settings) |
+  | Animations | every couple animation, the mod it comes from, its clips by part, beside the furniture panel | **On/Off** and **Swap parts** for everyone (Settings) |
 
 - Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
   cousins can. A couple from a save made before bonds keeps its pairing and starts its arc.
@@ -163,8 +166,21 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - A pair may carry sounds (`CoupleAnimation.Sounds`, or its placement's `CouplePlay.Sounds`): one clip repeated, or several in order or at
   random, played between the partners or at one of them from the first check they play the pair until they get up
   (`Families/AnimationSounds.cs`, the family system's step each tick; docs/depending-on-repopulate-the-wasteland.md "Sounds").
-- Each night (noon to noon) a couple lies together with one of their animations that are on, picked by the couple and the night
-  (`AnimationBook.Tonight`); with none on they sleep as the game has them. The button shows tonight's, or the last.
+- Each night (noon to noon) a couple lies together with one of their animations that are on and fit the bed (below), picked by the couple
+  and the night (`AnimationBook.Tonight`); with none they sleep as the game has them. The button shows tonight's, or the last.
+
+### Furniture for each animation
+
+- Beside the animation list (the Animations tab and a couple's animations) a panel lists the furniture couples lie on: every BUILDING counted
+  as a double bed, by name, with the surface its bed frame names (mattress without one). Clicking an animation's name shows its furniture.
+- Each piece shows what the animation does there: **Works** where it is made for that surface (or for any), **Not made for it** where not,
+  and the player's own pick as **On (your pick)** or **Off (your pick)**. Clicking the state flips it; a pick that matches the surface's rule
+  is dropped. A piece whose record the game did not load is listed as not loaded and can't be picked. Picks are for everyone, kept with the
+  other choices in the hidden setting Couple animation choices (`fon=` and `foff=`, `AnimationChoices.Furniture`).
+- So furniture from one mod and animations from another can be tried together. A pick decides the nightly roll on that BUILDING
+  (`AnimationBook.Fits`); an animation turned on for furniture it is not made for (`AnimationBook.Forced`) asks its placement with the bed's
+  frame marked as the surface it is made for, and where that declines or fails, plays its own two clips at the partners' use nodes, however
+  that looks (`CoupleStaging.Resolve`). Only grown couples lie together whatever the picks.
 - The mod ships **Spooning** (`rtw_big_spoon` for the one who sires, `rtw_little_spoon` for the one who births) and the labor clip
   `rtw_labor`, in `items/animations/rtw_couple_male.skeleton` and `_female`, both roles on each skeleton (`tools/make-couple-clips.sh`;
   `Families/OwnClips.cs`, `Records/CoupleClipRecords.cs`). Labor is Kenshi Animations' Inkol clip copied under its RTW name
@@ -377,11 +393,12 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Settings
 
 Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, toddler work speed, first steps, walking up to speed, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
-baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing (`Families/FamilySettings.cs`).
+baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing, Family planning window size (`Families/FamilySettings.cs`).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
 `Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its
 parts. Text too long for its cell is cut with "..."; hovering any cell of a row shows the whole name, the mod, the id and each part's clip. The choices are
-kept in the hidden setting `AnimationChoices` (`off=id,id;swap=id`, `Families/CoupleAnimations.cs` `AnimationChoices`). An animation that is
+kept in the hidden setting `AnimationChoices` (`off=id,id;swap=id;fon=id>building;foff=id>building`, `Families/CoupleAnimations.cs`
+`AnimationChoices`; furniture picks: "Furniture for each animation" above). An animation that is
 off is never picked for any couple.
 A swapped pair gives its sire clip to the partner who births and its birth clip to the one who sires, its placement's clips too.
 

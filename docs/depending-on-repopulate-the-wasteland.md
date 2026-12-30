@@ -236,6 +236,11 @@ Set CoupleAnimation.Surface and BedFrame.Surface to the same name for a furnitur
 "mattress", including beds without a frame. Use Surface = null on a pair that fits every surface. RTW filters the nightly
 choice before rolling, then checks placement. A bed with no enabled match uses ordinary sleep.
 
+Players can override the match per animation and BUILDING on the board's furniture panel (docs/repopulate-the-wasteland.md "Furniture for each
+animation"). A pair they put on furniture it is not made for gets its placement called with `Frame.Surface` set to the pair's own surface, so
+it can still try its own lining up there; returning null (or throwing) then plays SireClip and BirthClip at the partners' use nodes. A pair
+they keep off a bed is never asked there.
+
 A frame can describe its usable surface. Surface defaults to "mattress". WidthMetres and LengthMetres are optional,
 in metres before scaling. Multiply by CouplePlacement.BuildingScale to check clearance. SurfaceCentre is the optional top centre in building
 coordinates (ground units, before scale) and defaults to Centre. The Double Bed reserves a conservative 1.68 by 2 metre rectangle at
