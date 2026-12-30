@@ -351,6 +351,43 @@ public sealed class ChildhoodTests
     /// The models, their settings and blocks, and the inventory pictures are committed where the import and the game look for them.
     /// </summary>
     [Fact]
+    public void EachBabyModelHasItsOwnColourTexture()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland.slnx"))) dir = dir.Parent;
+        string models = Path.Combine(dir!.FullName, "RepopulateTheWasteland", "ItemModels");
+
+        var colours = new[] { "baby-basket", "baby-tengu", "baby-ninja" }
+            .Select(m => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Pixels(BaseColour(Path.Combine(models, m + ".glb"))))))
+            .ToArray();
+
+        Assert.Equal(colours.Length, colours.Distinct().Count());
+    }
+
+    /// <summary>
+    /// An encoded image's pixels as RGB, so two encodings of one picture compare equal.
+    /// </summary>
+    static byte[] Pixels(byte[] encoded) =>
+        StbImageSharp.ImageResult.FromMemory(encoded, StbImageSharp.ColorComponents.RedGreenBlue).Data;
+
+    /// <summary>
+    /// The encoded base colour image of a .glb's first material.
+    /// </summary>
+    static byte[] BaseColour(string glb)
+    {
+        byte[] bytes = File.ReadAllBytes(glb);
+        int jsonLength = BitConverter.ToInt32(bytes, 12);
+        using var doc = System.Text.Json.JsonDocument.Parse(bytes.AsMemory(20, jsonLength));
+        var root = doc.RootElement;
+        int texture = root.GetProperty("materials")[0].GetProperty("pbrMetallicRoughness").GetProperty("baseColorTexture").GetProperty("index").GetInt32();
+        int image = root.GetProperty("textures")[texture].GetProperty("source").GetInt32();
+        var view = root.GetProperty("bufferViews")[root.GetProperty("images")[image].GetProperty("bufferView").GetInt32()];
+        int offset = view.TryGetProperty("byteOffset", out var o) ? o.GetInt32() : 0;
+        int binStart = 20 + jsonLength + 8;
+        return bytes.AsSpan(binStart + offset, view.GetProperty("byteLength").GetInt32()).ToArray();
+    }
+
+    [Fact]
     public void TheBabyModelsAndPicturesAreCommitted()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
