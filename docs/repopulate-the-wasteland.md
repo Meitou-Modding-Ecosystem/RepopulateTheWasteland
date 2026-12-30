@@ -324,7 +324,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - Ready to age up after 4 game days (setting "Baby in the carrier (days)"), carried or in a crib, with a notice. Time spent hungry does not
   count (Baby food).
 - The baby goes in and out of a crib through the crib's inventory window, as with any storage, ready or not; the game's haulers may also
-  bring a baby lying on the ground to a crib. A finished crib with a baby has one right-click row, **Age up the baby** (greyed with the days
+  bring a baby lying on the ground to a crib. A character puts a baby it carries into a crib on its own (stashing, with Jobs on) only once
+  every baby it carries is ready to age up. A finished crib with a baby has one right-click row, **Age up the baby** (greyed with the days
   left until ready): the character walks to the crib first (within 4 m) and the row is done on arrival; a walk not finished in 5 game
   minutes is dropped.
 - A crib with a baby shows bars under its Condition: whose baby it is, the race it will grow up as, its age in days and whether it is ready
