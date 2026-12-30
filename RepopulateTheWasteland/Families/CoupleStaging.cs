@@ -154,23 +154,23 @@ public static class CoupleStaging
     /// As <see cref="Resolve(CoupleAnimation, CouplePlacement)"/>; <paramref name="swapped"/> (the player's choice) gives the sire clip to the
     /// one who births and the birth clip to the one who sires.
     /// </summary>
-    public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement, bool swapped)
+    public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement, bool swapped) =>
+        Resolve(animation, placement, swapped, forced: false);
+
+    /// <summary>
+    /// As <see cref="Resolve(CoupleAnimation, CouplePlacement, bool)"/>; <paramref name="forced"/> (the player put the animation on this furniture,
+    /// <see cref="AnimationBook.Forced"/>) plays it on a surface it is not made for: its placement is shown the bed as the surface it is made
+    /// for, and where that still gives nothing (or fails) the pair plays its own two clips at the partners' use nodes, however that looks.
+    /// </summary>
+    public static (CouplePlay? Play, string? Why) Resolve(CoupleAnimation animation, CouplePlacement placement, bool swapped, bool forced)
     {
-        if ((swapped && !animation.AllowSwap) ||
-            (animation.Surface is { } surface && surface != (placement.Frame?.Surface ?? "mattress")))
+        if ((swapped && !animation.AllowSwap) || (!forced && !AnimationBook.MadeFor(animation, placement.Frame?.Surface ?? "mattress")))
             return (null, ModText.Get("not for this bed or pair"));
 
-        CouplePlay? play;
-        try
-        {
-            if (placement.Swapped != swapped) placement = placement with { Swapped = swapped };
-            play = animation.Place is { } place ? place(placement) : new CouplePlay(animation.SireClip, animation.BirthClip);
-        }
-        catch (Exception e)
-        {
-            return (null, ModText.Format("its placement failed ({1})", e.GetType().Name));
-        }
-
+        if (placement.Swapped != swapped) placement = placement with { Swapped = swapped };
+        var (play, failed) = Placed(animation, forced ? AsMadeFor(animation, placement) : placement);
+        if (forced && play is null) (play, failed) = (new CouplePlay(animation.SireClip, animation.BirthClip), null);
+        if (failed is not null) return (null, ModText.Format("its placement failed ({1})", failed));
         if (play is null) return (null, ModText.Get("not for this bed or pair"));
         if (play.Sounds is null && animation.Sounds is not null) play = play with { Sounds = animation.Sounds };
         if (swapped) play = play.Swapped();
@@ -179,6 +179,31 @@ public static class CoupleStaging
 
         return (play, null);
     }
+
+    /// <summary>
+    /// The animation's clips for <paramref name="placement"/>: its placement's, else its own two; null with the exception's name when the
+    /// placement throws.
+    /// </summary>
+    static (CouplePlay? Play, string? Failed) Placed(CoupleAnimation animation, CouplePlacement placement)
+    {
+        try
+        {
+            return (animation.Place is { } place ? place(placement) : new CouplePlay(animation.SireClip, animation.BirthClip), null);
+        }
+        catch (Exception e)
+        {
+            return (null, e.GetType().Name);
+        }
+    }
+
+    /// <summary>
+    /// <paramref name="placement"/> with its bed's frame marked as the surface <paramref name="animation"/> is made for, so a placement that
+    /// checks the surface still tries its own lining up on furniture the player put it on.
+    /// </summary>
+    static CouplePlacement AsMadeFor(CoupleAnimation animation, CouplePlacement placement) =>
+        animation.Surface is { } surface && placement.Frame is { } frame && frame.Surface != surface
+            ? placement with { Frame = frame with { Surface = surface } }
+            : placement;
 
     /// <summary>
     /// <paramref name="world"/> (a point) and <paramref name="yaw"/> in the frame of a bed placed at <paramref name="at"/> turned by
