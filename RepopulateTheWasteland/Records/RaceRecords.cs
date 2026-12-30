@@ -1,5 +1,4 @@
 using Meitou.Data;
-using Meitou.Data.Characters;
 using Meitou.Data.Fcs;
 using RepopulateTheWasteland.Families;
 
@@ -33,8 +32,7 @@ public static class RaceRecords
     public static IReadOnlyList<FcsRecord> RegisterVanilla(GameDatabase game)
     {
         var hive = HiveRaces(game);
-        var playable = PlayableRaces.Of(game)
-            .SelectMany(g => g.Races)
+        var playable = Playable(game)
             .Where(r => LoadOrder.BaseFiles.Contains(r.DefinedBy) && !r.Bools.ContainsKey(OffspringKeys.Registered));
         var restricted = hive.Where(r => !r.Bools.ContainsKey(OffspringKeys.Registered) || !r.Bools.ContainsKey(OffspringKeys.Restricted));
         return
@@ -45,6 +43,42 @@ public static class RaceRecords
                 .Select(r => Registered(r, hive.Contains(r))),
         ];
     }
+
+    /// <summary>
+    /// A change to each playable RACE any mod defines that no key has decided on (<see cref="OffspringKeys.Registered"/> unset), registering
+    /// it with the default roles; robots (<see cref="OffspringKeys.Robot"/>), child races (<see cref="OffspringKeys.IsChildRace"/>) and animal
+    /// races (<see cref="AnimalRaces"/>) are left out. Made in the late data pass, once every mod has added its races.
+    /// </summary>
+    public static IReadOnlyList<FcsRecord> RegisterDefaults(GameDatabase game)
+    {
+        var animals = AnimalRaces(game);
+        return
+        [
+            .. Playable(game)
+                .Where(r => !r.Bools.ContainsKey(OffspringKeys.Registered) && !r.GetBool(OffspringKeys.Robot))
+                .Where(r => !OffspringKeys.IsChildRace(r) && !animals.Contains(r.StringId))
+                .DistinctBy(r => r.StringId)
+                .OrderBy(r => r.StringId, StringComparer.Ordinal)
+                .Select(r => Registered(r, false)),
+        ];
+    }
+
+    /// <summary>
+    /// The races the character editor offers, as <see cref="PlayableRaces.Of(GameDatabase)"/> finds them, read afresh: the engine keeps its list
+    /// per database for good, so asked during the data phases it would miss races mods add after this one, for itself and for the editor.
+    /// </summary>
+    static IEnumerable<GameRecord> Playable(GameDatabase game) =>
+        game.OfType(FcsRecordType.RaceGroup)
+            .SelectMany(g => g.GetReferences("races"))
+            .Select(r => game.Find(r.TargetStringId))
+            .OfType<GameRecord>()
+            .Where(r => r.Type == FcsRecordType.Race && r.GetBool("playable", true) && r.GetPath("editor limits").Length > 0);
+
+    /// <summary>
+    /// The RACE string ids an ANIMAL_CHARACTER names: animals, never people, whatever else their records say.
+    /// </summary>
+    public static HashSet<string> AnimalRaces(GameDatabase game) =>
+        [.. game.OfType(FcsRecordType.AnimalCharacter).SelectMany(a => a.GetReferences("race")).Select(r => r.TargetStringId)];
 
     /// <summary>
     /// The base game's Hive races in the data: <see cref="HiveGroup"/>'s members and <see cref="OtherHiveRaces"/>.

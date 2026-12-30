@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.54.0",
+    "lines": [
+      "Races from other mods can have children without any setup: every race you can pick in the character editor can, except robots, animals and child races."
+    ]
+  },
+  {
     "version": "0.53.0",
     "lines": [
       "Growing children look younger: a slimmer and softer body, a bigger head, a flat chest, bigger eyes, a small nose and round cheeks. It all fades as they grow up. Children already growing change at their next check."

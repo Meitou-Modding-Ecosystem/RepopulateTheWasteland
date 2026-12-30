@@ -92,12 +92,15 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     }
 
     /// <summary>
-    /// Once every mod has registered its races in the data: a child record for each, an ANIMATION record for each clip only a disabled
+    /// Once every mod has added its races to the data: every playable race no key decided on registered (<see cref="RaceRecords.RegisterDefaults"/>),
+    /// a child record for each registered race, an ANIMATION record for each clip only a disabled
     /// technique names, so couple and labor clips play (<see cref="HeldClipRecords"/>), and every couple animation file linked to every race on
     /// the game's human skeletons (<see cref="CoupleClipLinks"/>).
     /// </summary>
     public void EditLateData(ModDataContext context)
     {
+        var defaults = RaceRecords.RegisterDefaults(context.Data);
+        foreach (var record in defaults) context.Apply(record);
         var children = RaceRecords.Children(context.Data);
         foreach (var record in children) context.Apply(record);
         var held = HeldClipRecords.Build(context.Data);
@@ -105,7 +108,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         var links = CoupleClipLinks.Build(context.Data, CoupleClipLinks.MeshSkeletons(context.Folder));
         foreach (var record in links) context.Apply(record);
 
-        context.Log($"{children.Count} races can have children");
+        context.Log($"{defaults.Count} modded races registered by default, {children.Count} races can have children");
         context.Log($"{held.Count} technique clips can be held");
         context.Log($"{links.Count(r => r.RecordType == Meitou.Data.Fcs.FcsRecordType.Race)} races linked to couple animation files");
     }
