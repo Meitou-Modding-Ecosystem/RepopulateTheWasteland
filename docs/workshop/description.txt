@@ -37,3 +37,36 @@ Repopulate The Wasteland is a Meitou code mod and does not run on the original K
 [h2]Languages[/h2]English, German, Spanish, French, Italian, Japanese, Korean, Brazilian Portuguese, Russian, Ukrainian and Simplified Chinese.
 
 Repopulate The Wasteland is free software under the GPL 3.0 or later. Everything in it is written from scratch.
+
+[h2]A taste of the bonds: Traitorous and Dumb[/h2]Every pair of traits has its own stories, told over ten moments as a bond grows. Here is part of one, The Lucky Charm.
+
+[b]Traitorous:[/b] That's a nice stone you've got on a string.
+[b]Dumb:[/b] It's my lucky stone. I found it in a river.
+[b]Traitorous:[/b] How lucky is it?
+[b]Dumb:[/b] I haven't died yet.
+[b]Traitorous:[/b] That is pretty lucky. Out here.
+
+[i]Later that night...[/i]
+
+[b]Traitorous:[/b] I'll trade you for it. Twenty cats.
+[b]Dumb:[/b] No. It's lucky.
+[b]Traitorous:[/b] Thirty.
+[b]Dumb:[/b] It's not for selling. Luck isn't for selling.
+[b]Traitorous:[/b] Everything's for selling.
+[b]Dumb:[/b] Not luck. Everyone knows that.
+
+[i]Two days later...[/i]
+
+[b]Dumb:[/b] I lost it. My stone. It's gone.
+[b]Traitorous:[/b] Gone where?
+[b]Dumb:[/b] I don't know. I checked my pockets eleven times.
+[b]Traitorous:[/b] Oh no. That's terrible.
+[b]Dumb:[/b] You sound funny when you say that.
+
+[i]Once they've bonded...[/i]
+
+[b]Dumb:[/b] Do you know what the luckiest thing that's ever happened to me is?
+[b]Traitorous:[/b] The river stone?
+[b]Dumb:[/b] You. You stole from me and then you stayed.
+[b]Traitorous:[/b] That's not luck. That's me being a very bad thief.
+[b]Dumb:[/b] Bad thief. Good you.
