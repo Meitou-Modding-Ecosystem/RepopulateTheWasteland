@@ -202,14 +202,14 @@ public sealed class CradlingTests
         return (new Cradling(book, (_, _, _) => true), book);
     }
 
-    static World NewWorld()
+    internal static World NewWorld()
     {
         var ground = new OpenGroundWalkability((_, _) => WorldWater.Height + 100);
         return new World(new WorldSettings { Seed = 5, Threads = 1, PublishSnapshots = false }, ground,
             [new MovementSystem(new PathService(ground, true))]);
     }
 
-    static (CharacterId Who, Inventory Inventory) Carrier(World world)
+    internal static (CharacterId Who, Inventory Inventory) Carrier(World world)
     {
         var inventory = new Inventory();
         var cold = new CharacterCold
