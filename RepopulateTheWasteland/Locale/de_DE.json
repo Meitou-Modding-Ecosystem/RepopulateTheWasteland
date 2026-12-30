@@ -338,5 +338,21 @@
   "Open the character editor to change their looks.": "Öffne den Figureneditor, um das Aussehen zu ändern.",
   "Edit looks": "Aussehen bearbeiten",
   "Give the child a name.": "Gib dem Kind einen Namen.",
-  "You can change their looks once they are grown.": "Sein Aussehen kannst du ändern, sobald es erwachsen ist."
+  "You can change their looks once they are grown.": "Sein Aussehen kannst du ändern, sobald es erwachsen ist.",
+  "Races": "Völker",
+  "Every race from every mod: choose which have children and who can sire or carry. Your choices count in every save. Opens in a game.": "Jedes Volk aus jeder Mod: wähle, welche Kinder bekommen und wer zeugen oder austragen kann. Deine Wahl gilt in jedem Spielstand. Öffnet sich im laufenden Spiel.",
+  "Race choices": "Auswahl der Völker",
+  "No races loaded.": "Keine Völker geladen.",
+  "Race": "Volk",
+  "Mod": "Mod",
+  "Children": "Kinder",
+  "Men sire": "Männer zeugen",
+  "Men carry": "Männer tragen aus",
+  "Women sire": "Frauen zeugen",
+  "Women carry": "Frauen tragen aus",
+  "never": "nie",
+  "A child race never has children.": "Ein Kindervolk bekommt nie Kinder.",
+  "default: yes": "Standard: ja",
+  "default: no": "Standard: nein",
+  "Click to cycle the default, yes and no.": "Klicken, um zwischen Standard, Ja und Nein zu wechseln."
 }

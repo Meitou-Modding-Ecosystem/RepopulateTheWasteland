@@ -2,6 +2,7 @@ using Meitou.Data;
 using Meitou.Data.Fcs;
 using Meitou.Simulation;
 using RepopulateTheWasteland.Families;
+using RepopulateTheWasteland.Ui;
 using RepopulateTheWasteland.Records;
 
 namespace RepopulateTheWasteland.Tests;
@@ -799,6 +800,79 @@ public sealed class FamiliesTests
         {
             FamilySettings.Current.SkeletonsAndHive = false;
         }
+    }
+
+    /// <summary>
+    /// The player's race choices read back as written, skip what they can't read, and drop a race set back to all default.
+    /// </summary>
+    [Fact]
+    public void RaceChoicesRoundTrip()
+    {
+        var choices = RaceChoices.Parse("b-mod=ydndy;a-mod=nnnnn;bad=yy;odd=yxyyy");
+
+        Assert.Equal(2, choices.Count);
+        Assert.Equal(new RaceChoice(true, null, false, null, true), choices.Of("b-mod"));
+        Assert.Equal("a-mod=nnnnn;b-mod=ydndy", choices.Format());
+        Assert.Equal("b-mod=ydndy", choices.With("a-mod", RaceChoice.None).Format());
+        Assert.Equal(choices.Format(), RaceChoices.Parse(choices.Format()).Format());
+    }
+
+    /// <summary>
+    /// The player's choices sit on top of everything else: a race left out by default turned on gets the default roles, a robot turned on needs
+    /// no setting, a registered race turned off has none, roles change one flag at a time, and a child race stays without children whatever is
+    /// chosen.
+    /// </summary>
+    [Fact]
+    public void RaceChoicesOverrideTheDefaults()
+    {
+        var db = ModdedRaceData();
+        var after = new FcsFile();
+        after.Records.AddRange(RaceRecords.RegisterDefaults(db));
+        db.Apply(after, "repopulate.mod");
+        var races = RaceBook.FromData(db);
+
+        var on = RaceChoices.Parse("14-mod=ydddd;11-mod=ydddd;12-mod=yyyyy");
+        Assert.Equal(new RaceOffspring("14-mod", OffspringRole.Sire, OffspringRole.Birth), races.Find("14-mod", on));
+        Assert.NotNull(races.Find("11-mod", on));
+        Assert.Null(races.Find("11-mod", RaceChoices.None));
+        Assert.Null(races.Find("12-mod", on));
+
+        Assert.Null(races.Find("10-mod", RaceChoices.Parse("10-mod=ndddd")));
+        var roles = races.Find("10-mod", RaceChoices.Parse("10-mod=dnyyd"))!;
+        Assert.Equal(OffspringRole.Birth, roles.Male);
+        Assert.Equal(OffspringRole.Sire | OffspringRole.Birth, roles.Female);
+    }
+
+    /// <summary>
+    /// The Races tab lists the people races, not the animals' or the editor's hidden ones; each listed race that isn't a child race gets a child
+    /// record, so one turned on has children at once.
+    /// </summary>
+    [Fact]
+    public void ListedRacesGetChildRecords()
+    {
+        var db = ModdedRaceData();
+        var races = RaceBook.FromData(db);
+
+        Assert.Equal(["11-mod", "10-mod", "12-mod", "14-mod"], races.Listed.Select(r => r.Id));
+        var children = RaceRecords.Children(db).Select(c => c.StringId).ToList();
+        Assert.Equal(["10-mod", "11-mod", "14-mod"], children.Select(c => c[RaceBook.ChildPrefix.Length..]));
+    }
+
+    /// <summary>
+    /// A child race's row shows never and has nothing to click; another race's shows the default and what it comes to, then the choice.
+    /// </summary>
+    [Fact]
+    public void RaceRowsShowDefaultsAndChoices()
+    {
+        var races = RaceBook.FromData(ModdedRaceData());
+
+        var rows = BoardWindow.RaceRows(races, RaceChoices.Parse("14-mod=yyddd"));
+        var child = rows[races.Listed.ToList().FindIndex(r => r.Id == "12-mod")];
+        Assert.Equal(3, child.Cells.Count);
+        Assert.Null(child.Cells[2].Argument);
+        var wraith = rows[races.Listed.ToList().FindIndex(r => r.Id == "14-mod")];
+        Assert.Equal(["yes", "yes", "default: no", "default: no", "default: yes"], wraith.Cells.Skip(2).Select(c => c.Text));
+        Assert.Equal("race|children|14-mod", wraith.Cells[2].Argument);
     }
 
     /// <summary>

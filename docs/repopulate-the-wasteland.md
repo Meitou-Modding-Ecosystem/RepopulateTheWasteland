@@ -30,7 +30,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (block 3, an easel 2.56 m wide), textures shrunk to 1024, all 1.9 m tall.
   The three share the build menu group Family Planning Board: one entry whose left and right arrows cycle the looks.
 - Its panel button **Family planning** opens the board's window (Esc closes), 40 design units from the top of the screen (less on a screen too
-  short for it) so its bottom row stays clear of the game's message strip, with five tabs (`Ui/BoardWindow.cs`). It is drawn 1120 by 660
+  short for it) so its bottom row stays clear of the game's message strip, with six tabs (`Ui/BoardWindow.cs`). It is drawn 1120 by 660
   design units, scaled with the player's text (the engine draws text at the screen's size) and by the setting **Family planning window size
   (%)**, which its **−** and **+** buttons beside the close button also change (50 to 300%, never past the screen; `Ui/WindowZoom.cs`, the
   same rule as the Storage mod's window).
@@ -42,6 +42,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   | Couples | each couple: trying, bed animation; a couple's animations beside the furniture panel | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
   | Animations | every couple animation, the mod it comes from, its clips by part, beside the furniture panel | **On/Off** and **Swap parts** for everyone (Settings) |
+  | Races | every race the Races tab lists (Races below), by name, the mod that adds it (Kenshi for the base game) | cycle **Children**, **Men sire**, **Men carry**, **Women sire**, **Women carry**: default (shown with what it comes to), yes, no |
 
 - Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
   cousins can. A couple from a save made before bonds keeps its pairing and starts its arc.
@@ -226,8 +227,14 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   A robot RACE (the game's `is robot`: the Skeleton and races copied from it, such as Kenshi Races' beepbot, Kat-Lon, chibot and cat lady)
   or one with `rtw restricted` counts. This mod sets `rtw restricted` on the base game's Hive races (the `42901-rebirth.mod` group and
   `RaceRecords.OtherHiveRaces`, so a recruited South Hiver counts too).
-- Each registered race without `rtw child` gets a CHARACTER `rtw.child.<race id>` in the late data pass: that race, half girls.
+- Each registered or listed race without `rtw child` gets a CHARACTER `rtw.child.<race id>` in the late data pass: that race, half girls.
 - Code mods: `IRepopulateApi.RegisterRace` (docs/depending-on-repopulate-the-wasteland.md).
+- The player's choices sit on top of all of that, for every save (the board's Races tab, setting **Races**): it lists every playable race that
+  isn't an animal's and every registered race. A race turned on has children with its registered roles, or men siring and women carrying,
+  even a robot or Hive race with the setting off; turned off, none; each role cycles on its own. A child race shows **never** and can't be
+  changed. Every listed race that isn't a child race gets its child record in the late data pass, so one turned on has children at once.
+  The choices are kept in the hidden setting `RaceChoices` (`<race id>=<children><men sire><men carry><women sire><women carry>`, each `d`
+  default, `y` or `n`, races split by `;`; `Families/RaceChoices.cs`).
 - A per-character override sits on top of the race's flags, set on the board's People tab or in the character editor: it shows **Can sire** and **Can birth** right of its name panel
   for a living player character, each cycling the race's default, yes and no. The boxes follow the editor's character on Meitou with the
   editor screen-control fix (Meitou after 0.35.0) and on the newborn the birth pop-up opened it on; on an older Meitou they
@@ -420,6 +427,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, toddler work speed, first steps, walking up to speed, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
 baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing, Family planning window size (`Families/FamilySettings.cs`).
+"Races" opens the board's Races tab in a game (Races above).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
 `Source`, else the registering assembly's title, else its sire clip record's mod file) and buttons to turn it on or off and to swap its
 parts. Text too long for its cell is cut with "..."; hovering any cell of a row shows the whole name, the mod, the id and each part's clip. The choices are

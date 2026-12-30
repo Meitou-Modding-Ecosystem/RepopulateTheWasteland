@@ -338,5 +338,21 @@
   "Open the character editor to change their looks.": "캐릭터 편집기를 열어 외모를 바꾸세요.",
   "Edit looks": "외모 편집",
   "Give the child a name.": "아이에게 이름을 지어 주세요.",
-  "You can change their looks once they are grown.": "외모는 다 자란 뒤에 바꿀 수 있습니다."
+  "You can change their looks once they are grown.": "외모는 다 자란 뒤에 바꿀 수 있습니다.",
+  "Races": "종족",
+  "Every race from every mod: choose which have children and who can sire or carry. Your choices count in every save. Opens in a game.": "모든 모드의 모든 종족: 아이를 가질 수 있는 종족과 아버지 역할, 출산 역할을 정한다. 선택은 모든 저장에 적용된다. 게임 중에 열린다.",
+  "Race choices": "종족 선택",
+  "No races loaded.": "불러온 종족이 없다.",
+  "Race": "종족",
+  "Mod": "모드",
+  "Children": "아이",
+  "Men sire": "남자 아버지 역할",
+  "Men carry": "남자 출산 역할",
+  "Women sire": "여자 아버지 역할",
+  "Women carry": "여자 출산 역할",
+  "never": "없음",
+  "A child race never has children.": "아이 종족은 아이를 가질 수 없다.",
+  "default: yes": "기본: 예",
+  "default: no": "기본: 아니요",
+  "Click to cycle the default, yes and no.": "클릭해 기본값, 예, 아니요를 돌아가며 바꾼다."
 }

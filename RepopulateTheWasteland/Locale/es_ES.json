@@ -338,5 +338,21 @@
   "Open the character editor to change their looks.": "Abre el editor de personajes para cambiar su aspecto.",
   "Edit looks": "Editar aspecto",
   "Give the child a name.": "Ponle un nombre al niño.",
-  "You can change their looks once they are grown.": "Podrás cambiar su aspecto cuando sea adulto."
+  "You can change their looks once they are grown.": "Podrás cambiar su aspecto cuando sea adulto.",
+  "Races": "Razas",
+  "Every race from every mod: choose which have children and who can sire or carry. Your choices count in every save. Opens in a game.": "Cada raza de cada mod: elige cuáles tienen hijos y quién puede engendrar o gestar. Lo que elijas cuenta en todas las partidas. Se abre en una partida.",
+  "Race choices": "Elección de razas",
+  "No races loaded.": "No hay razas cargadas.",
+  "Race": "Raza",
+  "Mod": "Mod",
+  "Children": "Hijos",
+  "Men sire": "Hombres engendran",
+  "Men carry": "Hombres gestan",
+  "Women sire": "Mujeres engendran",
+  "Women carry": "Mujeres gestan",
+  "never": "nunca",
+  "A child race never has children.": "Una raza infantil nunca tiene hijos.",
+  "default: yes": "por defecto: sí",
+  "default: no": "por defecto: no",
+  "Click to cycle the default, yes and no.": "Haz clic para alternar entre lo predeterminado, sí y no."
 }

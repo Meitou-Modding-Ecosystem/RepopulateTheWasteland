@@ -338,5 +338,21 @@
   "Open the character editor to change their looks.": "Відкрий редактор персонажа, щоб змінити зовнішність.",
   "Edit looks": "Змінити зовнішність",
   "Give the child a name.": "Дай дитині ім'я.",
-  "You can change their looks once they are grown.": "Зовнішність можна буде змінити, коли вона виросте."
+  "You can change their looks once they are grown.": "Зовнішність можна буде змінити, коли вона виросте.",
+  "Races": "Раси",
+  "Every race from every mod: choose which have children and who can sire or carry. Your choices count in every save. Opens in a game.": "Кожна раса з кожного мода: оберіть, які мають дітей і хто може запліднювати чи виношувати. Ваш вибір діє в усіх збереженнях. Відкривається у грі.",
+  "Race choices": "Вибір рас",
+  "No races loaded.": "Раси не завантажено.",
+  "Race": "Раса",
+  "Mod": "Мод",
+  "Children": "Діти",
+  "Men sire": "Чоловіки запліднюють",
+  "Men carry": "Чоловіки виношують",
+  "Women sire": "Жінки запліднюють",
+  "Women carry": "Жінки виношують",
+  "never": "ніколи",
+  "A child race never has children.": "Дитяча раса ніколи не має дітей.",
+  "default: yes": "типово: так",
+  "default: no": "типово: ні",
+  "Click to cycle the default, yes and no.": "Клацніть, щоб перемикати типове, так і ні."
 }

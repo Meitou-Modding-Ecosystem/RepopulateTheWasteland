@@ -338,5 +338,21 @@
   "Open the character editor to change their looks.": "打开角色编辑器来修改外貌。",
   "Edit looks": "编辑外貌",
   "Give the child a name.": "给孩子起个名字。",
-  "You can change their looks once they are grown.": "等孩子长大后可以修改外貌。"
+  "You can change their looks once they are grown.": "等孩子长大后可以修改外貌。",
+  "Races": "种族",
+  "Every race from every mod: choose which have children and who can sire or carry. Your choices count in every save. Opens in a game.": "所有模组的所有种族：选择哪些种族能生孩子，以及谁能使人受孕、谁能生育。你的选择对每个存档都有效。在游戏中打开。",
+  "Race choices": "种族选择",
+  "No races loaded.": "没有加载任何种族。",
+  "Race": "种族",
+  "Mod": "模组",
+  "Children": "孩子",
+  "Men sire": "男性使人受孕",
+  "Men carry": "男性生育",
+  "Women sire": "女性使人受孕",
+  "Women carry": "女性生育",
+  "never": "从不",
+  "A child race never has children.": "儿童种族永远不会生孩子。",
+  "default: yes": "默认：是",
+  "default: no": "默认：否",
+  "Click to cycle the default, yes and no.": "点击在默认、是、否之间切换。"
 }
