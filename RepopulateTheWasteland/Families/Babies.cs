@@ -70,6 +70,16 @@ public sealed class Baby(ulong key, LastingId birthParent, LastingId otherParent
     /// Whether its belly is empty.
     /// </summary>
     public bool Hungry => Fed <= 0;
+
+    /// <summary>
+    /// Its health (<see cref="GroundBabies.Health"/> full): a predator eating it on the ground takes it down, and none left is its death.
+    /// </summary>
+    public float Health { get; set; } = GroundBabies.Health;
+
+    /// <summary>
+    /// The game hour until which it is safe from predators on the ground, having been laid there by the mod (none before).
+    /// </summary>
+    public double SafeUntil { get; set; } = double.NegativeInfinity;
 }
 
 /// <summary>

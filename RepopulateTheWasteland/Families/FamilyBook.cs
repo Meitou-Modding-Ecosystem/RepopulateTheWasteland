@@ -166,7 +166,7 @@ public sealed class FamilyBook
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 8;
+    public const int SaveVersion = 9;
 
     /// <summary>
     /// The couples.
@@ -404,6 +404,7 @@ public sealed class FamilyBook
         WriteRegistered(w);
         WriteHunger(w);
         WriteGrownLooks(w);
+        WriteSafety(w);
     }
 
     /// <summary>
@@ -572,6 +573,36 @@ public sealed class FamilyBook
     }
 
     /// <summary>
+    /// Writes each baby's health and the hour until which it is safe on the ground (layout 9).
+    /// </summary>
+    void WriteSafety(BinaryWriter w)
+    {
+        w.Write(Babies.Count);
+        foreach (var b in Babies.Values.OrderBy(b => b.Key))
+        {
+            w.Write(b.Key);
+            w.Write(b.Health);
+            w.Write(b.SafeUntil);
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteSafety"/> wrote. A baby of an older save keeps full health and no time safe (its <see cref="Baby"/> defaults).
+    /// </summary>
+    void ReadSafety(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            ulong key = r.ReadUInt64();
+            float health = r.ReadSingle();
+            double safe = r.ReadDouble();
+            if (!Babies.TryGetValue(key, out var baby)) continue;
+
+            (baby.Health, baby.SafeUntil) = (health, safe);
+        }
+    }
+
+    /// <summary>
     /// Writes the head and hair each growing child gets back once grown (layout 8): only the lines that keep one.
     /// </summary>
     void WriteGrownLooks(BinaryWriter w)
@@ -651,6 +682,7 @@ public sealed class FamilyBook
         if (version >= 6) ReadRegistered(r);
         if (version >= 7) ReadHunger(r);
         if (version >= 8) ReadGrownLooks(r);
+        if (version >= 9) ReadSafety(r);
     }
 
     /// <summary>

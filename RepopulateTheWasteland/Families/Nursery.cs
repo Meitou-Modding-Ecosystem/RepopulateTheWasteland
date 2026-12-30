@@ -60,7 +60,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
             return false;
         }
 
-        if (!Hold(cold, newborn)) world.GroundItems.Drop(newborn, world.Characters.Next[parent.Slot].Position, 0);
+        if (!Hold(cold, newborn)) Lay(world, newborn, world.Characters.Next[parent.Slot].Position, 0);
         log($"baby {baby.Key} born to {LogName.Of(world, baby.BirthParent)} and {LogName.Of(world, baby.OtherParent)}");
         return true;
     }
@@ -83,8 +83,28 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     /// </summary>
     void SetDown(World world, ulong key, Vector3 at, float yaw)
     {
-        if (Newborn(key) is { } item) world.GroundItems.Drop(item, at, yaw);
+        if (Newborn(key) is { } item) Lay(world, item, at, yaw);
     }
+
+    /// <summary>
+    /// The Baby items the mod itself laid on the ground since the last check: their babies are safe from predators for a while
+    /// (<see cref="GroundBabies.LaidSafeHours"/>).
+    /// </summary>
+    readonly List<ItemInstance> _laid = [];
+
+    /// <summary>
+    /// Lays the Baby item <paramref name="item"/> on the ground at <paramref name="at"/>, noted as laid by the mod (<see cref="_laid"/>).
+    /// </summary>
+    void Lay(World world, ItemInstance item, Vector3 at, float yaw)
+    {
+        world.GroundItems.Drop(item, at, yaw);
+        _laid.Add(item);
+    }
+
+    /// <summary>
+    /// Babies on the ground and the predators that come for them (<see cref="GroundBabies"/>).
+    /// </summary>
+    public GroundBabies Ground { get; } = new(book, log);
 
     /// <summary>
     /// Puts the baby <paramref name="newborn"/> in the Baby Carrier on <paramref name="cold"/>'s back when it holds no baby, else in their own
@@ -205,12 +225,14 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     public void Check(World world, FamilySettings settings, double now, AgeUp ageUp)
     {
         Walks(world, settings, ageUp);
-        BabyPlaces.Check(world);
+        BabyPlaces.Check(world, _laid);
         CarriersHoldOnlyBabies(world);
         OldCribs(world);
         Locate(world);
         OldCarriers(world);
         Meals(world, now);
+        Ground.Step(world, population?.Data.Relations, now, _laid);
+        _laid.Clear();
         Readied(world, settings, now);
         View = Views(world, settings, now);
     }
@@ -239,6 +261,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
             bool starved = BabyFood.Digest(baby, hours);
             int eaten = BabyFood.Eat(baby, pantries);
             touched |= eaten > 0;
+            if (eaten > 0) GroundBabies.Heal(baby);
             if (starved && baby.Hungry) world.Post(ModText.Format("The baby of {1} and {2} is hungry.", Name(world, baby.BirthParent), Name(world, baby.OtherParent)));
         }
 
@@ -293,7 +316,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
             {
                 ulong key = Babies.Key(carrier.ModTag)!.Value;
                 carrier.ModTag = "";
-                if (Newborn(key) is { } newborn && !Hold(cold, newborn)) world.GroundItems.Drop(newborn, world.Characters.Next[s].Position, 0);
+                if (Newborn(key) is { } newborn && !Hold(cold, newborn)) Lay(world, newborn, world.Characters.Next[s].Position, 0);
             }
         });
     }
@@ -313,7 +336,10 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
                 if (!carrier.Contents!.Remove(item)) continue;
 
                 moved = true;
-                if (!inventory.HasRoomIn("main", item) || !inventory.Add(item)) world.GroundItems.Drop(item, world.Characters.Next[s].Position, 0);
+                if (inventory.HasRoomIn("main", item) && inventory.Add(item)) continue;
+
+                if (Babies.Holds(item.Record)) Lay(world, item, world.Characters.Next[s].Position, 0);
+                else world.GroundItems.Drop(item, world.Characters.Next[s].Position, 0);
             }
         });
         if (moved) world.Post(ModText.Get("A Baby Carrier holds one baby and up to five jars of baby food."));
@@ -366,7 +392,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
                 continue;
             }
 
-            world.GroundItems.Drop(item, baby.CribAt, 0);
+            Lay(world, item, baby.CribAt, 0);
             world.Post(ModText.Get("A crib is gone. Its baby lies on the ground where it stood."));
             log($"baby {baby.Key}: crib gone, set down");
         }
@@ -456,7 +482,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
     /// <summary>
     /// The name of the character with <paramref name="id"/>, or "someone" when the world no longer knows them.
     /// </summary>
-    static string Name(World world, LastingId id) =>
+    internal static string Name(World world, LastingId id) =>
         world.LastingIds.Find(id) is { IsNone: false } who && world.Characters.TryResolveNext(who, out int s)
         && world.Characters.Cold(s) is { Name.Length: > 0 } cold
             ? cold.Name

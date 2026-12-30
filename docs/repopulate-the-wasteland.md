@@ -308,7 +308,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   mesh on `Bip01 Spine2`, seated where the carrier's Blender file seats its baby (one fit for men and women: the carrier is bound to that bone
   alone). An empty carrier shows none. Display only, found at each check.
 - Where a baby may be (`Families/BabyPlaces.cs`): a character's own inventory (the main grid), a Baby Carrier, or a crib. The engine lets a mod
-  refuse a move only into its own containers, so at each check a baby anywhere else is taken out with a notice: from a character's other bag into
+  refuse a move only into its own containers, so at each check a baby anywhere else is taken out with a notice that says why, where it went and
+  to use a Baby Carrier or a crib instead (`BabyPlaces.HeldNotice`, `LaidNotice`): from a character's other bag into
   their main grid, else their empty worn carrier, else their feet; from a container, a building's storage that is no crib or a bag lying on the
   ground, onto the ground beside it. The ground stays the last resort, so nothing is lost. The game's own stashing, ditching and hauling never
   pick a storage but a crib for a baby (`BabyStores`, the engine's storage filter). A birth puts the baby in an empty worn carrier, else the
@@ -337,6 +338,21 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   round at 2, 4 and 6 m, then where that character stands. With no room in the squad, or no open ground, it stays in the crib with a notice
   saying which. Then growing up starts.
 - The crib has two interaction points (use nodes, `Babies.CribNodes`), one in front of each long side; a carer sent to it walks to the nearer.
+
+## Babies on the ground
+
+`Families/GroundBabies.cs`, run at each family check; the numbers are its constants.
+
+- A baby has 100 health. A predator near a baby lying on the ground goes to it, and one within 3 m eats it for 10 health a game second, so
+  a baby is gone in about 10 seconds: its item leaves the ground and its entry the book. Nothing graphic is shown.
+- A predator is a conscious animal that is not the player's and either eats bodies (its look has a `mouth` point) or belongs to a faction
+  hostile to the player. It notices a baby within 50 m and is sent to it with a move order, again every 5 game seconds while it is on its way.
+- A baby the mod itself lays on the ground (a birth with no room to carry it, one taken out of where it may not be, an old save's baby with
+  its crib gone) is safe for 1 game hour. One the player drops is not.
+- A baby in a crib, or one that eats a jar of baby food, is back at full health.
+- Three warnings go up, each once while the danger lasts: a wild animal is near the baby, it is eating the baby, the baby has been devoured.
+  Each is a notice and a big red line across the upper screen for 5 s, fading over 1 s (`Ui/DangerBanner.cs`, a mod window in the game's
+  banner font that takes no clicks).
 
 ## Baby food
 
@@ -490,7 +506,7 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 ## Saving
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
-save data (`FamilyBook`, version 7 with each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
+save data (`FamilyBook`, version 9 with each baby's health and the hour it is safe on the ground until; version 7 added each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
 each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 
