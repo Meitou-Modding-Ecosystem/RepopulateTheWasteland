@@ -354,5 +354,12 @@
   "A child race never has children.": "У детской расы никогда не бывает детей.",
   "default: yes": "по умолчанию: да",
   "default: no": "по умолчанию: нет",
-  "Click to cycle the default, yes and no.": "Нажмите, чтобы переключать: по умолчанию, да, нет."
+  "Click to cycle the default, yes and no.": "Нажмите, чтобы переключать: по умолчанию, да, нет.",
+  "Baby in arms": "Младенец на руках",
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Несёт младенца без детской переноски: атака и защита в ближнем бою на 10 ниже.",
+  "A wild animal is near the baby of {1} and {2}!": "Дикий зверь рядом с младенцем {1} и {2}!",
+  "A wild animal is eating the baby of {1} and {2}!": "Дикий зверь пожирает младенца {1} и {2}!",
+  "The baby of {1} and {2} has been devoured.": "Младенец {1} и {2} съеден.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was moved back into your arms. Carry it in a Baby Carrier or lay it in a crib instead.": "Младенца нельзя держать в сумке или сундуке, его нужно носить на руках. Он снова у вас на руках. Носите его в детской переноске или уложите в детскую кроватку.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was laid on the ground nearby. Carry it in a Baby Carrier or lay it in a crib instead.": "Младенца нельзя держать в сумке или сундуке, его нужно носить на руках. Его положили на землю рядом. Носите его в детской переноске или уложите в детскую кроватку."
 }

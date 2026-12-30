@@ -354,5 +354,12 @@
   "A child race never has children.": "Ein Kindervolk bekommt nie Kinder.",
   "default: yes": "Standard: ja",
   "default: no": "Standard: nein",
-  "Click to cycle the default, yes and no.": "Klicken, um zwischen Standard, Ja und Nein zu wechseln."
+  "Click to cycle the default, yes and no.": "Klicken, um zwischen Standard, Ja und Nein zu wechseln.",
+  "Baby in arms": "Baby auf dem Arm",
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Trägt ein Baby ohne Babytrage: 10 weniger Nahkampfangriff und Nahkampfverteidigung.",
+  "A wild animal is near the baby of {1} and {2}!": "Ein wildes Tier ist in der Nähe des Babys von {1} und {2}!",
+  "A wild animal is eating the baby of {1} and {2}!": "Ein wildes Tier frisst das Baby von {1} und {2}!",
+  "The baby of {1} and {2} has been devoured.": "Das Baby von {1} und {2} wurde gefressen.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was moved back into your arms. Carry it in a Baby Carrier or lay it in a crib instead.": "Ein Baby kann nicht in einer Tasche oder Truhe bleiben, es muss gehalten werden. Es wurde zurück in deine Arme gelegt. Trag es in einer Babytrage oder leg es in eine Wiege.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was laid on the ground nearby. Carry it in a Baby Carrier or lay it in a crib instead.": "Ein Baby kann nicht in einer Tasche oder Truhe bleiben, es muss gehalten werden. Es wurde in der Nähe auf den Boden gelegt. Trag es in einer Babytrage oder leg es in eine Wiege."
 }

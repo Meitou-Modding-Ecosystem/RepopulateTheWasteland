@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.58.0",
+    "lines": [
+      "Wild animals that hunt or eat bodies come for a baby left on the ground. A big red warning shows when one comes near, when it starts eating and when the baby is lost.",
+      "A baby has health. A crib or a jar of baby food brings it back. A baby the mod sets down itself is safe for an hour.",
+      "The notice for a baby put in a bag or a chest now says why it can't stay there, where it went, and to use a Baby Carrier or a crib."
+    ]
+  },
+  {
+    "version": "0.57.0",
+    "lines": [
+      "Babies go only in your arms, a Baby Carrier or a crib. One put anywhere else is moved back out.",
+      "Carrying a baby in your arms costs 10 melee attack and defence. A Baby Carrier costs nothing, and only a baby in your arms is rocked."
+    ]
+  },
+  {
     "version": "0.56.0",
     "lines": [
       "The Baby Carrier has its own look: a wicker basket on a frame worn on the back, and the baby you carry sits in it."

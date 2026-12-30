@@ -268,7 +268,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         foreach (var command in commands) Handle(world, command);
         if (world.Tick % CheckTicks == 0) Check(world);
         Cradling.Step(world);
-        CarrierBaby.Step(world, Cradling.Cradles);
+        CarrierBaby.Step(world);
         StepSounds(world);
     }
 
@@ -306,6 +306,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         Sheaths.Keep(world, _lying);
         Cradling.Refresh(world);
         CarrierBaby.Refresh(world);
+        BabyPlaces.Arms(world);
     }
 
     /// <summary>
@@ -1705,7 +1706,12 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         hasher.Add(Book.Pregnancies.Count);
         hasher.Add(Book.Lineages.Count);
         hasher.Add(Book.Babies.Count);
-        foreach (var b in Book.Babies.Values.OrderBy(b => b.Key)) hasher.Add(b.Crib is null ? 0UL : Fnv(b.Crib));
+        foreach (var b in Book.Babies.Values.OrderBy(b => b.Key))
+        {
+            hasher.Add(b.Crib is null ? 0UL : Fnv(b.Crib));
+            hasher.Add(b.Health);
+            hasher.Add(b.SafeUntil);
+        }
     }
 
     #endregion

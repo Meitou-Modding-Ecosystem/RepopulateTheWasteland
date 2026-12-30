@@ -149,7 +149,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         var clips = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
         string? laborClip = OwnAnimations(context);
         foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate,
-            Postpartum.Effect, Toddler.Effect, Toddler.FirstSteps])
+            Postpartum.Effect, Toddler.Effect, Toddler.FirstSteps, BabyPlaces.InArms])
             context.AddStatusEffect(effect);
         PostpartumWork.Register(context);
         context.AddJobType(FeedJob.Type, FeedJob.Name);
@@ -165,6 +165,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             PostSound = (sounds, name, at) => PostSound(sounds.Mod ?? context, name, at, sounds.Volume),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
+        context.AddSystem("baby-stores", _ => new BabyStores(), SystemAnchor.End);
         if (JarKeeper.Filter() is not null) context.AddSystem("jar-keeper", _ => JarKeeper.Filter()!, SystemAnchor.End);
         var sizes = BedClothes.Sizes(data);
         context.AddSystem("bed-clothes", build => _clothes = new BedClothesSystem(build.Data, BedClothesWorld.Of(_latest!, build.Data), sizes, context.Log),
@@ -181,6 +182,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         context.AddUi(new CribUi(() => _latest));
         var cribs = new CribDrawing(() => _latest, CribDrawing.MeshesOf(data));
         context.AddFrame(frame => cribs.Draw(frame, context.Meshes));
+        new DangerBanner(() => _latest, context).Register();
         var (arcs, chats, race) = _lines.Counts;
         context.Log($"bond talk: {arcs} arcs, {chats} small talks, {race} race exchanges");
         foreach (string error in _lines.Errors) context.LogError($"bond talk file skipped: {error}");

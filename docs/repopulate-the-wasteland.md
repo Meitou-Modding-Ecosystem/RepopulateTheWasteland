@@ -269,8 +269,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   "<name> is going into labor!" flashes in gold across the top of the screen (`Families/Labor.cs`, `Ui/FamilyUi.cs`). With `rtw_labor` (a 7.5 s loop) she is stopped where she stands (a move order to her own spot, which ends a follow order) and plays
   it until the labor ends; without it (or when her body can't play it), a knock-out lasting the labor and 3 seconds shows the engine's knocked-out pose (`sleeponfloor`). Not
   saved: a labor cut by a load starts again.
-- The baby is a Baby item (see Babies): into an empty Baby Carrier worn on the carrier's back, else their inventory (the main grid, then a
-  worn bag), else on the ground at their feet. A birth gives no carrier. Only when the data has no Baby item is the child born as a character
+- The baby is a Baby item (see Babies): into an empty Baby Carrier worn on the carrier's back, else their inventory (the main grid), else on
+  the ground at their feet. A birth gives no carrier. Only when the data has no Baby item is the child born as a character
   at once, as at an age up, waiting (with one notice) until the carrier's squad
   and faction have room (the engine's caps for a player squad, server caps included; a squad a code mod keeps out of the faction count has
   only the squad cap).
@@ -298,7 +298,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   `enable backpack`) is researched, from the bench's own fabric. It holds one baby and up to five jars of baby food (`Babies.CarrierFood`) and
   nothing else: the engine has no per-bag filter and a worn bag has one grid, so at each check anything else in a carrier a player character
   has (a second baby, a sixth jar, any other item) goes to their main grid, else their feet, with a notice (`Nursery.Extra`).
-- Cradling (`Families/Cradling.cs`): a grown player character carrying a baby (in their inventory or a bag) who stands idle raises their
+- Cradling (`Families/Cradling.cs`): a grown player character carrying a baby in their own inventory (not a Baby Carrier) who stands idle raises their
   arms, rocks the baby and lowers their arms once it leaves them: Kenshi Animations' `kr_cradling_in` (0.8 s), `kr_cradling_hold` (a loop)
   and `kr_cradling_out` (0.8 s), each played as a mod clip. The baby shows in their arms only while they rock it, as the engine's bone mesh
   of its look's held import (`<mesh>_held.mesh`, 0.43 m, `held` in `ItemModels/baby-*.json`) on `Bip01 L Forearm`, placed from the
@@ -306,7 +306,16 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   missing or older than 0.23.0) or for a body that can't play them, nobody cradles. Nothing of it is saved.
 - A worn Baby Carrier with a baby in it shows that baby's own look in the basket (`Families/CarrierBaby.cs`): the same held import as a bone
   mesh on `Bip01 Spine2`, seated where the carrier's Blender file seats its baby (one fit for men and women: the carrier is bound to that bone
-  alone). An empty carrier shows none, and the baby leaves it while the wearer rocks it in their arms. Display only, found at each check.
+  alone). An empty carrier shows none. Display only, found at each check.
+- Where a baby may be (`Families/BabyPlaces.cs`): a character's own inventory (the main grid), a Baby Carrier, or a crib. The engine lets a mod
+  refuse a move only into its own containers, so at each check a baby anywhere else is taken out with a notice that says why, where it went and
+  to use a Baby Carrier or a crib instead (`BabyPlaces.HeldNotice`, `LaidNotice`): from a character's other bag into
+  their main grid, else their empty worn carrier, else their feet; from a container, a building's storage that is no crib or a bag lying on the
+  ground, onto the ground beside it. The ground stays the last resort, so nothing is lost. The game's own stashing, ditching and hauling never
+  pick a storage but a crib for a baby (`BabyStores`, the engine's storage filter). A birth puts the baby in an empty worn carrier, else the
+  main grid, else the ground.
+- A baby in a character's own inventory costs them 10 melee attack and 10 melee defence (status effect Baby in arms, `BabyPlaces.InArms`,
+  however many babies); one in a carrier costs nothing.
 - A baby has no character until it is aged up: it is an entry in the family book (parents, birth time, the birth parent's race) and a Baby
   item whose mod tag is `rtw.baby:<key>`, carried anywhere in a player character's inventory or lying on the ground. The tooltip names the
   parents and the days until the baby is ready to age up. A baby in a crib is the Baby item in the crib's inventory.
@@ -329,6 +338,21 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   round at 2, 4 and 6 m, then where that character stands. With no room in the squad, or no open ground, it stays in the crib with a notice
   saying which. Then growing up starts.
 - The crib has two interaction points (use nodes, `Babies.CribNodes`), one in front of each long side; a carer sent to it walks to the nearer.
+
+## Babies on the ground
+
+`Families/GroundBabies.cs`, run at each family check; the numbers are its constants.
+
+- A baby has 100 health. A predator near a baby lying on the ground goes to it, and one within 3 m eats it for 10 health a game second, so
+  a baby is gone in about 10 seconds: its item leaves the ground and its entry the book. Nothing graphic is shown.
+- A predator is a conscious animal that is not the player's and either eats bodies (its look has a `mouth` point) or belongs to a faction
+  hostile to the player. It notices a baby within 50 m and is sent to it with a move order, again every 5 game seconds while it is on its way.
+- A baby the mod itself lays on the ground (a birth with no room to carry it, one taken out of where it may not be, an old save's baby with
+  its crib gone) is safe for 1 game hour. One the player drops is not.
+- A baby in a crib, or one that eats a jar of baby food, is back at full health.
+- Three warnings go up, each once while the danger lasts: a wild animal is near the baby, it is eating the baby, the baby has been devoured.
+  Each is a notice and a big red line across the upper screen for 5 s, fading over 1 s (`Ui/DangerBanner.cs`, a mod window in the game's
+  banner font that takes no clicks).
 
 ## Baby food
 
@@ -482,7 +506,7 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 ## Saving
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
-save data (`FamilyBook`, version 7 with each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
+save data (`FamilyBook`, version 9 with each baby's health and the hour it is safe on the ground until; version 7 added each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
 each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 

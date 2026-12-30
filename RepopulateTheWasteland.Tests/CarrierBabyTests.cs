@@ -22,16 +22,6 @@ public class CarrierBabyTests
         Assert.Null(CarrierBaby.Mesh(Ids.BabyCarrier, null));
     }
 
-    [Fact]
-    public void TheBabyLeavesTheCarrierWhileItIsRockedInTheArms()
-    {
-        string mesh = Ids.HeldMesh(Ids.Newborn);
-
-        Assert.Equal(mesh, CarrierBaby.Showing(mesh, null));
-        Assert.Equal(mesh, CarrierBaby.Showing(mesh, new Cradling.Cradle(Cradling.Phase.In, 10, mesh)));
-        Assert.Null(CarrierBaby.Showing(mesh, new Cradling.Cradle(Cradling.Phase.Hold, long.MaxValue, mesh)));
-        Assert.Equal(mesh, CarrierBaby.Showing(mesh, new Cradling.Cradle(Cradling.Phase.Out, 10, mesh)));
-    }
 }
 
 public class CarrierBabyWorldTests
@@ -49,17 +39,14 @@ public class CarrierBabyWorldTests
         var carrier = new CarrierBaby();
 
         carrier.Refresh(world);
-        carrier.Step(world, new Dictionary<Meitou.Simulation.CharacterId, Cradling.Cradle>());
+        carrier.Step(world);
         var shown = Assert.Single(cold.BoneMeshes);
         Assert.Equal(new Meitou.Simulation.BoneMesh(CarrierBaby.Key, Ids.HeldMesh(Ids.NewbornTengu), CarrierBaby.Bone, CarrierBaby.Offset, CarrierBaby.Turn),
             shown);
 
-        carrier.Step(world, new Dictionary<Meitou.Simulation.CharacterId, Cradling.Cradle> { [who] = new(Cradling.Phase.Hold, long.MaxValue, "x") });
-        Assert.Empty(cold.BoneMeshes);
-
         Assert.True(bag.Remove(baby));
         carrier.Refresh(world);
-        carrier.Step(world, new Dictionary<Meitou.Simulation.CharacterId, Cradling.Cradle>());
+        carrier.Step(world);
         Assert.Empty(cold.BoneMeshes);
         Assert.Empty(carrier.Shown);
     }

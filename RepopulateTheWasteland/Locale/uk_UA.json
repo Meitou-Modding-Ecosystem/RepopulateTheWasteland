@@ -354,5 +354,12 @@
   "A child race never has children.": "Дитяча раса ніколи не має дітей.",
   "default: yes": "типово: так",
   "default: no": "типово: ні",
-  "Click to cycle the default, yes and no.": "Клацніть, щоб перемикати типове, так і ні."
+  "Click to cycle the default, yes and no.": "Клацніть, щоб перемикати типове, так і ні.",
+  "Baby in arms": "Немовля на руках",
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Несе немовля без нош для немовляти: атака та захист у ближньому бою на 10 нижчі.",
+  "A wild animal is near the baby of {1} and {2}!": "Дикий звір поруч із немовлям {1} і {2}!",
+  "A wild animal is eating the baby of {1} and {2}!": "Дикий звір пожирає немовля {1} і {2}!",
+  "The baby of {1} and {2} has been devoured.": "Немовля {1} і {2} з'їдено.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was moved back into your arms. Carry it in a Baby Carrier or lay it in a crib instead.": "Немовля не можна тримати в сумці чи скрині, його треба носити на руках. Воно знову у вас на руках. Носіть його в ношах для немовляти або покладіть у колиску.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was laid on the ground nearby. Carry it in a Baby Carrier or lay it in a crib instead.": "Немовля не можна тримати в сумці чи скрині, його треба носити на руках. Його поклали на землю поруч. Носіть його в ношах для немовляти або покладіть у колиску."
 }
