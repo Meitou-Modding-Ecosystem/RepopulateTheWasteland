@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Numerics;
 using Meitou.Simulation.Items;
 using RepopulateTheWasteland.Families;
@@ -71,6 +72,28 @@ public class BabyPlacesTests
         Assert.Single(carrier.Contents!.Items, i => Babies.Holds(i.Record));
         Assert.Single(world.GroundItems.All, g => Babies.Holds(g.Item.Record));
         Assert.Empty(other.Contents.Items);
+    }
+
+    [Theory]
+    [InlineData(BabyPlaces.HeldNotice, "arms")]
+    [InlineData(BabyPlaces.LaidNotice, "ground")]
+    public void TheNoticeSaysWhyWhereAndWhatToUseInEveryLanguage(string notice, string where)
+    {
+        Assert.Contains("needs to be held", notice);
+        Assert.Contains(where, notice);
+        Assert.Contains("Baby Carrier", notice);
+        Assert.Contains("crib", notice);
+        Assert.DoesNotContain(";", notice);
+        Assert.DoesNotContain("-", notice);
+
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland.slnx"))) dir = dir.Parent;
+        string locale = Path.Combine(dir!.FullName, "RepopulateTheWasteland", "Locale");
+        foreach (string file in Directory.GetFiles(locale, "*.json"))
+        {
+            var catalogue = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(file))!;
+            Assert.True(catalogue.ContainsKey(notice), Path.GetFileName(file));
+        }
     }
 
     [Fact]

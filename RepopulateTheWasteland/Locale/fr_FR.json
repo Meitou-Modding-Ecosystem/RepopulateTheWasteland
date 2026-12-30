@@ -355,7 +355,11 @@
   "default: yes": "défaut : oui",
   "default: no": "défaut : non",
   "Click to cycle the default, yes and no.": "Cliquez pour alterner entre le défaut, oui et non.",
-  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "Les bébés ne peuvent être portés que dans les bras ou dans une écharpe de portage, ou couchés dans un berceau.",
   "Baby in arms": "Bébé dans les bras",
-  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Porte un bébé sans écharpe de portage : 10 de moins en attaque et en défense au corps à corps."
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Porte un bébé sans écharpe de portage : 10 de moins en attaque et en défense au corps à corps.",
+  "A wild animal is near the baby of {1} and {2}!": "Une bête sauvage rôde près du bébé de {1} et {2} !",
+  "A wild animal is eating the baby of {1} and {2}!": "Une bête sauvage dévore le bébé de {1} et {2} !",
+  "The baby of {1} and {2} has been devoured.": "Le bébé de {1} et {2} a été dévoré.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was moved back into your arms. Carry it in a Baby Carrier or lay it in a crib instead.": "Un bébé ne peut pas rester dans un sac ou un coffre, il doit être porté. Il est revenu dans vos bras. Portez-le dans une écharpe de portage ou couchez-le dans un berceau.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was laid on the ground nearby. Carry it in a Baby Carrier or lay it in a crib instead.": "Un bébé ne peut pas rester dans un sac ou un coffre, il doit être porté. Il a été posé par terre tout près. Portez-le dans une écharpe de portage ou couchez-le dans un berceau."
 }

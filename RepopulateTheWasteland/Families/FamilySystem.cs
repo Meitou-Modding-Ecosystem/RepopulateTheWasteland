@@ -1706,7 +1706,12 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         hasher.Add(Book.Pregnancies.Count);
         hasher.Add(Book.Lineages.Count);
         hasher.Add(Book.Babies.Count);
-        foreach (var b in Book.Babies.Values.OrderBy(b => b.Key)) hasher.Add(b.Crib is null ? 0UL : Fnv(b.Crib));
+        foreach (var b in Book.Babies.Values.OrderBy(b => b.Key))
+        {
+            hasher.Add(b.Crib is null ? 0UL : Fnv(b.Crib));
+            hasher.Add(b.Health);
+            hasher.Add(b.SafeUntil);
+        }
     }
 
     #endregion

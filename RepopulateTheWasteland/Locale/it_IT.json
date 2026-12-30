@@ -355,7 +355,11 @@
   "default: yes": "predefinito: sì",
   "default: no": "predefinito: no",
   "Click to cycle the default, yes and no.": "Clicca per alternare predefinito, sì e no.",
-  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "I neonati si possono portare solo in braccio o in un marsupio, oppure mettere in una culla.",
   "Baby in arms": "Neonato in braccio",
-  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Porta un neonato senza marsupio: 10 in meno di attacco e difesa in mischia."
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Porta un neonato senza marsupio: 10 in meno di attacco e difesa in mischia.",
+  "A wild animal is near the baby of {1} and {2}!": "Un animale selvatico è vicino al bebè di {1} e {2}!",
+  "A wild animal is eating the baby of {1} and {2}!": "Un animale selvatico sta divorando il bebè di {1} e {2}!",
+  "The baby of {1} and {2} has been devoured.": "Il bebè di {1} e {2} è stato divorato.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was moved back into your arms. Carry it in a Baby Carrier or lay it in a crib instead.": "Un bebè non può stare in una borsa o in un baule perché ha bisogno di essere tenuto in braccio. È tornato tra le tue braccia. Portalo in un marsupio o mettilo in una culla.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was laid on the ground nearby. Carry it in a Baby Carrier or lay it in a crib instead.": "Un bebè non può stare in una borsa o in un baule perché ha bisogno di essere tenuto in braccio. È stato posato a terra lì vicino. Portalo in un marsupio o mettilo in una culla."
 }
