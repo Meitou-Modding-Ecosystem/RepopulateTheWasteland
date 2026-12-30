@@ -354,5 +354,8 @@
   "A child race never has children.": "Дитяча раса ніколи не має дітей.",
   "default: yes": "типово: так",
   "default: no": "типово: ні",
-  "Click to cycle the default, yes and no.": "Клацніть, щоб перемикати типове, так і ні."
+  "Click to cycle the default, yes and no.": "Клацніть, щоб перемикати типове, так і ні.",
+  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "Немовлят можна носити лише на руках або в ношах для немовляти чи вкладати в колиску.",
+  "Baby in arms": "Немовля на руках",
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Несе немовля без нош для немовляти: атака та захист у ближньому бою на 10 нижчі."
 }

@@ -354,5 +354,8 @@
   "A child race never has children.": "儿童种族永远不会生孩子。",
   "default: yes": "默认：是",
   "default: no": "默认：否",
-  "Click to cycle the default, yes and no.": "点击在默认、是、否之间切换。"
+  "Click to cycle the default, yes and no.": "点击在默认、是、否之间切换。",
+  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "婴儿只能抱在怀里或放在婴儿背带里携带，或者放进婴儿床。",
+  "Baby in arms": "怀抱婴儿",
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "没有婴儿背带却抱着婴儿：近战攻击和近战防御各降低10。"
 }

@@ -131,6 +131,22 @@ public sealed class CradlingTests
     }
 
     [Fact]
+    public void ABabyInTheCarrierIsNotRocked()
+    {
+        using var world = NewWorld();
+        var (cradling, _) = New();
+        var (who, inventory) = Carrier(world);
+        var carrier = new ItemInstance { Record = Ids.BabyCarrier, Section = "backpack_attach", Contents = new Inventory(7, 5) };
+        inventory.Items.Add(carrier);
+        Assert.True(carrier.Contents!.Add(new ItemInstance { Record = Ids.Newborn, Width = 3, Height = 3, ModTag = Babies.Tag(1) }));
+
+        Run(world, cradling, 3);
+
+        Assert.Null(world.Characters.Cold(who.Slot)!.ModClip);
+        Assert.Empty(cradling.Cradles);
+    }
+
+    [Fact]
     public void AnOrderEndsTheRockingAtOnceAndLeavesNoBabyInTheArms()
     {
         using var world = NewWorld();

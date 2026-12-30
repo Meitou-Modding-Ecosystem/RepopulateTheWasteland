@@ -354,5 +354,8 @@
   "A child race never has children.": "子どもの種族は子を持たない。",
   "default: yes": "既定：はい",
   "default: no": "既定：いいえ",
-  "Click to cycle the default, yes and no.": "クリックで既定、はい、いいえを切り替える。"
+  "Click to cycle the default, yes and no.": "クリックで既定、はい、いいえを切り替える。",
+  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "赤ん坊は腕に抱くか、ベビーキャリアに入れて運ぶか、ベビーベッドに寝かせることしかできません。",
+  "Baby in arms": "赤ん坊を抱いている",
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "ベビーキャリアなしで赤ん坊を運んでいる：近接攻撃と近接防御が10下がる。"
 }

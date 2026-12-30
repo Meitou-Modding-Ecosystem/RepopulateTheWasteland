@@ -354,5 +354,8 @@
   "A child race never has children.": "Uma raça infantil nunca tem filhos.",
   "default: yes": "padrão: sim",
   "default: no": "padrão: não",
-  "Click to cycle the default, yes and no.": "Clique para alternar entre o padrão, sim e não."
+  "Click to cycle the default, yes and no.": "Clique para alternar entre o padrão, sim e não.",
+  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "Bebês só podem ser carregados nos braços ou em um Carregador de Bebê, ou deitados em um berço.",
+  "Baby in arms": "Bebê no colo",
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Carregando um bebê sem Carregador de Bebê: 10 a menos de ataque e defesa corpo a corpo."
 }
