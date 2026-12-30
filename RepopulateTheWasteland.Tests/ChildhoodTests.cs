@@ -152,6 +152,81 @@ public sealed class ChildhoodTests
     public void AGrownChildTakesItsRacesNameUnlessThePlayerNamedIt(string name, string record, string race, string? grown) =>
         Assert.Equal(grown, FamilySystem.GrownName(name, record, race));
 
+    [Theory]
+    [InlineData("Shek child", "Shek child", "Ruka", "Ruka")]
+    [InlineData("Ana", "Shek child", "Ruka", null)]
+    [InlineData("Shek child", "Shek child", null, null)]
+    [InlineData("Shek child", "Shek child", "", null)]
+    public void AChildWhoStandsUpTakesARandomNameUnlessItHasOne(string name, string record, string? picked, string? expected)
+    {
+        ulong asked = 0;
+        Assert.Equal(expected, FamilySystem.ChildName(name, record, roll => { asked = roll; return picked; }, 42));
+        if (name == record) Assert.Equal(42ul, asked);
+    }
+
+    /// <summary>
+    /// A child halfway grown from a toddler height of 55 to 100 and a stomach of 135 to 100.
+    /// </summary>
+    static Lineage Halfway() => new(new(1), new(2), new(3), 0)
+    {
+        StartHeight = 55, AdultHeight = 100, Shown = 0.5f, Body = { ["Stomach"] = (135, 100) },
+    };
+
+    static FcsRecord LookWith(float height, float stomach)
+    {
+        var look = new FcsRecord { StringId = "look", RecordType = FcsRecordType.CharacterAppearance };
+        look.Floats[Inheritance.HeightSlider] = height;
+        look.Floats["Stomach"] = stomach;
+        look.Floats["Jaw"] = 100;
+        return look;
+    }
+
+    [Fact]
+    public void AnEditedChildIsShownAtItsGrowingSize()
+    {
+        var now = ToddlerEdits.Now(Halfway(), LookWith(120, 80));
+
+        Assert.Equal(77.5f, now.Floats[Inheritance.HeightSlider]);
+        Assert.Equal(117.5f, now.Floats["Stomach"]);
+        Assert.Equal(100, now.Floats["Jaw"]);
+    }
+
+    [Fact]
+    public void RandomizingAChildChangesTheLookItGrowsUpToNotItsSize()
+    {
+        var line = Halfway();
+
+        // The editor showed the child clamped to the grown limits (height 80, stomach 117.5); the player randomized the height only.
+        ToddlerEdits.Retarget(line, LookWith(112, 117.5f), LookWith(80, 117.5f));
+
+        Assert.Equal(112, line.AdultHeight);
+        Assert.Equal(55, line.StartHeight);
+        Assert.Equal((135f, 100f), line.Body["Stomach"]);
+        Assert.True(ToddlerEdits.Now(line, LookWith(112, 117.5f)).Floats[Inheritance.HeightSlider] < 100);
+    }
+
+    [Fact]
+    public void ResettingOrOnlyRenamingAChildLeavesItsGrownLook()
+    {
+        var line = Halfway();
+
+        ToddlerEdits.Retarget(line, LookWith(80, 117.5f), LookWith(80, 117.5f));
+
+        Assert.Equal(100, line.AdultHeight);
+        Assert.Equal((135f, 100f), line.Body["Stomach"]);
+    }
+
+    [Fact]
+    public void WithoutTheEditorsLimitsAnEditedChildOnlyKeepsItsSize()
+    {
+        var line = Halfway();
+
+        ToddlerEdits.Retarget(line, LookWith(112, 90), null);
+
+        Assert.Equal(100, line.AdultHeight);
+        Assert.Equal((135f, 100f), line.Body["Stomach"]);
+    }
+
     [Fact]
     public void TheLogNamesACharacterWithItsId()
     {
