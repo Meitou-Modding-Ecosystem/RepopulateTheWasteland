@@ -355,7 +355,11 @@
   "default: yes": "por defecto: sí",
   "default: no": "por defecto: no",
   "Click to cycle the default, yes and no.": "Haz clic para alternar entre lo predeterminado, sí y no.",
-  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "Los bebés solo se pueden llevar en brazos o en un portabebés, o acostar en una cuna.",
   "Baby in arms": "Bebé en brazos",
-  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Lleva un bebé sin portabebés: 10 menos de ataque cuerpo a cuerpo y de defensa cuerpo a cuerpo."
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "Lleva un bebé sin portabebés: 10 menos de ataque cuerpo a cuerpo y de defensa cuerpo a cuerpo.",
+  "A wild animal is near the baby of {1} and {2}!": "¡Un animal salvaje está cerca del bebé de {1} y {2}!",
+  "A wild animal is eating the baby of {1} and {2}!": "¡Un animal salvaje se está comiendo al bebé de {1} y {2}!",
+  "The baby of {1} and {2} has been devoured.": "El bebé de {1} y {2} ha sido devorado.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was moved back into your arms. Carry it in a Baby Carrier or lay it in a crib instead.": "Un bebé no puede quedarse en una bolsa o un cofre porque necesita que lo sostengan. Ha vuelto a tus brazos. Llévalo en un portabebés o acuéstalo en una cuna.",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was laid on the ground nearby. Carry it in a Baby Carrier or lay it in a crib instead.": "Un bebé no puede quedarse en una bolsa o un cofre porque necesita que lo sostengan. Lo han dejado en el suelo cerca. Llévalo en un portabebés o acuéstalo en una cuna."
 }

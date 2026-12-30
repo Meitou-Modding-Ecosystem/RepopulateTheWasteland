@@ -22,15 +22,38 @@ public static class BabyPlaces
     public static bool Stores(string? storageRecord, string? item) => item is null || !Babies.Holds(item) || storageRecord is not null && Ids.IsCrib(storageRecord);
 
     /// <summary>
-    /// Takes every baby out of where it may not be, with a notice when any moved.
+    /// Takes every baby out of where it may not be, with a notice when any moved; the babies it laid on the ground go into <paramref name="laid"/>.
     /// </summary>
-    public static void Check(World world)
+    public static void Check(World world, List<ItemInstance>? laid = null)
     {
-        bool moved = Bags(world);
-        moved |= Containers(world);
-        moved |= Storages(world);
-        moved |= GroundBags(world);
-        if (moved) world.Post(ModText.Get("Babies can only be carried in your arms or a Baby Carrier, or laid in a crib."));
+        laid ??= [];
+        int before = laid.Count;
+        bool moved = Bags(world, laid);
+        moved |= Containers(world, laid);
+        moved |= Storages(world, laid);
+        moved |= GroundBags(world, laid);
+        if (moved) world.Post(ModText.Get(laid.Count > before ? LaidNotice : HeldNotice));
+    }
+
+    /// <summary>
+    /// The notice when a misplaced baby went back to the character's own inventory or carrier: why, where it went, and what to use instead.
+    /// </summary>
+    public const string HeldNotice = "A baby can't be kept in a bag or a chest because it needs to be held. It was moved back into your arms. "
+        + "Carry it in a Baby Carrier or lay it in a crib instead.";
+
+    /// <summary>
+    /// The notice when a misplaced baby was laid on the ground: why, where it went, and what to use instead.
+    /// </summary>
+    public const string LaidNotice = "A baby can't be kept in a bag or a chest because it needs to be held. It was laid on the ground nearby. "
+        + "Carry it in a Baby Carrier or lay it in a crib instead.";
+
+    /// <summary>
+    /// Lays <paramref name="baby"/> on the ground at <paramref name="at"/> and notes it in <paramref name="laid"/>.
+    /// </summary>
+    static void Lay(World world, ItemInstance baby, Vector3 at, List<ItemInstance> laid)
+    {
+        world.GroundItems.Drop(baby, at, 0);
+        laid.Add(baby);
     }
 
     /// <summary>
@@ -42,7 +65,7 @@ public static class BabyPlaces
     /// <summary>
     /// Babies in a character's bag that is no carrier go to their main grid, else their empty worn carrier, else their feet.
     /// </summary>
-    static bool Bags(World world)
+    static bool Bags(World world, List<ItemInstance> laid)
     {
         bool moved = false;
         var table = world.Characters;
@@ -56,7 +79,7 @@ public static class BabyPlaces
                 if (!bag.Contents!.Remove(baby)) continue;
 
                 moved = true;
-                if (!Carry(inventory, baby)) world.GroundItems.Drop(baby, table.Next[s].Position, 0);
+                if (!Carry(inventory, baby)) Lay(world, baby, table.Next[s].Position, laid);
             }
         }
 
@@ -78,12 +101,12 @@ public static class BabyPlaces
     /// <summary>
     /// Babies in a container (a chest, a cupboard, anything of the game's with contents) lie down beside it.
     /// </summary>
-    static bool Containers(World world)
+    static bool Containers(World world, List<ItemInstance> laid)
     {
         bool moved = false;
         foreach (var container in world.Fixtures.All)
         {
-            if (container.Contents is { } contents) moved |= Out(world, contents, container.Position);
+            if (container.Contents is { } contents) moved |= Out(world, contents, container.Position, laid);
         }
 
         return moved;
@@ -92,14 +115,14 @@ public static class BabyPlaces
     /// <summary>
     /// Babies in a building's storage that is no crib lie down beside the building.
     /// </summary>
-    static bool Storages(World world)
+    static bool Storages(World world, List<ItemInstance> laid)
     {
         bool moved = false;
         foreach (var machine in world.Machines.All)
         {
             if (machine.Storage is not { } storage || world.Buildings.Find(machine.Site) is { } site && Ids.IsCrib(site.Record)) continue;
 
-            moved |= Out(world, storage, machine.Position);
+            moved |= Out(world, storage, machine.Position, laid);
         }
 
         return moved;
@@ -108,12 +131,12 @@ public static class BabyPlaces
     /// <summary>
     /// Babies in a bag lying on the ground (no carrier) lie down beside it.
     /// </summary>
-    static bool GroundBags(World world)
+    static bool GroundBags(World world, List<ItemInstance> laid)
     {
         bool moved = false;
         foreach (var lying in world.GroundItems.All.Where(g => g.Item.Contents is not null).ToArray())
         {
-            if (lying.Item.Record != Ids.BabyCarrier) moved |= Out(world, lying.Item.Contents!, lying.Position);
+            if (lying.Item.Record != Ids.BabyCarrier) moved |= Out(world, lying.Item.Contents!, lying.Position, laid);
         }
 
         return moved;
@@ -122,14 +145,14 @@ public static class BabyPlaces
     /// <summary>
     /// Lays every baby in <paramref name="contents"/> (and in bags inside it) on the ground at <paramref name="at"/>.
     /// </summary>
-    static bool Out(World world, Inventory contents, Vector3 at)
+    static bool Out(World world, Inventory contents, Vector3 at, List<ItemInstance> laid)
     {
         bool moved = false;
         foreach (var baby in contents.All().Where(i => Babies.Holds(i.Record)).ToArray())
         {
             if (!contents.Remove(baby)) continue;
 
-            world.GroundItems.Drop(baby, at, 0);
+            Lay(world, baby, at, laid);
             moved = true;
         }
 

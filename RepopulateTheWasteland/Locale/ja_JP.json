@@ -355,7 +355,11 @@
   "default: yes": "既定：はい",
   "default: no": "既定：いいえ",
   "Click to cycle the default, yes and no.": "クリックで既定、はい、いいえを切り替える。",
-  "Babies can only be carried in your arms or a Baby Carrier, or laid in a crib.": "赤ん坊は腕に抱くか、ベビーキャリアに入れて運ぶか、ベビーベッドに寝かせることしかできません。",
   "Baby in arms": "赤ん坊を抱いている",
-  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "ベビーキャリアなしで赤ん坊を運んでいる：近接攻撃と近接防御が10下がる。"
+  "Carrying a baby without a Baby Carrier: 10 less melee attack and melee defence.": "ベビーキャリアなしで赤ん坊を運んでいる：近接攻撃と近接防御が10下がる。",
+  "A wild animal is near the baby of {1} and {2}!": "野生の獣が{1}と{2}の赤ん坊に近づいている！",
+  "A wild animal is eating the baby of {1} and {2}!": "野生の獣が{1}と{2}の赤ん坊を食べている！",
+  "The baby of {1} and {2} has been devoured.": "{1}と{2}の赤ん坊は食べられてしまった。",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was moved back into your arms. Carry it in a Baby Carrier or lay it in a crib instead.": "赤ん坊は抱いていなければならないので、袋や箱には入れておけない。赤ん坊は腕の中に戻された。ベビーキャリアに入れて運ぶか、ベビーベッドに寝かせよう。",
+  "A baby can't be kept in a bag or a chest because it needs to be held. It was laid on the ground nearby. Carry it in a Baby Carrier or lay it in a crib instead.": "赤ん坊は抱いていなければならないので、袋や箱には入れておけない。赤ん坊は近くの地面に寝かされた。ベビーキャリアに入れて運ぶか、ベビーベッドに寝かせよう。"
 }
