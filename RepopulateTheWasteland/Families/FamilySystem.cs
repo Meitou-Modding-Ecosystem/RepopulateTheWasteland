@@ -152,6 +152,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     Cradling? _cradling;
 
     /// <summary>
+    /// The babies shown in worn Baby Carriers (<see cref="Families.CarrierBaby"/>).
+    /// </summary>
+    public CarrierBaby CarrierBaby { get; } = new();
+
+    /// <summary>
     /// Draws the partners of a couple animation and the carriers in labor without the weapons on their back and hip.
     /// </summary>
     public Sheaths Sheaths { get; } = new(data, cold => CharacterRefresh.Refresh(data, cold, CharacterRefreshKind.Equipment));
@@ -263,6 +268,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         foreach (var command in commands) Handle(world, command);
         if (world.Tick % CheckTicks == 0) Check(world);
         Cradling.Step(world);
+        CarrierBaby.Step(world, Cradling.Cradles);
         StepSounds(world);
     }
 
@@ -299,6 +305,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         Publish(world, settings, now);
         Sheaths.Keep(world, _lying);
         Cradling.Refresh(world);
+        CarrierBaby.Refresh(world);
     }
 
     /// <summary>

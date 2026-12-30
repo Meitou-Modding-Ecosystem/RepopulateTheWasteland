@@ -542,3 +542,7 @@ deps/
 
 # The bond talk fill script's batch in flight (tools/translate-bond-lines.py)
 .bond-translate.json
+
+# The Baby Carrier's own model, made from its Blender file (docs/repopulate-the-wasteland.md "Babies")
+!/RepopulateTheWasteland/items/carrier/*.mesh
+!/RepopulateTheWasteland/items/carrier/*.dds

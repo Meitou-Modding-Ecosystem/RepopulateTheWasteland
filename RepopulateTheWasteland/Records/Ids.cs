@@ -67,6 +67,18 @@ public static class Ids
     public const string BabyCarrier = "30-" + FileName;
 
     /// <summary>
+    /// The carrier's own look: its MATERIAL_SPECS_CLOTHING, and the meshes and textures of its model in <c>items/carrier</c> (docs/repopulate-the-wasteland.md
+    /// "Babies"), by their paths in the install as the game's worn items name theirs.
+    /// </summary>
+    public const string BabyCarrierLook = "46-" + FileName, BabyCarrierMesh = CarrierFiles + "_male.mesh",
+        BabyCarrierMeshFemale = CarrierFiles + "_female.mesh", BabyCarrierTexture = CarrierFiles + "_d.dds", BabyCarrierNormals = CarrierFiles + "_n.dds";
+
+    /// <summary>
+    /// The path in the install of the carrier's model files without their endings.
+    /// </summary>
+    const string CarrierFiles = @".\mods\RepopulateTheWasteland\items\carrier\rtw_baby_carrier";
+
+    /// <summary>
     /// The crib, where a baby ready for it is put and aged up.
     /// </summary>
     public const string Crib = "31-" + FileName;
