@@ -215,8 +215,6 @@
   "Open": "打开",
   "Growing up": "成长中",
   "A child stands up": "孩子站起来了",
-  "Open the character editor to give the child a name.": "打开角色编辑器为孩子取名。",
-  "Name the child": "为孩子取名",
   "Later": "稍后",
   "Partner: {1}, trying for a child": "伴侣：{1}，正在备孕",
   "Pregnant: {1} ({2})": "怀孕中：{1} ({2})",
@@ -334,5 +332,11 @@
   "Click to keep this animation off this furniture.": "点击让这个动画不用这件家具。",
   "Click to let this animation try this furniture. It may look wrong or not play.": "点击让这个动画试用这件家具。它可能看起来不对或无法播放。",
   "Family planning window size (%)": "家庭计划窗口大小（%）",
-  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "在适合你文字的大小之上，家庭计划窗口有多大。它的 − 和 + 按钮也能改变它。"
+  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "在适合你文字的大小之上，家庭计划窗口有多大。它的 − 和 + 按钮也能改变它。",
+  "Done": "完成",
+  "{1} has grown up": "{1}已经长大成人",
+  "Open the character editor to change their looks.": "打开角色编辑器来修改外貌。",
+  "Edit looks": "编辑外貌",
+  "Give the child a name.": "给孩子起个名字。",
+  "You can change their looks once they are grown.": "等孩子长大后可以修改外貌。"
 }

@@ -164,6 +164,14 @@ public sealed class ChildhoodTests
         if (name == record) Assert.Equal(42ul, asked);
     }
 
+    [Theory]
+    [InlineData("  Ruka ", "Shek child", "Ruka")]
+    [InlineData("Ruka", "Ruka", null)]
+    [InlineData("   ", "Ruka", null)]
+    [InlineData(null, "Ruka", null)]
+    public void TheBirthPopUpRenamesOnlyToANewNonEmptyName(string? typed, string current, string? given) =>
+        Assert.Equal(given, RepopulateTheWasteland.Ui.FamilyUi.NameToGive(typed, current));
+
     /// <summary>
     /// A child halfway grown from a toddler height of 55 to 100 and a stomach of 135 to 100.
     /// </summary>

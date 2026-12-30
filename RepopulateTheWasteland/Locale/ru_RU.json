@@ -215,8 +215,6 @@
   "Open": "Открыть",
   "Growing up": "Растёт",
   "A child stands up": "Ребёнок встаёт на ноги",
-  "Open the character editor to give the child a name.": "Откройте редактор персонажа, чтобы дать ребёнку имя.",
-  "Name the child": "Дать имя",
   "Later": "Позже",
   "Partner: {1}, trying for a child": "Партнёр: {1}, хотят ребёнка",
   "Pregnant: {1} ({2})": "Беременность: {1} ({2})",
@@ -334,5 +332,11 @@
   "Click to keep this animation off this furniture.": "Нажмите, чтобы эта анимация не использовала эту мебель.",
   "Click to let this animation try this furniture. It may look wrong or not play.": "Нажмите, чтобы эта анимация попробовала эту мебель. Она может выглядеть неправильно или не играть.",
   "Family planning window size (%)": "Размер окна планирования семьи (%)",
-  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "Насколько велико окно планирования семьи сверх размера, подходящего к вашему тексту. Его кнопки − и + тоже меняют его."
+  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "Насколько велико окно планирования семьи сверх размера, подходящего к вашему тексту. Его кнопки − и + тоже меняют его.",
+  "Done": "Готово",
+  "{1} has grown up": "{1} вырос",
+  "Open the character editor to change their looks.": "Открой редактор персонажа, чтобы изменить внешность.",
+  "Edit looks": "Изменить внешность",
+  "Give the child a name.": "Дай ребёнку имя.",
+  "You can change their looks once they are grown.": "Внешность можно будет изменить, когда он вырастет."
 }

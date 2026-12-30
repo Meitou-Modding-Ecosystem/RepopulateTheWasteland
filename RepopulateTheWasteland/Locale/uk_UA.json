@@ -215,8 +215,6 @@
   "Open": "Відкрити",
   "Growing up": "Дорослішає",
   "A child stands up": "Дитина стає на ноги",
-  "Open the character editor to give the child a name.": "Відкрийте редактор персонажа, щоб дати дитині ім'я.",
-  "Name the child": "Дати дитині ім'я",
   "Later": "Пізніше",
   "Partner: {1}, trying for a child": "Партнер: {1}, намагаються мати дитину",
   "Pregnant: {1} ({2})": "Вагітність: {1} ({2})",
@@ -334,5 +332,11 @@
   "Click to keep this animation off this furniture.": "Натисніть, щоб ця анімація не використовувала ці меблі.",
   "Click to let this animation try this furniture. It may look wrong or not play.": "Натисніть, щоб ця анімація спробувала ці меблі. Вона може виглядати неправильно або не грати.",
   "Family planning window size (%)": "Розмір вікна планування родини (%)",
-  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "Наскільки велике вікно планування родини понад розмір, що пасує до вашого тексту. Його кнопки − і + теж його змінюють."
+  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "Наскільки велике вікно планування родини понад розмір, що пасує до вашого тексту. Його кнопки − і + теж його змінюють.",
+  "Done": "Готово",
+  "{1} has grown up": "{1} виріс",
+  "Open the character editor to change their looks.": "Відкрий редактор персонажа, щоб змінити зовнішність.",
+  "Edit looks": "Змінити зовнішність",
+  "Give the child a name.": "Дай дитині ім'я.",
+  "You can change their looks once they are grown.": "Зовнішність можна буде змінити, коли вона виросте."
 }

@@ -215,8 +215,6 @@
   "Open": "開く",
   "Growing up": "成長中",
   "A child stands up": "子どもが立ち上がった",
-  "Open the character editor to give the child a name.": "キャラクターエディタを開いて子供に名前を付けよう。",
-  "Name the child": "名前を付ける",
   "Later": "後で",
   "Partner: {1}, trying for a child": "パートナー：{1}、子作り中",
   "Pregnant: {1} ({2})": "妊娠中：{1} ({2})",
@@ -334,5 +332,11 @@
   "Click to keep this animation off this furniture.": "クリックでこのアニメーションにこの家具を使わせない。",
   "Click to let this animation try this furniture. It may look wrong or not play.": "クリックでこのアニメーションにこの家具を試させる。見た目がおかしくなったり再生されなかったりする。",
   "Family planning window size (%)": "家族計画ウィンドウの大きさ（%）",
-  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "文字に合わせた大きさに加えて、家族計画ウィンドウをどれだけ大きくするか。ウィンドウの − と + のボタンでも変えられる。"
+  "How large the Family planning window is, on top of the size that fits your text. Its − and + buttons change it too.": "文字に合わせた大きさに加えて、家族計画ウィンドウをどれだけ大きくするか。ウィンドウの − と + のボタンでも変えられる。",
+  "Done": "完了",
+  "{1} has grown up": "{1}は大人になった",
+  "Open the character editor to change their looks.": "キャラクターエディターを開いて見た目を変えよう。",
+  "Edit looks": "見た目を編集",
+  "Give the child a name.": "子どもに名前を付けよう。",
+  "You can change their looks once they are grown.": "見た目は大人になってから変えられる。"
 }
