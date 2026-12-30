@@ -11,7 +11,7 @@ namespace RepopulateTheWasteland.Records;
 /// game Bread's where the data lacks them), 3 x 3 in an inventory; the Baby
 /// Carrier, a copy of the game's Scavenger's Basket worn on the back with room for one baby and its food, made at the Clothing Bench once Clothing
 /// Manufacture is researched; and the Crib in each of its looks (<see cref="Ids.Cribs"/>, the structure import's from <c>Structures/crib*.glb</c>)
-/// with the game Bed's build cost and nobody sleeping in it, one build menu entry, taught by <see cref="FamilyResearch"/>. The carrier keeps the game's look until it has its own.
+/// with the game Bed's build cost and nobody sleeping in it, one build menu entry, taught by <see cref="FamilyResearch"/>. The carrier is worn as its own model.
 /// </summary>
 public static class ChildhoodRecords
 {
@@ -24,7 +24,7 @@ public static class ChildhoodRecords
         var records = new List<FcsRecord>();
         var bread = Named(game, Ids.Bread, FcsRecordType.Item, Ids.BreadName);
         if (bread is not null) records.AddRange(Ids.Newborns.Select(n => Newborn(game, bread, n)));
-        if (bread is not null && Basket(game) is { } basket) records.AddRange([Carrier(basket), .. Crafted(game)]);
+        if (bread is not null && Basket(game) is { } basket) records.AddRange([CarrierLook(), Carrier(basket), .. Crafted(game)]);
         if (BedRecords.GameBed(game) is { } bed)
         {
             // The menu offers a group's members from the last in the list first, so the plain crib comes last.
@@ -108,11 +108,33 @@ public static class ChildhoodRecords
     public const int CarrierWidth = 7, CarrierHeight = 5;
 
     /// <summary>
-    /// The basket under the carrier's id and name, worth nothing to a trader, with room for one baby and its food.
+    /// The carrier's material: its own diffuse and normal maps, no dye.
+    /// </summary>
+    static FcsRecord CarrierLook()
+    {
+        var look = new FcsRecord { StringId = Ids.BabyCarrierLook, Flags = 0x10, Name = "Baby Carrier", RecordType = FcsRecordType.MaterialSpecsClothing };
+        look.Floats["paint factor 1"] = look.Floats["paint factor 2"] = 0;
+        look.Floats["specular mult"] = 1;
+        look.Ints["material type"] = 0;
+        look.Filenames["texture map"] = Ids.BabyCarrierTexture;
+        look.Filenames["normal map"] = Ids.BabyCarrierNormals;
+        look.Filenames["color map"] = "";
+        return look;
+    }
+
+    /// <summary>
+    /// The basket under the carrier's id and name, worth nothing to a trader, with room for one baby and its food, worn as the carrier's own
+    /// model (a basket on a frame, the baby on the wearer's back; <see cref="Families.CarrierBaby"/> draws the baby in it): on the ground too, and
+    /// its inventory picture is drawn from it.
     /// </summary>
     static FcsRecord Carrier(GameRecord basket)
     {
         var record = BedRecords.Copy(basket, Ids.BabyCarrier, ModText.Get("Baby Carrier"));
+        record.Filenames["mesh"] = Ids.BabyCarrierMesh;
+        record.Filenames["mesh female"] = Ids.BabyCarrierMeshFemale;
+        record.References["material"] = [new FcsReference(Ids.BabyCarrierLook, 0, 0, 0)];
+        record.Filenames["ground mesh"] = record.Filenames["icon"] = "";
+        record.Bools["auto icon image"] = true;
         record.Ints["value"] = 0;
         record.Ints["storage size width"] = CarrierWidth;
         record.Ints["storage size height"] = CarrierHeight;

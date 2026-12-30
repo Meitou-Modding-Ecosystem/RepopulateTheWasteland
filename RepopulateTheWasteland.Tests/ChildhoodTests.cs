@@ -257,8 +257,29 @@ public sealed class ChildhoodTests
         Assert.Equal("Baby Carrier", carrier.Name);
         Assert.Equal(0, carrier.Ints["value"]);
         Assert.Equal(12, carrier.Ints["slot"]);
-        Assert.Equal("12-test", carrier.GetReferences("material").Single().TargetStringId);
     }
+
+    [Fact]
+    public void TheCarrierIsWornAsItsOwnModel()
+    {
+        var game = Built(Game());
+        var carrier = game.Find(Ids.BabyCarrier)!;
+        var look = game.Find(Ids.BabyCarrierLook)!;
+
+        Assert.Equal((@".\mods\RepopulateTheWasteland\items\carrier\rtw_baby_carrier_male.mesh", @".\mods\RepopulateTheWasteland\items\carrier\rtw_baby_carrier_female.mesh"),
+            (carrier.Filenames["mesh"], carrier.Filenames["mesh female"]));
+        Assert.Equal(Ids.BabyCarrierLook, carrier.GetReferences("material").Single().TargetStringId);
+        Assert.Equal(FcsRecordType.MaterialSpecsClothing, look.Type);
+        Assert.Equal((Ids.BabyCarrierTexture, Ids.BabyCarrierNormals), (look.Filenames["texture map"], look.Filenames["normal map"]));
+        Assert.All(new[] { Ids.BabyCarrierMesh, Ids.BabyCarrierMeshFemale, Ids.BabyCarrierTexture, Ids.BabyCarrierNormals },
+            path => Assert.True(File.Exists(Path.Combine(ModItems(), "..", "..", path[@".\mods\".Length..].Replace('\\', '/'))), path));
+    }
+
+    /// <summary>
+    /// The mod's items folder in the repo, which the package ships as it is.
+    /// </summary>
+    static string ModItems([System.Runtime.CompilerServices.CallerFilePath] string here = "") =>
+        Path.Combine(Path.GetDirectoryName(here)!, "..", "RepopulateTheWasteland", "items");
 
     [Fact]
     public void TheCarrierHasRoomForOneBabyAndFiveJars()

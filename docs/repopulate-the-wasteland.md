@@ -285,7 +285,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (`Babies.ItemOf`), so a baby made again keeps it. Each is 3 x 3 in an inventory, no food, worth 0, one to a stack, with the game Bread's
   physics and weight (`1946-gamedata.base`); without the imported models (a data without the mod's import, the tests) it keeps the Bread's
   look. The Baby Carrier (`30-RepopulateTheWasteland.mod`) is the game's Scavenger's Basket (`45554-changes_otto.mod`,
-  rebirth.mod) worth 0 cats (placeholder look), its storage 7 x 5 (one baby and five jars of baby food). The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
+  rebirth.mod) worth 0 cats, worn as its own model (a basket on a frame, `items/carrier/rtw_baby_carrier_male.mesh` and `_female.mesh`
+  with `_d.dds` and `_n.dds`, material `46-RepopulateTheWasteland.mod`; on the ground too, its picture drawn from it), its storage 7 x 5 (one baby and five jars of baby food). The Crib (`31-RepopulateTheWasteland.mod`) is the look `Structures/crib.glb`
   (block 4, `900400-RepopulateTheWasteland.mod`, 1.1 m tall) with the game Bed's build cost, taught by Family Planning; without the look it is
   the game Bed. The Bone Crib (`43-`, `Structures/crib-bone.glb`, block 5, 0.76 m tall), Hiver Crib (`44-`, `crib-hiver.glb`, block 6,
   0.69 m) and Skeleton Crib (`45-`, `crib-skeleton.glb`, block 7, 0.81 m) are the same crib in another look (`Ids.Cribs`), each about 1.16 m
@@ -303,6 +304,9 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   of its look's held import (`<mesh>_held.mesh`, 0.43 m, `held` in `ItemModels/baby-*.json`) on `Bip01 L Forearm`, placed from the
   Blender scene of the clip. Any order, a fight, being carried or another clip ends it at once. Without the three clips (Kenshi Animations
   missing or older than 0.23.0) or for a body that can't play them, nobody cradles. Nothing of it is saved.
+- A worn Baby Carrier with a baby in it shows that baby's own look in the basket (`Families/CarrierBaby.cs`): the same held import as a bone
+  mesh on `Bip01 Spine2`, seated where the carrier's Blender file seats its baby (one fit for men and women: the carrier is bound to that bone
+  alone). An empty carrier shows none, and the baby leaves it while the wearer rocks it in their arms. Display only, found at each check.
 - A baby has no character until it is aged up: it is an entry in the family book (parents, birth time, the birth parent's race) and a Baby
   item whose mod tag is `rtw.baby:<key>`, carried anywhere in a player character's inventory or lying on the ground. The tooltip names the
   parents and the days until the baby is ready to age up. A baby in a crib is the Baby item in the crib's inventory.
