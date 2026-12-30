@@ -141,6 +141,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public IReadOnlyList<string> InLabor { get; private set; } = [];
 
     /// <summary>
+    /// Grown carriers rocking their babies when they stand idle (<see cref="Families.Cradling"/>).
+    /// </summary>
+    public Cradling Cradling => _cradling ??= new Cradling(Book);
+
+    /// <summary>
+    /// The cradling, made on first use.
+    /// </summary>
+    Cradling? _cradling;
+
+    /// <summary>
     /// Draws the partners of a couple animation and the carriers in labor without the weapons on their back and hip.
     /// </summary>
     public Sheaths Sheaths { get; } = new(data, cold => CharacterRefresh.Refresh(data, cold, CharacterRefreshKind.Equipment));
@@ -251,6 +261,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         foreach (var command in commands) Handle(world, command);
         if (world.Tick % CheckTicks == 0) Check(world);
+        Cradling.Step(world);
         StepSounds(world);
     }
 
@@ -286,6 +297,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         Nursery.Check(world, settings, now, AgeUp);
         Publish(world, settings, now);
         Sheaths.Keep(world, _lying);
+        Cradling.Refresh(world);
     }
 
     /// <summary>

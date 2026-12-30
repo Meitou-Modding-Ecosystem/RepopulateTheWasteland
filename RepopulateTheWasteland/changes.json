@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.51.0",
+    "lines": [
+      "A grown character carrying a baby rocks it in their arms while they stand idle, and lowers their arms when the baby is put away. This needs Kenshi Animations 0.23.0 or newer."
+    ]
+  },
+  {
     "version": "0.50.0",
     "lines": [
       "When a child stands up, a small window lets you keep its name or type a new one. The character editor waits until the child has grown up, then a window offers to change its looks."
