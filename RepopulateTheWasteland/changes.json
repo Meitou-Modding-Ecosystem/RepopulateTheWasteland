@@ -6,6 +6,12 @@
     ]
   },
   {
+    "version": "0.51.1",
+    "lines": [
+      "The ninja baby now shows its own dark wraps in cribs, on the ground and in a carrier's arms instead of the basket baby's look."
+    ]
+  },
+  {
     "version": "0.51.0",
     "lines": [
       "A grown character carrying a baby rocks it in their arms while they stand idle, and lowers their arms when the baby is put away. This needs Kenshi Animations 0.23.0 or newer."
