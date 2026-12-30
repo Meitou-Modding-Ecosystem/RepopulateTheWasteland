@@ -216,4 +216,41 @@ public sealed class AnimationSoundsTests
         Assert.Equal(placed, CoupleStaging.Resolve(withPlace, placement).Play!.Sounds);
         Assert.Null(CoupleStaging.Resolve(animation with { Sounds = null }, placement).Play!.Sounds);
     }
+
+    /// <summary>
+    /// A couple's first sound is logged once: where it plays when the game queued it, else why nothing is heard; later repeats log nothing.
+    /// </summary>
+    [Fact]
+    public void TheFirstSoundIsLogged()
+    {
+        var lines = new List<string>();
+        var log = new Log();
+        Run(new AnimationSoundPlayer(log.Post, (_, count) => (ulong)count, lines.Add), new AnimationSounds("breath.wav", 1),
+            3 * AnimationSoundPlayer.TicksPerSecond);
+        Assert.Equal(3, log.Posted.Count);
+        Assert.Equal(["couple 1+2: sound breath.wav playing at 5,0,0"], lines);
+
+        lines.Clear();
+        Run(new AnimationSoundPlayer((_, _, _) => null, (_, count) => (ulong)count, lines.Add), new AnimationSounds("breath.wav", 1),
+            2 * AnimationSoundPlayer.TicksPerSecond);
+        Assert.Contains("the game queued nothing", Assert.Single(lines));
+
+        lines.Clear();
+        var player = new AnimationSoundPlayer(log.Post, (_, count) => (ulong)count, lines.Add);
+        player.Keep(Couple, new AnimationSounds("breath.wav", 1), Sire, new CharacterId(9, 1), 100);
+        player.Step(0, Where);
+        Assert.Contains("a partner is not in the world", Assert.Single(lines));
+    }
+
+    /// <summary>
+    /// The line logged when a couple starts its clips names the animation, the clips and the sounds, or none.
+    /// </summary>
+    [Fact]
+    public void ThePlayIsLogged()
+    {
+        var play = new CouplePlay("big", "little") { Sounds = new AnimationSounds("a.wav", 2) };
+        Assert.Equal("couple 1+2 plays rtw.extensions.animation1 (big, little), sounds: a.wav",
+            FamilySystem.PlayLine(Couple, "rtw.extensions.animation1", play));
+        Assert.Equal("couple 1+2 plays ? (big, little), sounds: none", FamilySystem.PlayLine(Couple, null, play with { Sounds = null }));
+    }
 }
