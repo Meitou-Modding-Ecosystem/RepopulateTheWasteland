@@ -212,7 +212,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// <summary>
     /// The couple animations' sounds playing now.
     /// </summary>
-    public AnimationSoundPlayer Sounds => _sounds ??= new AnimationSoundPlayer(PostSound, SoundRoll);
+    public AnimationSoundPlayer Sounds => _sounds ??= new AnimationSoundPlayer(PostSound, SoundRoll, log);
 
     /// <summary>
     /// <see cref="Sounds"/>' value, made on first use.
@@ -644,7 +644,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     void Play(World world, (ulong, ulong) key, CharacterId sire, CharacterId birth, CouplePlay play, CouplePlacement placement)
     {
-        if (!_together.TryGetValue(key, out var together) || together.Play != play) _together[key] = together = (world.Tick, play);
+        if (!_together.TryGetValue(key, out var together) || together.Play != play)
+        {
+            _together[key] = together = (world.Tick, play);
+            log(PlayLine(key, Book.Couples.FirstOrDefault(c => (c.A.Value, c.B.Value) == key)?.Animation, play));
+        }
 
         long until = world.Tick + CheckTicks + 1;
         var (sireDrawn, birthDrawn) = Drawn(world, sire, placement.Frame, play);
@@ -654,6 +658,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         _lying.Add(birth);
         Sounds.Keep(key, play.Sounds, sire, birth, until);
     }
+
+    /// <summary>
+    /// The log line when a couple starts a pair of clips: which animation, which clips, and its sounds (none, or the clips that will play).
+    /// </summary>
+    public static string PlayLine((ulong A, ulong B) couple, string? animation, CouplePlay play) =>
+        $"couple {couple.A}+{couple.B} plays {animation ?? "?"} ({play.SireClip}, {play.BirthClip}), sounds: "
+        + (play.Sounds is { } sounds ? string.Join(", ", sounds.Clips.Select(c => c.Name)) : "none");
 
     /// <summary>
     /// Where the play's roots are drawn in the world (null: where each lies): the bed's frame placed as the bed is.

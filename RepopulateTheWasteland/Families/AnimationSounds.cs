@@ -118,7 +118,8 @@ public sealed record AnimationSounds(IReadOnlyList<AnimationSound> Clips)
 /// </summary>
 /// <param name="post">Plays a sound at a world point, returning what stops it (by fade seconds), or null when nothing was queued.</param>
 /// <param name="roll">A number for the couple and its count of clips played so far: the random order's pick.</param>
-public sealed class AnimationSoundPlayer(Func<AnimationSounds, string, Vector3, Action<float>?>? post, Func<(ulong, ulong), int, ulong> roll)
+public sealed class AnimationSoundPlayer(Func<AnimationSounds, string, Vector3, Action<float>?>? post, Func<(ulong, ulong), int, ulong> roll,
+    Action<string>? log = null)
 {
     /// <summary>
     /// Ticks in a game second.
@@ -224,7 +225,9 @@ public sealed class AnimationSoundPlayer(Func<AnimationSounds, string, Vector3, 
         int index = NextIndex(playing.Sounds, playing.Last, roll(couple, playing.Count));
         var clip = playing.Sounds.Clips[index];
         playing.Stop?.Invoke(FadeSeconds);
-        playing.Stop = Spot(playing, where) is { } at ? post?.Invoke(playing.Sounds, clip.Name, at) : null;
+        var spot = Spot(playing, where);
+        playing.Stop = spot is { } at ? post?.Invoke(playing.Sounds, clip.Name, at) : null;
+        if (playing.Count == 0) log?.Invoke(FirstPlay(couple, clip.Name, spot, playing.Stop is not null));
         playing.Last = index;
         playing.Count++;
         playing.Next = tick + Math.Max(1, (long)MathF.Round(clip.Seconds * TicksPerSecond));
@@ -234,6 +237,15 @@ public sealed class AnimationSoundPlayer(Func<AnimationSounds, string, Vector3, 
     /// The clip after <paramref name="last"/> (-1: none yet): the next in order, or one picked by <paramref name="roll"/> that is not the last
     /// while there are others.
     /// </summary>
+    /// <summary>
+    /// The log line for a couple's first sound: played, or why nothing was heard (no place for it, or the game queued nothing: no such
+    /// file, no world or no audio).
+    /// </summary>
+    public static string FirstPlay((ulong A, ulong B) couple, string clip, Vector3? spot, bool queued) =>
+        spot is null ? $"couple {couple.A}+{couple.B}: sound {clip} not played, a partner is not in the world"
+        : queued ? $"couple {couple.A}+{couple.B}: sound {clip} playing at {spot.Value.X:0},{spot.Value.Y:0},{spot.Value.Z:0}"
+        : $"couple {couple.A}+{couple.B}: sound {clip} not played, the game queued nothing (file missing, no audio or no world)";
+
     public static int NextIndex(AnimationSounds sounds, int last, ulong roll)
     {
         int count = sounds.Clips.Count;
