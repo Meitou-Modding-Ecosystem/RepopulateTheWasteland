@@ -48,7 +48,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// Salts of the mod's rolls.
     /// </summary>
     const ulong ChanceSalt = 0x5254_5743_4841_4E43, CoinSalt = 0x5254_5743_4F49_4E00, MixSalt = 0x5254_574D_4958_0000,
-        LeanSalt = 0x5254_574C_4541_4E00, FavourSalt = 0x5254_5746_4156_0000, NameSalt = 0x5254_574E_414D_4500;
+        LeanSalt = 0x5254_574C_4541_4E00, FavourSalt = 0x5254_5746_4156_0000, NameSalt = 0x5254_574E_414D_4500,
+        ChildLookSalt = 0x5254_5743_4C4F_4F4B;
 
     /// <summary>
     /// Everything kept per game.
@@ -1080,6 +1081,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (world.Characters.Cold(child.Slot)?.Appearance?.Race is { } race)
             blended = Inheritance.Pick(blended, a, b, lean, (look, field, id) => Fits(look, field, id, race));
         Edit(world, child, Inheritance.Beardless(blended));
+        if (LookOf(world, child) is { } inherited && Childlike(world, child, line, inherited)) Edit(world, child, inherited);
         line.AdultHeight = HeightOf(world, child);
 
         if (LookOf(world, child) is not { } adult) return;
@@ -1264,6 +1266,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         look.Floats[Inheritance.HeightSlider] = Inheritance.Height(line.StartHeight, line.AdultHeight, progress);
         foreach (var (slider, (start, adult)) in line.Body) look.Floats[slider] = ToddlerBody.At(start, adult, progress);
+        if (progress >= 1) GrownLook(world, child, line, look);
+        else Childlike(world, child, line, look);
         if (progress >= 1) Edit(world, child, look);
         else if (line.Body.Count > 0) Give(world, child, Inheritance.Beardless(look));
         else Edit(world, child, Inheritance.Beardless(look));
@@ -1794,6 +1798,35 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         proposed.Strings[key] = id;
         return data.Appearances?.Sanitize(proposed, race)?.Strings.GetValueOrDefault(key) == id;
     }
+
+    /// <summary>
+    /// Keeps a growing child's <paramref name="look"/> to a child's head and hair (<see cref="ChildLooks.Childlike"/>), picked from what its race
+    /// offers its sex by rolls of its own; whether it changed the look. Nothing without the child's race.
+    /// </summary>
+    bool Childlike(World world, CharacterId child, Lineage line, FcsRecord look)
+    {
+        if (world.Characters.Cold(child.Slot)?.Appearance?.Race is not { } race) return false;
+
+        bool female = look.Bools.TryGetValue("sex female", out bool f) && f;
+        return ChildLooks.Childlike(look, line, key => Offered(race, key, female), (key, id) => Fits(look, key, id, race),
+            i => Roll(world, line.Child.Value, ChildLookSalt, i));
+    }
+
+    /// <summary>
+    /// Gives a grown child's <paramref name="look"/> back the head and hair it inherited (<see cref="ChildLooks.Grown"/>).
+    /// </summary>
+    void GrownLook(World world, CharacterId child, Lineage line, FcsRecord look)
+    {
+        if (world.Characters.Cold(child.Slot)?.Appearance?.Race is not { } race) return;
+
+        ChildLooks.Grown(look, line, (key, id) => Fits(look, key, id, race));
+    }
+
+    /// <summary>
+    /// The heads <paramref name="race"/> offers the sex, or its hair styles, by string id.
+    /// </summary>
+    static IEnumerable<string> Offered(GameRecord race, string key, bool female) =>
+        race.GetReferences(key == ChildLooks.HeadKey ? female ? "heads female" : "heads male" : "hairs").Select(r => r.TargetStringId);
 
     static float HeightOf(World world, CharacterId who) =>
         LookOf(world, who)?.Floats.TryGetValue(Inheritance.HeightSlider, out float h) == true ? h : float.NaN;

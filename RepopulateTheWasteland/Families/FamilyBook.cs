@@ -130,6 +130,18 @@ public sealed class Lineage(LastingId child, LastingId birthParent, LastingId ot
     public double HeldAge { get; set; } = double.NaN;
 
     /// <summary>
+    /// The head it inherited, given back once it is grown while it shows a plain one (<see cref="ChildLooks"/>); null until it is first kept to a
+    /// child's head (layout 8).
+    /// </summary>
+    public string? GrownHead { get; set; }
+
+    /// <summary>
+    /// The hair it inherited, given back once it is grown while it shows a short style (<see cref="ChildLooks"/>); null until it is first kept to
+    /// a child's hair (layout 8).
+    /// </summary>
+    public string? GrownHair { get; set; }
+
+    /// <summary>
     /// Whether <paramref name="id"/> is one of its parents.
     /// </summary>
     public bool IsParent(LastingId id) => !id.IsNone && (BirthParent == id || OtherParent == id);
@@ -154,7 +166,7 @@ public sealed class FamilyBook
     /// <summary>
     /// The sidecar layout's version.
     /// </summary>
-    public const int SaveVersion = 7;
+    public const int SaveVersion = 8;
 
     /// <summary>
     /// The couples.
@@ -391,6 +403,7 @@ public sealed class FamilyBook
         WriteBodies(w);
         WriteRegistered(w);
         WriteHunger(w);
+        WriteGrownLooks(w);
     }
 
     /// <summary>
@@ -559,6 +572,43 @@ public sealed class FamilyBook
     }
 
     /// <summary>
+    /// Writes the head and hair each growing child gets back once grown (layout 8): only the lines that keep one.
+    /// </summary>
+    void WriteGrownLooks(BinaryWriter w)
+    {
+        var kept = Lineages.Values.Where(l => l.GrownHead is not null || l.GrownHair is not null).OrderBy(l => l.Child.Value).ToList();
+        w.Write(kept.Count);
+        foreach (var l in kept)
+        {
+            w.Write(l.Child.Value);
+            w.Write(l.GrownHead is not null);
+            w.Write(l.GrownHead ?? "");
+            w.Write(l.GrownHair is not null);
+            w.Write(l.GrownHair ?? "");
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteGrownLooks"/> wrote. A child of an older save keeps none and is kept to a child's head and hair at its next
+    /// growth step.
+    /// </summary>
+    void ReadGrownLooks(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var child = new LastingId(r.ReadUInt64());
+            bool hasHead = r.ReadBoolean();
+            string head = r.ReadString();
+            bool hasHair = r.ReadBoolean();
+            string hair = r.ReadString();
+            if (!Lineages.TryGetValue(child, out var line)) continue;
+
+            line.GrownHead = hasHead ? head : null;
+            line.GrownHair = hasHair ? hair : null;
+        }
+    }
+
+    /// <summary>
     /// Replaces the book with what <paramref name="stream"/> holds; a layout from a newer version leaves it empty.
     /// </summary>
     public void Read(Stream stream)
@@ -600,6 +650,7 @@ public sealed class FamilyBook
         if (version >= 5) ReadBodies(r);
         if (version >= 6) ReadRegistered(r);
         if (version >= 7) ReadHunger(r);
+        if (version >= 8) ReadGrownLooks(r);
     }
 
     /// <summary>

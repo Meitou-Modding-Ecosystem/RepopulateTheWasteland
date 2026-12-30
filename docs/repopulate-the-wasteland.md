@@ -380,8 +380,12 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 - 30 days (setting) from standing up. The child stands up with a toddler's body (`Families/ToddlerBody.cs`; decided: look 3, "Chubby", of
   the toddler pictures) and grows each of its sliders evenly to its blended adult look in twentieths: Height 55, Leg length 88, Frame 80,
-  Shoulders 75, Arm bulk 120, Legs bulk 120, Stomach 135, Waist 115, Hands 70, Feet 70, Neck length 70, Breast size 0 (100 neutral). Head,
-  face, hair and colours are the adult look's from the start. Several are below the races' editor limits, so while it grows the look is
+  Shoulders 75, Arm bulk 120, Legs bulk 120, Stomach 135, Waist 115, Hands 70, Feet 70, Neck length 70, Breast size 0 (100 neutral). Face
+  sliders and colours are the adult look's from the start. Head and hair are too, unless the head has paint, a tattoo, makeup or scars in its
+  texture or the hair is longer than short (`Families/ChildLooks.cs`, lists in `Families/ChildLookData/`: 368 painted heads of the base game
+  and common face mods, 63 short and shaved styles, judged from each texture and how far each hair mesh reaches below the head). Then it shows
+  a plain head or short style its race offers its sex, picked by a roll of its own (no short style: none), and gets what it inherited back
+  once grown (saved, layout 8). A child of an older save is changed at its next growth step. Several are below the races' editor limits, so while it grows the look is
   built past them through the engine's internal look builder (`CharacterAssembly.ApplyLook`, found by reflection); on an engine without it,
   or once grown, it is an edit within the limits. The character editor knows only the grown limits, so it shows a growing child at full
   size (Randomize and Reset too); the mod no longer opens it on a growing child, but a surgeon or the debug menu still can. At the first check after the edit is confirmed, the child is back at its size for how far it has grown
