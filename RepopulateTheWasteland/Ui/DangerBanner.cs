@@ -24,15 +24,17 @@ public sealed class DangerBanner(Func<FamilySystem?> system, ModContext context)
     const double HoldSeconds = 5, FadeSeconds = 1;
 
     /// <summary>
-    /// The layout: a strip across the upper screen, its text in the game's banner font, centred, red, taking no clicks.
+    /// The layout: a strip across the upper screen, its text in the game's banner font, centred, red, wrapped inside a margin (on one line a
+    /// long warning ran off both sides of a 1600 x 900 screen), taking no clicks.
     /// </summary>
     const string Layout = """
         <MyGUI type="Layout" version="3.2.0">
-          <Widget type="Widget" skin="PanelEmpty" position_real="0 0.16 1 0.14" layer="Window" name="RtwDangerRoot">
+          <Widget type="Widget" skin="PanelEmpty" position_real="0 0.12 1 0.22" layer="Window" name="RtwDangerRoot">
             <Property key="NeedMouse" value="false"/>
-            <Widget type="TextBox" skin="TextBox" position_real="0 0 1 1" align="Stretch" name="RtwDangerText">
+            <Widget type="TextBox" skin="TextBox" position_real="0.06 0 0.88 1" align="Stretch" name="RtwDangerText">
               <Property key="FontName" value="Kenshi_BannerTextFont"/>
               <Property key="TextAlign" value="Center"/>
+              <Property key="WordWrap" value="true"/>
               <Property key="TextColour" value="0.92 0.1 0.08"/>
               <Property key="TextShadow" value="true"/>
               <Property key="NeedMouse" value="false"/>
@@ -97,6 +99,7 @@ public sealed class DangerBanner(Func<FamilySystem?> system, ModContext context)
     {
         double fade = Math.Clamp((HoldSeconds + FadeSeconds - _since.Elapsed.TotalSeconds) / FadeSeconds, 0, 1);
         bind.Bindings.Text["RtwDangerText"] = _text;
+        bind.Bindings.Properties["RtwDangerText"] = new Dictionary<string, string> { ["WordWrap"] = "true", ["TextAlign"] = "Center" };
         bind.Bindings.Properties["RtwDangerRoot"] = new Dictionary<string, string>
         {
             ["Alpha"] = fade.ToString("0.###", CultureInfo.InvariantCulture),
