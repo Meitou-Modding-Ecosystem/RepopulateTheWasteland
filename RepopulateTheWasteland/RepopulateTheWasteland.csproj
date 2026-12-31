@@ -27,6 +27,9 @@
     <!-- Their translations (Bonds/BondText.cs), named bonds-locale/<code>.json. -->
     <EmbeddedResource Include="Bonds/Locale/*.json" LogicalName="bonds-locale/%(Filename)%(Extension)" WithCulture="false" />
     <!-- The painted heads and short hair styles a growing child is kept to (Families/ChildLooks.cs), named child-looks/<file>.txt. -->
+    <!-- The in-game guide's pages and their translations (Guide/GuideText.cs). -->
+    <EmbeddedResource Include="Guide/guide.json" LogicalName="guide/guide.json" />
+    <EmbeddedResource Include="Guide/Locale/*.json" LogicalName="guide-locale/%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="Families/ChildLookData/*.txt" LogicalName="child-looks/%(Filename)%(Extension)" />
   </ItemGroup>
 
