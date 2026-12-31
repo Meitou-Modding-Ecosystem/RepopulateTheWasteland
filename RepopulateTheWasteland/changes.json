@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.59.0",
+    "lines": [
+      "A new guide explains family planning step by step: the research, bonds, the planning window and its tabs, couples, babies, growing up, and which settings change or turn off each part.",
+      "It opens once by itself. Open it again with the Guide button on the Family planning window, the Guide row in the mod's settings, or the key action Families: guide."
+    ]
+  },
+  {
     "version": "0.58.1",
     "lines": [
       "The red warning about a baby in danger now fits on the screen.",
