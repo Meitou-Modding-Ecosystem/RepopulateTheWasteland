@@ -11,7 +11,7 @@ namespace RepopulateTheWasteland.Ui;
 /// The Family Planning Board's interface (docs/repopulate-the-wasteland.md "Family Planning Board"): its building panel button, which opens or
 /// closes the board's window, and Esc to close it.
 /// </summary>
-public sealed class BoardUi(Func<FamilySystem?> families, Func<BondSystem?> bonds, ModContext context) : IUiExtension
+public sealed class BoardUi(Func<FamilySystem?> families, Func<BondSystem?> bonds, ModContext context, GuideWindow guide) : IUiExtension
 {
     /// <summary>
     /// The board's panel button's place among all mods' buttons (<c>UiBuildingAction.Priority</c>, higher shows higher up): above other mods'.
@@ -21,7 +21,7 @@ public sealed class BoardUi(Func<FamilySystem?> families, Func<BondSystem?> bond
     /// <summary>
     /// The board's window.
     /// </summary>
-    readonly BoardWindow _window = new(families, bonds, context);
+    readonly BoardWindow _window = new(families, bonds, context) { OpenGuide = guide.Open };
 
     public string Id => RepopulateTheWastelandEntry.Id + ".board";
 
@@ -51,7 +51,7 @@ public sealed class BoardUi(Func<FamilySystem?> families, Func<BondSystem?> bond
     /// </summary>
     bool Key(UiKeyInput input)
     {
-        if (!input.Cancel || !_window.IsOpen) return false;
+        if (!input.Cancel || !_window.IsOpen || guide.IsOpen) return false;
 
         _window.Close();
         return true;

@@ -134,6 +134,12 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             if (raceChoices is not null) raceChoices.Set(text);
             else FamilySettings.Current.RaceChoices = text;
         };
+        var guideShown = settings.Settings.FirstOrDefault(s => s.Key == nameof(FamilySettings.GuideShown));
+        FamilySettings.SaveGuideShown = () =>
+        {
+            if (guideShown is not null) guideShown.Set(true);
+            else FamilySettings.Current.GuideShown = true;
+        };
         var windowSize = settings.Settings.FirstOrDefault(s => s.Key == nameof(FamilySettings.WindowSize));
         FamilySettings.SaveWindowSize = size =>
         {
@@ -178,7 +184,10 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
 
         // Key actions register only during Initialize; an extension's Register runs later, so this one is added here.
         context.AddKeyAction("families.window", ModText.Mark("Family window"), key => family.Toggle(key.Selected.FirstOrDefault()));
-        context.AddUi(new BoardUi(() => _latest, () => _bonds, context));
+        var guide = new GuideWindow(context);
+        context.AddUi(guide);
+        context.AddKeyAction("families.guide", ModText.Mark("Families: guide"), _ => guide.Toggle());
+        context.AddUi(new BoardUi(() => _latest, () => _bonds, context, guide));
         context.AddUi(new CribUi(() => _latest));
         var cribs = new CribDrawing(() => _latest, CribDrawing.MeshesOf(data));
         context.AddFrame(frame => cribs.Draw(frame, context.Meshes));

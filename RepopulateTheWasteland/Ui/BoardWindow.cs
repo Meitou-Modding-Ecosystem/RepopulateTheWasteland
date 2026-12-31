@@ -144,6 +144,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     public void Open(Tab tab) => (IsOpen, _tab, _page, _couple) = (true, tab, 0, CharacterId.None);
 
     /// <summary>
+    /// Opens the guide on a page (the title bar's Guide button); none: no button.
+    /// </summary>
+    public Action<int>? OpenGuide { get; init; }
+
+    /// <summary>
     /// The partner whose couple's animations the Couples tab shows (none: the list of couples).
     /// </summary>
     CharacterId _couple = CharacterId.None;
@@ -206,6 +211,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     void SizeButtons(UiNode panel)
     {
         float left = Width - Margin - 32 - 2 * 36;
+        if (OpenGuide is not null) panel.Children.Add(Button(ModText.Get("Guide"), "guide", left - 124, 12, 116, tooltip: ModText.Get("How family planning works")));
         panel.Children.Add(Button("−", "size|-1", left, 12, 32, _zoom.CanShrink, ModText.Get("Make the window smaller")));
         panel.Children.Add(Button("+", "size|1", left + 36, 12, 32, _zoom.CanGrow, ModText.Get("Make the window larger, up to the whole screen")));
     }
@@ -1095,6 +1101,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             case "close":
                 Close();
                 break;
+            case "guide":
+                OpenGuide?.Invoke(Guide.GuideText.IndexOf(GuidePage(_tab)));
+                break;
             case "tab":
                 (_tab, _page, _couple) = (Enum.Parse<Tab>(parts[1]), 0, CharacterId.None);
                 break;
@@ -1136,6 +1145,17 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 break;
         }
     }
+
+    /// <summary>
+    /// The English title of the guide's page for a tab: the page on the tab's subject, else the planning window's.
+    /// </summary>
+    public static string GuidePage(Tab tab) => tab switch
+    {
+        Tab.Bonds => "Bonds",
+        Tab.Couples => "Couples and pregnancy",
+        Tab.Family => "Babies",
+        _ => "The planning window",
+    };
 
     /// <summary>
     /// A button that changes the world.
