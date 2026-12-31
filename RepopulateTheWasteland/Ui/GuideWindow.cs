@@ -96,10 +96,18 @@ public sealed class GuideWindow(ModContext context) : IUiExtension
     public string Id => RepopulateTheWastelandEntry.Id + ".guide";
 
     /// <summary>
-    /// Opens the window on <paramref name="page"/>.
+    /// Opens guide page <paramref name="page"/> somewhere else first (the game's Tutorials window, <see cref="GuideTutorials"/>); true when it
+    /// did, and this window stays closed. Null: always this window.
+    /// </summary>
+    public Func<int, bool>? OpenElsewhere { get; set; }
+
+    /// <summary>
+    /// Opens the guide on <paramref name="page"/>: in <see cref="OpenElsewhere"/> where it opens, else in this window.
     /// </summary>
     public void Open(int page = 0)
     {
+        if (OpenElsewhere?.Invoke(page) == true) return;
+
         IsOpen = true;
         Page = Math.Clamp(page, 0, Math.Max(0, GuideText.Pages.Count - 1));
         AppDomain.CurrentDomain.SetData(OpenSlot, Id);

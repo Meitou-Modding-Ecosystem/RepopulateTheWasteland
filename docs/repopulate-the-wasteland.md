@@ -21,6 +21,10 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   key action "Families: guide" (no default key). It opens once by itself in the first world the player runs with it, about 90 frames after
   the world is ready and only while no What's new window holds the shared slot (`meitou.whats-new.open`), then the hidden setting
   `GuideShown` keeps it from opening again. While open it holds that slot, so no What's new window opens over it. Esc or × closes it.
+- In the game's Tutorials window (F1) where the engine has mod tutorials (`ModContext.AddTutorial`, MeitouClient docs/modding.md
+  "Tutorials", found by reflection in `Guide/GuideTutorials.cs`): a row per guide page titled "Families: <page>", its paragraphs as pages,
+  then its settings four to a page. Every way of opening the guide then opens F1 on that page's row; the guide's own window opens only on an
+  older game or when F1 can't open (a modal screen).
 - Translations: `Guide/Locale/<code>.json` (English text to translation, embedded as `guide-locale/<code>.json`), one per language, every
   text of the guide and nothing else, no dashes or semicolons (`GuideTests`). After changing `guide.json`, update all ten.
 
