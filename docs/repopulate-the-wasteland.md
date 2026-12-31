@@ -10,6 +10,20 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   another mod changed still gets it all. It keeps the id of the boards' research before 0.42.0, so a game that finished that knows it all.
 - The Baby Carrier stays with the game's Clothing Manufacture (Babies).
 
+## Guide
+
+- An in-game guide (`Ui/GuideWindow.cs`, text `Guide/guide.json` read by `Guide/GuideText.cs`): seven pages (getting started, bonds, the
+  planning window, couples and pregnancy, babies, growing up, settings), listed on the left, the open one's text on the right with Previous
+  and Next. The settings page names each setting by its label and says what changing it does; `GuideTests` fails on a label the settings
+  no longer have. Drawn 980 by 600 design units at the board's zoom (`WindowZoom`, setting **Family planning window size (%)**), rows wrapped
+  by the text's measured width (between words, and between Chinese or Japanese characters).
+- Opens from the Family planning window's **Guide** button (on the page for the tab shown), the setting **Guide** (Open the guide), and the
+  key action "Families: guide" (no default key). It opens once by itself in the first world the player runs with it, about 90 frames after
+  the world is ready and only while no What's new window holds the shared slot (`meitou.whats-new.open`), then the hidden setting
+  `GuideShown` keeps it from opening again. While open it holds that slot, so no What's new window opens over it. Esc or × closes it.
+- Translations: `Guide/Locale/<code>.json` (English text to translation, embedded as `guide-locale/<code>.json`), one per language, every
+  text of the guide and nothing else, no dashes or semicolons (`GuideTests`). After changing `guide.json`, update all ten.
+
 ## Double bed
 
 - Build menu `INTERIOR`, taught by Family Planning, inside or outside. Costs and heals as the game's Bed (it copies the Bed's functionality,
@@ -46,6 +60,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 - Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
   cousins can. A couple from a save made before bonds keeps its pairing and starts its arc.
+- The title bar's **Guide** button opens the guide (Guide above) on the page for the tab shown.
 - The character panel keeps a read-only Partner line and a Family line that opens the family window (also a key action, "Families: window",
   no default key).
 
@@ -454,7 +469,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Settings
 
-Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, toddler work speed, first steps, walking up to speed, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
+Guide (opens the guide), Conception, Skeletons and Hive can have children, pregnancy length, baby in the carrier, growing up, toddler work speed, first steps, walking up to speed, chance per night, any bed in the same building (off), wait after a birth, pregnancy penalties, newborn health, labor, postpartum hours,
 baths clear postpartum, bond days to court, pair at any bond level (off), daily bond chance, together distance, bond talk, talking distance, hours between chats, chats a day before pairing, Family planning window size (`Families/FamilySettings.cs`).
 "Races" opens the board's Races tab in a game (Races above).
 "Couple animations" opens the board's Animations tab in a game: every registered couple animation with the mod it comes from (its
@@ -515,4 +530,4 @@ saved. The status effects save with the character and are put right on load.
 
 Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
 docs/whats-new.md) lists each release since from `RepopulateTheWasteland/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
-the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top.
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top. The guide (Guide above) waits for it.

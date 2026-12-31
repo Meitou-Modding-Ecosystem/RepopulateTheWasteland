@@ -20,6 +20,29 @@ public sealed class FamilySettings
     public bool Conception { get; set; } = true;
 
     /// <summary>
+    /// Opens the in-game guide (<see cref="Ui.GuideWindow"/>; in a game only).
+    /// </summary>
+    [Setting("Guide", Button = "Open the guide",
+        Hint = "How families work: research, bonds, the planning board, babies and these settings. Opens in a game.")]
+    public Action OpenGuide => () => OpenGuideWindow?.Invoke();
+
+    /// <summary>
+    /// What <see cref="OpenGuide"/> does: set by the guide once it is registered.
+    /// </summary>
+    internal static Action? OpenGuideWindow { get; set; }
+
+    /// <summary>
+    /// Whether the guide has opened by itself once (<see cref="Ui.GuideWindow"/>). Never shown in the menu.
+    /// </summary>
+    [Setting("Guide shown", VisibleWhen = nameof(HideSeenVersion))]
+    public bool GuideShown { get; set; }
+
+    /// <summary>
+    /// Keeps the guide as shown: through the settings group once registered (so it is saved), else on this object.
+    /// </summary>
+    internal static Action? SaveGuideShown { get; set; }
+
+    /// <summary>
     /// Whether Skeleton and Hive characters can have children (off by default).
     /// </summary>
     [Setting("Skeletons and Hive can have children", Hint = "Off: robots and hivers never have children.")]

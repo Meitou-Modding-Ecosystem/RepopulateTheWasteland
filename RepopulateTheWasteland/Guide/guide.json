@@ -1,0 +1,92 @@
+{
+  "pages": [
+    {
+      "title": "Getting started",
+      "paragraphs": [
+        "Repopulate The Wasteland lets your people grow close, become couples and raise children. This guide shows how it works. Open it again at any time with the Guide button on the Family planning window, the Guide row on the mod's settings, or the key action Families: guide.",
+        "First research Family Planning at any research bench. It takes two hours and needs no books, and it teaches the Double Bed, the Family Planning Board, the cribs, the RTW Cooking Fire and the jars of baby food.",
+        "Build a Family Planning Board, select it and press Family planning on its panel. That opens the planning window, where you manage everything below.",
+        "Build a Double Bed for each couple. The Baby Carrier is made at the Clothing Bench once Clothing Manufacture is researched."
+      ]
+    },
+    {
+      "title": "Bonds",
+      "paragraphs": [
+        "Your people grow close by sharing their days: fighting side by side, giving first aid, training at the dummies together, resting near each other and arriving in a town together. A soak in the Bathhouse mod's tubs or a meal at Tin-Fist's House of Pancakes counts too.",
+        "A pair gains at most one bond day each game day, and a bond never fades. Strangers become Friendly, then Close, then Courting after 10 bond days. A notice tells you each time.",
+        "Close pairs and couples talk as they travel. Their words show in the dialogue log.",
+        "Animals and growing children don't bond. Skeletons and Hive bond like anyone."
+      ]
+    },
+    {
+      "title": "The planning window",
+      "paragraphs": [
+        "People: every grown character with their partner, and whether they can sire or give birth. Click Sire or Birth to cycle the race's default, yes and no for that one person.",
+        "Bonds: choose a squad, then someone on the left and someone on the right, to see their bond, their personalities and how they get along. Encourage them makes half of each one's chats wait for the other. Pair as a couple shows once they are courting.",
+        "Couples: each couple, whether they are trying for a child, and the animations they lie together with. Unpair ends a couple.",
+        "Family: pregnancies and growing children with their parents.",
+        "Animations: every couple animation from every mod. Turn each on or off for everyone, swap its parts, and choose the furniture it may use.",
+        "Races: which races have children, and whether their men and women sire or carry. Your choices count in every save.",
+        "The minus and plus buttons beside the close button make the window smaller or larger."
+      ]
+    },
+    {
+      "title": "Couples and pregnancy",
+      "paragraphs": [
+        "When a pair is courting, press Pair as a couple on the Bonds tab. Only two grown people who are not close kin can be a couple. Pairing someone ends their old couple.",
+        "On the Couples tab, switch the couple to Trying for a child. Each night both sleep in the same Double Bed, they have a 10% chance to conceive. If they can't, a notice says why.",
+        "A pregnancy lasts 18 days and the status line shows the days left. From a third of the way in, athletics and strength drop and a belly grows.",
+        "At the end the parent giving birth goes into labor for a minute. The baby then goes into an empty Baby Carrier they wear, else their inventory, else the ground at their feet.",
+        "After the birth that parent is slowed by Postpartum for a day, and both parents wait 6 days before they can conceive again."
+      ]
+    },
+    {
+      "title": "Babies",
+      "paragraphs": [
+        "A baby is an item until it grows. Keep it in a character's own inventory, a Baby Carrier or a crib. A baby put anywhere else is moved back out with a notice.",
+        "Holding a baby in your arms costs 10 melee attack and defence. A Baby Carrier costs nothing and holds one baby and five jars of baby food.",
+        "Babies eat. Cook baby food at the RTW Cooking Fire or a Cooking Stove. A carried baby eats from its carrier's inventory or a squad mate's nearby. Give someone the job Feed babies at a crib to feed the baby in it. A hungry baby does not grow.",
+        "Never leave a baby on the ground. Wild animals come for it, and a red warning shows when one comes near.",
+        "After 4 days the baby is ready. Put it in a crib and choose Age up the baby on the crib. The child stands up in your squad with a share of its parents' skills and a look from both. Keep or change its name in the pop-up."
+      ]
+    },
+    {
+      "title": "Growing up",
+      "paragraphs": [
+        "A child grows up over 30 days. It starts at half health, works slowly and stumbles in its first steps until its Athletics reaches 10.",
+        "A child learns half again as fast while a parent is near. Children can't be paired or encouraged and never have children.",
+        "When the child has grown up, a pop-up offers to edit its looks."
+      ]
+    },
+    {
+      "title": "Settings",
+      "paragraphs": [
+        "To change or turn off parts of the mod, open the game's Settings, go to the Mods page and find Repopulate The Wasteland. Your choices count in every save."
+      ],
+      "settings": [
+        { "setting": "Conception", "text": "Off: no new pregnancies. Babies already on the way still come." },
+        { "setting": "Couple animations", "text": "Turn each couple animation on or off, or swap its parts." },
+        { "setting": "Races", "text": "Choose which races have children and who sires or carries." },
+        { "setting": "Skeletons and Hive can have children", "text": "Off at first. On: robots and hivers can have children too." },
+        { "setting": "Show the belly", "text": "Off: no growing belly." },
+        { "setting": "Pregnancy penalties", "text": "Off: athletics and strength stay whole while pregnant." },
+        { "setting": "Bond talk", "text": "Off: pairs still bond but say nothing." },
+        { "setting": "Chats a day before pairing", "text": "0: only couples talk." },
+        { "setting": "Pair at any bond level", "text": "On: the board pairs anyone, even strangers." },
+        { "setting": "Bond days to court", "text": "How many bond days a pair needs before courting." },
+        { "setting": "Conception chance per night (%)", "text": "The chance a trying couple conceives each night." },
+        { "setting": "Any bed in the same building", "text": "On: a couple may conceive in any two beds of one building." },
+        { "setting": "Pregnancy length (days)", "text": "How long a pregnancy lasts." },
+        { "setting": "Labor (seconds)", "text": "0: no labor." },
+        { "setting": "Postpartum (hours)", "text": "0: no Postpartum." },
+        { "setting": "Wait after a birth (days)", "text": "How long both parents wait before conceiving again." },
+        { "setting": "Baby in the carrier (days)", "text": "How long before a baby is ready to age up." },
+        { "setting": "Growing up (days)", "text": "How long a child takes to grow up." },
+        { "setting": "Newborn health (%)", "text": "A new child's health, rising to full as it grows." },
+        { "setting": "Toddler work speed (%)", "text": "How fast a growing child works." },
+        { "setting": "First steps (days)", "text": "0: a new child never stumbles." },
+        { "setting": "Walking up to speed (days)", "text": "0: a new child walks at full speed at once." }
+      ]
+    }
+  ]
+}
