@@ -5,6 +5,7 @@ using Meitou.Simulation;
 using Meitou.Simulation.Population;
 using RepopulateTheWasteland.Bonds;
 using RepopulateTheWasteland.Families;
+using RepopulateTheWasteland.Guide;
 using RepopulateTheWasteland.Records;
 using RepopulateTheWasteland.Ui;
 
@@ -185,6 +186,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         // Key actions register only during Initialize; an extension's Register runs later, so this one is added here.
         context.AddKeyAction("families.window", ModText.Mark("Family window"), key => family.Toggle(key.Selected.FirstOrDefault()));
         var guide = new GuideWindow(context);
+        if (GuideTutorials.Register(context) is { } tutorials) guide.OpenElsewhere = page => tutorials.Open(context, page);
         context.AddUi(guide);
         context.AddKeyAction("families.guide", ModText.Mark("Families: guide"), _ => guide.Toggle());
         context.AddUi(new BoardUi(() => _latest, () => _bonds, context, guide));
