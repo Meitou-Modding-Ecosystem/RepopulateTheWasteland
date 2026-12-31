@@ -163,6 +163,62 @@ public sealed class GuideTests
         Assert.Equal(nameof(FamilySettings.HideSeenVersion), shown.VisibleWhen);
     }
 
+    [Fact]
+    public void Each_guide_page_is_a_tutorial_of_its_paragraphs_then_its_settings_four_to_a_page()
+    {
+        var tutorials = GuideTutorials.Build("en_GB");
+
+        Assert.Equal(GuideText.Pages.Count, tutorials.Count);
+        for (int i = 0; i < tutorials.Count; i++)
+        {
+            var page = GuideText.Pages[i];
+            int settingPages = (page.Settings.Count + GuideTutorials.SettingsPerPage - 1) / GuideTutorials.SettingsPerPage;
+            Assert.Equal("Families: " + page.Title, tutorials[i].Title);
+            Assert.Equal(page.Paragraphs.Count + settingPages, tutorials[i].Pages.Count);
+            Assert.All(tutorials[i].Pages, text => Assert.False(string.IsNullOrWhiteSpace(text)));
+            Assert.All(page.Settings, s => Assert.Contains(tutorials[i].Pages, text => text.StartsWith(s.Setting + "\n", StringComparison.Ordinal)
+                || text.Contains("\n\n" + s.Setting + "\n", StringComparison.Ordinal)));
+        }
+    }
+
+    public static TheoryData<string> Languages() => [.. GutenStructure.Localisation.ModText.Languages];
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Every_tutorial_text_has_its_translation(string code)
+    {
+        var english = GuideTutorials.Build("en_GB");
+        var shown = GuideTutorials.Build(code);
+        var translations = GuideTutorials.Translations(english, shown);
+
+        Assert.Equal(english.Select(t => t.Pages.Count), shown.Select(t => t.Pages.Count));
+        for (int i = 0; i < english.Count; i++)
+        {
+            Assert.Equal(shown[i].Title, translations[english[i].Title]);
+            for (int k = 0; k < english[i].Pages.Count; k++) Assert.Equal(shown[i].Pages[k], translations[english[i].Pages[k]]);
+        }
+    }
+
+    [Fact]
+    public void English_needs_no_tutorial_translations()
+    {
+        var english = GuideTutorials.Build("en_GB");
+
+        Assert.Empty(GuideTutorials.Translations(english, english));
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void The_guide_window_stays_closed_where_the_tutorials_window_opens(bool elsewhere, bool open)
+    {
+        var window = new GuideWindow(null!) { OpenElsewhere = _ => elsewhere };
+
+        window.Open(2);
+        Assert.Equal(open, window.IsOpen);
+        window.Close();
+    }
+
     static Dictionary<string, string> Read(string? code) =>
         JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(LocaleFolder, code + ".json"))) ?? [];
 }
