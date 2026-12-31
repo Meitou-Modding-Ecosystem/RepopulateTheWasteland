@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.59.1",
+    "lines": [
+      "In Meitou versions that let mods add tutorials, the family planning guide is listed in the Tutorials window (F1), and the Guide button opens it there."
+    ]
+  },
+  {
     "version": "0.59.0",
     "lines": [
       "A new guide explains family planning step by step: the research, bonds, the planning window and its tabs, couples, babies, growing up, and which settings change or turn off each part.",
