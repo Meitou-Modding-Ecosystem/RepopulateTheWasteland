@@ -100,6 +100,26 @@ public sealed class OutsideChildrenTests
     }
 
     /// <summary>
+    /// Children of Kenshi's pregnancies are read through its API's <c>IsPregnant</c> (version 2), by reflection as here through the stand-in.
+    /// </summary>
+    [Fact]
+    public void ChildrenOfKenshisPregnanciesAreAsked()
+    {
+        var world = NewWorld();
+        var (mum, other) = (Spawn(world, "Greenlander"), Spawn(world, "Greenlander"));
+        MeitouChildrenOfKenshi.ChildrenApi.Pregnant.Add(mum);
+        try
+        {
+            Assert.True(OutsideChildren.ChildrenOfKenshiPregnant(world, mum));
+            Assert.False(OutsideChildren.ChildrenOfKenshiPregnant(world, other));
+        }
+        finally
+        {
+            MeitouChildrenOfKenshi.ChildrenApi.Pregnant.Remove(mum);
+        }
+    }
+
+    /// <summary>
     /// A child from outside can't be paired either way, and a couple already holding one counts as not grown, so it lies together, plays and
     /// tries for nothing; once no sign says so any longer the pair can be paired again.
     /// </summary>
