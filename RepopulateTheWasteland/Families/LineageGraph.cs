@@ -4,9 +4,10 @@ namespace RepopulateTheWasteland.Families;
 
 /// <summary>
 /// One person of the family book as the My Lineage screen shows them: lasting id (an absent relative's own, <see cref="FamilyBook.Absent"/>), the
-/// character while the world has one, the name (blank: unknown) and whether they are alive in this world.
+/// character while the world has one, the name (blank: unknown) and whether they are alive in this world. A baby not yet aged up has no character and
+/// an id of its own (<see cref="LineageGraph.BabyId"/>).
 /// </summary>
-public sealed record LineagePerson(LastingId Id, CharacterId Character, string Name, bool Alive);
+public sealed record LineagePerson(LastingId Id, CharacterId Character, string Name, bool Alive, bool Baby = false);
 
 /// <summary>
 /// A child's parents as the book has them (<see cref="Lineage"/>), and when the child was born (game hours) for the order of siblings.
@@ -145,7 +146,23 @@ public sealed class LineageGraph
     public static LineageGraph Of(FamilyBook book, Func<LastingId, LineagePerson> person)
     {
         var links = book.Lineages.Values.Select(l => new LineageLink(l.Child, l.BirthParent, l.OtherParent, l.Born)).ToList();
-        var ids = links.SelectMany(l => (LastingId[])[l.Child, l.BirthParent, l.OtherParent]).Where(id => !id.IsNone).Distinct();
-        return new LineageGraph(ids.Select(person), links);
+        var babies = book.Babies.Values.OrderBy(b => b.Key).ToList();
+        links.AddRange(babies.Select(b => new LineageLink(BabyId(b.Key), b.BirthParent, b.OtherParent, b.Born)));
+
+        var ids = links.SelectMany(l => (LastingId[])[l.BirthParent, l.OtherParent]).Concat(book.Lineages.Values.Select(l => l.Child))
+            .Where(id => !id.IsNone)
+            .Distinct();
+        var people = ids.Select(person).Concat(babies.Select(b => new LineagePerson(BabyId(b.Key), CharacterId.None, "", true, Baby: true)));
+        return new LineageGraph(people, links);
     }
+
+    /// <summary>
+    /// The high bits of a baby's id in the tree, apart from lasting ids and from absent relatives' (<see cref="ChildRegistry.AbsentHigh"/>).
+    /// </summary>
+    public const ulong BabyHigh = 0xFFFF_FFFD_0000_0000;
+
+    /// <summary>
+    /// The id a baby not yet aged up has in the tree, from its key in the book (<see cref="Baby.Key"/>).
+    /// </summary>
+    public static LastingId BabyId(ulong key) => new(BabyHigh | key);
 }

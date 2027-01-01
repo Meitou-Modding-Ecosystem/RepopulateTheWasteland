@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.63.2",
+    "lines": [
+      "My Lineage now shows newborn babies, greys out a relative the moment they die, and names each partner on their children's line when someone has several. Branches hidden while the game is paused stay hidden."
+    ]
+  },
+  {
     "version": "0.63.1",
     "lines": [
       "For testing: Bonds: tee up can now ready the remark a partner makes about the other getting close to someone else. Type close and the partner's name."

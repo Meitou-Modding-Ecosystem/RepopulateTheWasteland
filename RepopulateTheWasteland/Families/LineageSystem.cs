@@ -210,9 +210,18 @@ public sealed class LineageSystem(Func<FamilySystem?> families, Action<string>? 
         var who = world.LastingIds.Find(id);
         if (who.IsNone) return new LineagePerson(id, CharacterId.None, book.Names.GetValueOrDefault(id) ?? "", false);
 
-        string name = world.Characters.TryResolveNext(who, out int s) && world.Characters.Cold(s) is { Name.Length: > 0 } c ? c.Name : "";
-        return new LineagePerson(id, who, name, world.Characters.IsAlive(who));
+        if (!world.Characters.TryResolveNext(who, out int s)) return new LineagePerson(id, who, book.Names.GetValueOrDefault(id) ?? "", false);
+
+        var cold = world.Characters.Cold(s);
+        string name = cold is { Name.Length: > 0 } ? cold.Name : book.Names.GetValueOrDefault(id) ?? "";
+        return new LineagePerson(id, who, name, Living(world.Characters.Next[s].Alive, cold is not { Medical.Dead: false }));
     }
+
+    /// <summary>
+    /// Whether a person counts as alive: their body is in the world and the game has not marked them dead (a body lies in the world for a while
+    /// after death).
+    /// </summary>
+    public static bool Living(bool bodyAlive, bool dead) => bodyAlive && !dead;
 
     /// <summary>
     /// The folded branches as the view holds them.
