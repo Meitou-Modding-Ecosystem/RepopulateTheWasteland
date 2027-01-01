@@ -371,5 +371,22 @@
   "Families: guide": "家庭：指南",
   "Families: {1}": "家庭：{1}",
   "I see you and {1} have gotten close.": "我看得出来，你和{1}走得很近了。",
-  "This one sees you and {1} have gotten close.": "此者看得出来，你和{1}走得很近了。"
+  "This one sees you and {1} have gotten close.": "此者看得出来，你和{1}走得很近了。",
+  "My Lineage": "我的血脉",
+  "The family tree of the selected character.": "所选角色的家谱。",
+  "My Lineage: {1}": "我的血脉：{1}",
+  "Select one of your characters, then open My Lineage.": "请选择你的一名角色，然后打开“我的血脉”。",
+  "Zoom in": "放大",
+  "Zoom out": "缩小",
+  "Fit": "适应",
+  "Fit the tree's width and show the character": "让家谱适应宽度并显示该角色",
+  "Drag to move round the tree. The wheel scrolls.": "拖动可在家谱中移动，滚轮可滚动。",
+  "with {1}": "与{1}所生",
+  "Not in this world": "不在这个世界",
+  "Deceased": "已故",
+  "Show {1}'s lineage": "查看{1}的血脉",
+  "Show this branch": "显示此分支",
+  "Hide this branch": "隐藏此分支",
+  "Titles: {1}": "称号：{1}",
+  "From {1}": "来自{1}"
 }

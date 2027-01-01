@@ -371,5 +371,22 @@
   "Families: guide": "Famílias: guia",
   "Families: {1}": "Famílias: {1}",
   "I see you and {1} have gotten close.": "Vejo que você e {1} ficaram próximos.",
-  "This one sees you and {1} have gotten close.": "Esta vê que você e {1} ficaram próximos."
+  "This one sees you and {1} have gotten close.": "Esta vê que você e {1} ficaram próximos.",
+  "My Lineage": "Minha linhagem",
+  "The family tree of the selected character.": "A árvore genealógica do personagem selecionado.",
+  "My Lineage: {1}": "Minha linhagem: {1}",
+  "Select one of your characters, then open My Lineage.": "Selecione um dos seus personagens e abra Minha linhagem.",
+  "Zoom in": "Aproximar",
+  "Zoom out": "Afastar",
+  "Fit": "Ajustar",
+  "Fit the tree's width and show the character": "Ajustar a árvore à largura e mostrar o personagem",
+  "Drag to move round the tree. The wheel scrolls.": "Arraste para percorrer a árvore. A roda do mouse rola.",
+  "with {1}": "com {1}",
+  "Not in this world": "Fora deste mundo",
+  "Deceased": "Falecido",
+  "Show {1}'s lineage": "Ver a linhagem de {1}",
+  "Show this branch": "Mostrar este ramo",
+  "Hide this branch": "Ocultar este ramo",
+  "Titles: {1}": "Títulos: {1}",
+  "From {1}": "De {1}"
 }
