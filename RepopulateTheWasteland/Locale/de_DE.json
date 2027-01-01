@@ -369,5 +369,22 @@
   "How families work: research, bonds, the planning board, babies and these settings. Opens in a game.": "Wie Familien funktionieren: Forschung, Bindungen, die Planungstafel, Babys und diese Einstellungen. Öffnet sich in einem Spiel.",
   "Guide shown": "Anleitung gezeigt",
   "Families: guide": "Familien: Anleitung",
-  "Families: {1}": "Familien: {1}"
+  "Families: {1}": "Familien: {1}",
+  "My Lineage": "Meine Abstammung",
+  "The family tree of the selected character.": "Der Stammbaum der ausgewählten Figur.",
+  "My Lineage: {1}": "Meine Abstammung: {1}",
+  "Select one of your characters, then open My Lineage.": "Wähle eine deiner Figuren und öffne dann Meine Abstammung.",
+  "Zoom in": "Vergrößern",
+  "Zoom out": "Verkleinern",
+  "Fit": "Einpassen",
+  "Fit the tree's width and show the character": "Den Baum in die Breite einpassen und die Figur zeigen",
+  "Drag to move round the tree. The wheel scrolls.": "Ziehen, um den Baum zu verschieben. Das Mausrad scrollt.",
+  "with {1}": "mit {1}",
+  "Not in this world": "Nicht in dieser Welt",
+  "Deceased": "Verstorben",
+  "Show {1}'s lineage": "Abstammung von {1} zeigen",
+  "Show this branch": "Diesen Zweig zeigen",
+  "Hide this branch": "Diesen Zweig ausblenden",
+  "Titles: {1}": "Titel: {1}",
+  "From {1}": "Aus {1}"
 }

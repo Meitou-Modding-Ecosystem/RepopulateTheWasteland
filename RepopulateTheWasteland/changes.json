@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.62.0",
+    "lines": [
+      "My Lineage, a new button under Family planning on the board, shows the selected character's family tree with portraits. The dead are greyed out, each branch folds away with the button under its portrait, and titles from The Wasteland Remembers or Unintrusive Character Titles stand over the portraits."
+    ]
+  },
+  {
     "version": "0.61.0",
     "lines": [
       "For testing bond talk: the debug rows Bonds: tee up and Bonds: clear tee-ups make two characters bond and talk the next time a chosen moment happens between them, such as a fight, first aid, sleep or arriving in a town."

@@ -369,5 +369,22 @@
   "How families work: research, bonds, the planning board, babies and these settings. Opens in a game.": "Как устроены семьи: исследование, связи, доска, младенцы и эти настройки. Открывается в игре.",
   "Guide shown": "Руководство показано",
   "Families: guide": "Семьи: руководство",
-  "Families: {1}": "Семьи: {1}"
+  "Families: {1}": "Семьи: {1}",
+  "My Lineage": "Моя родословная",
+  "The family tree of the selected character.": "Родословное древо выбранного персонажа.",
+  "My Lineage: {1}": "Моя родословная: {1}",
+  "Select one of your characters, then open My Lineage.": "Выберите одного из своих персонажей и откройте «Мою родословную».",
+  "Zoom in": "Приблизить",
+  "Zoom out": "Отдалить",
+  "Fit": "Вписать",
+  "Fit the tree's width and show the character": "Вписать древо по ширине и показать персонажа",
+  "Drag to move round the tree. The wheel scrolls.": "Перетаскивайте, чтобы двигать древо. Колесо прокручивает его.",
+  "with {1}": "с {1}",
+  "Not in this world": "Нет в этом мире",
+  "Deceased": "Умер",
+  "Show {1}'s lineage": "Показать родословную: {1}",
+  "Show this branch": "Показать эту ветвь",
+  "Hide this branch": "Скрыть эту ветвь",
+  "Titles: {1}": "Титулы: {1}",
+  "From {1}": "Из мода {1}"
 }

@@ -369,5 +369,22 @@
   "How families work: research, bonds, the planning board, babies and these settings. Opens in a game.": "가족의 방법: 연구, 유대, 계획 게시판, 아기, 그리고 이 설정들. 게임 중에 열립니다.",
   "Guide shown": "안내서 표시함",
   "Families: guide": "가족: 안내서",
-  "Families: {1}": "가족: {1}"
+  "Families: {1}": "가족: {1}",
+  "My Lineage": "나의 혈통",
+  "The family tree of the selected character.": "선택한 캐릭터의 가계도.",
+  "My Lineage: {1}": "나의 혈통: {1}",
+  "Select one of your characters, then open My Lineage.": "캐릭터 하나를 선택한 뒤 나의 혈통을 여세요.",
+  "Zoom in": "확대",
+  "Zoom out": "축소",
+  "Fit": "맞추기",
+  "Fit the tree's width and show the character": "가계도를 너비에 맞추고 캐릭터를 보여 줍니다",
+  "Drag to move round the tree. The wheel scrolls.": "드래그하여 가계도를 움직입니다. 휠로 스크롤합니다.",
+  "with {1}": "{1}와(과)의 자녀",
+  "Not in this world": "이 세계에 없음",
+  "Deceased": "사망",
+  "Show {1}'s lineage": "{1}의 혈통 보기",
+  "Show this branch": "이 가지 보이기",
+  "Hide this branch": "이 가지 숨기기",
+  "Titles: {1}": "칭호: {1}",
+  "From {1}": "출처: {1}"
 }

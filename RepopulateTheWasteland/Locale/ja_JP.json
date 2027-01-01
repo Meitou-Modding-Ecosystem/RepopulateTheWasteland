@@ -369,5 +369,22 @@
   "How families work: research, bonds, the planning board, babies and these settings. Opens in a game.": "家族の仕組み：研究、絆、計画ボード、赤ん坊、そしてこれらの設定。ゲーム中に開きます。",
   "Guide shown": "ガイド表示済み",
   "Families: guide": "家族：ガイド",
-  "Families: {1}": "家族：{1}"
+  "Families: {1}": "家族：{1}",
+  "My Lineage": "私の家系",
+  "The family tree of the selected character.": "選択中のキャラクターの家系図。",
+  "My Lineage: {1}": "私の家系：{1}",
+  "Select one of your characters, then open My Lineage.": "自分のキャラクターを選んでから「私の家系」を開いてください。",
+  "Zoom in": "拡大",
+  "Zoom out": "縮小",
+  "Fit": "合わせる",
+  "Fit the tree's width and show the character": "家系図を幅に合わせてキャラクターを表示",
+  "Drag to move round the tree. The wheel scrolls.": "ドラッグで家系図を動かせます。ホイールでスクロールします。",
+  "with {1}": "{1}との子",
+  "Not in this world": "この世界にいない",
+  "Deceased": "故人",
+  "Show {1}'s lineage": "{1}の家系を表示",
+  "Show this branch": "この枝を表示",
+  "Hide this branch": "この枝を隠す",
+  "Titles: {1}": "称号：{1}",
+  "From {1}": "出典：{1}"
 }

@@ -369,5 +369,22 @@
   "How families work: research, bonds, the planning board, babies and these settings. Opens in a game.": "Як працюють сім'ї: дослідження, зближення, дошка, немовлята й ці налаштування. Відкривається в грі.",
   "Guide shown": "Посібник показано",
   "Families: guide": "Сім'ї: посібник",
-  "Families: {1}": "Сім'ї: {1}"
+  "Families: {1}": "Сім'ї: {1}",
+  "My Lineage": "Мій родовід",
+  "The family tree of the selected character.": "Родовідне дерево вибраного персонажа.",
+  "My Lineage: {1}": "Мій родовід: {1}",
+  "Select one of your characters, then open My Lineage.": "Виберіть одного зі своїх персонажів і відкрийте «Мій родовід».",
+  "Zoom in": "Наблизити",
+  "Zoom out": "Віддалити",
+  "Fit": "Вписати",
+  "Fit the tree's width and show the character": "Вписати дерево за шириною і показати персонажа",
+  "Drag to move round the tree. The wheel scrolls.": "Перетягуйте, щоб рухати дерево. Коліщатко прокручує його.",
+  "with {1}": "з {1}",
+  "Not in this world": "Немає в цьому світі",
+  "Deceased": "Помер",
+  "Show {1}'s lineage": "Показати родовід: {1}",
+  "Show this branch": "Показати цю гілку",
+  "Hide this branch": "Сховати цю гілку",
+  "Titles: {1}": "Титули: {1}",
+  "From {1}": "З моду {1}"
 }
