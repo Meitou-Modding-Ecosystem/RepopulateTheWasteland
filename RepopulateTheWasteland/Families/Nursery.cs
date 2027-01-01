@@ -60,8 +60,16 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
             return false;
         }
 
-        if (!Hold(cold, newborn)) Lay(world, newborn, world.Characters.Next[parent.Slot].Position, 0);
-        log($"baby {baby.Key} born to {LogName.Of(world, baby.BirthParent)} and {LogName.Of(world, baby.OtherParent)}");
+        bool held = Hold(cold, newborn);
+        if (!held)
+        {
+            Lay(world, newborn, world.Characters.Next[parent.Slot].Position, 0);
+            world.Post(ModText.Format("There was no room to carry the baby of {1} and {2}, so it was laid on the ground beside {1}. Pick it up or put it in a crib.",
+                Name(world, baby.BirthParent), Name(world, baby.OtherParent)));
+        }
+
+        log($"baby {baby.Key} born to {LogName.Of(world, baby.BirthParent)} and {LogName.Of(world, baby.OtherParent)}"
+            + (held ? "" : $", laid on the ground at {world.Characters.Next[parent.Slot].Position}"));
         return true;
     }
 
@@ -231,6 +239,7 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
         Locate(world);
         OldCarriers(world);
         Meals(world, now);
+        Whereabouts(world);
         Ground.Step(world, population?.Data.Relations, now, _laid);
         _laid.Clear();
         Readied(world, settings, now);
@@ -294,6 +303,64 @@ public sealed class Nursery(FamilyBook book, PopulationSystem? population, Actio
             foreach (var item in inventory.All())
                 if (Babies.Holds(item.Record) && Babies.Key(item.ModTag) is { } key) found.TryAdd(key, s);
         });
+        return found;
+    }
+
+    /// <summary>
+    /// Where each baby was at the last check, by its key, for <see cref="Whereabouts"/>.
+    /// </summary>
+    readonly Dictionary<ulong, string> _where = [];
+
+    /// <summary>
+    /// Logs where each baby is whenever that changes (a character's inventory, a crib, another storage or container, the ground, or nowhere to
+    /// be found), so a baby a player can't find can be traced in the log. Display of nothing: log only.
+    /// </summary>
+    void Whereabouts(World world)
+    {
+        var now = Places(world);
+        foreach (var baby in book.Babies.Values.Where(b => !b.NeedsItem).OrderBy(b => b.Key))
+        {
+            string where = now.GetValueOrDefault(baby.Key, "nowhere to be found");
+            if (_where.GetValueOrDefault(baby.Key) == where) continue;
+
+            _where[baby.Key] = where;
+            log($"baby {baby.Key}: {where}");
+        }
+
+        foreach (var gone in _where.Keys.Where(k => !book.Babies.ContainsKey(k)).ToArray()) _where.Remove(gone);
+    }
+
+    /// <summary>
+    /// Where every Baby item in the loaded world lies, by its baby's key.
+    /// </summary>
+    static Dictionary<ulong, string> Places(World world)
+    {
+        var found = new Dictionary<ulong, string>();
+        void Note(IEnumerable<ItemInstance> items, string where)
+        {
+            foreach (var item in items)
+                if (Babies.Holds(item.Record) && Babies.Key(item.ModTag) is { } key) found.TryAdd(key, where);
+        }
+
+        var table = world.Characters;
+        for (int s = 0; s < table.HighWater; s++)
+        {
+            if (table.Cold(s) is not { Inventory: { } inventory } cold) continue;
+
+            string who = $"carried by {cold.Name}{(cold.IsPlayer ? "" : " (not the player's)")}{(table.Next[s].Alive ? "" : " (dead)")}";
+            Note(inventory.All(), who);
+        }
+
+        foreach (var machine in world.Machines.All)
+            if (machine.Storage is { } storage) Note(storage.All(), $"in the storage of {machine.Site} at {machine.Position}");
+        foreach (var container in world.Fixtures.All)
+            if (container.Contents is { } contents) Note(contents.All(), $"in a container at {container.Position}");
+        foreach (var lying in world.GroundItems.All)
+        {
+            Note([lying.Item], $"on the ground at {lying.Position}");
+            if (lying.Item.Contents is { } bag) Note(bag.All(), $"in a bag on the ground at {lying.Position}");
+        }
+
         return found;
     }
 
