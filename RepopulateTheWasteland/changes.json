@@ -1,8 +1,14 @@
 [
   {
-    "version": "0.63.3",
+    "version": "0.63.4",
     "lines": [
       "For testing: the close tee-up now tells you whether either partner is courting someone, and the log says why the remark is still waiting."
+    ]
+  },
+  {
+    "version": "0.63.3",
+    "lines": [
+      "A baby born with no room to carry it is laid on the ground beside its mother, and now a message says so."
     ]
   },
   {
