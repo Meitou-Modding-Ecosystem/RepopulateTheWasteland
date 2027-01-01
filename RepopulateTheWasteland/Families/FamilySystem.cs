@@ -760,7 +760,9 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         double coin = Roll(world, couple, CoinSalt);
         var (refusal, carrier, other) = Conception.Check(Book, races, couple, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B), now,
             coin, settings.Conception);
-        if (refusal == Refusal.None && !HasRoom(world, carrier.Id == couple.A ? a : b)) refusal = Refusal.Full;
+        var carrierNow = carrier.Id == couple.A ? a : b;
+        if (refusal == Refusal.None && OutsideChildren.ChildrenOfKenshiPregnant(world, carrierNow)) refusal = Refusal.Pregnant;
+        if (refusal == Refusal.None && !HasRoom(world, carrierNow)) refusal = Refusal.Full;
         bool missed = refusal == Refusal.None && Roll(world, couple, ChanceSalt) >= settings.ConceptionPercent / 100.0;
         if (refusal != Refusal.None || missed)
         {
@@ -1163,6 +1165,19 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// <see cref="ChildRegistry.AgeDays"/> now (<see cref="RepopulateApi.ChildAgeDays"/>).
     /// </summary>
     public double? ChildAgeDays(World world, CharacterId child) => ChildRegistry.AgeDays(Book, world, child, world.GameHours);
+
+    /// <summary>
+    /// Whether <paramref name="who"/> carries a child of this mod now (<see cref="RepopulateApi.IsPregnant"/>): read from the lasting id the
+    /// character already has, never giving one, so it is safe to ask from any serial step.
+    /// </summary>
+    public bool IsPregnant(World world, CharacterId who) => Carries(Book, world, who);
+
+    /// <summary>
+    /// Whether <paramref name="book"/> has <paramref name="who"/> carrying a child, by the lasting id the character already has.
+    /// </summary>
+    public static bool Carries(FamilyBook book, World world, CharacterId who) =>
+        world.Characters.TryResolveNext(who, out int slot) && world.Characters.Cold(slot) is { LastingId.IsNone: false } cold
+        && book.Pregnancies.ContainsKey(cold.LastingId);
 
     #endregion
 

@@ -181,8 +181,11 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   is marked `GrowthMature`; a body more than 10 Height points under the lowest its race's character editor lets a grown one of its sex be
   (`OutsideChildren.SmallBodyMargin`, the race's `editor limits` read from the install, `Families/AdultHeights.cs`; RTW's toddlers start at
   55). Such a character is a child of the book (`FamilyBook.Outside`) like any other, and the log names it once.
-- Children of Kenshi for Meitou (`MeitouChildrenOfKenshi`) lists RTW as `incompatible`, so the engine refuses whichever of the two loads
-  second: RTW runs when it is above Children of Kenshi in the mod list.
+- Children of Kenshi for Meitou (`MeitouChildrenOfKenshi`) lists RTW as `incompatible` in its releases so far, so the engine refuses whichever
+  of the two loads second: RTW runs when it is above Children of Kenshi in the mod list. The two load together once Children of Kenshi ships a
+  release that no longer lists RTW. Neither starts a second pregnancy: RTW refuses a night for a woman Children of Kenshi says is pregnant
+  (its `ChildrenApi.IsPregnant`, version 2, by reflection; an older version has none and RTW goes on without it), and answers the same for its
+  own (`RepopulateApi.IsPregnant`).
 - A pair may carry sounds (`CoupleAnimation.Sounds`, or its placement's `CouplePlay.Sounds`): one clip repeated, or several in order or at
   random, played between the partners or at one of them from the first check they play the pair until they get up
   (`Families/AnimationSounds.cs`, the family system's step each tick; docs/depending-on-repopulate-the-wasteland.md "Sounds").

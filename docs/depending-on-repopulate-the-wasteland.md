@@ -34,13 +34,14 @@ in either load order. Call it on the simulation's thread from a serial step (you
 
 | Member | What it does |
 | --- | --- |
-| `int Version` | 1. Raised when a member is added; no member is removed or changed. |
+| `int Version` | 2. Raised when a member is added; no member is removed or changed. |
 | `bool RegisterChild(World, CharacterId child, double ageDays, bool holdAge, string source)` | Makes the character a growing child `ageDays` game days after it stood up. `source` is your mod id. Call it again to change the age. |
 | `string? RegisterFamily(World, string source, string json)` | Registers a whole family tree at once (below). Null when registered, else the reason. |
 | `bool SetChildParents(World, CharacterId child, CharacterId birthParent, CharacterId otherParent)` | Names the parents of a child you registered (`CharacterId.None` for one unknown). |
 | `bool GrowUp(World, CharacterId child)` | Ends the childhood at RTW's next check (once a game second). |
 | `bool IsChild(World, CharacterId child)` | Whether RTW counts the character as a growing child, born in RTW or registered. |
 | `double? ChildAgeDays(World, CharacterId child)` | Its age in game days since it stood up, null when it is not a growing child. |
+| `bool IsPregnant(World, CharacterId who)` | Whether RTW has the character pregnant now (version 2): a mod with pregnancies of its own asks it before starting one. |
 | `int GrowthDays()` | The days a child takes to grow up (the player's setting, 30 by default). |
 
 Each call answers false or null when RTW is not loaded in that world, or for a dead or missing character, a negative or non-finite age or an

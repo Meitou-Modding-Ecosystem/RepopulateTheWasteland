@@ -17,7 +17,17 @@ public static class ChildrenApi
     /// <summary>
     /// The real API's version.
     /// </summary>
-    public static int Version => 1;
+    public static int Version => 2;
+
+    /// <summary>
+    /// The characters it calls pregnant.
+    /// </summary>
+    public static HashSet<CharacterId> Pregnant { get; } = [];
+
+    /// <summary>
+    /// Whether <paramref name="who"/> is in <see cref="Pregnant"/> (the real API's version 2).
+    /// </summary>
+    public static bool IsPregnant(World world, CharacterId who) => Pregnant.Contains(who);
 
     /// <summary>
     /// Whether <paramref name="who"/> is in <see cref="Children"/>.
