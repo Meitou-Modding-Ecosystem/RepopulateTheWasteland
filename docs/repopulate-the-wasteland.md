@@ -75,19 +75,22 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   selected one) in a window the size of the board's, scaled by the same setting (`Ui/LineageWindow.cs`). Esc closes a title menu, then the
   window.
 - The tree is everyone joined to that character through any line of the family book, the dead and relatives other mods registered without a
-  character included (`Families/LineageGraph.cs`). Founders (people with no parents in the tree) head it, the viewer's ancestors first.
+  character included, and babies not yet aged up (a card named Baby under both parents, id `LineageGraph.BabyId`) (`Families/LineageGraph.cs`). Founders (people with no parents in the tree) head it, the viewer's ancestors first.
   Each person's children hang below them in one group per other parent, oldest first. A partner with no parents in the tree who is not placed
-  elsewhere stands beside the person; a child's other parent placed elsewhere is named on the group's bar ("with ..."). Everyone appears once
+  elsewhere stands beside the person. One partner beside: the group's line drops from between the two. Several: each group's line drops from
+  under its own partner, each bar a little lower than the last, and the bar names the partner ("with ..."), as it names a child's other parent
+  placed elsewhere. Everyone appears once
   (`Families/LineageLayout.cs`).
 - A card: the first title, the portrait (`UiNode.PortraitOf`, Meitou 0.42.0, set by reflection; initials on older Meitou and for people with no
-  character), the name, and a row of buttons. The viewer's card is blue (#243D56). The dead and people not in the world are greyed. Clicking a
+  character), the name, and a row of buttons. The viewer's card is blue (#243D56). The dead (the game's dead mark, not only a body gone) and people not in the world are greyed. Clicking a
   portrait shows that person's tree. The row's **+** / **−** shows or hides the branch below; the row has room for more buttons.
 - The tree pans by dragging and scrolls with the wheel; **+**, **−** and **Fit** zoom (30 to 160%). On opening and after a branch is shown or
   hidden it zooms to fit the tree's width (never over 100%) and centres on the viewer or the card clicked.
 - Titles (`Families/LineageTitles.cs`, both read by reflection, nothing is required): Unintrusive Character Titles' own title
   (`UnintrusiveCharacterTitles.TitlesSystem.View.Rules`) first, then The Wasteland Remembers' titles best first
   (`LivingWasteland.MeitouMod.WastelandApi.TitlesOf`). The tooltip lists them all; clicking opens a menu to pick which shows first.
-- Hidden branches are kept per viewing character, the picked first title per person (`Families/LineageSystem.cs`).
+- Hidden branches are kept per viewing character, the picked first title per person (`Families/LineageSystem.cs`). Clicks made while the game
+  is paused reach the world only once it runs; until then the window keeps showing them, also when opened again.
 
 ## Bonds
 

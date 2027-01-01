@@ -170,6 +170,61 @@ public sealed class LineageTests
         }
     }
 
+    [Fact]
+    public void Each_of_several_partners_beside_a_parent_starts_their_childrens_line_under_themselves_and_is_named()
+    {
+        var layout = LineageLayout.Of(Family(), L(1), None);
+
+        foreach (ulong partner in (ulong[])[2, 3, 4])
+        {
+            var card = layout.CardOf(L(partner))!;
+            float centre = card.X + LineageLayout.CardWidth / 2;
+            Assert.Contains(layout.Lines, l => l.X1 == centre && l.X2 == centre && l.Y1 == card.Y + LineageLayout.CardHeight);
+            Assert.Contains(layout.Tags, t => t.Partner == L(partner));
+        }
+    }
+
+    [Fact]
+    public void One_partner_beside_a_parent_needs_no_name_on_the_line()
+    {
+        var layout = LineageLayout.Of(Family(), L(1), None);
+
+        Assert.DoesNotContain(layout.Tags, t => t.Partner == L(30));
+    }
+
+    [Fact]
+    public void Several_partners_bars_never_share_a_height()
+    {
+        var layout = LineageLayout.Of(Family(), L(1), None);
+        var founder = layout.CardOf(L(1))!;
+        float bottom = founder.Y + LineageLayout.CardHeight;
+
+        var bars = layout.Lines.Where(l => l.Y1 == l.Y2 && l.Y1 > bottom && l.Y1 < founder.Y + LineageLayout.RowHeight).Select(l => l.Y1).ToList();
+        Assert.Equal(bars.Count, bars.Distinct().Count());
+    }
+
+    [Fact]
+    public void A_baby_not_yet_aged_up_is_in_the_tree_under_both_parents()
+    {
+        var book = new FamilyBook();
+        book.Babies[7] = new Baby(7, L(1), L(2), 5, "Greenlander");
+        var graph = LineageGraph.Of(book, id => new LineagePerson(id, CharacterId.None, id.ToString(), true));
+
+        var baby = graph.People[LineageGraph.BabyId(7)];
+        Assert.True(baby.Baby);
+        Assert.True(baby.Alive);
+        Assert.Equal([LineageGraph.BabyId(7)], graph.ChildrenOf(L(1)));
+        Assert.Equal([LineageGraph.BabyId(7)], graph.ChildrenOf(L(2)));
+        Assert.NotEqual(ChildRegistry.AbsentHigh, LineageGraph.BabyHigh);
+    }
+
+    [Theory]
+    [InlineData(true, false, true)]
+    [InlineData(true, true, false)]
+    [InlineData(false, false, false)]
+    public void Someone_the_game_marks_dead_is_dead_while_their_body_lies(bool body, bool dead, bool living) =>
+        Assert.Equal(living, LineageSystem.Living(body, dead));
+
     #endregion
 
     #region Saved choices
@@ -266,6 +321,20 @@ public sealed class LineageTests
     #endregion
 
     #region Window
+
+    [Fact]
+    public void Folds_clicked_while_paused_stay_shown_until_the_world_has_them()
+    {
+        var clicked = new Dictionary<LastingId, HashSet<LastingId>> { [L(1)] = [L(10)] };
+
+        Assert.Equal([L(10)], LineageWindow.Shown(clicked, L(1), None));
+        Assert.True(clicked.ContainsKey(L(1)));
+
+        Assert.Equal([L(10)], LineageWindow.Shown(clicked, L(1), new HashSet<LastingId> { L(10) }));
+        Assert.False(clicked.ContainsKey(L(1)));
+
+        Assert.Equal([L(11)], LineageWindow.Shown(clicked, L(1), new HashSet<LastingId> { L(11) }));
+    }
 
     [Fact]
     public void The_zoom_fits_a_wide_tree_and_never_grows_a_small_one()

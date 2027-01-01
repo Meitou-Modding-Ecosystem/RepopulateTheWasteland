@@ -80,6 +80,12 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
     HashSet<LastingId>? _folded;
 
     /// <summary>
+    /// Each viewer's folded branches as last clicked, kept until the world's view has them: commands wait while the game is paused, and a window
+    /// opened again before then would show the saved set.
+    /// </summary>
+    readonly Dictionary<LastingId, HashSet<LastingId>> _clicked = [];
+
+    /// <summary>
     /// The titles chosen first as shown, over the saved ones until the world has them.
     /// </summary>
     readonly Dictionary<LastingId, string> _titleFirst = [];
@@ -233,7 +239,7 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
     void TopButtons(UiNode panel)
     {
         float right = Width - Margin - 32;
-        panel.Children.Add(Button("×", "close", right, 12, 32));
+        panel.Children.Add(Button("X", "close", right, 12, 32));
         panel.Children.Add(Button("+", "zoom|1", right - 44, 12, 32, _treeZoom < MaxZoom - 0.001f, ModText.Get("Zoom in")));
         panel.Children.Add(Label(Percent(_treeZoom), right - 110, 12, 62, 28, _text));
         panel.Children.Add(Button("−", "zoom|-1", right - 146, 12, 32, _treeZoom > MinZoom + 0.001f, ModText.Get("Zoom out")));
@@ -256,7 +262,7 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
     /// </summary>
     UiNode Tree(LineageView view, LineagePerson person)
     {
-        _folded ??= [.. view.FoldedBy(person.Id)];
+        _folded ??= Shown(_clicked, person.Id, view.FoldedBy(person.Id));
         _layout = LineageLayout.Of(view.Graph, person.Id, _folded);
         if (_fit) Fit(_layout, _keep.IsNone ? person.Id : _keep);
         ClampPan(_layout);
@@ -387,7 +393,7 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
 
         TitleNode(canvas, view, person, x, y);
         Portrait(canvas, person, x + (w - LineageLayout.PortraitSize) / 2, y + LineageLayout.PortraitTop);
-        string name = person.Name.Length > 0 ? person.Name : ModText.Get("unknown");
+        string name = person.Baby ? ModText.Get("Baby") : person.Name.Length > 0 ? person.Name : ModText.Get("unknown");
         canvas.Children.Add(TreeLabel(name, x, y + LineageLayout.NameTop, w, LineageLayout.NameHeight, person.Alive ? _name : _deadName, Tooltip(person)));
         Buttons(canvas, card, x, y + LineageLayout.ButtonsTop);
     }
@@ -396,7 +402,8 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
     /// The name's tooltip: whether they are alive, dead, or not in this world.
     /// </summary>
     static string Tooltip(LineagePerson person) =>
-        person.Alive ? ""
+        person.Baby ? ModText.Get("A newborn. Carry them in a Baby Carrier or lay them in a crib until they are ready to age up.")
+        : person.Alive ? ""
         : person.Character.IsNone ? ModText.Get("Not in this world")
         : ModText.Get("Deceased");
 
@@ -408,7 +415,7 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
     {
         float size = LineageLayout.PortraitSize;
         bool drawn = !person.Character.IsNone && PortraitOf is not null;
-        if (!drawn) canvas.Children.Add(TreeLabel(Initials(person.Name), x, y, size, size, _initials));
+        if (!drawn) canvas.Children.Add(TreeLabel(Initials(person.Baby ? ModText.Get("Baby") : person.Name), x, y, size, size, _initials));
 
         var picture = new UiNode($"rtw-lineage-n{_made++}", UiNodeKind.Image)
         {
@@ -601,8 +608,21 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
 
         if (folded) _folded.Add(person);
         else _folded.Remove(person);
+        _clicked[_focus] = [.. _folded];
         context.Enqueue(new LineageBranchCommand(_viewer, person.Value, folded) { Tick = context.Tick });
         (_fit, _keep) = (true, person);
+    }
+
+    /// <summary>
+    /// The folded branches to show for <paramref name="viewer"/>: the ones last clicked while the world's view (<paramref name="saved"/>) has not
+    /// caught up with them, else the saved ones (and the clicks are forgotten).
+    /// </summary>
+    public static HashSet<LastingId> Shown(Dictionary<LastingId, HashSet<LastingId>> clicked, LastingId viewer, IReadOnlySet<LastingId> saved)
+    {
+        if (clicked.TryGetValue(viewer, out var set) && !set.SetEquals(saved)) return [.. set];
+
+        clicked.Remove(viewer);
+        return [.. saved];
     }
 
     /// <summary>
