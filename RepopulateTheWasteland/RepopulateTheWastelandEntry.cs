@@ -63,6 +63,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     BondSystem? _bonds;
 
     /// <summary>
+    /// The My Lineage system of the latest world.
+    /// </summary>
+    LineageSystem? _lineage;
+
+    /// <summary>
     /// What pairs say, read once.
     /// </summary>
     readonly BondLines _lines = BondLines.Embedded();
@@ -177,6 +182,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             PostSound = (sounds, name, at) => PostSound(sounds.Mod ?? context, name, at, sounds.Volume),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
+        context.AddSystem("lineage", _ => _lineage = new LineageSystem(() => _latest, context.Log), SystemAnchor.End);
         context.AddSystem("baby-stores", _ => new BabyStores(() => _latest?.NurseryView), SystemAnchor.End);
         if (JarKeeper.Filter() is not null) context.AddSystem("jar-keeper", _ => JarKeeper.Filter()!, SystemAnchor.End);
         var sizes = BedClothes.Sizes(data);
@@ -194,7 +200,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         if (GuideTutorials.Register(context) is { } tutorials) guide.OpenElsewhere = page => tutorials.Open(context, page);
         context.AddUi(guide);
         context.AddKeyAction("families.guide", ModText.Mark("Families: guide"), _ => guide.Toggle());
-        context.AddUi(new BoardUi(() => _latest, () => _bonds, context, guide));
+        context.AddUi(new BoardUi(() => _latest, () => _bonds, () => _lineage, context, guide));
         context.AddUi(new CribUi(() => _latest));
         var cribs = new CribDrawing(() => _latest, CribDrawing.MeshesOf(data));
         context.AddFrame(frame => cribs.Draw(frame, context.Meshes));

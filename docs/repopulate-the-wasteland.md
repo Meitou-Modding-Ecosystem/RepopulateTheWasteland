@@ -69,6 +69,26 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 - The character panel keeps a read-only Partner line (every partner) and a Family line that opens the family window (also a key action, "Families: window",
   no default key).
 
+## My Lineage
+
+- The board's panel button **My Lineage** (under **Family planning**) opens the family tree of the selected player character (the first
+  selected one) in a window the size of the board's, scaled by the same setting (`Ui/LineageWindow.cs`). Esc closes a title menu, then the
+  window.
+- The tree is everyone joined to that character through any line of the family book, the dead and relatives other mods registered without a
+  character included (`Families/LineageGraph.cs`). Founders (people with no parents in the tree) head it, the viewer's ancestors first.
+  Each person's children hang below them in one group per other parent, oldest first. A partner with no parents in the tree who is not placed
+  elsewhere stands beside the person; a child's other parent placed elsewhere is named on the group's bar ("with ..."). Everyone appears once
+  (`Families/LineageLayout.cs`).
+- A card: the first title, the portrait (`UiNode.PortraitOf`, Meitou 0.42.0, set by reflection; initials on older Meitou and for people with no
+  character), the name, and a row of buttons. The viewer's card is blue (#243D56). The dead and people not in the world are greyed. Clicking a
+  portrait shows that person's tree. The row's **+** / **−** shows or hides the branch below; the row has room for more buttons.
+- The tree pans by dragging and scrolls with the wheel; **+**, **−** and **Fit** zoom (30 to 160%). On opening and after a branch is shown or
+  hidden it zooms to fit the tree's width (never over 100%) and centres on the viewer or the card clicked.
+- Titles (`Families/LineageTitles.cs`, both read by reflection, nothing is required): Unintrusive Character Titles' own title
+  (`UnintrusiveCharacterTitles.TitlesSystem.View.Rules`) first, then The Wasteland Remembers' titles best first
+  (`LivingWasteland.MeitouMod.WastelandApi.TitlesOf`). The tooltip lists them all; clicking opens a menu to pick which shows first.
+- Hidden branches are kept per viewing character, the picked first title per person (`Families/LineageSystem.cs`).
+
 ## Bonds
 
 - A pair gains at most one bond day a game day. Bonds never fade (`Bonds/BondSystem.cs`, `BondPace`, `BondRules`).
@@ -543,7 +563,7 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
 save data (`FamilyBook`, version 9 with each baby's health and the hour it is safe on the ground until; version 7 added each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
-each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 4 with each couple's last remark days; version 3 added the encouraged pairs; versions 1 to 3 read). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 4 with each couple's last remark days; version 3 added the encouraged pairs; versions 1 to 3 read). Each character's hidden lineage branches and each person's picked first title save in the lineage system's (`LineageSystem`, version 1). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 
 ## What's new
