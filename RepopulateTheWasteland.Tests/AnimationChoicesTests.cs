@@ -67,10 +67,9 @@ public sealed class AnimationChoicesTests
         book.Choices = () => AnimationChoices.None;
         Assert.False(book.IsSwapped(couple, locked.Id));
 
-        var person = new PersonView(null, false, null, null, null, null, null, [], [], default, null, Name: "Ana",
-            AnimationsSwapped: new HashSet<string> { locked.Id });
+        var shown = new CoupleView(new Relative(new(2), new(4, 1), "Bo", true), false, AnimationsSwapped: new HashSet<string> { locked.Id });
         var global = BoardWindow.AnimationRows(book, choices, _ => true, _ => "Pack");
-        var local = BoardWindow.CoupleAnimationRows(book, AnimationChoices.None, _ => true, _ => "Pack", default, person, "Bo");
+        var local = BoardWindow.CoupleAnimationRows(book, AnimationChoices.None, _ => true, _ => "Pack", default, "Ana", shown);
         foreach (var row in new[] { global[0], local[1] })
         {
             Assert.Equal(Spoon.Name, row.Cells[0].Text);
@@ -159,14 +158,14 @@ public sealed class AnimationChoicesTests
     {
         var choices = AnimationChoices.None.Toggled(Hug.Id);
         var who = new Meitou.Simulation.CharacterId(3, 1);
-        var person = new PersonView(null, false, null, null, null, null, null, [], [], default, null, Name: "Ana",
-            AnimationsOff: new HashSet<string>(), AnimationsSwapped: new HashSet<string> { Spoon.Id });
-        var rows = BoardWindow.CoupleAnimationRows(Book(choices), choices, _ => true, a => a.Source ?? "My Mod", who, person, "Bo");
+        var couple = new CoupleView(new Relative(new(2), new(4, 1), "Bo", true), false, AnimationsOff: new HashSet<string>(),
+            AnimationsSwapped: new HashSet<string> { Spoon.Id });
+        var rows = BoardWindow.CoupleAnimationRows(Book(choices), choices, _ => true, a => a.Source ?? "My Mod", who, "Ana", couple);
 
         Assert.Equal(3, rows.Count);
         Assert.Equal("back", rows[0].Cells[1].Argument);
         Assert.Equal(["Spooning, swapped", "from Kenshi Animations", "On", "Swapped"], rows[1].Cells.Select(c => c.Text));
-        Assert.Equal(["canim|3.1|rtw.spooning|0", "canim|3.1|rtw.spooning|1"], rows[1].Cells.Skip(2).Select(c => c.Argument));
+        Assert.Equal(["canim|3.1|4.1|rtw.spooning|0", "canim|3.1|4.1|rtw.spooning|1"], rows[1].Cells.Skip(2).Select(c => c.Argument));
         Assert.Equal(("Off in settings", false), (rows[2].Cells[2].Text, rows[2].Cells[2].Enabled));
         Assert.All(rows.Skip(1), r => Assert.Equal(BoardWindow.ListWidth, r.Cells.Sum(c => c.Width)));
     }

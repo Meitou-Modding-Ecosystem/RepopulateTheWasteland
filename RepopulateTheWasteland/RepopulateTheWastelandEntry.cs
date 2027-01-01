@@ -68,6 +68,11 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     readonly BondLines _lines = BondLines.Embedded();
 
     /// <summary>
+    /// What partners say of each other courting someone else: this mod's own and those other mods add.
+    /// </summary>
+    readonly RemarkBook _remarks = new();
+
+    /// <summary>
     /// Adds the Double Bed, the board, the baby carrier and crib, the mod's own clips and registers the base game's playable races.
     /// </summary>
     public void EditData(ModDataContext context)
@@ -238,7 +243,8 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     BondSystem Bonds(SystemBuildContext build, RngPurpose purpose, ModContext context)
     {
         var families = _latest!;
-        var bonds = new BondSystem(build.Data, families, build.Find<Meitou.Simulation.Dialogue.DialogueSystem>(), _lines, purpose, context.Log);
+        var bonds = new BondSystem(build.Data, families, build.Find<Meitou.Simulation.Dialogue.DialogueSystem>(), _lines, purpose, context.Log,
+            _remarks);
         families.PairGate = bonds.CanPair;
         return bonds;
     }
@@ -257,6 +263,13 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         }
 
         _animations.Register(animation with { Source = source, Sounds = sounds });
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    public void AddCloseRemark(CloseRemark remark)
+    {
+        var source = remark.Source is { Length: > 0 } ? remark.Source : ModSource.Of(System.Reflection.Assembly.GetCallingAssembly());
+        if (_remarks.Register(remark with { Source = source }) is { } problem) _log?.Invoke($"close remark {remark.Id} from {source} refused: {problem}");
     }
 
     public void AddDoubleBed(string building) => _beds.Add(building);

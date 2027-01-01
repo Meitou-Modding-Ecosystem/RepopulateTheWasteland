@@ -325,15 +325,15 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
                 Pair(world, pair.A, pair.B);
                 break;
             case UnpairCommand unpair when Id(world, unpair.Who) is { IsNone: false } who:
-                Book.Unpair(who);
+                Book.Unpair(who, Id(world, unpair.Partner));
                 break;
-            case TryingCommand trying when Book.CoupleOf(Id(world, trying.Who)) is { } couple:
+            case TryingCommand trying when Book.CoupleOf(Id(world, trying.Who), Id(world, trying.Partner)) is { } couple:
                 couple.Trying = trying.On;
                 break;
             case RolesCommand roles when Id(world, roles.Who) is { IsNone: false } who:
                 SetRoles(who, roles.Sire, roles.Birth);
                 break;
-            case CoupleAnimationCommand choice when Book.CoupleOf(Id(world, choice.Who)) is { } couple:
+            case CoupleAnimationCommand choice when Book.CoupleOf(Id(world, choice.Who), Id(world, choice.Partner)) is { } couple:
                 if (!choice.Swap || animations.Find(choice.Animation) is { AllowSwap: true })
                     Toggle(choice.Swap ? couple.Swapped : couple.Off, choice.Animation);
                 break;
@@ -366,7 +366,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             DebugAction.Conceive => DebugConceive(world, who, name, now),
             DebugAction.Grow => DebugGrow(who, name, debug.Days),
             DebugAction.EndWait => DebugEndWait(who, name),
-            DebugAction.NewNight => NewNight(Book, who) ? $"{name}'s couple gets a new night: they roll at the next check in bed." : $"{name} has no couple.",
+            DebugAction.NewNight => NewNight(Book, who) ? $"{name}'s couples get a new night: they roll at the next check in bed." : $"{name} has no couple.",
             DebugAction.Belly => DebugBelly(world, who, name),
             DebugAction.BabyReady => DebugBabyReady(settings, who, name, now),
             _ => DebugMove(settings, who, name, debug, now),
@@ -374,11 +374,30 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Starts a pregnancy for the couple now, by the usual rules for who carries (roles, race, kin, children) but none of the timing ones.
+    /// Starts a pregnancy for one of the character's couples now, by the usual rules for who carries (roles, race, kin, children) but none of
+    /// the timing ones: the first couple, by partner id, whose partner is in the world and whose rules allow one.
     /// </summary>
     string DebugConceive(World world, LastingId who, string name, double now)
     {
-        if (Book.CoupleOf(who) is not { } couple) return $"{name} has no partner. Pair them on the Family Planning Board first.";
+        var couples = Book.CouplesOf(who).ToList();
+        if (couples.Count == 0) return $"{name} has no partner. Pair them on the Family Planning Board first.";
+
+        string answer = $"{name}'s partner is not in the world.";
+        foreach (var couple in couples)
+        {
+            answer = DebugConceive(world, couple, name, now, out bool conceived);
+            if (conceived) return answer;
+        }
+
+        return answer;
+    }
+
+    /// <summary>
+    /// Starts a pregnancy for <paramref name="couple"/> now (<see cref="DebugConceive(World, LastingId, string, double)"/>).
+    /// </summary>
+    string DebugConceive(World world, Couple couple, string name, double now, out bool conceived)
+    {
+        conceived = false;
         if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b) return $"{name}'s partner is not in the world.";
 
         Book.RestUntil.Remove(couple.A);
@@ -393,6 +412,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (refusal != Refusal.None) return $"No pregnancy for {name}'s couple: {refusal}.";
 
         if (!Book.Conceive(new Expecting(carrier.Id, other.Id, now))) return $"No pregnancy for {name}'s couple: a partner counts as a child.";
+        conceived = true;
         log($"debug conceived: {LogName.Of(world, carrier.Id)} with {LogName.Of(world, other.Id)}");
         return $"{NameOf(world, world.LastingIds.Find(carrier.Id))} is pregnant (debug).";
     }
@@ -420,13 +440,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         action == DebugAction.Birth ? now - Math.Max(1, pregnancyDays) * 24.0 : conceived - days * 24.0;
 
     /// <summary>
-    /// The pregnancy <paramref name="who"/> carries, else their partner's.
+    /// The pregnancy <paramref name="who"/> carries, else the first partner's (by partner id).
     /// </summary>
     Expecting? PregnancyOf(LastingId who)
     {
         if (Book.Pregnancies.GetValueOrDefault(who) is { } own) return own;
 
-        return Book.CoupleOf(who) is { } couple ? Book.Pregnancies.GetValueOrDefault(couple.A == who ? couple.B : couple.A) : null;
+        return Book.PartnersOf(who).Select(p => Book.Pregnancies.GetValueOrDefault(p)).FirstOrDefault(p => p is not null);
     }
 
     /// <summary>
@@ -471,27 +491,22 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     }
 
     /// <summary>
-    /// Gives <paramref name="who"/>'s couple today's chance again (<see cref="DebugAction.NewNight"/>); false when they have no couple.
+    /// Gives each of <paramref name="who"/>'s couples today's chance again (<see cref="DebugAction.NewNight"/>); false when they have none.
     /// </summary>
     public static bool NewNight(FamilyBook book, LastingId who)
     {
-        if (book.CoupleOf(who) is not { } couple) return false;
-
-        couple.RolledDay = -1;
-        return true;
+        var couples = book.CouplesOf(who).ToList();
+        foreach (var couple in couples) couple.RolledDay = -1;
+        return couples.Count > 0;
     }
 
     /// <summary>
-    /// Ends the wait after a birth for <paramref name="who"/> and their partner.
+    /// Ends the wait after a birth for <paramref name="who"/> and each of their partners.
     /// </summary>
     string DebugEndWait(LastingId who, string name)
     {
         Book.RestUntil.Remove(who);
-        if (Book.CoupleOf(who) is { } couple)
-        {
-            Book.RestUntil.Remove(couple.A);
-            Book.RestUntil.Remove(couple.B);
-        }
+        foreach (var partner in Book.PartnersOf(who)) Book.RestUntil.Remove(partner);
 
         return $"{name}'s couple can try for a child again.";
     }
@@ -1592,15 +1607,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     /// </summary>
     PersonView PersonOf(World world, FamilySettings settings, LastingId id, CharacterId who, double now)
     {
-        var couple = Book.CoupleOf(id);
         var pregnancy = Book.Pregnancies.GetValueOrDefault(id);
         var line = Book.Lineages.GetValueOrDefault(id);
         int? growing = line is { Grown: false }
             ? (int)Math.Ceiling(Math.Max(0, line.Born + Math.Max(1, settings.GrowthDays) * 24.0 - now) / 24)
             : null;
         return new PersonView(
-            couple is null ? null : RelativeOf(world, couple.Other(id)),
-            couple?.Trying ?? false,
+            [.. Book.CouplesOf(id).Select(c => CoupleViewOf(world, c, id))],
             pregnancy is null ? null : Stages.DaysLeft(pregnancy.Conceived, now, settings.PregnancyDays),
             pregnancy is null ? null : Stages.StageAt(Stages.Progress(pregnancy.Conceived, now, settings.PregnancyDays)),
             growing,
@@ -1610,13 +1623,20 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             [.. Kinship.Siblings(Book, id).Select(c => RelativeOf(world, c))],
             Book.Overrides.GetValueOrDefault(id),
             Conception.RoleOf(Book, races, PartnerOf(world, who, id)),
-            animations.Find(couple?.Animation)?.Id,
             NameOf(world, who),
-            RaceName(world, who),
-            couple is null ? null : _staging.GetValueOrDefault((couple.A.Value, couple.B.Value)),
-            couple is null ? null : couple.Off.ToFrozenSet(StringComparer.Ordinal),
-            couple is null ? null : couple.Swapped.ToFrozenSet(StringComparer.Ordinal));
+            RaceName(world, who));
     }
+
+    /// <summary>
+    /// One of <paramref name="id"/>'s couples as the interface shows it.
+    /// </summary>
+    CoupleView CoupleViewOf(World world, Couple couple, LastingId id) => new(
+        RelativeOf(world, couple.Other(id)),
+        couple.Trying,
+        animations.Find(couple.Animation)?.Id,
+        _staging.GetValueOrDefault((couple.A.Value, couple.B.Value)),
+        couple.Off.ToFrozenSet(StringComparer.Ordinal),
+        couple.Swapped.ToFrozenSet(StringComparer.Ordinal));
 
     /// <summary>
     /// A relative by lasting id: name and whether alive, as far as the world still knows them.
@@ -1637,13 +1657,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         if (view.People.Count == 0) return "No couples, pregnancies or children yet.";
 
         return string.Join("; ", view.People.Values
-            .Where(p => p.Partner is not null || p.DaysLeft is not null || p.GrowingDaysLeft is not null)
+            .Where(p => p.Couples.Count > 0 || p.DaysLeft is not null || p.GrowingDaysLeft is not null)
             .Select(Line));
     }
 
     static string Line(PersonView p) => string.Join(", ", new[]
     {
-        p.Partner is { } partner ? $"partner {partner.Name}{(p.Trying ? " (trying)" : "")}" : null,
+        p.Couples.Count > 0 ? string.Join(", ", p.Couples.Select(c => $"partner {c.Partner.Name}{(c.Trying ? " (trying)" : "")}")) : null,
         p.DaysLeft is { } days ? $"pregnant, {days} days left" : null,
         p.GrowingDaysLeft is { } grow ? $"growing up, {grow} days left" : null,
     }.Where(s => s is not null));
@@ -1739,21 +1759,44 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     #region Bed clothes
 
     /// <summary>
-    /// Each couple of two grown partners living in the world, with who sires and who births (<see cref="Conception.BirthClipFirst"/>, as their
-    /// couple animation places them): the partners bed clothes are for (<see cref="BedClothesSystem"/>). A growing child is never one.
+    /// Each grown partner living in the world once, with their half of a bed (<see cref="Conception.BirthClipFirst"/>, as their couple animation
+    /// places them): the partners bed clothes are for (<see cref="BedClothesSystem"/>). One with several partners takes the half of the couple
+    /// whose partner shares their bed, else of their first couple by partner id. A growing child is never one.
     /// </summary>
     public IEnumerable<(LastingId Id, CharacterId Who, BedRole Role)> BedPartners(World world)
     {
-        foreach (var couple in Book.Couples)
+        var roles = new SortedDictionary<ulong, (LastingId Id, CharacterId Who, BedRole Role, bool Shared)>();
+        foreach (var couple in Book.Couples.OrderBy(c => c.A.Value).ThenBy(c => c.B.Value))
         {
             if (Book.IsChild(couple.A) || Book.IsChild(couple.B)) continue;
             if (Resolve(world, couple.A) is not { } a || Resolve(world, couple.B) is not { } b) continue;
 
             bool aBirths = Conception.BirthClipFirst(Book, races, PartnerOf(world, a, couple.A), PartnerOf(world, b, couple.B));
-            yield return (couple.A, a, aBirths ? BedRole.Birth : BedRole.Sire);
-            yield return (couple.B, b, aBirths ? BedRole.Sire : BedRole.Birth);
+            bool shared = InOneBed(world, a, b);
+            Keep(roles, couple.A, a, aBirths ? BedRole.Birth : BedRole.Sire, shared);
+            Keep(roles, couple.B, b, aBirths ? BedRole.Sire : BedRole.Birth, shared);
         }
+
+        return roles.Values.Select(r => (r.Id, r.Who, r.Role));
     }
+
+    /// <summary>
+    /// Keeps a partner's bed half: the first one seen, unless a later couple shares their bed and the kept one does not.
+    /// </summary>
+    static void Keep(SortedDictionary<ulong, (LastingId, CharacterId, BedRole, bool Shared)> roles, LastingId id, CharacterId who, BedRole role,
+        bool shared)
+    {
+        if (roles.TryGetValue(id.Value, out var kept) && (kept.Shared || !shared)) return;
+
+        roles[id.Value] = (id, who, role, shared);
+    }
+
+    /// <summary>
+    /// Whether both lie in the same bed, whatever it is.
+    /// </summary>
+    static bool InOneBed(World world, CharacterId a, CharacterId b) =>
+        world.Characters.Cold(a.Slot) is { InSomething: HeldState.Bed, InWhat: { } bed }
+        && world.Characters.Cold(b.Slot) is { InSomething: HeldState.Bed } cb && cb.InWhat == bed;
 
     #endregion
 
