@@ -10,7 +10,7 @@ namespace RepopulateTheWasteland.Bonds;
 /// courting someone else (<see cref="CloseRemarks"/>), small talk and race exchanges while together, each as a speech chain. Run in the bond
 /// system's check; its own state is not saved (the book keeps what played).
 /// </summary>
-public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? remarks = null)
+public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? remarks = null, Action<string>? log = null)
 {
     #region Rules
 
@@ -100,6 +100,11 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
     readonly HashSet<(ulong, ulong)> _remarkTeed = [];
 
     /// <summary>
+    /// Why each teed-up remark last waited, logged when it changes (debug only).
+    /// </summary>
+    readonly Dictionary<(ulong, ulong), string> _remarkWaits = [];
+
+    /// <summary>
     /// Forgets everything (a world loaded: chain ids start again).
     /// </summary>
     public void Reset()
@@ -111,6 +116,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
         _before = (-1, 0);
         _teed.Clear();
         _remarkTeed.Clear();
+        _remarkWaits.Clear();
     }
 
     /// <summary>
@@ -125,13 +131,29 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
     {
         _teed.Clear();
         _remarkTeed.Clear();
+        _remarkWaits.Clear();
     }
 
     /// <summary>
     /// Readies a couple's close remark: at their next Together moment one of them (the lower id first) remarks on the other courting someone,
     /// skipping the daily chance and the once-a-day limit, and that counts as the day's remark. It waits while neither courts anyone.
     /// </summary>
-    public void TeeUpRemark((ulong, ulong) pair) => _remarkTeed.Add(pair);
+    public void TeeUpRemark((ulong, ulong) pair)
+    {
+        _remarkTeed.Add(pair);
+        _remarkWaits.Remove(pair);
+    }
+
+    /// <summary>
+    /// Logs why a teed-up remark waits this check, when the reason changed (null: it is not waiting on anything here).
+    /// </summary>
+    void RemarkWaits((ulong, ulong) key, string? why)
+    {
+        if (!_remarkTeed.Contains(key) || why is null || _remarkWaits.GetValueOrDefault(key) == why) return;
+
+        _remarkWaits[key] = why;
+        log?.Invoke($"close remark {key.Item1}-{key.Item2} waits: {why}");
+    }
 
     /// <summary>
     /// A pair's counted fight ended at <paramref name="hours"/>.
@@ -160,8 +182,17 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
                 var (a, b) = (members[i], members[j]);
                 var key = BondBook.Key(a.Lasting, b.Lasting);
                 var moment = Moment(a, b, key, talk);
-                if (book.Find(a.Lasting, b.Lasting) is not { } bond || busy.Contains(a.Id) || busy.Contains(b.Id)) continue;
-                if (speech.IsInConversation(a.Id) || speech.IsInConversation(b.Id)) continue;
+                if (book.Find(a.Lasting, b.Lasting) is not { } bond)
+                {
+                    RemarkWaits(key, "they have no bond");
+                    continue;
+                }
+
+                if (busy.Contains(a.Id) || busy.Contains(b.Id) || speech.IsInConversation(a.Id) || speech.IsInConversation(b.Id))
+                {
+                    RemarkWaits(key, "one of them is already talking");
+                    continue;
+                }
 
                 var pair = new Pair(bond, Low(a, b), High(a, b), moment)
                 {
@@ -410,7 +441,18 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
     /// </summary>
     int? TeedUpRemark(World world, DialogueSystem speech, Pair pair, double now)
     {
-        if (pair.Bond.PairedDay < 0 || !pair.Moment.Together || _now is not { } state) return null;
+        var key = BondBook.Key(pair.Low.Lasting, pair.High.Lasting);
+        if (pair.Bond.PairedDay < 0 || _now is not { } state)
+        {
+            RemarkWaits(key, "they are not a couple in the bond book yet");
+            return null;
+        }
+
+        if (!pair.Moment.Together)
+        {
+            RemarkWaits(key, pair.Moment.Awake ? "together for a while (near, calm and awake)" : "near, calm and awake");
+            return null;
+        }
 
         long today = BondRules.Day(now);
         foreach (var (noticer, partner) in new[] { (pair.Low, pair.High), (pair.High, pair.Low) })
@@ -419,9 +461,13 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
                 is not { } third) continue;
 
             pair.Bond.Remarked(noticer.Lasting, today);
-            return PlayRemark(world, speech, pair, noticer, state.People[third], today);
+            var chain = PlayRemark(world, speech, pair, noticer, state.People[third], today);
+            log?.Invoke(chain is null ? $"close remark {key.Item1}-{key.Item2}: the speech chain was refused"
+                : $"close remark {key.Item1}-{key.Item2}: said by {noticer.Lasting.Value} about {third.Value}");
+            return chain;
         }
 
+        RemarkWaits(key, "neither is courting anyone else in the squad");
         return null;
     }
 

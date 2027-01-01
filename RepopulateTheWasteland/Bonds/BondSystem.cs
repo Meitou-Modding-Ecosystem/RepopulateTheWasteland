@@ -41,7 +41,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// <summary>
     /// The talk.
     /// </summary>
-    readonly BondTalk _talk = new(lines, purpose, remarks);
+    readonly BondTalk _talk = new(lines, purpose, remarks, log);
 
     /// <summary>
     /// Each pair's fight under way. Not saved: a fight across a save starts again.
@@ -189,8 +189,24 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         if (families.Book.CoupleOf(a, b) is null) return $"{aName} and {bName} are not a couple: the close remark is between partners.";
 
         _talk.TeeUpRemark(BondBook.Key(a, b));
-        log($"debug tee-up {LogName.Of(world, a)} and {LogName.Of(world, b)}: close remark");
-        return $"{aName} and {bName} are teed up for the close remark: it comes at their next moment together if either is courting someone else.";
+        var third = Courted(world, a, b) ?? Courted(world, b, a);
+        log($"debug tee-up {LogName.Of(world, a)} and {LogName.Of(world, b)}: close remark, courted {(third is { } t ? LogName.Of(world, t) : "nobody")}");
+        if (!FamilySettings.Current.BondTalk || speech is null)
+            return $"{aName} and {bName} are teed up for the close remark, but bond talk is off (setting) or the game has no speech: it can't come.";
+        if (third is null)
+            return $"{aName} and {bName} are teed up for the close remark, but neither is courting anyone else yet ({FamilySettings.Current.CourtingDays} "
+                + "bond days with someone in the squad who is not their partner): it waits until one is.";
+
+        return $"{aName} and {bName} are teed up for the close remark: it comes at their next moment together.";
+    }
+
+    /// <summary>
+    /// Whom <paramref name="partner"/> is courting now, for <paramref name="noticer"/>'s close remark (<see cref="CloseRemarks.Third"/>), or null.
+    /// </summary>
+    LastingId? Courted(World world, LastingId noticer, LastingId partner)
+    {
+        var present = BondMembers.Gather(world, data, families.Book).Select(m => m.Lasting).ToHashSet();
+        return CloseRemarks.Third(Book, families.Book, noticer, partner, FamilySettings.Current.CourtingDays, present.Contains);
     }
 
     /// <summary>
