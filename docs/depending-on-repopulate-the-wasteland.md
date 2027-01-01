@@ -59,7 +59,7 @@ empty source.
   pairing, and children with a shared parent as siblings. RTW never changes the look of a child it did not make, and a registered child's
   parent gets no postpartum.
 - Only grown characters take part in pairing, couple animations and their sounds, conception and birth, whatever an extension or setting
-  asks: registering a character as a child ends the couple it was in, and a character expecting a child (either parent of a pregnancy) can't
+  asks: registering a character as a child ends every couple it was in, and a character expecting a child (either parent of a pregnancy) can't
   be registered as one (`RegisterChild` answers false, `RegisterFamily` names it). A growing child in bed only sleeps.
 - The API never pairs characters or starts a pregnancy, and will never get a call that does: only RTW's own rules (a couple in a shared
   double bed, both grown) start one, through the one door that refuses a child (`FamilyBook.Conceive`).
@@ -289,6 +289,23 @@ whichever mod adds the race and wherever either mod loads (`Records/CoupleClipLi
 - A body on another skeleton (a creature's, the Hive Queen's, a mod's own) gets none, so a couple with one sleeps as usual
   (the board says which clip is missing).
 - Races added in another mod's late data phase may be missed; add races in the data phase.
+
+## Close remarks
+
+A character whose partner is courting someone else may remark on it (docs/repopulate-the-wasteland.md, "Partners courting someone else"). Add
+your own lines from `Initialize`; RTW picks one remark (its own included) each time:
+
+```csharp
+families.AddCloseRemark(new CloseRemark("12-my-mod.jealous", [
+    new RemarkLine(ByNoticer: true, "I saw you with {1} again.", Hive: "This one saw you with {1} again."),
+    new RemarkLine(ByNoticer: false, "{1} and I only talk, {3}."),
+]));
+```
+
+- `{1}` is the third character, `{2}` the partner, `{3}` the one who noticed. Lines play in order, said by the noticer or the partner.
+- A remark with the id of one already added replaces it; one with no id, no lines or a blank line is refused (logged). Texts are shown as
+  written unless you set `Translate` (e.g. your `ModContext.Tr`).
+- A remark only plays when RTW's daily chance lets it; it never pairs, encourages or changes a bond.
 
 ## Beds
 

@@ -135,7 +135,7 @@ public sealed class OutsideChildrenTests
         book.Outside.Add(b);
         Assert.True(book.IsChild(b));
         Assert.False(book.BothGrown(couple));
-        book.Unpair(a);
+        book.Unpair(a, b);
         Assert.False(book.Pair(a, b));
         Assert.False(book.Pair(b, a));
 

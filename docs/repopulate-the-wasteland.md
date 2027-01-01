@@ -55,17 +55,18 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
   | Tab | Shows | Actions |
   | --- | --- | --- |
-  | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
+  | People | every grown player character: race, sire and birth roles, partners | cycle **Sire** / **Birth**: the race's default, yes, no |
   | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner, any encouragement | **Encourage them** / **Stop encouraging**; **Pair as a couple**, once courting (any level with the setting) |
-  | Couples | each couple: trying, bed animation; a couple's animations beside the furniture panel | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
+  | Couples | each couple once: trying, bed animation; a couple's animations beside the furniture panel | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
   | Animations | every couple animation, the mod it comes from, its clips by part, beside the furniture panel | **On/Off** and **Swap parts** for everyone (Settings) |
   | Races | every race the Races tab lists (Races below), by name, the mod that adds it (Kenshi for the base game) | cycle **Children**, **Men sire**, **Men carry**, **Women sire**, **Women carry**: default (shown with what it comes to), yes, no |
 
-- Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
+- A character can be in several couples at once: pairing someone already paired keeps their other couples, and **Unpair** ends only that
+  couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
   cousins can. A couple from a save made before bonds keeps its pairing and starts its arc.
 - The title bar's **Guide** button opens the guide (Guide above) on the page for the tab shown.
-- The character panel keeps a read-only Partner line and a Family line that opens the family window (also a key action, "Families: window",
+- The character panel keeps a read-only Partner line (every partner) and a Family line that opens the family window (also a key action, "Families: window",
   no default key).
 
 ## My Lineage
@@ -144,7 +145,17 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Couples
 
-- Pair, trying and unpairing are on the board (above).
+- Pair, trying and unpairing are on the board (above), each couple on its own: trying, animations and its nightly roll are the couple's.
+- A character may lie with any partner in a shared double bed and play that couple's animation, whoever they are encouraged with, and move from
+  bed to bed between partners. Each partner is drawn once at a bed: with the one sharing their bed, else the first couple.
+
+## Partners courting someone else
+
+- A character whose partner is courting a third (encouraged with them, or at Courting with them and not yet their couple) may say so once a
+  game day, at the couple's first moment together, with a 1 in 2 roll fixed per world, pair and day (`Bonds/CloseRemarks.cs`): "I see you and
+  <third> have gotten close." (the Hive's "This one sees you..."). The third must be in the squad and not the speaker's partner or child. Each
+  direction of a couple remarks at most once a day (saved).
+- Other mods add remarks with `AddCloseRemark` (docs/depending-on-repopulate-the-wasteland.md, "Close remarks"); one is picked per remark.
 
 ## Double beds
 
@@ -288,7 +299,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (setting, 10%). With "Any bed in the same building" (off) any two beds of one building count too: beds whose fixture floor names the
   same house (`Conception.SameBuilding`); beds outside any building count only when shared. Only a shared double bed plays the couple animation. The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
 - Refused (a notice in game and a line in the log every night, also when the chance misses): not trying or conception off, a race not
-  registered, nobody can birth for a siring partner, a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
+  registered, nobody can birth for a siring partner, a growing child, close kin, the carrier already pregnant (one who sires may father several pregnancies at once, a carrier carries one), either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
 - A couple lying together on a day already rolled is told once per lying down that the next chance comes after midnight.
 
 ## Pregnancy
@@ -552,8 +563,8 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
 save data (`FamilyBook`, version 9 with each baby's health and the hour it is safe on the ground until; version 7 added each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
-each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Each character's hidden lineage branches and each person's picked first title save in the lineage system's (`LineageSystem`, version 1).
-Fights under way, walks to a crib, Feed babies errands and the talk's timers are not saved. The status effects save with the character and are put right on load.
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 4 with each couple's last remark days; version 3 added the encouraged pairs; versions 1 to 3 read). Each character's hidden lineage branches and each person's picked first title save in the lineage system's (`LineageSystem`, version 1). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
+saved. The status effects save with the character and are put right on load.
 
 ## What's new
 

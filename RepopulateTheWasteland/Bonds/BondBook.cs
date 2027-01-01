@@ -182,6 +182,34 @@ public sealed class Bond(LastingId a, LastingId b)
 
     #endregion
 
+    #region Close remarks
+
+    /// <summary>
+    /// The game day <see cref="A"/> last remarked on <see cref="B"/> courting someone else (<see cref="CloseRemarks"/>); -1 for never.
+    /// </summary>
+    public long RemarkDayA { get; set; } = -1;
+
+    /// <summary>
+    /// The game day <see cref="B"/> last remarked on <see cref="A"/> courting someone else; -1 for never.
+    /// </summary>
+    public long RemarkDayB { get; set; } = -1;
+
+    /// <summary>
+    /// The game day <paramref name="noticer"/> (one of the two) last remarked on the other courting someone else.
+    /// </summary>
+    public long RemarkDay(LastingId noticer) => noticer == A ? RemarkDayA : RemarkDayB;
+
+    /// <summary>
+    /// Notes that <paramref name="noticer"/> (one of the two) remarked on <paramref name="day"/>.
+    /// </summary>
+    public void Remarked(LastingId noticer, long day)
+    {
+        if (noticer == A) RemarkDayA = day;
+        else RemarkDayB = day;
+    }
+
+    #endregion
+
     /// <summary>
     /// Whether <paramref name="id"/> is one of the two.
     /// </summary>
@@ -202,7 +230,7 @@ public sealed class BondBook
     /// <summary>
     /// The save layout's version.
     /// </summary>
-    public const int SaveVersion = 3;
+    public const int SaveVersion = 4;
 
     /// <summary>
     /// The bonds by their ids, lower first.
@@ -313,6 +341,39 @@ public sealed class BondBook
             w.Write(a);
             w.Write(b);
         }
+
+        WriteRemarks(w);
+    }
+
+    /// <summary>
+    /// Writes the day each side of a pair last made a close remark (layout 4): only the pairs with one.
+    /// </summary>
+    void WriteRemarks(BinaryWriter w)
+    {
+        var remarked = Bonds.Values.Where(b => b.RemarkDayA >= 0 || b.RemarkDayB >= 0).ToList();
+        w.Write(remarked.Count);
+        foreach (var b in remarked)
+        {
+            w.Write(b.A.Value);
+            w.Write(b.B.Value);
+            w.Write(b.RemarkDayA);
+            w.Write(b.RemarkDayB);
+        }
+    }
+
+    /// <summary>
+    /// Reads what <see cref="WriteRemarks"/> wrote. A pair of an older save has made none.
+    /// </summary>
+    void ReadRemarks(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var key = (r.ReadUInt64(), r.ReadUInt64());
+            long dayA = r.ReadInt64(), dayB = r.ReadInt64();
+            if (!Bonds.TryGetValue(key, out var bond)) continue;
+
+            (bond.RemarkDayA, bond.RemarkDayB) = (dayA, dayB);
+        }
     }
 
     /// <summary>
@@ -338,6 +399,9 @@ public sealed class BondBook
         if (version < 3) return;
 
         for (int n = r.ReadInt32(); n > 0; n--) Encouraged.Add((r.ReadUInt64(), r.ReadUInt64()));
+        if (version < 4) return;
+
+        ReadRemarks(r);
     }
 
     /// <summary>

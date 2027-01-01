@@ -6,10 +6,11 @@ using RepopulateTheWasteland.Families;
 namespace RepopulateTheWasteland.Bonds;
 
 /// <summary>
-/// What pairs say (docs/repopulate-the-wasteland.md "Bond talk"): a couple's arc beats on their triggers, small talk and race exchanges while
-/// together, each as a speech chain. Run in the bond system's check; its own state is not saved (the book keeps what played).
+/// What pairs say (docs/repopulate-the-wasteland.md "Bond talk"): a couple's arc beats on their triggers, a partner's remark on the other
+/// courting someone else (<see cref="CloseRemarks"/>), small talk and race exchanges while together, each as a speech chain. Run in the bond
+/// system's check; its own state is not saved (the book keeps what played).
 /// </summary>
-public sealed class BondTalk(BondLines lines, RngPurpose purpose)
+public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? remarks = null)
 {
     #region Rules
 
@@ -84,6 +85,11 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
     (long Day, int Chats) _before = (-1, 0);
 
     /// <summary>
+    /// The books and the people of the check under way, for the close remarks.
+    /// </summary>
+    (BondBook Bonds, FamilyBook Families, Dictionary<LastingId, BondMember> People, int Courting)? _now;
+
+    /// <summary>
     /// The teed-up pairs whose trigger happened, waiting to talk, with the trigger (<see cref="BondTeeUp"/>).
     /// </summary>
     readonly Dictionary<(ulong, ulong), BondSource> _teed = [];
@@ -127,6 +133,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         double now)
     {
         Bodies(members, now);
+        _now = (book, families, members.ToDictionary(m => m.Lasting), settings.CourtingDays);
         var busy = Busy(speech);
         var held = Encouragement.Held(book, world.Seed, Encouragement.Slot(now, settings.SmallTalkGapHours), purpose);
         float talk = settings.TalkMetres * 10f;
@@ -296,6 +303,8 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
             return Play(world, speech, pair, beat, pair.Arc!.Pair, m => m.Temper.ToString());
         }
 
+        if (pair.Bond.PairedDay >= 0 && pair.Moment.Together && Remark(world, speech, pair, today) is { } remark) return remark;
+
         if (!pair.MayChat || !pair.Moment.Together || now - pair.Bond.LastChat < settings.SmallTalkGapHours) return null;
 
         return Chat(world, speech, pair, settings, today, now);
@@ -350,6 +359,65 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         if (!_bodies.TryGetValue(who.Id, out var body)) return false;
 
         return now - body.Woke <= AfterHours || body.By == other.Id && now - body.Treated <= AfterHours;
+    }
+
+    #endregion
+
+    #region Close remarks
+
+    /// <summary>
+    /// A partner's remark on the other courting someone else, when one is due today (<see cref="RemarkDue"/>): the one with the lower id first.
+    /// Returns the chain started, or null.
+    /// </summary>
+    int? Remark(World world, DialogueSystem speech, Pair pair, long today)
+    {
+        foreach (var (noticer, partner) in new[] { (pair.Low, pair.High), (pair.High, pair.Low) })
+        {
+            if (RemarkDue(world.Seed, pair.Bond, noticer.Lasting, partner.Lasting, today) is not { } third) continue;
+
+            pair.Bond.Remarked(noticer.Lasting, today);
+            return PlayRemark(world, speech, pair, noticer, third, today);
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// The third character <paramref name="noticer"/> remarks on today, when the remark is due: none made today, today's roll
+    /// (<see cref="CloseRemarks.Rolls"/>) lets it come, and <paramref name="partner"/> is courting someone (<see cref="CloseRemarks.Third"/>).
+    /// Null otherwise.
+    /// </summary>
+    BondMember? RemarkDue(ulong seed, Bond bond, LastingId noticer, LastingId partner, long today)
+    {
+        if (_now is not { } now || bond.RemarkDay(noticer) >= today) return null;
+        if (!CloseRemarks.Rolls(seed, noticer, partner, today, purpose)) return null;
+
+        return CloseRemarks.Third(now.Bonds, now.Families, noticer, partner, now.Courting, now.People.ContainsKey) is { } third
+            ? now.People[third]
+            : null;
+    }
+
+    /// <summary>
+    /// Starts the chain of <paramref name="noticer"/>'s remark to the other of the pair on their courting <paramref name="third"/>, skipping the
+    /// daily chance: today's remark of the registered ones (<see cref="CloseRemarks.Pick"/>), each line by the noticer or the partner, a Hive
+    /// speaker's in its own words. Returns the chain, or null when none started.
+    /// </summary>
+    public int? PlayRemark(World world, DialogueSystem speech, Pair pair, BondMember noticer, BondMember third, long today)
+    {
+        var all = remarks?.All ?? [RemarkBook.Own];
+        var remark = CloseRemarks.Pick(all, world.Seed, noticer.Lasting, today, purpose);
+        var partner = noticer.Id == pair.Low.Id ? pair.High : pair.Low;
+        var turns = new List<SpeechTurn>();
+        foreach (var line in remark.Lines)
+        {
+            var (who, other) = line.ByNoticer ? (noticer, partner) : (partner, noticer);
+            var options = new SpeechOptions { Logged = true, Facing = Facing(HeldIn(world, who.Id), other.Id) };
+            string text = CloseRemarks.Said(remark, line, who.Kin == Kin.Hive, third.Name, partner.Name, noticer.Name);
+            turns.Add(new SpeechTurn(who.Id, text) { Options = options, PauseAfter = Pause });
+        }
+
+        int chain = speech.StartChain(world, turns);
+        return chain == 0 ? null : chain;
     }
 
     #endregion

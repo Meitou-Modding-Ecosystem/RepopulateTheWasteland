@@ -1,8 +1,16 @@
 [
   {
-    "version": "0.62.0",
+    "version": "0.63.0",
     "lines": [
       "My Lineage, a new button under Family planning on the board, shows the selected character's family tree with portraits. The dead are greyed out, each branch folds away with the button under its portrait, and titles from The Wasteland Remembers or Unintrusive Character Titles stand over the portraits."
+    ]
+  },
+  {
+    "version": "0.62.0",
+    "lines": [
+      "A character can now be paired with several partners at once. Each couple keeps its own bed, animations and chance of a child, and a partner may share a bed with any of them.",
+      "One who sires can father several children at a time, while one who carries still carries one pregnancy.",
+      "Someone whose partner is growing close to another may say so, at most once a day."
     ]
   },
   {
