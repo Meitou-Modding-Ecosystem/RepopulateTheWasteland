@@ -1,10 +1,16 @@
 [
   {
-    "version": "0.61.0",
+    "version": "0.62.0",
     "lines": [
       "A character can now be paired with several partners at once. Each couple keeps its own bed, animations and chance of a child, and a partner may share a bed with any of them.",
       "One who sires can father several children at a time, while one who carries still carries one pregnancy.",
       "Someone whose partner is growing close to another may say so, at most once a day."
+    ]
+  },
+  {
+    "version": "0.61.0",
+    "lines": [
+      "For testing bond talk: the debug rows Bonds: tee up and Bonds: clear tee-ups make two characters bond and talk the next time a chosen moment happens between them, such as a fight, first aid, sleep or arriving in a town."
     ]
   },
   {

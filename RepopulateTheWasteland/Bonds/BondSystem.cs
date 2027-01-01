@@ -59,6 +59,21 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     readonly Dictionary<CharacterId, bool> _inTown = [];
 
     /// <summary>
+    /// The debug rows' teed-up pairs. Not saved.
+    /// </summary>
+    readonly BondTeeUp _teeUp = new();
+
+    /// <summary>
+    /// What happened between which pair this check, for the tee-ups.
+    /// </summary>
+    readonly List<(LastingId A, LastingId B, BondSource Source)> _happened = [];
+
+    /// <summary>
+    /// The pairs given a bond day this check, so a tee-up firing on the same trigger does not give a second.
+    /// </summary>
+    readonly HashSet<(ulong, ulong)> _creditedNow = [];
+
+    /// <summary>
     /// The salt of the roll that picks whom a group trigger's owner bonds with.
     /// </summary>
     const ulong PickSalt = 0x5254_5750_4943_4B00;
@@ -70,6 +85,8 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         foreach (var command in commands)
         {
             if (command is BondDebugCommand debug) world.Post(AddPoints(world, debug));
+            else if (command is BondTeeUpCommand teeUp) world.Post(TeeUp(world, teeUp));
+            else if (command is BondTeeUpClearCommand) world.Post(ClearTeeUps());
             else if (command is EncourageCommand encourage) Encourage(world, encourage);
         }
 
@@ -130,12 +147,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// </summary>
     string AddPoints(World world, BondDebugCommand debug)
     {
-        if (!world.Characters.TryResolveNext(debug.Who, out int slot) || world.Characters.Cold(slot) is not { } cold) return "Select a character.";
-        if (SquadManagement.PlayerSquads(world).Find(q => q.Members.Contains(debug.Who)) is not { } squad) return $"{cold.Name} is in none of your squads.";
-
-        var names = squad.Members.Select(m => (m, world.Characters.TryResolveNext(m, out int s) ? world.Characters.Cold(s)?.Name ?? "" : ""));
-        if (BondDebug.FirstNamed(names, debug.Who, debug.Name) is not { } other)
-            return $"Nobody called {debug.Name} is in {cold.Name}'s squad.";
+        if (Squadmate(world, debug.Who, debug.Name) is not ({ } cold, { } other)) return Refusal(world, debug.Who, debug.Name);
 
         var settings = FamilySettings.Current;
         var a = world.LastingIds.GetOrGive(debug.Who);
@@ -149,6 +161,56 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
 
         log($"debug bond {LogName.Of(world, bond.A)} and {LogName.Of(world, bond.B)}: {debug.Points:+#;-#;0} to {bond.Days} days");
         return $"{cold.Name} and {otherName}: {bond.Days} bond days ({BondRules.Name(level)}).";
+    }
+
+    /// <summary>
+    /// Arms the debug row's pair for its trigger (<see cref="BondTeeUp"/>), making their bond so they can talk before any bond day.
+    /// </summary>
+    string TeeUp(World world, BondTeeUpCommand command)
+    {
+        if (Squadmate(world, command.Who, command.Name) is not ({ } cold, { } other)) return Refusal(world, command.Who, command.Name);
+
+        var a = world.LastingIds.GetOrGive(command.Who);
+        var b = world.LastingIds.GetOrGive(other);
+        Bond(world, a, b);
+        _teeUp.Arm(a, b, command.Source);
+        string otherName = world.Characters.Cold(other.Slot)?.Name ?? command.Name;
+        log($"debug tee-up {LogName.Of(world, a)} and {LogName.Of(world, b)}: {command.Source}");
+        return $"{cold.Name} and {otherName} are teed up for {BondTeeUp.Name(command.Source)}: the next time it happens between them they bond and talk.";
+    }
+
+    /// <summary>
+    /// Forgets every tee-up.
+    /// </summary>
+    string ClearTeeUps()
+    {
+        int had = _teeUp.Armed.Count;
+        _teeUp.Clear();
+        _talk.ClearTeeUps();
+        return $"Cleared {had} tee-ups.";
+    }
+
+    /// <summary>
+    /// The character and the squadmate the debug row names (the first by squad order); null when either is missing.
+    /// </summary>
+    static (CharacterCold Cold, CharacterId Other)? Squadmate(World world, CharacterId who, string name)
+    {
+        if (!world.Characters.TryResolveNext(who, out int slot) || world.Characters.Cold(slot) is not { } cold) return null;
+        if (SquadManagement.PlayerSquads(world).Find(q => q.Members.Contains(who)) is not { } squad) return null;
+
+        var names = squad.Members.Select(m => (m, world.Characters.TryResolveNext(m, out int s) ? world.Characters.Cold(s)?.Name ?? "" : ""));
+        return BondDebug.FirstNamed(names, who, name) is { } other ? (cold, other) : null;
+    }
+
+    /// <summary>
+    /// Why <see cref="Squadmate"/> found nobody.
+    /// </summary>
+    static string Refusal(World world, CharacterId who, string name)
+    {
+        if (!world.Characters.TryResolveNext(who, out int slot) || world.Characters.Cold(slot) is not { } cold) return "Select a character.";
+        if (!SquadManagement.PlayerSquads(world).Exists(q => q.Members.Contains(who))) return $"{cold.Name} is in none of your squads.";
+
+        return $"Nobody called {name} is in {cold.Name}'s squad.";
     }
 
     #endregion
@@ -255,6 +317,8 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     void Sources(World world, FamilySettings settings, List<BondMember> members, double now)
     {
         long today = BondRules.Day(now);
+        _happened.Clear();
+        _creditedNow.Clear();
         var triggers = Triggers(world, settings, members, today, now);
         var bondedToday = Book.BondedDay.Where(p => p.Value == today).Select(p => p.Key).ToHashSet();
         var byLasting = members.ToDictionary(m => m.Lasting);
@@ -268,7 +332,27 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
             Credit(world, settings, byLasting[a], byLasting[b], today, source);
         }
 
+        TeedUp(world, settings, byLasting, today, now);
         foreach (var m in members) _inTown[m.Id] = m.InTown;
+    }
+
+    /// <summary>
+    /// Gives each teed-up pair whose trigger happened this check its bond day, whatever the pace, unless this check gave it already, and readies
+    /// their talk.
+    /// </summary>
+    void TeedUp(World world, FamilySettings settings, Dictionary<LastingId, BondMember> byLasting, long today, double now)
+    {
+        foreach (var (a, b, source) in _teeUp.Fire(_happened))
+        {
+            if (!_creditedNow.Contains(BondBook.Key(a, b)))
+            {
+                Book.BondedDay[a] = Book.BondedDay[b] = today;
+                Credit(world, settings, byLasting[a], byLasting[b], today, source, force: true);
+            }
+
+            _talk.TeeUp(BondBook.Key(a, b), source);
+            log($"debug tee-up fired {LogName.Of(world, a)} and {LogName.Of(world, b)}: {source} at {now:0.0} h");
+        }
     }
 
     /// <summary>
@@ -285,6 +369,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
         var groups = new SortedDictionary<(ulong, BondSource), (LastingId Owner, List<LastingId> With)>();
         void Group(BondMember owner, BondSource source, BondMember other)
         {
+            _happened.Add((owner.Lasting, other.Lasting, source));
             var key = (owner.Lasting.Value, source);
             if (!groups.TryGetValue(key, out var group)) groups[key] = group = (owner.Lasting, []);
             group.With.Add(other.Lasting);
@@ -307,14 +392,15 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
                 {
                     paired.Add(new BondTrigger(a.Lasting, BondSource.FirstAid, [b.Lasting], true));
                     paired.Add(new BondTrigger(b.Lasting, BondSource.FirstAid, [a.Lasting], true));
+                    _happened.Add((a.Lasting, b.Lasting, BondSource.FirstAid));
                 }
 
                 if (a.Training && b.Training && apart <= BondRules.TrainingReach) Both(a, b, BondSource.Training, Group);
                 if (a.Resting && b.Resting && apart <= near) Both(a, b, BondSource.Rest, Group);
                 if (Entered(a) && b.InTown) Group(a, BondSource.Town, b);
                 if (Entered(b) && a.InTown) Group(b, BondSource.Town, a);
-                if (a.Bathing && b.Bathing) Credit(world, settings, a, b, today, BondSource.Bath);
-                if (a.Dining && b.Dining && apart <= near) Credit(world, settings, a, b, today, BondSource.Meal);
+                if (a.Bathing && b.Bathing) Shared(world, settings, a, b, today, BondSource.Bath);
+                if (a.Dining && b.Dining && apart <= near) Shared(world, settings, a, b, today, BondSource.Meal);
             }
         }
 
@@ -363,12 +449,24 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     }
 
     /// <summary>
-    /// Gives the pair today's bond day and tells the player when it raised their level.
+    /// Bathing or a meal together: its bond day outright, noted for the tee-ups.
     /// </summary>
-    void Credit(World world, FamilySettings settings, BondMember a, BondMember b, long today, BondSource source)
+    void Shared(World world, FamilySettings settings, BondMember a, BondMember b, long today, BondSource source)
+    {
+        _happened.Add((a.Lasting, b.Lasting, source));
+        Credit(world, settings, a, b, today, source);
+    }
+
+    /// <summary>
+    /// Gives the pair today's bond day (<paramref name="force"/>: even when today gave one) and tells the player when it raised their level.
+    /// </summary>
+    void Credit(World world, FamilySettings settings, BondMember a, BondMember b, long today, BondSource source, bool force = false)
     {
         var bond = Bond(world, a.Lasting, b.Lasting);
+        if (force) bond.CreditDay = Math.Min(bond.CreditDay, today - 1);
         if (!BondRules.Credit(bond, today, source)) return;
+
+        _creditedNow.Add(BondBook.Key(a.Lasting, b.Lasting));
 
         var level = BondRules.LevelOf(bond.Days, settings.CourtingDays, bond.PairedDay >= 0);
         if (level <= bond.Told) return;

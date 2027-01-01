@@ -206,6 +206,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         context.AddDebugCommand("Families: bed clothes", _ => _clothes?.Describe() ?? "no world yet");
         DebugRows.Add(context);
         BondDebug.Add(context);
+        BondTeeUpDebug.Add(context);
     }
 
     /// <summary>
