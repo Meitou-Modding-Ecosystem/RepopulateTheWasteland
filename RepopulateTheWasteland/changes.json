@@ -1,8 +1,14 @@
 [
   {
-    "version": "0.63.2",
+    "version": "0.63.3",
     "lines": [
       "A baby born with no room to carry it is laid on the ground beside its mother, and now a message says so."
+    ]
+  },
+  {
+    "version": "0.63.2",
+    "lines": [
+      "My Lineage now shows newborn babies, greys out a relative the moment they die, and names each partner on their children's line when someone has several. Branches hidden while the game is paused stay hidden."
     ]
   },
   {
