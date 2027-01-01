@@ -57,7 +57,7 @@ public sealed class LineageLayout
     /// <summary>
     /// How far a second and further group's line from the same person is lowered, so their lines don't run on top of each other.
     /// </summary>
-    const float GroupStagger = 6;
+    const float GroupStagger = 10;
 
     #endregion
 
@@ -285,27 +285,31 @@ public sealed class LineageLayout
                 x += child.Width + BranchGap;
             }
 
-            Connect(groups[i], DropX(branch, groups[i], unitLeft), Margin + depth * RowHeight, centres, i);
+            Connect(groups[i], branch.Partners.Count, DropX(branch, groups[i], unitLeft), Margin + depth * RowHeight, centres, i);
         }
 
         return deepest;
     }
 
     /// <summary>
-    /// Where a group's line leaves its parents: between the person and the partner beside them, else under the person.
+    /// Where a group's line leaves its parents: between the person and the one partner beside them, under that partner when several stand beside
+    /// (from between them, a farther partner's line started under a nearer one), else under the person.
     /// </summary>
     static float DropX(Branch branch, Group group, float unitLeft)
     {
         float person = unitLeft + CardWidth / 2;
         int beside = group.Beside ? branch.Partners.IndexOf(group.Other) : -1;
-        return beside < 0 ? person : (person + unitLeft + (beside + 1) * (CardWidth + PartnerGap) + CardWidth / 2) / 2;
+        if (beside < 0) return person;
+
+        float partner = unitLeft + (beside + 1) * (CardWidth + PartnerGap) + CardWidth / 2;
+        return branch.Partners.Count > 1 ? partner : (person + partner) / 2;
     }
 
     /// <summary>
     /// The lines of one group: down from its parents to a bar over the children, along the bar, and down to each child; a note names the other
     /// parent when they stand elsewhere.
     /// </summary>
-    void Connect(Group group, float dropX, float top, List<float> centres, int index)
+    void Connect(Group group, int partners, float dropX, float top, List<float> centres, int index)
     {
         float from = top + CardHeight;
         float bar = from + LinesHeight / 2 + index * GroupStagger;
@@ -314,8 +318,13 @@ public sealed class LineageLayout
         Lines.Add(new LineageLine(Math.Min(dropX, centres.Min()), bar, Math.Max(dropX, centres.Max()), bar));
         foreach (float centre in centres) Lines.Add(new LineageLine(centre, bar, centre, to));
 
-        if (!group.Beside && !group.Other.IsNone) Tags.Add(new LineageTag(group.Other, (centres.Min() + centres.Max()) / 2, bar));
+        if (Named(group, partners)) Tags.Add(new LineageTag(group.Other, (centres.Min() + centres.Max()) / 2, bar));
     }
+
+    /// <summary>
+    /// Whether a group's bar names its other parent: one who stands elsewhere, or any of several partners beside the person.
+    /// </summary>
+    static bool Named(Group group, int partners) => !group.Other.IsNone && (!group.Beside || partners > 1);
 
     #endregion
 }
