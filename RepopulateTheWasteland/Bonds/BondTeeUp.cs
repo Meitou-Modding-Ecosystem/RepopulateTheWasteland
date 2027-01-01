@@ -5,9 +5,10 @@ namespace RepopulateTheWasteland.Bonds;
 
 /// <summary>
 /// The tee-up debug row's request: the next time <paramref name="Source"/> happens between <paramref name="Who"/> and the squadmate called
-/// <paramref name="Name"/> (<see cref="BondSource.None"/>: any trigger), they get its bond day and talk at once.
+/// <paramref name="Name"/> (<see cref="BondSource.None"/>: any trigger), they get its bond day and talk at once. With <paramref name="Remark"/>
+/// the pair is a couple readied for the close remark instead (<see cref="BondTeeUp"/>).
 /// </summary>
-public sealed record BondTeeUpCommand(CharacterId Who, BondSource Source, string Name) : SimCommand;
+public sealed record BondTeeUpCommand(CharacterId Who, BondSource Source, string Name, bool Remark = false) : SimCommand;
 
 /// <summary>
 /// Forgets every tee-up (the clear row).
@@ -18,7 +19,9 @@ public sealed record BondTeeUpClearCommand : SimCommand;
 /// Teed-up pairs (docs/repopulate-the-wasteland.md "Debug rows"): a pair armed for one trigger gets its bond day the next time the trigger really
 /// happens between them, whatever the pace (the day's ready roll, one bond day a day), and then talks as soon as both are near and calm: a
 /// couple's next beat when its trigger matches (<see cref="BeatTrigger"/>), else a chat that suits their level, skipping the hours between chats,
-/// the day's count, the Together wait and encouragement's held slots. Nothing is faked: the trigger must happen. Debug only, not saved.
+/// the day's count, the Together wait and encouragement's held slots. Nothing is faked: the trigger must happen. A couple can instead be readied
+/// for the close remark (<see cref="CloseRemarks"/>): one of them says it at their next Together moment whatever the daily chance, as long as
+/// the other is courting someone. Debug only, not saved.
 /// </summary>
 public sealed class BondTeeUp
 {
@@ -93,12 +96,15 @@ public sealed class BondTeeUp
 
     /// <summary>
     /// The tee-up row's field: a trigger and a squadmate's name, the trigger first or last ("fight Ana", "Ana first aid"); null without both.
-    /// "first aid" may be two words.
+    /// "first aid" may be two words. The trigger <c>close</c> (or <c>remark</c>) readies the close remark: its source is null.
     /// </summary>
-    public static (BondSource Source, string Name)? Parse(string field)
+    public static (BondSource? Source, string Name)? Parse(string field)
     {
         string[] words = field.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         if (words.Length < 2 || words.Length == 2 && IsFirstAid(words[0], words[1])) return null;
+
+        if (IsRemark(words[0])) return (null, string.Join(' ', words[1..]));
+        if (IsRemark(words[^1])) return (null, string.Join(' ', words[..^1]));
 
         if (words.Length >= 3 && IsFirstAid(words[0], words[1])) return (BondSource.FirstAid, string.Join(' ', words[2..]));
         if (words.Length >= 3 && IsFirstAid(words[^2], words[^1])) return (BondSource.FirstAid, string.Join(' ', words[..^2]));
@@ -119,6 +125,9 @@ public sealed class BondTeeUp
         BondSource.Town => "arriving in a town",
         _ => source.ToString().ToLowerInvariant(),
     };
+
+    static bool IsRemark(string word) =>
+        string.Equals(word, "close", StringComparison.OrdinalIgnoreCase) || string.Equals(word, "remark", StringComparison.OrdinalIgnoreCase);
 
     static bool IsFirstAid(string a, string b) =>
         string.Equals(a, "first", StringComparison.OrdinalIgnoreCase) && string.Equals(b, "aid", StringComparison.OrdinalIgnoreCase);
@@ -149,9 +158,10 @@ public static class BondTeeUpDebug
     {
         if (c.Selected.Count == 0) return "Select a character first.";
         if (BondTeeUp.Parse(c.Field) is not { } args)
-            return "Type a trigger and a squadmate's name, e.g. fight Ana. Triggers: fight, first aid, training, sleep, town, bath, meal, any.";
+            return "Type a trigger and a squadmate's name, e.g. fight Ana. Triggers: fight, first aid, training, sleep, town, bath, meal, any, close.";
 
-        c.Enqueue(new BondTeeUpCommand(c.Selected[0], args.Source, args.Name) { Tick = c.Tick });
+        var command = new BondTeeUpCommand(c.Selected[0], args.Source ?? BondSource.None, args.Name, args.Source is null) { Tick = c.Tick };
+        c.Enqueue(command);
         return "Sent.";
     }
 }

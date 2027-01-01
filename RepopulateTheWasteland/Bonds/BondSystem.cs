@@ -172,11 +172,25 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
 
         var a = world.LastingIds.GetOrGive(command.Who);
         var b = world.LastingIds.GetOrGive(other);
+        string otherName = world.Characters.Cold(other.Slot)?.Name ?? command.Name;
+        if (command.Remark) return TeeUpRemark(world, a, b, cold.Name, otherName);
+
         Bond(world, a, b);
         _teeUp.Arm(a, b, command.Source);
-        string otherName = world.Characters.Cold(other.Slot)?.Name ?? command.Name;
         log($"debug tee-up {LogName.Of(world, a)} and {LogName.Of(world, b)}: {command.Source}");
         return $"{cold.Name} and {otherName} are teed up for {BondTeeUp.Name(command.Source)}: the next time it happens between them they bond and talk.";
+    }
+
+    /// <summary>
+    /// Readies a couple's close remark (<see cref="BondTalk.TeeUpRemark"/>).
+    /// </summary>
+    string TeeUpRemark(World world, LastingId a, LastingId b, string aName, string bName)
+    {
+        if (families.Book.CoupleOf(a, b) is null) return $"{aName} and {bName} are not a couple: the close remark is between partners.";
+
+        _talk.TeeUpRemark(BondBook.Key(a, b));
+        log($"debug tee-up {LogName.Of(world, a)} and {LogName.Of(world, b)}: close remark");
+        return $"{aName} and {bName} are teed up for the close remark: it comes at their next moment together if either is courting someone else.";
     }
 
     /// <summary>

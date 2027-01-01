@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.62.1",
+    "lines": [
+      "For testing: Bonds: tee up can now ready the remark a partner makes about the other getting close to someone else. Type close and the partner's name."
+    ]
+  },
+  {
     "version": "0.62.0",
     "lines": [
       "A character can now be paired with several partners at once. Each couple keeps its own bed, animations and chance of a child, and a partner may share a bed with any of them.",
