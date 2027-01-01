@@ -15,7 +15,7 @@ namespace RepopulateTheWasteland.Bonds;
 /// <see cref="BondTalk"/> speak. The board reads only the published <see cref="View"/>.
 /// </summary>
 public sealed class BondSystem(PopulationData data, FamilySystem families, Meitou.Simulation.Dialogue.DialogueSystem? speech, BondLines lines,
-    RngPurpose purpose, Action<string> log)
+    RngPurpose purpose, Action<string> log, RemarkBook? remarks = null)
     : ITickSystem, IModSaveData, IWorldReady, ICombatHitObserver, IStateHashed
 {
     /// <summary>
@@ -41,7 +41,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// <summary>
     /// The talk.
     /// </summary>
-    readonly BondTalk _talk = new(lines, purpose);
+    readonly BondTalk _talk = new(lines, purpose, remarks);
 
     /// <summary>
     /// Each pair's fight under way. Not saved: a fight across a save starts again.
@@ -113,7 +113,7 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
     /// </summary>
     public bool CanPair(LastingId a, LastingId b)
     {
-        if (families.Book.CoupleOf(a)?.Has(b) == true) return true;
+        if (families.Book.CoupleOf(a, b) is not null) return true;
 
         int days = Book.Find(a, b)?.Days ?? 0;
         var settings = FamilySettings.Current;
@@ -423,6 +423,8 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
             hasher.Add((long)bond.B.Value);
             hasher.Add(bond.Days);
             hasher.Add(bond.NextBeat);
+            hasher.Add(bond.RemarkDayA);
+            hasher.Add(bond.RemarkDayB);
         }
 
         hasher.Add(Book.Encouraged.Count);

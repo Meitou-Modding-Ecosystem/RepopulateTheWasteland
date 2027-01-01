@@ -141,7 +141,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// <summary>
     /// Opens the window on <paramref name="tab"/>.
     /// </summary>
-    public void Open(Tab tab) => (IsOpen, _tab, _page, _couple) = (true, tab, 0, CharacterId.None);
+    public void Open(Tab tab) => (IsOpen, _tab, _page, _couple) = (true, tab, 0, NoCouple);
 
     /// <summary>
     /// Opens the guide on a page (the title bar's Guide button); none: no button.
@@ -149,9 +149,14 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     public Action<int>? OpenGuide { get; init; }
 
     /// <summary>
-    /// The partner whose couple's animations the Couples tab shows (none: the list of couples).
+    /// The couple (one partner and the other) whose animations the Couples tab shows (none: the list of couples).
     /// </summary>
-    CharacterId _couple = CharacterId.None;
+    (CharacterId Who, CharacterId Partner) _couple = NoCouple;
+
+    /// <summary>
+    /// No couple picked.
+    /// </summary>
+    static readonly (CharacterId Who, CharacterId Partner) NoCouple = (CharacterId.None, CharacterId.None);
 
     /// <summary>
     /// Registers the styles, the action and the control, and puts the window in the HUD's overlay.
@@ -416,7 +421,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         List<string> lines = a is null || b is null
             ? [ModText.Get("Pick a pair"), ModText.Get("Choose someone on the left"), ModText.Get("and someone on the right"),
                 ModText.Get("to see how they get along.")]
-            : [.. PairLines(a, b, view.Find(a.Id, b.Id), view.CourtingDays, families.Of(a.Id)?.Partner?.Name, families.Of(b.Id)?.Partner?.Name,
+            : [.. PairLines(a, b, view.Find(a.Id, b.Id), view.CourtingDays, PartnerNames(families, a.Id), PartnerNames(families, b.Id),
                     view.PairAnyLevel),
                 .. EncourageLines(view, a, b)];
 
@@ -440,6 +445,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         panel.Children.Add(Button(ModText.Get("Pair as a couple"), $"pair|{Arg(a.Id)}|{Arg(b.Id)}", CentreLeft, Height - Margin - 34, CentreWidth, can,
             can ? ModText.Get("Make them a couple.") : ModText.Get("They can be paired once they are courting.")));
     }
+
+    /// <summary>
+    /// The partners of <paramref name="who"/> for the pair panel, null for none.
+    /// </summary>
+    static string? PartnerNames(FamilyView families, CharacterId who) => families.Of(who) is { Couples.Count: > 0 } p ? p.PartnerNames : null;
 
     /// <summary>
     /// A person's button text: their name, and their level with <paramref name="other"/> when someone is picked across.
@@ -588,8 +598,8 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     {
         Tab.People => People(family.View),
         Tab.Bonds => [],
-        Tab.Couples when !_couple.IsNone && family.View.Of(_couple) is { Partner: { } partner } person =>
-            CoupleAnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf, _couple, person, partner.Name,
+        Tab.Couples when !_couple.Who.IsNone && family.View.Of(_couple.Who) is { } person && person.With(_couple.Partner) is { } couple =>
+            CoupleAnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf, _couple.Who, person.Name, couple,
                 FurnitureFor(family.Animations)?.Id),
         Tab.Couples => Couples(family),
         Tab.Animations => AnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf, FurnitureFor(family.Animations)?.Id),
@@ -613,37 +623,59 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                     Tooltip: ModText.Get("Click to cycle the race's default, yes and no.")),
                 new Cell(ModText.Format("Birth: {1}", Role(p.Value.Override.Birth, p.Value.Role, OffspringRole.Birth)), 150, $"birth|{Arg(p.Key)}",
                     Tooltip: ModText.Get("Click to cycle the race's default, yes and no.")),
-                new Cell(p.Value.Partner is { } partner ? ModText.Format("Partner: {1}", partner.Name) : "", 180),
+                new Cell(p.Value.Couples.Count > 0 ? ModText.Format("Partner: {1}", p.Value.PartnerNames) : "", 180),
             ])),
     ];
 
     /// <summary>
-    /// The couples, each once: trying, bed animation and unpair.
+    /// The couples, each once (a character with several partners has a row with each): trying, bed animation and unpair.
     /// </summary>
     List<Row> Couples(FamilySystem family)
     {
         var rows = new List<Row>();
         foreach (var (who, person) in family.View.People.OrderBy(p => p.Value.Name, StringComparer.Ordinal))
         {
-            if (person.Partner is not { } partner || partner.Character.IsNone || string.CompareOrdinal(person.Name, partner.Name) > 0) continue;
-
-            var cells = new List<Cell>
+            foreach (var couple in person.Couples.OrderBy(c => c.Partner.Name, StringComparer.Ordinal))
             {
-                new(ModText.Format("{1} and {2}", person.Name, partner.Name), 300),
-                new(person.Trying ? ModText.Get("Trying for a child") : ModText.Get("Not trying"), 190, $"try|{Arg(who)}|{(person.Trying ? 0 : 1)}",
-                    Tooltip: ModText.Get("Click to switch. A trying couple may conceive on a night in a Double Bed.")),
-            };
-            if (family.Animations is { All.Count: > 0 } animations)
-                cells.Add(new Cell(InBed(animations, person), 200, $"couple|{Arg(who)}",
-                    Tooltip: person.AnimationNote is { } why
-                        ? ModText.Format("They sleep as usual: {1}. Click to choose their animations.", why)
-                        : ModText.Get("Click to choose which animations this couple lies together with in a Double Bed.")));
-            else cells.Add(new Cell("", 200));
-            cells.Add(new Cell(ModText.Get("Unpair"), 120, $"unpair|{Arg(who)}"));
-            rows.Add(new Row(cells));
+                var partner = couple.Partner;
+                if (partner.Character.IsNone || !FirstOfPair(person.Name, who, partner.Name, partner.Character)) continue;
+
+                rows.Add(new Row(CoupleCells(family, who, person.Name, couple)));
+            }
         }
 
         return rows;
+    }
+
+    /// <summary>
+    /// Whether the couple's row is listed under this partner: the one whose name comes first, or with the same name the lower character id.
+    /// </summary>
+    static bool FirstOfPair(string name, CharacterId who, string partnerName, CharacterId partner)
+    {
+        int order = string.CompareOrdinal(name, partnerName);
+        return order < 0 || order == 0 && (who.Slot, who.Generation).CompareTo((partner.Slot, partner.Generation)) < 0;
+    }
+
+    /// <summary>
+    /// One couple's row: their names, trying, the bed animation and Unpair.
+    /// </summary>
+    List<Cell> CoupleCells(FamilySystem family, CharacterId who, string name, CoupleView couple)
+    {
+        string pair = $"{Arg(who)}|{Arg(couple.Partner.Character)}";
+        var cells = new List<Cell>
+        {
+            new(ModText.Format("{1} and {2}", name, couple.Partner.Name), 300),
+            new(couple.Trying ? ModText.Get("Trying for a child") : ModText.Get("Not trying"), 190, $"try|{pair}|{(couple.Trying ? 0 : 1)}",
+                Tooltip: ModText.Get("Click to switch. A trying couple may conceive on a night in a Double Bed.")),
+        };
+        if (family.Animations is { All.Count: > 0 } animations)
+            cells.Add(new Cell(InBed(animations, couple), 200, $"couple|{pair}",
+                Tooltip: couple.AnimationNote is { } why
+                    ? ModText.Format("They sleep as usual: {1}. Click to choose their animations.", why)
+                    : ModText.Get("Click to choose which animations this couple lies together with in a Double Bed.")));
+        else cells.Add(new Cell("", 200));
+        cells.Add(new Cell(ModText.Get("Unpair"), 120, $"unpair|{pair}"));
+        return cells;
     }
 
     /// <summary>
@@ -728,21 +760,22 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// it off or on and swap its parts for this couple. One turned off in the settings stays off whatever the couple's choice.
     /// </summary>
     public static List<Row> CoupleAnimationRows(AnimationBook book, AnimationChoices choices, Func<string, bool> clipExists,
-        Func<CoupleAnimation, string> source, CharacterId who, PersonView person, string partner, string? picked = null)
+        Func<CoupleAnimation, string> source, CharacterId who, string name, CoupleView couple, string? picked = null)
     {
         var rows = new List<Row>
         {
-            new([new Cell(ModText.Format("{1} and {2}: animations in a Double Bed, one picked each night", person.Name, partner), ListWidth - 140),
+            new([new Cell(ModText.Format("{1} and {2}: animations in a Double Bed, one picked each night", name, couple.Partner.Name),
+                    ListWidth - 140),
                 new Cell(ModText.Get("Back"), 140, "back")]),
         };
-        var off = person.AnimationsOff ?? new HashSet<string>();
-        var swapped = person.AnimationsSwapped ?? new HashSet<string>();
+        var off = couple.AnimationsOff ?? new HashSet<string>();
+        var swapped = couple.AnimationsSwapped ?? new HashSet<string>();
         foreach (var animation in book.All)
         {
             bool settingsOff = choices.Off.Contains(animation.Id), on = !settingsOff && !off.Contains(animation.Id);
             bool swap = animation.AllowSwap && (choices.Swapped.Contains(animation.Id) ^ swapped.Contains(animation.Id));
             string details = Details(animation, swap, clipExists, source(animation));
-            string arg = $"canim|{Arg(who)}|{animation.Id}";
+            string arg = $"canim|{Arg(who)}|{Arg(couple.Partner.Character)}|{animation.Id}";
             rows.Add(new Row(
             [
                 .. AboutCells(animation, swap, clipExists, source(animation), details, animation.Id == picked),
@@ -900,7 +933,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// <summary>
     /// Whether the furniture panel shows beside the list: on the Animations tab and on one couple's animations.
     /// </summary>
-    bool ShowsFurniture => _tab == Tab.Animations || (_tab == Tab.Couples && !_couple.IsNone);
+    bool ShowsFurniture => _tab == Tab.Animations || (_tab == Tab.Couples && !_couple.Who.IsNone);
 
     /// <summary>
     /// The animation the panel shows: the one picked, else the first.
@@ -1076,9 +1109,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// <summary>
     /// The couple's "In bed" choice, marked when it could not play the last time they lay together (the tooltip says why).
     /// </summary>
-    static string InBed(AnimationBook animations, PersonView person) =>
-        animations.Find(person.Animation)?.Name is { } name
-            ? person.AnimationNote is null ? ModText.Format("In bed: {1}", name) : ModText.Format("In bed: {1} (unavailable)", name)
+    static string InBed(AnimationBook animations, CoupleView couple) =>
+        animations.Find(couple.Animation)?.Name is { } name
+            ? couple.AnimationNote is null ? ModText.Format("In bed: {1}", name) : ModText.Format("In bed: {1} (unavailable)", name)
             : ModText.Get("Animations");
 
     /// <summary>
@@ -1105,13 +1138,13 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
                 OpenGuide?.Invoke(Guide.GuideText.IndexOf(GuidePage(_tab)));
                 break;
             case "tab":
-                (_tab, _page, _couple) = (Enum.Parse<Tab>(parts[1]), 0, CharacterId.None);
+                (_tab, _page, _couple) = (Enum.Parse<Tab>(parts[1]), 0, NoCouple);
                 break;
-            case "couple":
-                (_couple, _page) = (Character(parts[1]), 0);
+            case "couple" when parts.Length >= 3:
+                (_couple, _page) = ((Character(parts[1]), Character(parts[2])), 0);
                 break;
             case "back":
-                (_couple, _page) = (CharacterId.None, 0);
+                (_couple, _page) = (NoCouple, 0);
                 break;
             case "page":
                 _page += int.Parse(parts[1]);
@@ -1172,14 +1205,14 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             case "encourage":
                 Send(new EncourageCommand(who, Character(parts[2]), parts[3] == "1") { Tick = context.Tick });
                 break;
-            case "unpair":
-                Send(new UnpairCommand(who) { Tick = context.Tick });
+            case "unpair" when parts.Length >= 3:
+                Send(new UnpairCommand(who, Character(parts[2])) { Tick = context.Tick });
                 break;
-            case "try":
-                Send(new TryingCommand(who, parts[2] == "1") { Tick = context.Tick });
+            case "try" when parts.Length >= 4:
+                Send(new TryingCommand(who, Character(parts[2]), parts[3] == "1") { Tick = context.Tick });
                 break;
-            case "canim":
-                Send(new CoupleAnimationCommand(who, parts[2], parts[3] == "1") { Tick = context.Tick });
+            case "canim" when parts.Length >= 5:
+                Send(new CoupleAnimationCommand(who, Character(parts[2]), parts[3], parts[4] == "1") { Tick = context.Tick });
                 break;
             case "sire" when person is not null:
                 Send(new RolesCommand(who, Next(person.Override.Sire), person.Override.Birth) { Tick = context.Tick });

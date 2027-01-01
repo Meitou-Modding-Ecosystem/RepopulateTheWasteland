@@ -224,32 +224,43 @@ public sealed class FamilyBook
     #region Couples
 
     /// <summary>
-    /// The couple <paramref name="id"/> is in, null for none.
+    /// The couples <paramref name="id"/> is in (a character may have several partners), by partner id.
     /// </summary>
-    public Couple? CoupleOf(LastingId id) => id.IsNone ? null : Couples.FirstOrDefault(c => c.Has(id));
+    public IEnumerable<Couple> CouplesOf(LastingId id) =>
+        id.IsNone ? [] : Couples.Where(c => c.Has(id)).OrderBy(c => c.Other(id).Value);
 
     /// <summary>
-    /// The partner of <paramref name="id"/>, none for none.
+    /// The partners of <paramref name="id"/>, by id; empty for none.
     /// </summary>
-    public LastingId PartnerOf(LastingId id) => CoupleOf(id)?.Other(id) ?? default;
+    public IEnumerable<LastingId> PartnersOf(LastingId id) => CouplesOf(id).Select(c => c.Other(id));
 
     /// <summary>
-    /// Pairs two characters, ending each one's earlier couple. False (nothing changed) for one character twice, a child, or close kin.
+    /// The couple of <paramref name="a"/> and <paramref name="b"/>, null when they are not one.
+    /// </summary>
+    public Couple? CoupleOf(LastingId a, LastingId b) => a.IsNone || b.IsNone || a == b ? null : Couples.Find(c => c.Has(a) && c.Has(b));
+
+    /// <summary>
+    /// Pairs two characters. Each keeps any other couple they are in: a character may have several partners at once. True when they are a
+    /// couple afterwards (already one: nothing changes); false (nothing changed) for one character twice, a child, or close kin.
     /// </summary>
     public bool Pair(LastingId a, LastingId b)
     {
         if (a.IsNone || b.IsNone || a == b || IsChild(a) || IsChild(b) || Kinship.Close(this, a, b)) return false;
+        if (CoupleOf(a, b) is not null) return true;
 
-        Unpair(a);
-        Unpair(b);
         Couples.Add(new Couple(a, b));
         return true;
     }
 
     /// <summary>
-    /// Ends the couple <paramref name="id"/> is in.
+    /// Ends the couple of <paramref name="a"/> and <paramref name="b"/>; each keeps their other couples.
     /// </summary>
-    public void Unpair(LastingId id) => Couples.RemoveAll(c => c.Has(id));
+    public void Unpair(LastingId a, LastingId b) => Couples.RemoveAll(c => c.Has(a) && c.Has(b) && a != b);
+
+    /// <summary>
+    /// Ends every couple <paramref name="id"/> is in (one registered as a child).
+    /// </summary>
+    public void UnpairAll(LastingId id) => Couples.RemoveAll(c => c.Has(id));
 
     /// <summary>
     /// Every birth: each child's (at its delivery) and each baby's not yet aged up.

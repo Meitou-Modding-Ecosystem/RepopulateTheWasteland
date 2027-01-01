@@ -1,3 +1,4 @@
+using RepopulateTheWasteland.Bonds;
 using RepopulateTheWasteland.Families;
 
 namespace RepopulateTheWasteland;
@@ -40,4 +41,14 @@ public interface IRepopulateApi
     /// the mattress: docs/depending-on-repopulate-the-wasteland.md "Bed frames").
     /// </summary>
     void AddBedFrame(BedFrame frame);
+
+    /// <summary>
+    /// Adds what a character may say to a partner who is courting someone else (or replaces one with the same id): once a game day each partner
+    /// of a couple has a 1 in 2 chance to remark on it at their next moment together, picking one of this mod's own remark and those added here.
+    /// In its lines <c>{1}</c> is the third character's name, <c>{2}</c> the partner's and <c>{3}</c> the one who noticed; give
+    /// <see cref="CloseRemark.Translate"/> to put them in the game's language. It only speaks: it never pairs anyone or changes a bond.
+    /// A remark with no id, no lines or a blank line is refused with an error in the log. docs/depending-on-repopulate-the-wasteland.md
+    /// "Close remarks".
+    /// </summary>
+    void AddCloseRemark(CloseRemark remark);
 }
