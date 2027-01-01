@@ -26,13 +26,24 @@ public sealed class BondTeeUpTests
     [InlineData("bath Bo", BondSource.Bath, "Bo")]
     [InlineData("meal Bo", BondSource.Meal, "Bo")]
     [InlineData("any Bo", BondSource.None, "Bo")]
-    public void ParsesTriggerAndName(string field, BondSource source, string name) => Assert.Equal((source, name), BondTeeUp.Parse(field));
+    public void ParsesTriggerAndName(string field, BondSource source, string name) =>
+        Assert.Equal(((BondSource?)source, name), BondTeeUp.Parse(field));
+
+    /// <summary>
+    /// "close" or "remark", first or last, readies the close remark: no bond trigger.
+    /// </summary>
+    [Theory]
+    [InlineData("close Ana", "Ana")]
+    [InlineData("Big Joe remark", "Big Joe")]
+    [InlineData("CLOSE Bo", "Bo")]
+    public void ParsesTheCloseRemark(string field, string name) => Assert.Equal(((BondSource?)null, name), BondTeeUp.Parse(field));
 
     [Theory]
     [InlineData("")]
     [InlineData("fight")]
     [InlineData("Ana Bo")]
     [InlineData("first aid")]
+    [InlineData("close")]
     public void RefusesBadFields(string field) => Assert.Null(BondTeeUp.Parse(field));
 
     /// <summary>

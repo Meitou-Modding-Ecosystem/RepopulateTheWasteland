@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.63.1",
+    "lines": [
+      "For testing: Bonds: tee up can now ready the remark a partner makes about the other getting close to someone else. Type close and the partner's name."
+    ]
+  },
+  {
     "version": "0.63.0",
     "lines": [
       "My Lineage, a new button under Family planning on the board, shows the selected character's family tree with portraits. The dead are greyed out, each branch folds away with the button under its portrait, and titles from The Wasteland Remembers or Unintrusive Character Titles stand over the portraits."

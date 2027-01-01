@@ -95,6 +95,11 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
     readonly Dictionary<(ulong, ulong), BondSource> _teed = [];
 
     /// <summary>
+    /// The couples teed up for the close remark (<see cref="TeeUpRemark"/>).
+    /// </summary>
+    readonly HashSet<(ulong, ulong)> _remarkTeed = [];
+
+    /// <summary>
     /// Forgets everything (a world loaded: chain ids start again).
     /// </summary>
     public void Reset()
@@ -105,6 +110,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
         _bodies.Clear();
         _before = (-1, 0);
         _teed.Clear();
+        _remarkTeed.Clear();
     }
 
     /// <summary>
@@ -115,7 +121,17 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
     /// <summary>
     /// Forgets the teed-up pairs still waiting to talk.
     /// </summary>
-    public void ClearTeeUps() => _teed.Clear();
+    public void ClearTeeUps()
+    {
+        _teed.Clear();
+        _remarkTeed.Clear();
+    }
+
+    /// <summary>
+    /// Readies a couple's close remark: at their next Together moment one of them (the lower id first) remarks on the other courting someone,
+    /// skipping the daily chance and the once-a-day limit, and that counts as the day's remark. It waits while neither courts anyone.
+    /// </summary>
+    public void TeeUpRemark((ulong, ulong) pair) => _remarkTeed.Add(pair);
 
     /// <summary>
     /// A pair's counted fight ended at <paramref name="hours"/>.
@@ -228,6 +244,12 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
     /// </summary>
     int? Talk(World world, DialogueSystem speech, Pair pair, (ulong, ulong) key, FamilySettings settings, double now)
     {
+        if (_remarkTeed.Contains(key) && TeedUpRemark(world, speech, pair, now) is { } remark)
+        {
+            _remarkTeed.Remove(key);
+            return remark;
+        }
+
         if (!_teed.TryGetValue(key, out var source)) return Speak(world, speech, pair, settings, now);
         if (!pair.Moment.Calm) return null;
 
@@ -377,6 +399,27 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
 
             pair.Bond.Remarked(noticer.Lasting, today);
             return PlayRemark(world, speech, pair, noticer, third, today);
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// A teed-up couple's close remark (<see cref="TeeUpRemark"/>) when they are together and one of them has someone to remark on; null
+    /// otherwise.
+    /// </summary>
+    int? TeedUpRemark(World world, DialogueSystem speech, Pair pair, double now)
+    {
+        if (pair.Bond.PairedDay < 0 || !pair.Moment.Together || _now is not { } state) return null;
+
+        long today = BondRules.Day(now);
+        foreach (var (noticer, partner) in new[] { (pair.Low, pair.High), (pair.High, pair.Low) })
+        {
+            if (CloseRemarks.Third(state.Bonds, state.Families, noticer.Lasting, partner.Lasting, state.Courting, state.People.ContainsKey)
+                is not { } third) continue;
+
+            pair.Bond.Remarked(noticer.Lasting, today);
+            return PlayRemark(world, speech, pair, noticer, state.People[third], today);
         }
 
         return null;
