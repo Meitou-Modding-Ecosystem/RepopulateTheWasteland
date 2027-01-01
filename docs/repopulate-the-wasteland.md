@@ -504,6 +504,8 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 | Families: end wait after birth | the selected character's couple can conceive again |
 | Families: show full belly (test) | shows a full-term belly on the selected character to check the engine draws it; a pregnancy sets its own size again at the next check |
 | Bonds: add points (points name) | adds the points as bond days between the selected character and the first squadmate by squad order with that name ("3 Ana" or "Ana 3"; negative takes away), posting a new level as usual |
+| Bonds: tee up (trigger name) | arms the selected character and the named squadmate (as above) for one trigger: `fight`, `first aid`, `training`, `sleep` (or `rest`), `town`, `bath`, `meal` or `any` ("fight Ana" or "Ana first aid"). The next time it really happens between them they get its bond day whatever the pace, then talk as soon as both are near and calm: a couple's next beat if its trigger matches (fight: Fight, first aid: Downed, sleep: Bed, town: Town), without waiting for its arc day, else small talk or a race exchange that suits their level, skipping the hours between chats, the day's counts and encouragement's held slots. Nothing fakes the trigger. Not saved (`Bonds/BondTeeUp.cs`) |
+| Bonds: clear tee-ups | forgets every tee-up, fired or not |
 
 ## Languages
 
