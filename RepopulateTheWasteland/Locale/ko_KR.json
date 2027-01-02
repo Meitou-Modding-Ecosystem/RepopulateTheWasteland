@@ -381,7 +381,7 @@
   "Zoom in": "확대",
   "Zoom out": "축소",
   "Fit": "맞추기",
-  "Fit the tree's width and show the character": "가계도를 너비에 맞추고 캐릭터를 보여 줍니다",
+  "Fit the whole tree and show the character": "가계도 전체를 맞추고 캐릭터를 보여 줍니다",
   "Drag to move round the tree. The wheel scrolls.": "드래그하여 가계도를 움직입니다. 휠로 스크롤합니다.",
   "with {1}": "{1}와(과)의 자녀",
   "Not in this world": "이 세계에 없음",

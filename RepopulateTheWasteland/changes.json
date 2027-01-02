@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.64.2",
+    "lines": [
+      "The Fit button in My Lineage now says it fits the whole tree."
+    ]
+  },
+  {
     "version": "0.64.1",
     "lines": [
       "In My Lineage, a couple from two families standing side by side is joined by a line even when one of their branches is folded. Fit now shows the whole tree, so the bottom row is no longer cut off."
