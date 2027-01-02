@@ -276,6 +276,20 @@ public sealed class BoardTests
     }
 
     /// <summary>
+    /// The Search label keeps its least width at full size and widens as the window shrinks under it, since the engine keeps its text at the
+    /// screen's size.
+    /// </summary>
+    [Fact]
+    public void SearchLabelWidensAtSmallSizes()
+    {
+        float full = BoardWindow.SearchLabelWidth("Search", 1);
+        float smallest = BoardWindow.SearchLabelWidth("Search", 0.5f);
+        Assert.Equal(76, full);
+        Assert.True(smallest * 0.5f >= "Search".Length * BoardWindow.CharWidth * 0.9f, $"{smallest}");
+        Assert.True(BoardWindow.SearchLabelWidth("Recherche", 0.5f) > smallest);
+    }
+
+    /// <summary>
     /// The People tab's search keeps those whose name, race or partner holds it.
     /// </summary>
     [Fact]

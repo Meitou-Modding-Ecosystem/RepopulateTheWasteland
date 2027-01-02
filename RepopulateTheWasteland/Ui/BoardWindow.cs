@@ -343,9 +343,27 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     const int MaxSearch = 40;
 
     /// <summary>
-    /// The width of a search box's Search label.
+    /// The least width of a search box's Search label.
     /// </summary>
     const float SearchLabel = 76;
+
+    /// <summary>
+    /// The width the Search label <paramref name="text"/> takes at the player's <paramref name="size"/>: the engine draws no text under the
+    /// screen's size, so under 100% the label shrinks less than the window and was cut to "Searc" at the smallest size.
+    /// </summary>
+    public static float SearchLabelWidth(string text, float size) =>
+        Math.Max(SearchLabel, text.Length * CharWidth * 0.9f / Math.Clamp(size, 0.1f, 1) + CellRoom);
+
+    /// <summary>
+    /// The Search label and its box from <paramref name="left"/> at <paramref name="top"/>, <paramref name="width"/> wide in all.
+    /// </summary>
+    void SearchRow(UiNode panel, string id, string text, string argument, float left, float top, float width)
+    {
+        string label = ModText.Get("Search");
+        float labelWidth = Math.Min(SearchLabelWidth(label, _zoom.Size), width / 2);
+        panel.Children.Add(Label(label, left, top, labelWidth, 28, _dim));
+        panel.Children.Add(SearchBox(id, text, argument, left + labelWidth, top, width - labelWidth));
+    }
 
     /// <summary>
     /// What an empty list says when a search hides everyone.
@@ -368,9 +386,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     void PeopleSearch(UiNode panel)
     {
         float left = Margin + Enum.GetValues<Tab>().Length * 138 + 8;
-        panel.Children.Add(Label(ModText.Get("Search"), left, TabsTop, SearchLabel, 28, _dim));
-        panel.Children.Add(SearchBox("rtw-board-search-people", _peopleSearch, "search|people", left + SearchLabel, TabsTop,
-            Width - Margin - left - SearchLabel));
+        SearchRow(panel, "rtw-board-search-people", _peopleSearch, "search|people", left, TabsTop, Width - Margin - left);
     }
 
     /// <summary>
@@ -447,8 +463,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         panel.Children.Add(Button(ModText.Format("Squad: {1}", squad.Name), $"open|{side}", x, ListTop, SideWidth, tooltip: ModText.Get("Click to choose a squad."),
             style: _open == side ? _active : null));
 
-        panel.Children.Add(Label(ModText.Get("Search"), x, ListTop + 36, SearchLabel, 28, _dim));
-        panel.Children.Add(SearchBox($"rtw-board-search-{side}", _sideSearch[side], $"search|{side}", x + SearchLabel, ListTop + 36, SideWidth - SearchLabel));
+        SearchRow(panel, $"rtw-board-search-{side}", _sideSearch[side], $"search|{side}", x, ListTop + 36, SideWidth);
 
         var list = new UiNode($"rtw-board-side{side}", UiNodeKind.ScrollView)
         {
@@ -648,12 +663,14 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         id.IsNone ? null : view.Squads.SelectMany(q => q.People).FirstOrDefault(p => p.Id == id);
 
     /// <summary>
-    /// Shows squad <paramref name="id"/> on <paramref name="side"/>, closing its list and clearing that side's pick.
+    /// Shows squad <paramref name="id"/> on <paramref name="side"/>, closing its list and clearing that side's pick and search (a squad found by
+    /// its name showed none of its people under the same search).
     /// </summary>
     void Choose(int side, int id)
     {
         _squad[side] = id;
         _pick[side] = CharacterId.None;
+        _sideSearch[side] = "";
         _open = -1;
     }
 
