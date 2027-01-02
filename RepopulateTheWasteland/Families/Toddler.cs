@@ -134,6 +134,19 @@ public static class Toddler
     public static bool Charging(bool combatRunning, int chaseTarget) => combatRunning || chaseTarget >= 0;
 
     /// <summary>
+    /// The fixed speed (units a second) that holds a stumbling child still: above 0, so the engine takes it in place of every speed mode and
+    /// fight pace, and under <see cref="MovingSpeed"/>, so the child counts as standing and its stumble clip plays.
+    /// </summary>
+    public const float StumbleHold = 0.01f;
+
+    /// <summary>
+    /// A child's fixed speed after a check: <see cref="StumbleHold"/> while it stumbles, unless something else set one; back to none once it no
+    /// longer stumbles, where the hold was the mod's (<paramref name="ours"/>); else <paramref name="current"/> as it is.
+    /// </summary>
+    public static float HeldSpeed(float current, bool stumbling, bool ours) =>
+        stumbling && (current <= 0 || ours) ? StumbleHold : !stumbling && ours ? 0 : current;
+
+    /// <summary>
     /// The speed, units a second, over which a child counts as walking for a stumble.
     /// </summary>
     public const float MovingSpeed = 1;

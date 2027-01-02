@@ -1364,6 +1364,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     readonly Dictionary<CharacterId, long> _stumbleUntil = [];
 
     /// <summary>
+    /// The children whose fixed speed the mod holds at <see cref="Toddler.StumbleHold"/> for a stumble (not saved: the engine does not save it).
+    /// </summary>
+    readonly HashSet<CharacterId> _heldStill = [];
+
+    /// <summary>
     /// The races as their records have them, before any modifier, by RACE string id: a child's own running value is read from these.
     /// </summary>
     readonly Dictionary<string, Meitou.Data.Gameplay.Bodies.RaceData?> _ownRaces = new(StringComparer.Ordinal);
@@ -1426,8 +1431,22 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
         float cap = Toddler.Cap(OwnRunValue(cold), hours, settings.WalkUpDays);
         cold.SpeedCaps.Set(Toddler.CapKey, stumbling ? 0 : cap);
+        HoldStill(who, cold, stumbling);
         if (cold.Stats is { } stats)
             world.Modifiers.ForCharacter(who).Set(Toddler.CapKey, RunSpeed, ModifierOp.Cap, Toddler.RangeCap(cap, stats.Scale));
+    }
+
+    /// <summary>
+    /// Holds a stumbling child still in a fight too, where the engine's speed caps do not reach: its fixed speed (<c>SpeedOverride</c>) at
+    /// <see cref="Toddler.StumbleHold"/>, so it stops and the stumble clip plays and throws it forwards (the engine plays a held clip only on a
+    /// character standing still). Gives the fixed speed back once the stumble is over; never takes one the mod did not set.
+    /// </summary>
+    void HoldStill(CharacterId who, CharacterCold cold, bool stumbling)
+    {
+        bool ours = _heldStill.Contains(who);
+        cold.SpeedOverride = Toddler.HeldSpeed(cold.SpeedOverride, stumbling, ours);
+        if (stumbling && cold.SpeedOverride == Toddler.StumbleHold) _heldStill.Add(who);
+        else _heldStill.Remove(who);
     }
 
     /// <summary>
@@ -1503,8 +1522,13 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         _firstSteps.Remove(who);
         _nextStumble.Remove(who);
         _stumbleUntil.Remove(who);
-        if (!world.Characters.TryResolveNext(who, out int slot) || world.Characters.Cold(slot) is not { } cold) return;
+        if (!world.Characters.TryResolveNext(who, out int slot) || world.Characters.Cold(slot) is not { } cold)
+        {
+            _heldStill.Remove(who);
+            return;
+        }
 
+        HoldStill(who, cold, false);
         cold.SpeedCaps.Remove(Toddler.CapKey);
         if (cold.Stats is not null) world.Modifiers.ForCharacter(who).Remove(Toddler.CapKey, RunSpeed, ModifierOp.Cap);
     }
@@ -1772,6 +1796,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         _firstSteps.Clear();
         _nextStumble.Clear();
         _stumbleUntil.Clear();
+        _heldStill.Clear();
         Nursery.Loaded();
         Recovery(world, settings, world.GameHours);
         Publish(world, settings, world.GameHours);

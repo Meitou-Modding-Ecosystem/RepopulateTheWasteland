@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.64.6",
+    "lines": [
+      "A child on its first steps now really stumbles when it runs at a foe: it stops and lurches forwards instead of running on."
+    ]
+  },
+  {
     "version": "0.64.5",
     "lines": [
       "A child on its first steps now also stumbles on a long run at a foe, not only once it is close."
