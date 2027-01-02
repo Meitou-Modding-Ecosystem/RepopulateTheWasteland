@@ -298,7 +298,7 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
     {
         _fit = false;
         _keep = LastingId.None;
-        _treeZoom = FitZoom(layout.Width);
+        _treeZoom = FitZoom(layout.Width, layout.Height);
         if (layout.CardOf(keep) is not { } card) return;
 
         _panX = (card.X + LineageLayout.CardWidth / 2) * _treeZoom - ViewWidth / 2;
@@ -306,9 +306,11 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
     }
 
     /// <summary>
-    /// The zoom that fits a tree <paramref name="treeWidth"/> wide into the area: no larger than 1, no smaller than <see cref="MinZoom"/>.
+    /// The zoom that fits a whole tree <paramref name="treeWidth"/> by <paramref name="treeHeight"/> into the area (fitting the width alone cut the
+    /// bottom row off): no larger than 1, no smaller than <see cref="MinZoom"/>.
     /// </summary>
-    public static float FitZoom(float treeWidth) => Math.Clamp(ViewWidth / Math.Max(1, treeWidth), MinZoom, 1);
+    public static float FitZoom(float treeWidth, float treeHeight) =>
+        Math.Clamp(Math.Min(ViewWidth / Math.Max(1, treeWidth), ViewHeight / Math.Max(1, treeHeight)), MinZoom, 1);
 
     /// <summary>
     /// Keeps the tree in the area: a tree smaller than the area stands in its middle, a larger one can't be moved past its edges.
