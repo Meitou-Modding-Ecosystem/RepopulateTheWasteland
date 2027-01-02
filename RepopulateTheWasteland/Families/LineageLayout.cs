@@ -153,6 +153,12 @@ public sealed class LineageLayout
 
     }
 
+    /// <summary>
+    /// A group whose other parent stands elsewhere, joined up once every card stands: the person's card, and the children's lines when shown
+    /// (null when folded away).
+    /// </summary>
+    sealed record Elsewhere(Group Group, LineageCard Person, (float Bar, float To, List<float> Centres)? Lines);
+
     #endregion
 
     #region Build
@@ -262,6 +268,35 @@ public sealed class LineageLayout
 
         Width = Math.Max(CardWidth, x - BranchGap) + Margin;
         Height = Margin * 2 + deepest * RowHeight + CardHeight;
+        foreach (var elsewhere in _elsewhere) Join(elsewhere);
+    }
+
+    /// <summary>
+    /// The groups whose other parent stands elsewhere, waiting for every card to stand.
+    /// </summary>
+    readonly List<Elsewhere> _elsewhere = [];
+
+    /// <summary>
+    /// Joins a group's parents when the other stands elsewhere: next to the person in the same row (no card between), by a couple line straight
+    /// across, the children's line dropping from its middle, folded or not (unjoined, the two read as siblings); anywhere else, the children's
+    /// line drops from under the person and its bar names the other parent.
+    /// </summary>
+    void Join(Elsewhere elsewhere)
+    {
+        var (group, person, lines) = elsewhere;
+        var other = CardOf(group.Other);
+        bool next = other is not null && other.Y == person.Y
+            && !Cards.Any(c => c.Y == person.Y && c.X > Math.Min(person.X, other.X) && c.X < Math.Max(person.X, other.X));
+        (float X, float Y) drop = (person.X + CardWidth / 2, person.Y + CardHeight);
+        if (next)
+        {
+            float y = person.Y + PortraitTop + PortraitSize / 2;
+            float from = Math.Min(person.X, other!.X) + CardWidth, to = Math.Max(person.X, other.X);
+            Lines.Add(new LineageLine(from, y, to, y));
+            drop = ((from + to) / 2, y);
+        }
+
+        if (lines is { } l) Connect(group, 1, drop, l.Bar, l.To, l.Centres, named: !next);
     }
 
     /// <summary>
@@ -411,6 +446,12 @@ public sealed class LineageLayout
             drops[branch.Partners[i]] = Couple(branch, i, personX, left + branch.PartnerX[i], top);
         }
 
+        if (branch.Folded)
+        {
+            var card = Cards[Cards.Count - 1 - branch.Partners.Count];
+            foreach (var group in branch.Groups.Where(g => !g.Beside && !g.Other.IsNone && g.Children.Count > 0)) _elsewhere.Add(new Elsewhere(group, card, null));
+        }
+
         return PlaceChildren(branch, left, depth, personX, drops);
     }
 
@@ -464,6 +505,12 @@ public sealed class LineageLayout
                 x += child.Width + BranchGap;
             }
 
+            if (!groups[i].Beside && !groups[i].Other.IsNone)
+            {
+                _elsewhere.Add(new Elsewhere(groups[i], CardOf(branch.Person)!, (barTop + i * stagger, top + RowHeight, centres)));
+                continue;
+            }
+
             var drop = groups[i].Beside && drops.TryGetValue(groups[i].Other, out var d) ? d : from;
             Connect(groups[i], branch.Partners.Count, drop, barTop + i * stagger, top + RowHeight, centres);
         }
@@ -475,13 +522,13 @@ public sealed class LineageLayout
     /// The lines of one group: down from its couple line (or its person) to a bar over the children, along the bar, and down to each child; a note
     /// names the other parent when they stand elsewhere or are one of several partners.
     /// </summary>
-    void Connect(Group group, int partners, (float X, float Y) drop, float bar, float to, List<float> centres)
+    void Connect(Group group, int partners, (float X, float Y) drop, float bar, float to, List<float> centres, bool named = true)
     {
         Lines.Add(new LineageLine(drop.X, drop.Y, drop.X, bar));
         Lines.Add(new LineageLine(Math.Min(drop.X, centres.Min()), bar, Math.Max(drop.X, centres.Max()), bar));
         foreach (float centre in centres) Lines.Add(new LineageLine(centre, bar, centre, to));
 
-        if (Named(group, partners)) Tags.Add(new LineageTag(group.Other, (centres.Min() + centres.Max()) / 2, bar));
+        if (named && Named(group, partners)) Tags.Add(new LineageTag(group.Other, (centres.Min() + centres.Max()) / 2, bar));
     }
 
     /// <summary>

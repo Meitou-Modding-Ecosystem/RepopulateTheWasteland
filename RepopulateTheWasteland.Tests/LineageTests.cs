@@ -154,6 +154,23 @@ public sealed class LineageTests
     }
 
     [Fact]
+    public void A_couple_from_two_branches_side_by_side_keeps_its_couple_line_when_folded()
+    {
+        // 10 (child of 1 and 2) and 11 (child of 5 and 6) have 20: their cards stand next to each other in one row, under different parents.
+        var graph = new LineageGraph([P(1), P(2), P(5), P(6), P(10), P(11), P(20)], [Child(10, 2, 1), Child(11, 6, 5), Child(20, 11, 10)]);
+
+        foreach (var folds in new[] { new HashSet<LastingId>(), new HashSet<LastingId> { L(10) }, new HashSet<LastingId> { L(11) } })
+        {
+            var layout = LineageLayout.Of(graph, L(20), folds);
+            var (left, right) = (layout.CardOf(L(10))!, layout.CardOf(L(11))!);
+            float y = left.Y + LineageLayout.PortraitTop + LineageLayout.PortraitSize / 2;
+
+            Assert.Contains(layout.Lines, l => l.Y1 == y && l.Y2 == y && l.X1 == left.X + LineageLayout.CardWidth && l.X2 == right.X);
+            Assert.Empty(layout.Tags);
+        }
+    }
+
+    [Fact]
     public void A_character_with_no_family_is_a_tree_of_one()
     {
         var layout = LineageLayout.Of(LineageGraph.Empty, L(99), None);
@@ -405,9 +422,10 @@ public sealed class LineageTests
     [Fact]
     public void The_zoom_fits_a_wide_tree_and_never_grows_a_small_one()
     {
-        Assert.Equal(1, LineageWindow.FitZoom(300));
-        Assert.Equal(LineageWindow.ViewWidth / 2000, LineageWindow.FitZoom(2000), 3);
-        Assert.Equal(LineageWindow.MinZoom, LineageWindow.FitZoom(100000));
+        Assert.Equal(1, LineageWindow.FitZoom(300, 100));
+        Assert.Equal(LineageWindow.ViewWidth / 2000, LineageWindow.FitZoom(2000, 100), 3);
+        Assert.Equal(LineageWindow.MinZoom, LineageWindow.FitZoom(100000, 100));
+        Assert.Equal(LineageWindow.ViewHeight / 1000, LineageWindow.FitZoom(300, 1000), 3);
     }
 
     [Fact]
