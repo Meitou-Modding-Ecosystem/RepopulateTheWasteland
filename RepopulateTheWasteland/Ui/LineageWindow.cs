@@ -14,7 +14,7 @@ namespace RepopulateTheWasteland.Ui;
 /// The My Lineage window (docs/repopulate-the-wasteland.md "My Lineage"): the family tree of one character with portraits, opened from the Family
 /// Planning Board's panel. The character is highlighted in blue, the dead are greyed, each portrait has a row of buttons under it (the first folds
 /// or opens the branch under it, remembered for each character), titles from other mods stand over the portraits. Drag to move round the tree, the
-/// wheel scrolls it; − and + zoom it and the zoom fits the tree's width by itself when the window opens or a branch folds or opens. Host thread;
+/// wheel scrolls it; − and + zoom it and the zoom fits the whole tree by itself when the window opens or a branch folds or opens. Host thread;
 /// reads only <see cref="LineageSystem.View"/> and changes the world only through commands.
 /// </summary>
 public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext context)
@@ -244,7 +244,7 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
         panel.Children.Add(Button("+", "zoom|1", right - 44, 12, 32, _treeZoom < MaxZoom - 0.001f, ModText.Get("Zoom in")));
         panel.Children.Add(Label(Percent(_treeZoom), right - 110, 12, 62, 28, _text));
         panel.Children.Add(Button("−", "zoom|-1", right - 146, 12, 32, _treeZoom > MinZoom + 0.001f, ModText.Get("Zoom out")));
-        panel.Children.Add(Button(ModText.Get("Fit"), "fit", right - 238, 12, 84, tooltip: ModText.Get("Fit the tree's width and show the character")));
+        panel.Children.Add(Button(ModText.Get("Fit"), "fit", right - 238, 12, 84, tooltip: ModText.Get("Fit the whole tree and show the character")));
         panel.Children.Add(Label(ModText.Get("Drag to move round the tree. The wheel scrolls."), Margin, 38, 640, 18, _dim));
     }
 
@@ -292,7 +292,7 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
     }
 
     /// <summary>
-    /// Fits the zoom to the tree's width (within <see cref="MinZoom"/> and 1) and moves the tree to show <paramref name="keep"/> in the middle.
+    /// Fits the zoom to the whole tree, width and height (within <see cref="MinZoom"/> and 1) and moves the tree to show <paramref name="keep"/> in the middle.
     /// </summary>
     void Fit(LineageLayout layout, LastingId keep)
     {

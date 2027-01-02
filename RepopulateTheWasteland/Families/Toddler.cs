@@ -7,7 +7,7 @@ namespace RepopulateTheWasteland.Families;
 /// <summary>
 /// A growing child (docs/repopulate-the-wasteland.md "Growing up"): the Toddler effect while it grows, which slows its work
 /// (<see cref="PostpartumWork"/>), and for its first steps after standing up the First steps effect: a top speed rising from
-/// <see cref="FirstStepsMph"/> to its own over the walking up days, and a stumble every <see cref="StumbleShortest"/> to
+/// <see cref="FirstStepsMph"/> to its own over the walking up days, in a fight too, and a forward stumble every <see cref="StumbleShortest"/> to
 /// <see cref="StumbleLongest"/> seconds for the first steps days or until its Athletics reaches <see cref="SteadyAthletics"/>. All are worked out
 /// from the family book's times and the child's stats, so no state of their own is saved.
 /// </summary>
@@ -34,7 +34,8 @@ public static class Toddler
     public const float SteadyAthletics = 10;
 
     /// <summary>
-    /// The key of the mod's first steps speed cap (<c>CharacterCold.SpeedCaps</c>).
+    /// The key of the mod's first steps speed cap (<c>CharacterCold.SpeedCaps</c>, which holds out of a fight) and of its cap on the child's
+    /// running speed range (the character's <c>ModifierTable</c> set, which holds in a fight too).
     /// </summary>
     public const string CapKey = RepopulateTheWastelandEntry.Id + ".first.steps";
 
@@ -108,15 +109,42 @@ public static class Toddler
     }
 
     /// <summary>
+    /// The cap on the race's running speed range (<c>BodyNumber.RunSpeed</c>) that holds the running value, and so the top speed, at
+    /// <paramref name="cap"/> for a character of body scale <paramref name="scale"/>: the engine's running value is the range's point for the
+    /// Athletics times (0.5 + 0.5 x scale), and the top speed never exceeds it.
+    /// </summary>
+    public static float RangeCap(float cap, float scale) => Math.Max(0, cap) / Math.Max(0.01f, 0.5f + 0.5f * scale);
+
+    /// <summary>
     /// The seconds to the next stumble for a roll in [0, 1): between <see cref="StumbleShortest"/> and <see cref="StumbleLongest"/>.
     /// </summary>
     public static float SecondsToStumble(float roll) => StumbleShortest + Math.Clamp(roll, 0, 1) * (StumbleLongest - StumbleShortest);
 
     /// <summary>
-    /// Whether a child may stumble now: on its own feet, out of a bed, cage or seat, not carried, not fighting and walking.
+    /// Whether a child may stumble now: on its own feet, out of a bed, cage or seat, not carried, not trading blows and walking. Running at a
+    /// foe (<paramref name="charging"/>: out of the combat stance near it, or on a path chase from afar) counts as walking, not as fighting.
     /// </summary>
-    public static bool MayStumble(bool standing, bool held, bool carried, bool fighting, float speed) =>
-        standing && !held && !carried && !fighting && speed > MovingSpeed;
+    public static bool MayStumble(bool standing, bool held, bool carried, bool fighting, bool charging, float speed) =>
+        standing && !held && !carried && (!fighting || charging) && speed > MovingSpeed;
+
+    /// <summary>
+    /// Whether a fighter is running at its foe: out of the combat stance near it (<c>CharacterCold.CombatRunning</c>) or on a path chase from afar
+    /// (<paramref name="chaseTarget"/>, <c>SteerState.ChaseTarget</c>, -1: none), as the engine's own approach test reads it.
+    /// </summary>
+    public static bool Charging(bool combatRunning, int chaseTarget) => combatRunning || chaseTarget >= 0;
+
+    /// <summary>
+    /// The fixed speed (units a second) that holds a stumbling child still: above 0, so the engine takes it in place of every speed mode and
+    /// fight pace, and under <see cref="MovingSpeed"/>, so the child counts as standing and its stumble clip plays.
+    /// </summary>
+    public const float StumbleHold = 0.01f;
+
+    /// <summary>
+    /// A child's fixed speed after a check: <see cref="StumbleHold"/> while it stumbles, unless something else set one; back to none once it no
+    /// longer stumbles, where the hold was the mod's (<paramref name="ours"/>); else <paramref name="current"/> as it is.
+    /// </summary>
+    public static float HeldSpeed(float current, bool stumbling, bool ours) =>
+        stumbling && (current <= 0 || ours) ? StumbleHold : !stumbling && ours ? 0 : current;
 
     /// <summary>
     /// The speed, units a second, over which a child counts as walking for a stumble.
@@ -124,11 +152,22 @@ public static class Toddler
     public const float MovingSpeed = 1;
 
     /// <summary>
-    /// The stumble clip for a child: the engine's own light hit reaction from the front, asked of <paramref name="choose"/> (the combat
-    /// system's stumble chooser) for each of the child's body parts from the one <paramref name="start"/> picks, so the first part that has one
-    /// gives it; null when none does (an animal, or data with no stumbles).
+    /// The stumble clip for a child: the engine's hit reaction from behind, which throws the body forwards, asked of <paramref name="choose"/> (the
+    /// combat system's stumble chooser: body part, big, side, 1 behind). First a big one for a leg (<paramref name="legs"/>, from the one
+    /// <paramref name="start"/> picks), the base game's "back blow low", a lurch forwards of about two metres; else a light one for any part
+    /// (<paramref name="parts"/>), "back blow light", a lurch in place. Null when none fits (an animal, or data with no stumbles). The light hit
+    /// from the front the game plays for a blow to the chest ("mid blow light") knocks the body a metre backwards, so it is never asked.
     /// </summary>
-    public static (int Clip, float Seconds)? Stumble(IReadOnlyList<string> parts, int start, Func<string, (int Clip, float Seconds)?> choose)
+    public static (int Clip, float Seconds)? Stumble(IReadOnlyList<string> legs, IReadOnlyList<string> parts, int start,
+        Func<string, bool, (int Clip, float Seconds)?> choose)
+    {
+        return First(legs, start, part => choose(part, true)) ?? First(parts, start, part => choose(part, false));
+    }
+
+    /// <summary>
+    /// The first clip <paramref name="choose"/> gives for the parts from the one <paramref name="start"/> picks on; null when none does.
+    /// </summary>
+    static (int Clip, float Seconds)? First(IReadOnlyList<string> parts, int start, Func<string, (int Clip, float Seconds)?> choose)
     {
         for (int i = 0; i < parts.Count; i++)
         {
@@ -137,4 +176,9 @@ public static class Toddler
 
         return null;
     }
+
+    /// <summary>
+    /// The side a stumble is asked from: behind (the combat system's <c>StumbleChooser</c> side 1), so it throws the child forwards.
+    /// </summary>
+    public const int StumbleFromBehind = 1;
 }
