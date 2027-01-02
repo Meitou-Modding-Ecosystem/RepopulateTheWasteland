@@ -263,5 +263,5 @@ public sealed class BoardTests
     }
 
     static PersonView Person(string name, int? daysLeft, int? growing) =>
-        new(null, false, daysLeft, daysLeft is null ? null : Stage.Early, growing, null, null, [], [], default, null, null, name, "Greenlander");
+        new([], daysLeft, daysLeft is null ? null : Stage.Early, growing, null, null, [], [], default, null, name, "Greenlander");
 }

@@ -182,6 +182,35 @@ public sealed class Bond(LastingId a, LastingId b)
 
     #endregion
 
+    #region Close remarks
+
+    /// <summary>
+    /// The game hours <see cref="A"/> last remarked on <see cref="B"/> courting someone else (<see cref="CloseRemarks"/>); negative infinity
+    /// for never.
+    /// </summary>
+    public double RemarkAtA { get; set; } = double.NegativeInfinity;
+
+    /// <summary>
+    /// The game hours <see cref="B"/> last remarked on <see cref="A"/> courting someone else; negative infinity for never.
+    /// </summary>
+    public double RemarkAtB { get; set; } = double.NegativeInfinity;
+
+    /// <summary>
+    /// The game hours <paramref name="noticer"/> (one of the two) last remarked on the other courting someone else.
+    /// </summary>
+    public double RemarkAt(LastingId noticer) => noticer == A ? RemarkAtA : RemarkAtB;
+
+    /// <summary>
+    /// Notes that <paramref name="noticer"/> (one of the two) remarked at <paramref name="hours"/>.
+    /// </summary>
+    public void Remarked(LastingId noticer, double hours)
+    {
+        if (noticer == A) RemarkAtA = hours;
+        else RemarkAtB = hours;
+    }
+
+    #endregion
+
     /// <summary>
     /// Whether <paramref name="id"/> is one of the two.
     /// </summary>
@@ -202,7 +231,7 @@ public sealed class BondBook
     /// <summary>
     /// The save layout's version.
     /// </summary>
-    public const int SaveVersion = 3;
+    public const int SaveVersion = 5;
 
     /// <summary>
     /// The bonds by their ids, lower first.
@@ -313,7 +342,44 @@ public sealed class BondBook
             w.Write(a);
             w.Write(b);
         }
+
+        WriteRemarks(w);
     }
+
+    /// <summary>
+    /// Writes the game hours each side of a pair last made a close remark (layout 5; layout 4 held game days): only the pairs with one.
+    /// </summary>
+    void WriteRemarks(BinaryWriter w)
+    {
+        var remarked = Bonds.Values.Where(b => Made(b.RemarkAtA) || Made(b.RemarkAtB)).ToList();
+        w.Write(remarked.Count);
+        foreach (var b in remarked)
+        {
+            w.Write(b.A.Value);
+            w.Write(b.B.Value);
+            w.Write(b.RemarkAtA);
+            w.Write(b.RemarkAtB);
+        }
+    }
+
+    static bool Made(double hours) => !double.IsNegativeInfinity(hours);
+
+    /// <summary>
+    /// Reads what <see cref="WriteRemarks"/> wrote. A layout 4 day (-1 for none) reads as that day's start. A pair of an older save has made none.
+    /// </summary>
+    void ReadRemarks(BinaryReader r, int version)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            var key = (r.ReadUInt64(), r.ReadUInt64());
+            var (atA, atB) = version >= 5 ? (r.ReadDouble(), r.ReadDouble()) : (FromDay(r.ReadInt64()), FromDay(r.ReadInt64()));
+            if (!Bonds.TryGetValue(key, out var bond)) continue;
+
+            (bond.RemarkAtA, bond.RemarkAtB) = (atA, atB);
+        }
+    }
+
+    static double FromDay(long day) => day < 0 ? double.NegativeInfinity : day * 24.0;
 
     /// <summary>
     /// Replaces the book with what <paramref name="stream"/> holds; a layout from a newer version leaves it empty.
@@ -338,6 +404,9 @@ public sealed class BondBook
         if (version < 3) return;
 
         for (int n = r.ReadInt32(); n > 0; n--) Encouraged.Add((r.ReadUInt64(), r.ReadUInt64()));
+        if (version < 4) return;
+
+        ReadRemarks(r, version);
     }
 
     /// <summary>

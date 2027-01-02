@@ -8,14 +8,14 @@ namespace RepopulateTheWasteland.Families;
 public sealed record PairCommand(CharacterId A, CharacterId B) : SimCommand;
 
 /// <summary>
-/// Ends the couple a character is in.
+/// Ends the couple of a character and one partner; each keeps their other couples.
 /// </summary>
-public sealed record UnpairCommand(CharacterId Who) : SimCommand;
+public sealed record UnpairCommand(CharacterId Who, CharacterId Partner) : SimCommand;
 
 /// <summary>
-/// Switches "Trying for a child" for the couple a character is in.
+/// Switches "Trying for a child" for the couple of a character and one partner.
 /// </summary>
-public sealed record TryingCommand(CharacterId Who, bool On) : SimCommand;
+public sealed record TryingCommand(CharacterId Who, CharacterId Partner, bool On) : SimCommand;
 
 /// <summary>
 /// Sets the editor's override of a character's roles (null: the race's).
@@ -23,9 +23,10 @@ public sealed record TryingCommand(CharacterId Who, bool On) : SimCommand;
 public sealed record RolesCommand(CharacterId Who, bool? Sire, bool? Birth) : SimCommand;
 
 /// <summary>
-/// Turns a couple animation off or on for the couple a character is in, or (<paramref name="Swap"/>) swaps its parts for them or back.
+/// Turns a couple animation off or on for the couple of a character and one partner, or (<paramref name="Swap"/>) swaps its parts for them
+/// or back.
 /// </summary>
-public sealed record CoupleAnimationCommand(CharacterId Who, string Animation, bool Swap) : SimCommand;
+public sealed record CoupleAnimationCommand(CharacterId Who, CharacterId Partner, string Animation, bool Swap) : SimCommand;
 
 /// <summary>
 /// What a character does at a crib (docs/repopulate-the-wasteland.md "Babies").

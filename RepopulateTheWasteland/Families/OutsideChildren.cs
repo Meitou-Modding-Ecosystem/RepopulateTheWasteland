@@ -65,6 +65,16 @@ public static class OutsideChildren
     static bool s_cokLooked;
 
     /// <summary>
+    /// Children of Kenshi's <c>IsPregnant</c>, once looked up (null: not loaded, or a version without it).
+    /// </summary>
+    static Func<World, CharacterId, bool>? s_cokPregnant;
+
+    /// <summary>
+    /// Whether <see cref="s_cokPregnant"/> was looked up.
+    /// </summary>
+    static bool s_cokPregnantLooked;
+
+    /// <summary>
     /// Whether <paramref name="who"/> may be a child by any sign another mod leaves. <paramref name="templateName"/> gives a CHARACTER record's
     /// name from its id (null when unknown).
     /// </summary>
@@ -147,19 +157,31 @@ public static class OutsideChildren
     /// <summary>
     /// Whether Children of Kenshi runs in this world and says <paramref name="who"/> is a child (its <c>ChildrenApi.IsChild</c>).
     /// </summary>
-    public static bool ChildrenOfKenshiSays(World world, CharacterId who)
+    public static bool ChildrenOfKenshiSays(World world, CharacterId who) => Ask(ref s_cok, ref s_cokLooked, "IsChild", world, who);
+
+    /// <summary>
+    /// Whether Children of Kenshi runs in this world and has <paramref name="who"/> pregnant (its <c>ChildrenApi.IsPregnant</c>, new in its API
+    /// version 2): false when it isn't loaded or is older, so this mod goes on as without it.
+    /// </summary>
+    public static bool ChildrenOfKenshiPregnant(World world, CharacterId who) =>
+        Ask(ref s_cokPregnant, ref s_cokPregnantLooked, "IsPregnant", world, who);
+
+    /// <summary>
+    /// Asks Children of Kenshi's <paramref name="method"/>, looked up once into <paramref name="found"/>.
+    /// </summary>
+    static bool Ask(ref Func<World, CharacterId, bool>? found, ref bool looked, string method, World world, CharacterId who)
     {
-        if (!s_cokLooked)
+        if (!looked)
         {
-            s_cok = FindChildrenOfKenshi();
-            s_cokLooked = true;
+            found = FindChildrenOfKenshi(method);
+            looked = true;
         }
 
-        if (s_cok is null) return false;
+        if (found is null) return false;
 
         try
         {
-            return s_cok(world, who);
+            return found(world, who);
         }
         catch (Exception)
         {
@@ -169,16 +191,17 @@ public static class OutsideChildren
     }
 
     /// <summary>
-    /// Children of Kenshi's <c>IsChild(World, CharacterId)</c> from the loaded assemblies, null when it isn't loaded.
+    /// Children of Kenshi's static <c>bool <paramref name="method"/>(World, CharacterId)</c> from the loaded assemblies, null when it isn't loaded
+    /// or has no such method.
     /// </summary>
-    static Func<World, CharacterId, bool>? FindChildrenOfKenshi()
+    static Func<World, CharacterId, bool>? FindChildrenOfKenshi(string method)
     {
         foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
         {
             if (assembly.GetType(ChildrenOfKenshiApi, throwOnError: false) is not { } type) continue;
 
-            var method = type.GetMethod("IsChild", BindingFlags.Public | BindingFlags.Static, [typeof(World), typeof(CharacterId)]);
-            if (method?.ReturnType == typeof(bool)) return method.CreateDelegate<Func<World, CharacterId, bool>>();
+            var found = type.GetMethod(method, BindingFlags.Public | BindingFlags.Static, [typeof(World), typeof(CharacterId)]);
+            if (found?.ReturnType == typeof(bool)) return found.CreateDelegate<Func<World, CharacterId, bool>>();
         }
 
         return null;

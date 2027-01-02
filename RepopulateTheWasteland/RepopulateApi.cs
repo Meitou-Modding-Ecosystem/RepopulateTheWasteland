@@ -16,7 +16,7 @@ public static class RepopulateApi
     /// <summary>
     /// The API's version: raised when a member is added; a member is never removed or changed.
     /// </summary>
-    public const int Version = 1;
+    public const int Version = 2;
 
     /// <summary>
     /// Tells this mod that <paramref name="child"/> is a child, <paramref name="ageDays"/> game days after it stood up (0: a toddler on its first
@@ -65,6 +65,12 @@ public static class RepopulateApi
     /// <paramref name="child"/>'s age in game days since it stood up, or null when it is no growing child here.
     /// </summary>
     public static double? ChildAgeDays(World world, CharacterId child) => Families(world)?.ChildAgeDays(world, child);
+
+    /// <summary>
+    /// Whether <paramref name="who"/> is pregnant with a child of this mod (version 2). Another mod that starts pregnancies of its own asks it
+    /// so it doesn't start a second one; false for someone who isn't, a missing character, or no family system.
+    /// </summary>
+    public static bool IsPregnant(World world, CharacterId who) => Families(world)?.IsPregnant(world, who) == true;
 
     /// <summary>
     /// The game days a child takes to grow up (the player's setting, 30 by default): divide an age by it for the share of childhood behind it.

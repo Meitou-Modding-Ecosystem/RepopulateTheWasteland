@@ -1,5 +1,67 @@
 [
   {
+    "version": "0.63.6",
+    "lines": [
+      "In My Lineage, partners are joined by a line and each couple's children hang from the middle of it, so brothers and sisters standing side by side no longer look like a couple. Someone with several partners stands between them. A newborn shows the picture of its own baby item."
+    ]
+  },
+  {
+    "version": "0.63.5",
+    "lines": [
+      "A partner who remarks on the other getting close to someone now waits a full day before saying it again, so it no longer comes twice around midnight."
+    ]
+  },
+  {
+    "version": "0.63.4",
+    "lines": [
+      "For testing: the close tee-up now tells you whether either partner is courting someone, and the log says why the remark is still waiting."
+    ]
+  },
+  {
+    "version": "0.63.3",
+    "lines": [
+      "A baby born with no room to carry it is laid on the ground beside its mother, and now a message says so."
+    ]
+  },
+  {
+    "version": "0.63.2",
+    "lines": [
+      "My Lineage now shows newborn babies, greys out a relative the moment they die, and names each partner on their children's line when someone has several. Branches hidden while the game is paused stay hidden."
+    ]
+  },
+  {
+    "version": "0.63.1",
+    "lines": [
+      "For testing: Bonds: tee up can now ready the remark a partner makes about the other getting close to someone else. Type close and the partner's name."
+    ]
+  },
+  {
+    "version": "0.63.0",
+    "lines": [
+      "My Lineage, a new button under Family planning on the board, shows the selected character's family tree with portraits. The dead are greyed out, each branch folds away with the button under its portrait, and titles from The Wasteland Remembers or Unintrusive Character Titles stand over the portraits."
+    ]
+  },
+  {
+    "version": "0.62.0",
+    "lines": [
+      "A character can now be paired with several partners at once. Each couple keeps its own bed, animations and chance of a child, and a partner may share a bed with any of them.",
+      "One who sires can father several children at a time, while one who carries still carries one pregnancy.",
+      "Someone whose partner is growing close to another may say so, at most once a day."
+    ]
+  },
+  {
+    "version": "0.61.0",
+    "lines": [
+      "For testing bond talk: the debug rows Bonds: tee up and Bonds: clear tee-ups make two characters bond and talk the next time a chosen moment happens between them, such as a fight, first aid, sleep or arriving in a town."
+    ]
+  },
+  {
+    "version": "0.60.0",
+    "lines": [
+      "Ready for Children of Kenshi: a woman already pregnant in one mod is never made pregnant by the other. The two can run together once Children of Kenshi releases its side."
+    ]
+  },
+  {
     "version": "0.59.1",
     "lines": [
       "In Meitou versions that let mods add tutorials, the family planning guide is listed in the Tutorials window (F1), and the Guide button opens it there."

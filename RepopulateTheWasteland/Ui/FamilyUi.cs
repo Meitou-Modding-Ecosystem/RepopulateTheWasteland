@@ -77,7 +77,7 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     {
         if (!c.Character.IsPlayer) yield break;
 
-        if (system()?.View.Of(c.Id)?.Partner is { } partner) yield return new UiCharacterLine(ModText.Get("Partner"), partner.Name);
+        if (system()?.View.Of(c.Id) is { Couples.Count: > 0 } person) yield return new UiCharacterLine(ModText.Get("Partner"), person.PartnerNames);
         yield return new UiCharacterLine(ModText.Get("Family"), ModText.Get("Open"), Press: () => Toggle(c.Id));
     }
 
@@ -212,14 +212,19 @@ public sealed class FamilyUi(Func<FamilySystem?> system, ModContext context) : I
     }
 
     /// <summary>
-    /// The family window: partner, parents, children and siblings.
+    /// The family window: partners (a row each), parents, children and siblings.
     /// </summary>
     UiNode Window(PersonView person)
     {
         var rows = new List<string>();
-        rows.Add(person.Partner is not null && person.Trying
-            ? ModText.Format("Partner: {1}, trying for a child", Who(person.Partner))
-            : ModText.Format("Partner: {1}", Who(person.Partner)));
+        if (person.Couples.Count == 0) rows.Add(ModText.Format("Partner: {1}", Who(null)));
+        foreach (var couple in person.Couples)
+        {
+            rows.Add(couple.Trying
+                ? ModText.Format("Partner: {1}, trying for a child", Who(couple.Partner))
+                : ModText.Format("Partner: {1}", Who(couple.Partner)));
+        }
+
         if (person.DaysLeft is { } days) rows.Add(ModText.Format("Pregnant: {1} ({2})", Words.DaysLeft(days), Words.StageName(person.Stage)));
         if (person.GrowingDaysLeft is { } grow) rows.Add(ModText.Format("Growing up: {1}", Words.DaysLeft(grow)));
         rows.Add(ModText.Format("Parents: {1} and {2}", Who(person.BirthParent), Who(person.OtherParent)));
