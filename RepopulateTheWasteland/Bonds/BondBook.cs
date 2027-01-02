@@ -185,27 +185,28 @@ public sealed class Bond(LastingId a, LastingId b)
     #region Close remarks
 
     /// <summary>
-    /// The game day <see cref="A"/> last remarked on <see cref="B"/> courting someone else (<see cref="CloseRemarks"/>); -1 for never.
+    /// The game hours <see cref="A"/> last remarked on <see cref="B"/> courting someone else (<see cref="CloseRemarks"/>); negative infinity
+    /// for never.
     /// </summary>
-    public long RemarkDayA { get; set; } = -1;
+    public double RemarkAtA { get; set; } = double.NegativeInfinity;
 
     /// <summary>
-    /// The game day <see cref="B"/> last remarked on <see cref="A"/> courting someone else; -1 for never.
+    /// The game hours <see cref="B"/> last remarked on <see cref="A"/> courting someone else; negative infinity for never.
     /// </summary>
-    public long RemarkDayB { get; set; } = -1;
+    public double RemarkAtB { get; set; } = double.NegativeInfinity;
 
     /// <summary>
-    /// The game day <paramref name="noticer"/> (one of the two) last remarked on the other courting someone else.
+    /// The game hours <paramref name="noticer"/> (one of the two) last remarked on the other courting someone else.
     /// </summary>
-    public long RemarkDay(LastingId noticer) => noticer == A ? RemarkDayA : RemarkDayB;
+    public double RemarkAt(LastingId noticer) => noticer == A ? RemarkAtA : RemarkAtB;
 
     /// <summary>
-    /// Notes that <paramref name="noticer"/> (one of the two) remarked on <paramref name="day"/>.
+    /// Notes that <paramref name="noticer"/> (one of the two) remarked at <paramref name="hours"/>.
     /// </summary>
-    public void Remarked(LastingId noticer, long day)
+    public void Remarked(LastingId noticer, double hours)
     {
-        if (noticer == A) RemarkDayA = day;
-        else RemarkDayB = day;
+        if (noticer == A) RemarkAtA = hours;
+        else RemarkAtB = hours;
     }
 
     #endregion
@@ -230,7 +231,7 @@ public sealed class BondBook
     /// <summary>
     /// The save layout's version.
     /// </summary>
-    public const int SaveVersion = 4;
+    public const int SaveVersion = 5;
 
     /// <summary>
     /// The bonds by their ids, lower first.
@@ -346,35 +347,39 @@ public sealed class BondBook
     }
 
     /// <summary>
-    /// Writes the day each side of a pair last made a close remark (layout 4): only the pairs with one.
+    /// Writes the game hours each side of a pair last made a close remark (layout 5; layout 4 held game days): only the pairs with one.
     /// </summary>
     void WriteRemarks(BinaryWriter w)
     {
-        var remarked = Bonds.Values.Where(b => b.RemarkDayA >= 0 || b.RemarkDayB >= 0).ToList();
+        var remarked = Bonds.Values.Where(b => Made(b.RemarkAtA) || Made(b.RemarkAtB)).ToList();
         w.Write(remarked.Count);
         foreach (var b in remarked)
         {
             w.Write(b.A.Value);
             w.Write(b.B.Value);
-            w.Write(b.RemarkDayA);
-            w.Write(b.RemarkDayB);
+            w.Write(b.RemarkAtA);
+            w.Write(b.RemarkAtB);
         }
     }
 
+    static bool Made(double hours) => !double.IsNegativeInfinity(hours);
+
     /// <summary>
-    /// Reads what <see cref="WriteRemarks"/> wrote. A pair of an older save has made none.
+    /// Reads what <see cref="WriteRemarks"/> wrote. A layout 4 day (-1 for none) reads as that day's start. A pair of an older save has made none.
     /// </summary>
-    void ReadRemarks(BinaryReader r)
+    void ReadRemarks(BinaryReader r, int version)
     {
         for (int n = r.ReadInt32(); n > 0; n--)
         {
             var key = (r.ReadUInt64(), r.ReadUInt64());
-            long dayA = r.ReadInt64(), dayB = r.ReadInt64();
+            var (atA, atB) = version >= 5 ? (r.ReadDouble(), r.ReadDouble()) : (FromDay(r.ReadInt64()), FromDay(r.ReadInt64()));
             if (!Bonds.TryGetValue(key, out var bond)) continue;
 
-            (bond.RemarkDayA, bond.RemarkDayB) = (dayA, dayB);
+            (bond.RemarkAtA, bond.RemarkAtB) = (atA, atB);
         }
     }
+
+    static double FromDay(long day) => day < 0 ? double.NegativeInfinity : day * 24.0;
 
     /// <summary>
     /// Replaces the book with what <paramref name="stream"/> holds; a layout from a newer version leaves it empty.
@@ -401,7 +406,7 @@ public sealed class BondBook
         for (int n = r.ReadInt32(); n > 0; n--) Encouraged.Add((r.ReadUInt64(), r.ReadUInt64()));
         if (version < 4) return;
 
-        ReadRemarks(r);
+        ReadRemarks(r, version);
     }
 
     /// <summary>

@@ -86,6 +86,17 @@ public static class CloseRemarks
     public const double DailyChance = 0.5;
 
     /// <summary>
+    /// Game hours a partner waits after a remark before the next (a full day, so a remark late one day and another just after midnight can't
+    /// both come).
+    /// </summary>
+    public const double Gap = 24;
+
+    /// <summary>
+    /// Whether a full day (<see cref="Gap"/>) has passed since a remark made at <paramref name="last"/> (negative infinity for never).
+    /// </summary>
+    public static bool Rested(double last, double now) => now - last >= Gap;
+
+    /// <summary>
     /// Salt of the daily roll.
     /// </summary>
     const ulong DaySalt = 0x5254_5752_454D_4152;

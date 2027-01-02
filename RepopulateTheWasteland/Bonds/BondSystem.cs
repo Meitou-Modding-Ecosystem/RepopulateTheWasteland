@@ -551,8 +551,8 @@ public sealed class BondSystem(PopulationData data, FamilySystem families, Meito
             hasher.Add((long)bond.B.Value);
             hasher.Add(bond.Days);
             hasher.Add(bond.NextBeat);
-            hasher.Add(bond.RemarkDayA);
-            hasher.Add(bond.RemarkDayB);
+            hasher.Add(bond.RemarkAtA);
+            hasher.Add(bond.RemarkAtB);
         }
 
         hasher.Add(Book.Encouraged.Count);

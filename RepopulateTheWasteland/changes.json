@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.63.5",
+    "lines": [
+      "A partner who remarks on the other getting close to someone now waits a full day before saying it again, so it no longer comes twice around midnight."
+    ]
+  },
+  {
     "version": "0.63.4",
     "lines": [
       "For testing: the close tee-up now tells you whether either partner is courting someone, and the log says why the remark is still waiting."
