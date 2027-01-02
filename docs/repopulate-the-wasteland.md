@@ -1,6 +1,7 @@
 # Repopulate The Wasteland
 
 Pregnancy, children and families. Design and decisions: the design doc linked in the repo's project notes; this file holds what is built.
+Placed buildings and towns: [level data](level-data.md).
 
 ## Family Planning research
 

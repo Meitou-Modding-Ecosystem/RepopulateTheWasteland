@@ -546,3 +546,7 @@ deps/
 # The Baby Carrier's own model, made from its Blender file (docs/repopulate-the-wasteland.md "Babies")
 !/RepopulateTheWasteland/items/carrier/*.mesh
 !/RepopulateTheWasteland/items/carrier/*.dds
+
+# The mod's own level data, saved by the level editor (docs/level-data.md): its placements, not the game's files.
+!/RepopulateTheWasteland/leveldata/*.zone
+!/RepopulateTheWasteland/leveldata/*.level

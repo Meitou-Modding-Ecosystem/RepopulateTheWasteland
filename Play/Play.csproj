@@ -120,6 +120,28 @@
     <Message Importance="high" Text="Deployed @(_PlayAsset->Count()) asset file(s) from items/" Condition="'@(_PlayAsset)' != ''" />
   </Target>
 
+  <!--
+    A mod's level data, as the level editor's SAVE MOD writes it (docs/level-data.md): leveldata/ (zone files, leveldata.level) and newland/ (map
+    features, fog, road overlays), copied with their subfolders into its deployed folder. A deployed file newer than the repo's is kept: it is an
+    editor save not yet copied back into the repo, and overwriting it would lose that work.
+  -->
+  <Target Name="PlayDeployLevelData" AfterTargets="PlayDeploy" DependsOnTargets="PlayFindMods" Condition="'$(PlayDeploy)' == 'true'">
+    <ItemGroup>
+      <_PlayLevelRoot Include="@(PlayMod->'%(RootDir)%(Directory)leveldata')" Folder="leveldata" />
+      <_PlayLevelRoot Include="@(PlayMod->'%(RootDir)%(Directory)newland')" Folder="newland" />
+      <_PlayLevelRoot Remove="@(_PlayLevelRoot)" Condition="!Exists('%(Identity)')" />
+      <_PlayLevelFile Include="%(_PlayLevelRoot.Identity)/**/*" ModName="%(_PlayLevelRoot.ModName)" Folder="%(_PlayLevelRoot.Folder)" />
+      <_PlayLevelFile>
+        <Deployed>$(KenshiModsDir)%(ModName)/%(Folder)/%(RecursiveDir)%(Filename)%(Extension)</Deployed>
+      </_PlayLevelFile>
+      <_PlayLevelKept Include="@(_PlayLevelFile)" Condition="Exists('%(Deployed)') and $([System.IO.File]::GetLastWriteTimeUtc('%(Deployed)').Ticks) &gt; $([System.IO.File]::GetLastWriteTimeUtc('%(FullPath)').Ticks)" />
+      <_PlayLevelFile Remove="@(_PlayLevelKept)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_PlayLevelFile)" DestinationFiles="@(_PlayLevelFile->'%(Deployed)')" SkipUnchangedFiles="true" Condition="'@(_PlayLevelFile)' != ''" />
+    <Message Importance="high" Text="Deployed @(_PlayLevelFile->Count()) level data file(s)" Condition="'@(_PlayLevelFile)' != ''" />
+    <Message Importance="high" Text="Kept %(_PlayLevelKept.Deployed): newer than the repo's copy (a level editor save to copy back into the repo)" Condition="'@(_PlayLevelKept)' != ''" />
+  </Target>
+
   <!-- A mod with a generator gets its .mod generated from the installed game; a failure is a warning and the mod is deployed without it. -->
   <Target Name="PlayGenerateData" AfterTargets="PlayDeploy" Condition="'$(PlayDeploy)' == 'true' and '@(PlayGenerator)' != ''">
     <ItemGroup>
