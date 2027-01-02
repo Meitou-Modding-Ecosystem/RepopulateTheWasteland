@@ -33,6 +33,13 @@ public sealed record CloseRemark(string Id, IReadOnlyList<RemarkLine> Lines)
     /// Puts a line in the game's language before its names are filled in (the registering mod's <c>ModContext.Tr</c>, say); null: as written.
     /// </summary>
     public Func<string, string>? Translate { get; init; }
+
+    /// <summary>
+    /// What the noticer says to no one in particular when the remark has not come for <see cref="CloseRemarks.AwayHours"/> because the two were
+    /// never together for it, such as "I hope Ana and Rei are getting along okay." (the same names). Only lines by the noticer are said; empty:
+    /// this remark has none.
+    /// </summary>
+    public IReadOnlyList<RemarkLine> Away { get; init; } = [];
 }
 
 /// <summary>
@@ -48,6 +55,8 @@ public sealed class RemarkBook
     {
         Source = "Repopulate The Wasteland",
         Translate = ModText.Get,
+        Away = [new RemarkLine(true, ModText.Mark("I hope {2} and {1} are getting along okay."),
+            ModText.Mark("This one hopes {2} and {1} are getting along okay."))],
     };
 
     readonly List<CloseRemark> _all = [Own];
@@ -65,6 +74,7 @@ public sealed class RemarkBook
         if (string.IsNullOrWhiteSpace(remark.Id)) return "it has no id";
         if (remark.Lines is not { Count: > 0 }) return "it has no lines";
         if (remark.Lines.Any(l => l is null || string.IsNullOrWhiteSpace(l.Text))) return "a line is blank";
+        if (remark.Away is null || remark.Away.Any(l => l is null || string.IsNullOrWhiteSpace(l.Text))) return "an away line is blank";
 
         int at = _all.FindIndex(r => r.Id == remark.Id);
         if (at >= 0) _all[at] = remark;
@@ -95,6 +105,18 @@ public static class CloseRemarks
     /// Whether a full day (<see cref="Gap"/>) has passed since a remark made at <paramref name="last"/> (negative infinity for never).
     /// </summary>
     public static bool Rested(double last, double now) => now - last >= Gap;
+
+    /// <summary>
+    /// Game hours a noticer waits, from when it first could remark, for a moment with the partner before saying its away line instead (decided:
+    /// 3 days).
+    /// </summary>
+    public const double AwayHours = 72;
+
+    /// <summary>
+    /// Whether the away line is due: the noticer could remark since <paramref name="waiting"/> (negative infinity: not waiting), for
+    /// <see cref="AwayHours"/> or more.
+    /// </summary>
+    public static bool AwayDue(double waiting, double now) => now - waiting >= AwayHours;
 
     /// <summary>
     /// Salt of the daily roll.

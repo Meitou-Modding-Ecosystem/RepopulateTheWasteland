@@ -303,6 +303,8 @@ families.AddCloseRemark(new CloseRemark("12-my-mod.jealous", [
 ```
 
 - `{1}` is the third character, `{2}` the partner, `{3}` the one who noticed. Lines play in order, said by the noticer or the partner.
+- `Away` holds the lines the noticer says alone when no moment together came for 3 game days (the same names; only its `ByNoticer` lines
+  are said; empty: none, and RTW's own away line is picked instead).
 - A remark with the id of one already added replaces it; one with no id, no lines or a blank line is refused (logged). Texts are shown as
   written unless you set `Translate` (e.g. your `ModContext.Tr`).
 - A remark only plays when RTW's daily chance lets it; it never pairs, encourages or changes a bond.

@@ -82,13 +82,15 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   joined straight across at the portraits' middle and their children's line drops from its middle; one further out by a line over the cards,
   higher for each step out (so no lines cross), their children's line dropping through the gap beside them. Each partner stands as near over
   their own children as that allows, the person over the children they have with no partner beside them. With several partners each bar names
-  its partner ("with ..."), as it names a child's other parent placed elsewhere. Everyone appears once
+  its partner ("with ..."). A child's other parent placed elsewhere is joined by a couple line too when their cards stand next to each other in
+  one row, the children dropping from its middle, and the line stays when either branch is hidden (unjoined, they read as siblings); further
+  off, the children's bar names them. Everyone appears once
   (`Families/LineageLayout.cs`).
 - A card: the first title, the portrait (`UiNode.PortraitOf`, Meitou 0.42.0, set by reflection; initials on older Meitou and for people with no
   character), the name, and a row of buttons. The viewer's card is blue (#243D56). The dead (the game's dead mark, not only a body gone) and people not in the world are greyed. Clicking a
   portrait shows that person's tree. The row's **+** / **−** shows or hides the branch below; the row has room for more buttons.
 - The tree pans by dragging and scrolls with the wheel; **+**, **−** and **Fit** zoom (30 to 160%). On opening and after a branch is shown or
-  hidden it zooms to fit the tree's width (never over 100%) and centres on the viewer or the card clicked.
+  hidden it zooms to fit the whole tree, width and height (never over 100%) and centres on the viewer or the card clicked.
 - Titles (`Families/LineageTitles.cs`, both read by reflection, nothing is required): Unintrusive Character Titles' own title
   (`UnintrusiveCharacterTitles.TitlesSystem.View.Rules`) first, then The Wasteland Remembers' titles best first
   (`LivingWasteland.MeitouMod.WastelandApi.TitlesOf`). The tooltip lists them all; clicking opens a menu to pick which shows first.
@@ -158,10 +160,13 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Partners courting someone else
 
 - A character whose partner is courting a third (encouraged with them, or at Courting with them and not yet their couple) may say so once a
-  game day, at the couple's first moment together, with a 1 in 2 roll fixed per world, pair and day (`Bonds/CloseRemarks.cs`): "I see you and
+  game day, at the couple's first moment together (a while near, calm and awake, in bed together, or at a shared meal), with a 1 in 2 roll fixed per world, pair and day (`Bonds/CloseRemarks.cs`): "I see you and
   <third> have gotten close." (the Hive's "This one sees you..."). The third must be in the squad and not the speaker's partner or child. Each
   direction of a couple remarks at most once in a full game day: after a remark that partner waits 24 game hours, so one late in a day and
   another just after midnight can't both come (`CloseRemarks.Gap`, saved).
+- A character who could have remarked for 3 game days and had no such moment says aloud, awake and calm with the partner out of talking
+  distance: "I hope <partner> and <third> are getting along okay." (the Hive's "This one hopes..."). That counts as the remark: the full day
+  and the 3 days start again (`CloseRemarks.AwayHours`, saved). The wait is forgotten once the partner courts no one.
 - Other mods add remarks with `AddCloseRemark` (docs/depending-on-repopulate-the-wasteland.md, "Close remarks"); one is picked per remark.
 
 ## Double beds
@@ -570,7 +575,7 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
 save data (`FamilyBook`, version 9 with each baby's health and the hour it is safe on the ground until; version 7 added each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
-each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 5 with the game hour of each couple's last remarks; version 4 kept their days, read as the day's start; version 3 added the encouraged pairs; versions 1 to 4 read). Each character's hidden lineage branches and each person's picked first title save in the lineage system's (`LineageSystem`, version 1). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 6 with since when each side has waited to remark; version 5 with the game hour of each couple's last remarks; version 4 kept their days, read as the day's start; version 3 added the encouraged pairs; versions 1 to 4 read). Each character's hidden lineage branches and each person's picked first title save in the lineage system's (`LineageSystem`, version 1). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 
 ## What's new
