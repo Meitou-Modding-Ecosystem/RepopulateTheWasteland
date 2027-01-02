@@ -34,7 +34,7 @@ public sealed class FamiliesTests
     static Couple Trying(FamilyBook book, LastingId a, LastingId b)
     {
         Assert.True(book.Pair(a, b));
-        var couple = book.CoupleOf(a)!;
+        var couple = book.CoupleOf(a, b)!;
         couple.Trying = true;
         return couple;
     }
@@ -210,18 +210,26 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
-    /// Pairing someone already paired ends their old couple.
+    /// Pairing someone already paired keeps their other couples: a character may have several partners. Pairing a couple again adds nothing,
+    /// and unpairing ends only that couple.
     /// </summary>
     [Fact]
-    public void PairingReplacesOldCouple()
+    public void PairingKeepsOtherCouples()
     {
         var book = new FamilyBook();
         Assert.True(book.Pair(Mum, Dad));
         Assert.True(book.Pair(Mum, Stranger));
+        Assert.True(book.Pair(Dad, Mum));
 
-        Assert.Single(book.Couples);
-        Assert.Equal(Stranger, book.PartnerOf(Mum));
-        Assert.True(book.PartnerOf(Dad).IsNone);
+        Assert.Equal(2, book.Couples.Count);
+        Assert.Equal(new[] { Dad, Stranger }.OrderBy(i => i.Value), book.PartnersOf(Mum));
+        Assert.Equal([Mum], book.PartnersOf(Dad));
+        Assert.NotNull(book.CoupleOf(Stranger, Mum));
+        Assert.Null(book.CoupleOf(Dad, Stranger));
+
+        book.Unpair(Dad, Mum);
+        Assert.Equal([Stranger], book.PartnersOf(Mum));
+        Assert.Empty(book.PartnersOf(Dad));
     }
 
     /// <summary>

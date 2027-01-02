@@ -55,18 +55,45 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
   | Tab | Shows | Actions |
   | --- | --- | --- |
-  | People | every grown player character: race, sire and birth roles, partner | cycle **Sire** / **Birth**: the race's default, yes, no |
+  | People | every grown player character: race, sire and birth roles, partners | cycle **Sire** / **Birth**: the race's default, yes, no |
   | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner, any encouragement | **Encourage them** / **Stop encouraging**; **Pair as a couple**, once courting (any level with the setting) |
-  | Couples | each couple: trying, bed animation; a couple's animations beside the furniture panel | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
+  | Couples | each couple once: trying, bed animation; a couple's animations beside the furniture panel | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
   | Animations | every couple animation, the mod it comes from, its clips by part, beside the furniture panel | **On/Off** and **Swap parts** for everyone (Settings) |
   | Races | every race the Races tab lists (Races below), by name, the mod that adds it (Kenshi for the base game) | cycle **Children**, **Men sire**, **Men carry**, **Women sire**, **Women carry**: default (shown with what it comes to), yes, no |
 
-- Pairing someone already paired ends their old couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
+- A character can be in several couples at once: pairing someone already paired keeps their other couples, and **Unpair** ends only that
+  couple. A growing child, a parent and child, or siblings (sharing a parent) can't pair;
   cousins can. A couple from a save made before bonds keeps its pairing and starts its arc.
 - The title bar's **Guide** button opens the guide (Guide above) on the page for the tab shown.
-- The character panel keeps a read-only Partner line and a Family line that opens the family window (also a key action, "Families: window",
+- The character panel keeps a read-only Partner line (every partner) and a Family line that opens the family window (also a key action, "Families: window",
   no default key).
+
+## My Lineage
+
+- The board's panel button **My Lineage** (under **Family planning**) opens the family tree of the selected player character (the first
+  selected one) in a window the size of the board's, scaled by the same setting (`Ui/LineageWindow.cs`). Esc closes a title menu, then the
+  window.
+- The tree is everyone joined to that character through any line of the family book, the dead and relatives other mods registered without a
+  character included, and babies not yet aged up (a card named Baby under both parents showing its Baby item's inventory icon, id `LineageGraph.BabyId`) (`Families/LineageGraph.cs`). Founders (people with no parents in the tree) head it, the viewer's ancestors first.
+  Each person's children hang below them in one group per other parent, oldest first. A partner with no parents in the tree who is not placed
+  elsewhere stands beside the person, joined to them by a couple line; siblings are never joined side by side. One partner stands on the
+  right; several alternate outward from the left (the first left, the second right, the third further left). A partner next to the person is
+  joined straight across at the portraits' middle and their children's line drops from its middle; one further out by a line over the cards,
+  higher for each step out (so no lines cross), their children's line dropping through the gap beside them. Each partner stands as near over
+  their own children as that allows, the person over the children they have with no partner beside them. With several partners each bar names
+  its partner ("with ..."), as it names a child's other parent placed elsewhere. Everyone appears once
+  (`Families/LineageLayout.cs`).
+- A card: the first title, the portrait (`UiNode.PortraitOf`, Meitou 0.42.0, set by reflection; initials on older Meitou and for people with no
+  character), the name, and a row of buttons. The viewer's card is blue (#243D56). The dead (the game's dead mark, not only a body gone) and people not in the world are greyed. Clicking a
+  portrait shows that person's tree. The row's **+** / **−** shows or hides the branch below; the row has room for more buttons.
+- The tree pans by dragging and scrolls with the wheel; **+**, **−** and **Fit** zoom (30 to 160%). On opening and after a branch is shown or
+  hidden it zooms to fit the tree's width (never over 100%) and centres on the viewer or the card clicked.
+- Titles (`Families/LineageTitles.cs`, both read by reflection, nothing is required): Unintrusive Character Titles' own title
+  (`UnintrusiveCharacterTitles.TitlesSystem.View.Rules`) first, then The Wasteland Remembers' titles best first
+  (`LivingWasteland.MeitouMod.WastelandApi.TitlesOf`). The tooltip lists them all; clicking opens a menu to pick which shows first.
+- Hidden branches are kept per viewing character, the picked first title per person (`Families/LineageSystem.cs`). Clicks made while the game
+  is paused reach the world only once it runs; until then the window keeps showing them, also when opened again.
 
 ## Bonds
 
@@ -124,7 +151,18 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 
 ## Couples
 
-- Pair, trying and unpairing are on the board (above).
+- Pair, trying and unpairing are on the board (above), each couple on its own: trying, animations and its nightly roll are the couple's.
+- A character may lie with any partner in a shared double bed and play that couple's animation, whoever they are encouraged with, and move from
+  bed to bed between partners. Each partner is drawn once at a bed: with the one sharing their bed, else the first couple.
+
+## Partners courting someone else
+
+- A character whose partner is courting a third (encouraged with them, or at Courting with them and not yet their couple) may say so once a
+  game day, at the couple's first moment together, with a 1 in 2 roll fixed per world, pair and day (`Bonds/CloseRemarks.cs`): "I see you and
+  <third> have gotten close." (the Hive's "This one sees you..."). The third must be in the squad and not the speaker's partner or child. Each
+  direction of a couple remarks at most once in a full game day: after a remark that partner waits 24 game hours, so one late in a day and
+  another just after midnight can't both come (`CloseRemarks.Gap`, saved).
+- Other mods add remarks with `AddCloseRemark` (docs/depending-on-repopulate-the-wasteland.md, "Close remarks"); one is picked per remark.
 
 ## Double beds
 
@@ -181,8 +219,11 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   is marked `GrowthMature`; a body more than 10 Height points under the lowest its race's character editor lets a grown one of its sex be
   (`OutsideChildren.SmallBodyMargin`, the race's `editor limits` read from the install, `Families/AdultHeights.cs`; RTW's toddlers start at
   55). Such a character is a child of the book (`FamilyBook.Outside`) like any other, and the log names it once.
-- Children of Kenshi for Meitou (`MeitouChildrenOfKenshi`) lists RTW as `incompatible`, so the engine refuses whichever of the two loads
-  second: RTW runs when it is above Children of Kenshi in the mod list.
+- Children of Kenshi for Meitou (`MeitouChildrenOfKenshi`) lists RTW as `incompatible` in its releases so far, so the engine refuses whichever
+  of the two loads second: RTW runs when it is above Children of Kenshi in the mod list. The two load together once Children of Kenshi ships a
+  release that no longer lists RTW. Neither starts a second pregnancy: RTW refuses a night for a woman Children of Kenshi says is pregnant
+  (its `ChildrenApi.IsPregnant`, version 2, by reflection; an older version has none and RTW goes on without it), and answers the same for its
+  own (`RepopulateApi.IsPregnant`).
 - A pair may carry sounds (`CoupleAnimation.Sounds`, or its placement's `CouplePlay.Sounds`): one clip repeated, or several in order or at
   random, played between the partners or at one of them from the first check they play the pair until they get up
   (`Families/AnimationSounds.cs`, the family system's step each tick; docs/depending-on-repopulate-the-wasteland.md "Sounds").
@@ -265,7 +306,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   (setting, 10%). With "Any bed in the same building" (off) any two beds of one building count too: beds whose fixture floor names the
   same house (`Conception.SameBuilding`); beds outside any building count only when shared. Only a shared double bed plays the couple animation. The carrier is whoever can birth while the other sires; if both ways work, a coin picks.
 - Refused (a notice in game and a line in the log every night, also when the chance misses): not trying or conception off, a race not
-  registered, nobody can birth for a siring partner, a growing child, close kin, the carrier already pregnant, either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
+  registered, nobody can birth for a siring partner, a growing child, close kin, the carrier already pregnant (one who sires may father several pregnancies at once, a carrier carries one), either in the wait after a birth (setting, 6 days), or no room in the carrier's squad.
 - A couple lying together on a day already rolled is told once per lying down that the next chance comes after midnight.
 
 ## Pregnancy
@@ -501,6 +542,8 @@ F10 rows for testing (`Families/DebugRows.cs`). Each acts on the selected charac
 | Families: end wait after birth | the selected character's couple can conceive again |
 | Families: show full belly (test) | shows a full-term belly on the selected character to check the engine draws it; a pregnancy sets its own size again at the next check |
 | Bonds: add points (points name) | adds the points as bond days between the selected character and the first squadmate by squad order with that name ("3 Ana" or "Ana 3"; negative takes away), posting a new level as usual |
+| Bonds: tee up (trigger name) | arms the selected character and the named squadmate (as above) for one trigger: `fight`, `first aid`, `training`, `sleep` (or `rest`), `town`, `bath`, `meal` or `any` ("fight Ana" or "Ana first aid"), or `close` for a couple. The next time it really happens between them they get its bond day whatever the pace, then talk as soon as both are near and calm: a couple's next beat if its trigger matches (fight: Fight, first aid: Downed, sleep: Bed, town: Town), without waiting for its arc day, else small talk or a race exchange that suits their level, skipping the hours between chats, the day's counts and encouragement's held slots. Nothing fakes the trigger. `close` readies the close remark instead: at the couple's next Together moment one of them remarks on the other courting someone, skipping the daily chance and counting as that partner's remark for the next full day; it waits while neither courts anyone. The row's answer names whom a partner courts (or says it waits), and the log says why a teed-up remark still waits (`close remark ... waits:`) each time the reason changes, and every remark said, teed up or by the day's chance, logs its speaker, its third and the game day and hour (`close remark ...: said by`). Not saved (`Bonds/BondTeeUp.cs`) |
+| Bonds: clear tee-ups | forgets every tee-up, fired or not |
 
 ## Languages
 
@@ -527,7 +570,7 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
 save data (`FamilyBook`, version 9 with each baby's health and the hour it is safe on the ground until; version 7 added each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
-each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 3 with the encouraged pairs; versions 1 and 2 read). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 5 with the game hour of each couple's last remarks; version 4 kept their days, read as the day's start; version 3 added the encouraged pairs; versions 1 to 4 read). Each character's hidden lineage branches and each person's picked first title save in the lineage system's (`LineageSystem`, version 1). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 
 ## What's new

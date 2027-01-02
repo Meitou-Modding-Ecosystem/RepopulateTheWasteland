@@ -126,7 +126,7 @@ public sealed record BondView(IReadOnlyList<BondRow> Rows)
         var rows = new List<BondRow>();
         foreach (var bond in book.Bonds.Values)
         {
-            bool couple = families.CoupleOf(bond.A)?.Has(bond.B) == true;
+            bool couple = families.CoupleOf(bond.A, bond.B) is not null;
             if (bond.Days == 0 && !couple) continue;
             if (!byId.TryGetValue(bond.A, out var a) || !byId.TryGetValue(bond.B, out var b)) continue;
 

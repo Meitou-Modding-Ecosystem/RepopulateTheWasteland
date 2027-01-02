@@ -169,7 +169,7 @@ public static class ChildRegistry
         var id = world.LastingIds.GetOrGive(child);
         if (book.Expecting(id)) return false;
 
-        book.Unpair(id);
+        book.UnpairAll(id);
         double born = now - ageDays * 24;
         if (!book.Lineages.TryGetValue(id, out var line))
         {

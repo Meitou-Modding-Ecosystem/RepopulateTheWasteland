@@ -932,7 +932,8 @@ public sealed class ChildhoodTests
     {
         using var world = NewWorld();
         var book = new FamilyBook();
-        var nursery = new Nursery(book, null, _ => { }, Make);
+        var logged = new List<string>();
+        var nursery = new Nursery(book, null, logged.Add, Make);
         var (parent, inventory) = Parent(world, new Vector3(1010, 0, 1000));
         Assert.True(inventory.AddTo("main", new ItemInstance { Record = "rock", Width = Inventory.MainWidth, Height = Inventory.MainHeight }));
         world.RunTick();
@@ -940,7 +941,15 @@ public sealed class ChildhoodTests
         Assert.True(nursery.Give(world, parent, new Baby(1, default, default, 0, "race")));
 
         Assert.DoesNotContain(inventory.All(), i => Babies.Holds(i.Record));
-        Assert.Contains(world.GroundItems.All, g => Babies.Holds(g.Item.Record) && Babies.Key(g.Item.ModTag) == 1);
+        var lying = Assert.Single(world.GroundItems.All, g => Babies.Holds(g.Item.Record) && Babies.Key(g.Item.ModTag) == 1);
+        Assert.Contains(logged, l => l.Contains("laid on the ground at"));
+
+        // Where it lies is logged at the check, and again when it changes, here to nowhere.
+        nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
+        Assert.Contains(logged, l => l.StartsWith("baby 1: on the ground at"));
+        world.GroundItems.Take(lying.Id);
+        nursery.Check(world, new FamilySettings(), world.GameHours, NoAgeUp);
+        Assert.Equal("baby 1: nowhere to be found", logged[^1]);
     }
 
     [Fact]

@@ -34,13 +34,14 @@ in either load order. Call it on the simulation's thread from a serial step (you
 
 | Member | What it does |
 | --- | --- |
-| `int Version` | 1. Raised when a member is added; no member is removed or changed. |
+| `int Version` | 2. Raised when a member is added; no member is removed or changed. |
 | `bool RegisterChild(World, CharacterId child, double ageDays, bool holdAge, string source)` | Makes the character a growing child `ageDays` game days after it stood up. `source` is your mod id. Call it again to change the age. |
 | `string? RegisterFamily(World, string source, string json)` | Registers a whole family tree at once (below). Null when registered, else the reason. |
 | `bool SetChildParents(World, CharacterId child, CharacterId birthParent, CharacterId otherParent)` | Names the parents of a child you registered (`CharacterId.None` for one unknown). |
 | `bool GrowUp(World, CharacterId child)` | Ends the childhood at RTW's next check (once a game second). |
 | `bool IsChild(World, CharacterId child)` | Whether RTW counts the character as a growing child, born in RTW or registered. |
 | `double? ChildAgeDays(World, CharacterId child)` | Its age in game days since it stood up, null when it is not a growing child. |
+| `bool IsPregnant(World, CharacterId who)` | Whether RTW has the character pregnant now (version 2): a mod with pregnancies of its own asks it before starting one. |
 | `int GrowthDays()` | The days a child takes to grow up (the player's setting, 30 by default). |
 
 Each call answers false or null when RTW is not loaded in that world, or for a dead or missing character, a negative or non-finite age or an
@@ -58,7 +59,7 @@ empty source.
   pairing, and children with a shared parent as siblings. RTW never changes the look of a child it did not make, and a registered child's
   parent gets no postpartum.
 - Only grown characters take part in pairing, couple animations and their sounds, conception and birth, whatever an extension or setting
-  asks: registering a character as a child ends the couple it was in, and a character expecting a child (either parent of a pregnancy) can't
+  asks: registering a character as a child ends every couple it was in, and a character expecting a child (either parent of a pregnancy) can't
   be registered as one (`RegisterChild` answers false, `RegisterFamily` names it). A growing child in bed only sleeps.
 - The API never pairs characters or starts a pregnancy, and will never get a call that does: only RTW's own rules (a couple in a shared
   double bed, both grown) start one, through the one door that refuses a child (`FamilyBook.Conceive`).
@@ -288,6 +289,23 @@ whichever mod adds the race and wherever either mod loads (`Records/CoupleClipLi
 - A body on another skeleton (a creature's, the Hive Queen's, a mod's own) gets none, so a couple with one sleeps as usual
   (the board says which clip is missing).
 - Races added in another mod's late data phase may be missed; add races in the data phase.
+
+## Close remarks
+
+A character whose partner is courting someone else may remark on it (docs/repopulate-the-wasteland.md, "Partners courting someone else"). Add
+your own lines from `Initialize`; RTW picks one remark (its own included) each time:
+
+```csharp
+families.AddCloseRemark(new CloseRemark("12-my-mod.jealous", [
+    new RemarkLine(ByNoticer: true, "I saw you with {1} again.", Hive: "This one saw you with {1} again."),
+    new RemarkLine(ByNoticer: false, "{1} and I only talk, {3}."),
+]));
+```
+
+- `{1}` is the third character, `{2}` the partner, `{3}` the one who noticed. Lines play in order, said by the noticer or the partner.
+- A remark with the id of one already added replaces it; one with no id, no lines or a blank line is refused (logged). Texts are shown as
+  written unless you set `Translate` (e.g. your `ModContext.Tr`).
+- A remark only plays when RTW's daily chance lets it; it never pairs, encourages or changes a bond.
 
 ## Beds
 

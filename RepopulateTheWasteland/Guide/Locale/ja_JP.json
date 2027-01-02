@@ -18,7 +18,7 @@
   "Races: which races have children, and whether their men and women sire or carry. Your choices count in every save.": "種族：どの種族に子どもができ、その男女が父になるか身ごもるか。選んだ内容はすべてのセーブで有効です。",
   "The minus and plus buttons beside the close button make the window smaller or larger.": "閉じるボタンの横のマイナスとプラスのボタンで、ウィンドウを小さくも大きくもできます。",
   "Couples and pregnancy": "夫婦と妊娠",
-  "When a pair is courting, press Pair as a couple on the Bonds tab. Only two grown people who are not close kin can be a couple. Pairing someone ends their old couple.": "二人が求愛中になったら、絆タブで夫婦にするを押してください。夫婦になれるのは、近い血縁ではない大人二人だけです。誰かを夫婦にすると、その人の前の夫婦は終わります。",
+  "When a pair is courting, press Pair as a couple on the Bonds tab. Only two grown people who are not close kin can be a couple. Pairing someone keeps their other couples, and one person can have several partners.": "二人が求愛中になったら、絆タブで夫婦にするを押してください。夫婦になれるのは、近い血縁ではない大人二人だけです。誰かを夫婦にしても、その人の他の夫婦は続き、一人が何人もの相手を持てます。",
   "On the Couples tab, switch the couple to Trying for a child. Each night both sleep in the same Double Bed, they have a 10% chance to conceive. If they can't, a notice says why.": "夫婦タブで、その夫婦を子作り中にしてください。二人が同じダブルベッドで眠る夜ごとに、10%の確率で子を授かります。授かれないときは、理由が通知されます。",
   "A pregnancy lasts 18 days and the status line shows the days left. From a third of the way in, athletics and strength drop and a belly grows.": "妊娠は18日続き、状態の行に残りの日数が出ます。3分の1を過ぎると運動能力と筋力が下がり、お腹が大きくなります。",
   "At the end the parent giving birth goes into labor for a minute. The baby then goes into an empty Baby Carrier they wear, else their inventory, else the ground at their feet.": "最後に、産む側が1分間陣痛に入ります。赤ん坊は、その人が背負っている空のベビーキャリアへ、なければ持ち物へ、それもなければ足元の地面へ入ります。",
@@ -56,5 +56,6 @@
   "A new child's health, rising to full as it grows.": "新しい子どもの体力。成長につれて満タンになります。",
   "How fast a growing child works.": "成長中の子どもの作業の速さ。",
   "0: a new child never stumbles.": "0：新しい子どもはつまずきません。",
-  "0: a new child walks at full speed at once.": "0：新しい子どもは最初から全速で歩きます。"
+  "0: a new child walks at full speed at once.": "0：新しい子どもは最初から全速で歩きます。",
+  "My Lineage, under Family planning on the board's panel, shows the family tree of the character you have selected, with the dead greyed out. Drag to move round it and use the wheel to scroll. The button under a portrait hides or shows the branch below it, remembered for each character. Titles from The Wasteland Remembers or Unintrusive Character Titles stand over the portraits: rest the pointer on one to see them all, click it to choose which shows.": "ボードのパネルで「家族計画」の下にある「私の家系」は、選択中のキャラクターの家系図を表示し、故人は灰色になります。ドラッグで移動し、ホイールでスクロールします。肖像の下のボタンでその下の枝を隠したり表示したりでき、キャラクターごとに記憶されます。The Wasteland Remembers や Unintrusive Character Titles の称号は肖像の上に表示されます。ポインターを置くとすべての称号が見え、クリックでどれを表示するか選べます。"
 }

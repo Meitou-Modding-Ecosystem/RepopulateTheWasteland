@@ -240,6 +240,7 @@ public sealed class ChildRegistryTests
         Assert.False(RepopulateApi.GrowUp(world, kid));
         Assert.False(RepopulateApi.IsChild(world, kid));
         Assert.Null(RepopulateApi.ChildAgeDays(world, kid));
+        Assert.False(RepopulateApi.IsPregnant(world, kid));
         Assert.NotNull(RepopulateApi.RegisterFamily(world, Source, """{"people":[{"id":"K:a"}]}"""));
         Assert.True(RepopulateApi.GrowthDays() >= 1);
     }
@@ -258,7 +259,26 @@ public sealed class ChildRegistryTests
         Assert.NotNull(type.GetMethod("IsChild", [typeof(World), typeof(CharacterId)]));
         Assert.Equal(typeof(double?), type.GetMethod("ChildAgeDays", [typeof(World), typeof(CharacterId)])!.ReturnType);
         Assert.Equal(typeof(string), type.GetMethod("RegisterFamily", [typeof(World), typeof(string), typeof(string)])!.ReturnType);
-        Assert.Equal(1, (int)type.GetField("Version")!.GetValue(null)!);
+        Assert.Equal(typeof(bool), type.GetMethod("IsPregnant", [typeof(World), typeof(CharacterId)])!.ReturnType);
+        Assert.Equal(2, (int)type.GetField("Version")!.GetValue(null)!);
+    }
+
+    /// <summary>
+    /// A woman counts as pregnant while the book has her carrying, and a character with no lasting id yet is asked without being given one.
+    /// </summary>
+    [Fact]
+    public void PregnancyIsReadFromTheBookWithoutGivingIds()
+    {
+        var (world, book) = New();
+        var (mum, dad, stranger) = (Spawn(world), Spawn(world), Spawn(world));
+        var (lm, ld) = (world.LastingIds.GetOrGive(mum), world.LastingIds.GetOrGive(dad));
+
+        Assert.False(FamilySystem.Carries(book, world, mum));
+        Assert.True(book.Conceive(new Expecting(lm, ld, 0)));
+        Assert.True(FamilySystem.Carries(book, world, mum));
+        Assert.False(FamilySystem.Carries(book, world, dad));
+        Assert.False(FamilySystem.Carries(book, world, stranger));
+        Assert.True(world.Characters.Cold(stranger.Slot)!.LastingId.IsNone);
     }
 
     /// <summary>

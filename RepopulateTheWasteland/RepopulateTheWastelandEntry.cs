@@ -63,9 +63,19 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     BondSystem? _bonds;
 
     /// <summary>
+    /// The My Lineage system of the latest world.
+    /// </summary>
+    LineageSystem? _lineage;
+
+    /// <summary>
     /// What pairs say, read once.
     /// </summary>
     readonly BondLines _lines = BondLines.Embedded();
+
+    /// <summary>
+    /// What partners say of each other courting someone else: this mod's own and those other mods add.
+    /// </summary>
+    readonly RemarkBook _remarks = new();
 
     /// <summary>
     /// Adds the Double Bed, the board, the baby carrier and crib, the mod's own clips and registers the base game's playable races.
@@ -172,6 +182,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             PostSound = (sounds, name, at) => PostSound(sounds.Mod ?? context, name, at, sounds.Volume),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
+        context.AddSystem("lineage", _ => _lineage = new LineageSystem(() => _latest, context.Log), SystemAnchor.End);
         context.AddSystem("baby-stores", _ => new BabyStores(() => _latest?.NurseryView), SystemAnchor.End);
         if (JarKeeper.Filter() is not null) context.AddSystem("jar-keeper", _ => JarKeeper.Filter()!, SystemAnchor.End);
         var sizes = BedClothes.Sizes(data);
@@ -189,7 +200,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         if (GuideTutorials.Register(context) is { } tutorials) guide.OpenElsewhere = page => tutorials.Open(context, page);
         context.AddUi(guide);
         context.AddKeyAction("families.guide", ModText.Mark("Families: guide"), _ => guide.Toggle());
-        context.AddUi(new BoardUi(() => _latest, () => _bonds, context, guide));
+        context.AddUi(new BoardUi(() => _latest, () => _bonds, () => _lineage, context, guide));
         context.AddUi(new CribUi(() => _latest));
         var cribs = new CribDrawing(() => _latest, CribDrawing.MeshesOf(data));
         context.AddFrame(frame => cribs.Draw(frame, context.Meshes));
@@ -201,6 +212,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         context.AddDebugCommand("Families: bed clothes", _ => _clothes?.Describe() ?? "no world yet");
         DebugRows.Add(context);
         BondDebug.Add(context);
+        BondTeeUpDebug.Add(context);
     }
 
     /// <summary>
@@ -237,7 +249,8 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
     BondSystem Bonds(SystemBuildContext build, RngPurpose purpose, ModContext context)
     {
         var families = _latest!;
-        var bonds = new BondSystem(build.Data, families, build.Find<Meitou.Simulation.Dialogue.DialogueSystem>(), _lines, purpose, context.Log);
+        var bonds = new BondSystem(build.Data, families, build.Find<Meitou.Simulation.Dialogue.DialogueSystem>(), _lines, purpose, context.Log,
+            _remarks);
         families.PairGate = bonds.CanPair;
         return bonds;
     }
@@ -256,6 +269,13 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         }
 
         _animations.Register(animation with { Source = source, Sounds = sounds });
+    }
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    public void AddCloseRemark(CloseRemark remark)
+    {
+        var source = remark.Source is { Length: > 0 } ? remark.Source : ModSource.Of(System.Reflection.Assembly.GetCallingAssembly());
+        if (_remarks.Register(remark with { Source = source }) is { } problem) _log?.Invoke($"close remark {remark.Id} from {source} refused: {problem}");
     }
 
     public void AddDoubleBed(string building) => _beds.Add(building);

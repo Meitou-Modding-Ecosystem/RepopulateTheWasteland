@@ -18,7 +18,7 @@
   "Races: which races have children, and whether their men and women sire or carry. Your choices count in every save.": "종족: 어떤 종족이 아이를 갖는지, 그 남녀가 아버지가 되는지 아이를 품는지. 선택은 모든 저장에 적용됩니다.",
   "The minus and plus buttons beside the close button make the window smaller or larger.": "닫기 버튼 옆의 빼기와 더하기 버튼으로 창을 작게 또는 크게 만듭니다.",
   "Couples and pregnancy": "부부와 임신",
-  "When a pair is courting, press Pair as a couple on the Bonds tab. Only two grown people who are not close kin can be a couple. Pairing someone ends their old couple.": "두 사람이 구애 중이면 유대 탭에서 부부로 맺어주기를 누르세요. 가까운 친족이 아닌 어른 두 사람만 부부가 될 수 있습니다. 누군가를 맺어주면 그 사람의 이전 부부는 끝납니다.",
+  "When a pair is courting, press Pair as a couple on the Bonds tab. Only two grown people who are not close kin can be a couple. Pairing someone keeps their other couples, and one person can have several partners.": "두 사람이 구애 중이면 유대 탭에서 부부로 맺어주기를 누르세요. 가까운 친족이 아닌 어른 두 사람만 부부가 될 수 있습니다. 누군가를 맺어주어도 그 사람의 다른 부부는 그대로이며, 한 사람이 여러 상대를 둘 수 있습니다.",
   "On the Couples tab, switch the couple to Trying for a child. Each night both sleep in the same Double Bed, they have a 10% chance to conceive. If they can't, a notice says why.": "부부 탭에서 그 부부를 아이를 갖는 중으로 바꾸세요. 둘이 같은 더블 침대에서 자는 밤마다 10% 확률로 아이가 생깁니다. 생길 수 없으면 알림이 이유를 알려 줍니다.",
   "A pregnancy lasts 18 days and the status line shows the days left. From a third of the way in, athletics and strength drop and a belly grows.": "임신은 18일 동안 이어지며 상태 줄에 남은 날짜가 나옵니다. 3분의 1이 지나면 운동 능력과 힘이 떨어지고 배가 불러 옵니다.",
   "At the end the parent giving birth goes into labor for a minute. The baby then goes into an empty Baby Carrier they wear, else their inventory, else the ground at their feet.": "마지막에 출산하는 쪽이 1분 동안 진통을 겪습니다. 그다음 아기는 그 사람이 멘 빈 아기띠로, 없으면 소지품으로, 그것도 안 되면 발치의 땅으로 갑니다.",
@@ -56,5 +56,6 @@
   "A new child's health, rising to full as it grows.": "새 아이의 체력. 자라면서 가득 찹니다.",
   "How fast a growing child works.": "자라는 아이가 일하는 속도.",
   "0: a new child never stumbles.": "0: 새 아이는 비틀거리지 않습니다.",
-  "0: a new child walks at full speed at once.": "0: 새 아이는 처음부터 최고 속도로 걷습니다."
+  "0: a new child walks at full speed at once.": "0: 새 아이는 처음부터 최고 속도로 걷습니다.",
+  "My Lineage, under Family planning on the board's panel, shows the family tree of the character you have selected, with the dead greyed out. Drag to move round it and use the wheel to scroll. The button under a portrait hides or shows the branch below it, remembered for each character. Titles from The Wasteland Remembers or Unintrusive Character Titles stand over the portraits: rest the pointer on one to see them all, click it to choose which shows.": "게시판 패널의 가족 계획 아래에 있는 나의 혈통은 선택한 캐릭터의 가계도를 보여 주며, 죽은 사람은 회색으로 표시됩니다. 드래그해서 움직이고 휠로 스크롤하세요. 초상화 아래 버튼은 그 아래 가지를 숨기거나 보이며, 캐릭터마다 기억됩니다. The Wasteland Remembers나 Unintrusive Character Titles의 칭호는 초상화 위에 표시됩니다. 포인터를 올리면 모든 칭호가 보이고, 클릭하면 어느 것을 보일지 고를 수 있습니다."
 }

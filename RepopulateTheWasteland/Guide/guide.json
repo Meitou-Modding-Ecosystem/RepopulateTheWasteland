@@ -27,13 +27,14 @@
         "Family: pregnancies and growing children with their parents.",
         "Animations: every couple animation from every mod. Turn each on or off for everyone, swap its parts, and choose the furniture it may use.",
         "Races: which races have children, and whether their men and women sire or carry. Your choices count in every save.",
+        "My Lineage, under Family planning on the board's panel, shows the family tree of the character you have selected, with the dead greyed out. Drag to move round it and use the wheel to scroll. The button under a portrait hides or shows the branch below it, remembered for each character. Titles from The Wasteland Remembers or Unintrusive Character Titles stand over the portraits: rest the pointer on one to see them all, click it to choose which shows.",
         "The minus and plus buttons beside the close button make the window smaller or larger."
       ]
     },
     {
       "title": "Couples and pregnancy",
       "paragraphs": [
-        "When a pair is courting, press Pair as a couple on the Bonds tab. Only two grown people who are not close kin can be a couple. Pairing someone ends their old couple.",
+        "When a pair is courting, press Pair as a couple on the Bonds tab. Only two grown people who are not close kin can be a couple. Pairing someone keeps their other couples, and one person can have several partners.",
         "On the Couples tab, switch the couple to Trying for a child. Each night both sleep in the same Double Bed, they have a 10% chance to conceive. If they can't, a notice says why.",
         "A pregnancy lasts 18 days and the status line shows the days left. From a third of the way in, athletics and strength drop and a belly grows.",
         "At the end the parent giving birth goes into labor for a minute. The baby then goes into an empty Baby Carrier they wear, else their inventory, else the ground at their feet.",

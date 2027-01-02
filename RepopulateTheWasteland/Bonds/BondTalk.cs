@@ -6,10 +6,11 @@ using RepopulateTheWasteland.Families;
 namespace RepopulateTheWasteland.Bonds;
 
 /// <summary>
-/// What pairs say (docs/repopulate-the-wasteland.md "Bond talk"): a couple's arc beats on their triggers, small talk and race exchanges while
-/// together, each as a speech chain. Run in the bond system's check; its own state is not saved (the book keeps what played).
+/// What pairs say (docs/repopulate-the-wasteland.md "Bond talk"): a couple's arc beats on their triggers, a partner's remark on the other
+/// courting someone else (<see cref="CloseRemarks"/>), small talk and race exchanges while together, each as a speech chain. Run in the bond
+/// system's check; its own state is not saved (the book keeps what played).
 /// </summary>
-public sealed class BondTalk(BondLines lines, RngPurpose purpose)
+public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? remarks = null, Action<string>? log = null)
 {
     #region Rules
 
@@ -84,6 +85,26 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
     (long Day, int Chats) _before = (-1, 0);
 
     /// <summary>
+    /// The books and the people of the check under way, for the close remarks.
+    /// </summary>
+    (BondBook Bonds, FamilyBook Families, Dictionary<LastingId, BondMember> People, int Courting)? _now;
+
+    /// <summary>
+    /// The teed-up pairs whose trigger happened, waiting to talk, with the trigger (<see cref="BondTeeUp"/>).
+    /// </summary>
+    readonly Dictionary<(ulong, ulong), BondSource> _teed = [];
+
+    /// <summary>
+    /// The couples teed up for the close remark (<see cref="TeeUpRemark"/>).
+    /// </summary>
+    readonly HashSet<(ulong, ulong)> _remarkTeed = [];
+
+    /// <summary>
+    /// Why each teed-up remark last waited, logged when it changes (debug only).
+    /// </summary>
+    readonly Dictionary<(ulong, ulong), string> _remarkWaits = [];
+
+    /// <summary>
     /// Forgets everything (a world loaded: chain ids start again).
     /// </summary>
     public void Reset()
@@ -93,6 +114,45 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         _chains.Clear();
         _bodies.Clear();
         _before = (-1, 0);
+        _teed.Clear();
+        _remarkTeed.Clear();
+        _remarkWaits.Clear();
+    }
+
+    /// <summary>
+    /// A teed-up pair's trigger happened: it talks as soon as both are near and calm (<see cref="TeedUp"/>).
+    /// </summary>
+    public void TeeUp((ulong, ulong) pair, BondSource source) => _teed[pair] = source;
+
+    /// <summary>
+    /// Forgets the teed-up pairs still waiting to talk.
+    /// </summary>
+    public void ClearTeeUps()
+    {
+        _teed.Clear();
+        _remarkTeed.Clear();
+        _remarkWaits.Clear();
+    }
+
+    /// <summary>
+    /// Readies a couple's close remark: at their next Together moment one of them (the lower id first) remarks on the other courting someone,
+    /// skipping the daily chance and the once-a-day limit, and that counts as the day's remark. It waits while neither courts anyone.
+    /// </summary>
+    public void TeeUpRemark((ulong, ulong) pair)
+    {
+        _remarkTeed.Add(pair);
+        _remarkWaits.Remove(pair);
+    }
+
+    /// <summary>
+    /// Logs why a teed-up remark waits this check, when the reason changed (null: it is not waiting on anything here).
+    /// </summary>
+    void RemarkWaits((ulong, ulong) key, string? why)
+    {
+        if (!_remarkTeed.Contains(key) || why is null || _remarkWaits.GetValueOrDefault(key) == why) return;
+
+        _remarkWaits[key] = why;
+        log?.Invoke($"close remark {key.Item1}-{key.Item2} waits: {why}");
     }
 
     /// <summary>
@@ -111,6 +171,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         double now)
     {
         Bodies(members, now);
+        _now = (book, families, members.ToDictionary(m => m.Lasting), settings.CourtingDays);
         var busy = Busy(speech);
         var held = Encouragement.Held(book, world.Seed, Encouragement.Slot(now, settings.SmallTalkGapHours), purpose);
         float talk = settings.TalkMetres * 10f;
@@ -121,15 +182,24 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
                 var (a, b) = (members[i], members[j]);
                 var key = BondBook.Key(a.Lasting, b.Lasting);
                 var moment = Moment(a, b, key, talk);
-                if (book.Find(a.Lasting, b.Lasting) is not { } bond || busy.Contains(a.Id) || busy.Contains(b.Id)) continue;
-                if (speech.IsInConversation(a.Id) || speech.IsInConversation(b.Id)) continue;
+                if (book.Find(a.Lasting, b.Lasting) is not { } bond)
+                {
+                    RemarkWaits(key, "they have no bond");
+                    continue;
+                }
+
+                if (busy.Contains(a.Id) || busy.Contains(b.Id) || speech.IsInConversation(a.Id) || speech.IsInConversation(b.Id))
+                {
+                    RemarkWaits(key, "one of them is already talking");
+                    continue;
+                }
 
                 var pair = new Pair(bond, Low(a, b), High(a, b), moment)
                 {
                     Encouraged = book.Encouraged.Contains(key),
                     MayChat = Encouragement.MayChat(held, a.Lasting, b.Lasting),
                 };
-                if (Speak(world, speech, pair, settings, now) is { } chain)
+                if (Talk(world, speech, pair, key, settings, now) is { } chain)
                 {
                     _chains[key] = (chain, a.Id, b.Id);
                     busy.Add(a.Id);
@@ -201,6 +271,79 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
     #region Speaking
 
     /// <summary>
+    /// What the pair says this check: a teed-up pair's talk once both are near and calm, else what <see cref="Speak"/> allows.
+    /// </summary>
+    int? Talk(World world, DialogueSystem speech, Pair pair, (ulong, ulong) key, FamilySettings settings, double now)
+    {
+        if (_remarkTeed.Contains(key) && TeedUpRemark(world, speech, pair, now) is { } remark)
+        {
+            _remarkTeed.Remove(key);
+            return remark;
+        }
+
+        if (!_teed.TryGetValue(key, out var source)) return Speak(world, speech, pair, settings, now);
+        if (!pair.Moment.Calm) return null;
+
+        var chain = TeedUp(world, speech, pair, source, settings, now);
+        _teed.Remove(key);
+        return chain;
+    }
+
+    /// <summary>
+    /// A teed-up pair's talk (<see cref="BondTeeUp"/>): a couple's next beat if its trigger is the one <paramref name="source"/> readies
+    /// (<see cref="BondTeeUp.BeatTrigger"/>), without waiting for its arc day; else a race exchange or small talk that suits their level (race
+    /// first on the days it would come), skipping the hours between chats, the day's counts and encouragement's held slots.
+    /// </summary>
+    int? TeedUp(World world, DialogueSystem speech, Pair pair, BondSource source, FamilySettings settings, double now)
+    {
+        var bond = pair.Bond;
+        if (bond.PairedDay >= 0 && NextBeat(bond) is { } beat && beat.Trigger == BondTeeUp.BeatTrigger(source))
+        {
+            pair.Arc = lines.Arc(bond.Arc);
+            bond.NextBeat++;
+            bond.LastBeat = now;
+            return Play(world, speech, pair, beat.Lines, pair.Arc!.Pair, m => m.Temper.ToString());
+        }
+
+        long today = BondRules.Day(now);
+        if (bond.TalkDay != today) (bond.TalkDay, bond.ChatsToday, bond.RaceToday) = (today, 0, 0);
+
+        var level = BondRules.LevelOf(bond.Days, settings.CourtingDays, bond.PairedDay >= 0);
+        bool raceFirst = bond.RaceToday == 0 && RaceAllowed(pair, today);
+        var chain = raceFirst ? Race(world, speech, pair, level) ?? SmallTalk(world, speech, pair, level)
+            : SmallTalk(world, speech, pair, level) ?? Race(world, speech, pair, level);
+        return chain is null ? null : Said(pair, true, today, now, chain);
+    }
+
+    /// <summary>
+    /// The couple's next beat, whatever its day; null when the arc is done or unknown.
+    /// </summary>
+    BondBeat? NextBeat(Bond bond) =>
+        lines.Arc(bond.Arc) is { } arc && bond.NextBeat < arc.Beats.Count ? arc.Beats[bond.NextBeat] : null;
+
+    /// <summary>
+    /// Plays a race exchange that suits <paramref name="level"/>, counting it for the day; null when none does.
+    /// </summary>
+    int? Race(World world, DialogueSystem speech, Pair pair, BondLevel level)
+    {
+        if (Pick(world, pair, lines.RaceFor(pair.Low.Kin, pair.High.Kin), pair.Bond.UsedRace, level) is not { } race) return null;
+
+        pair.Bond.RaceToday++;
+        return Play(world, speech, pair, race.Lines, RaceNames(pair), m => m.Kin.ToString());
+    }
+
+    /// <summary>
+    /// Plays small talk that suits <paramref name="level"/>, counting it for the day; null when none does.
+    /// </summary>
+    int? SmallTalk(World world, DialogueSystem speech, Pair pair, BondLevel level)
+    {
+        if (Pick(world, pair, lines.ChatsFor(pair.Low.Temper, pair.High.Temper), pair.Bond.UsedChats, level) is not { } chat) return null;
+
+        pair.Bond.ChatsToday++;
+        return Play(world, speech, pair, chat.Lines, TemperNames(pair), m => m.Temper.ToString());
+    }
+
+    /// <summary>
     /// The pair's next beat if one is due, else a race exchange or small talk if one is allowed; returns the chain started, or null.
     /// </summary>
     int? Speak(World world, DialogueSystem speech, Pair pair, FamilySettings settings, double now)
@@ -212,6 +355,8 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
             pair.Bond.LastBeat = now;
             return Play(world, speech, pair, beat, pair.Arc!.Pair, m => m.Temper.ToString());
         }
+
+        if (pair.Bond.PairedDay >= 0 && pair.Moment.Together && Remark(world, speech, pair, today) is { } remark) return remark;
 
         if (!pair.MayChat || !pair.Moment.Together || now - pair.Bond.LastChat < settings.SmallTalkGapHours) return null;
 
@@ -271,6 +416,114 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
 
     #endregion
 
+    #region Close remarks
+
+    /// <summary>
+    /// A partner's remark on the other courting someone else, when one is due today (<see cref="RemarkDue"/>): the one with the lower id first.
+    /// Returns the chain started, or null.
+    /// </summary>
+    int? Remark(World world, DialogueSystem speech, Pair pair, long today)
+    {
+        foreach (var (noticer, partner) in new[] { (pair.Low, pair.High), (pair.High, pair.Low) })
+        {
+            if (RemarkDue(world.Seed, pair.Bond, noticer.Lasting, partner.Lasting, today, world.GameHours) is not { } third) continue;
+
+            pair.Bond.Remarked(noticer.Lasting, world.GameHours);
+            var chain = PlayRemark(world, speech, pair, noticer, third, today);
+            LogRemark(pair, noticer, third.Lasting, chain, world.GameHours, "the day's chance");
+            return chain;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Logs a close remark said (or its chain refused): who, about whom, when, and why it came.
+    /// </summary>
+    void LogRemark(Pair pair, BondMember noticer, LastingId third, int? chain, double hours, string why)
+    {
+        var key = BondBook.Key(pair.Low.Lasting, pair.High.Lasting);
+        string when = $"day {BondRules.Day(hours)}, hour {hours % 24:0.00}";
+        log?.Invoke(chain is null ? $"close remark {key.Item1}-{key.Item2}: the speech chain was refused ({why}, {when})"
+            : $"close remark {key.Item1}-{key.Item2}: said by {noticer.Lasting.Value} about {third.Value} ({why}, {when})");
+    }
+
+    /// <summary>
+    /// A teed-up couple's close remark (<see cref="TeeUpRemark"/>) when they are together and one of them has someone to remark on; null
+    /// otherwise.
+    /// </summary>
+    int? TeedUpRemark(World world, DialogueSystem speech, Pair pair, double now)
+    {
+        var key = BondBook.Key(pair.Low.Lasting, pair.High.Lasting);
+        if (pair.Bond.PairedDay < 0 || _now is not { } state)
+        {
+            RemarkWaits(key, "they are not a couple in the bond book yet");
+            return null;
+        }
+
+        if (!pair.Moment.Together)
+        {
+            RemarkWaits(key, pair.Moment.Awake ? "together for a while (near, calm and awake)" : "near, calm and awake");
+            return null;
+        }
+
+        long today = BondRules.Day(now);
+        foreach (var (noticer, partner) in new[] { (pair.Low, pair.High), (pair.High, pair.Low) })
+        {
+            if (CloseRemarks.Third(state.Bonds, state.Families, noticer.Lasting, partner.Lasting, state.Courting, state.People.ContainsKey)
+                is not { } third) continue;
+
+            pair.Bond.Remarked(noticer.Lasting, now);
+            var chain = PlayRemark(world, speech, pair, noticer, state.People[third], today);
+            LogRemark(pair, noticer, third, chain, now, "teed up");
+            return chain;
+        }
+
+        RemarkWaits(key, "neither is courting anyone else in the squad");
+        return null;
+    }
+
+    /// <summary>
+    /// The third character <paramref name="noticer"/> remarks on today, when the remark is due: none made in the last day
+    /// (<see cref="CloseRemarks.Rested"/>), today's roll
+    /// (<see cref="CloseRemarks.Rolls"/>) lets it come, and <paramref name="partner"/> is courting someone (<see cref="CloseRemarks.Third"/>).
+    /// Null otherwise.
+    /// </summary>
+    BondMember? RemarkDue(ulong seed, Bond bond, LastingId noticer, LastingId partner, long today, double hours)
+    {
+        if (_now is not { } now || !CloseRemarks.Rested(bond.RemarkAt(noticer), hours)) return null;
+        if (!CloseRemarks.Rolls(seed, noticer, partner, today, purpose)) return null;
+
+        return CloseRemarks.Third(now.Bonds, now.Families, noticer, partner, now.Courting, now.People.ContainsKey) is { } third
+            ? now.People[third]
+            : null;
+    }
+
+    /// <summary>
+    /// Starts the chain of <paramref name="noticer"/>'s remark to the other of the pair on their courting <paramref name="third"/>, skipping the
+    /// daily chance: today's remark of the registered ones (<see cref="CloseRemarks.Pick"/>), each line by the noticer or the partner, a Hive
+    /// speaker's in its own words. Returns the chain, or null when none started.
+    /// </summary>
+    public int? PlayRemark(World world, DialogueSystem speech, Pair pair, BondMember noticer, BondMember third, long today)
+    {
+        var all = remarks?.All ?? [RemarkBook.Own];
+        var remark = CloseRemarks.Pick(all, world.Seed, noticer.Lasting, today, purpose);
+        var partner = noticer.Id == pair.Low.Id ? pair.High : pair.Low;
+        var turns = new List<SpeechTurn>();
+        foreach (var line in remark.Lines)
+        {
+            var (who, other) = line.ByNoticer ? (noticer, partner) : (partner, noticer);
+            var options = new SpeechOptions { Logged = true, Facing = Facing(HeldIn(world, who.Id), other.Id) };
+            string text = CloseRemarks.Said(remark, line, who.Kin == Kin.Hive, third.Name, partner.Name, noticer.Name);
+            turns.Add(new SpeechTurn(who.Id, text) { Options = options, PauseAfter = Pause });
+        }
+
+        int chain = speech.StartChain(world, turns);
+        return chain == 0 ? null : chain;
+    }
+
+    #endregion
+
     #region Small talk and race
 
     /// <summary>
@@ -285,17 +538,11 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose)
         var level = BondRules.LevelOf(bond.Days, settings.CourtingDays, couple);
         if (!couple && !MayTalkBefore(bond, level, settings, today, pair.Encouraged)) return null;
 
-        if (RaceAllowed(pair, today) && Pick(world, pair, lines.RaceFor(pair.Low.Kin, pair.High.Kin), bond.UsedRace, level) is { } race)
-        {
-            bond.RaceToday++;
-            return Said(pair, couple || pair.Encouraged, today, now, Play(world, speech, pair, race.Lines, RaceNames(pair), m => m.Kin.ToString()));
-        }
-
+        bool uncounted = couple || pair.Encouraged;
+        if (RaceAllowed(pair, today) && Race(world, speech, pair, level) is { } race) return Said(pair, uncounted, today, now, race);
         if (couple && bond.ChatsToday >= ChatsAfter) return null;
-        if (Pick(world, pair, lines.ChatsFor(pair.Low.Temper, pair.High.Temper), bond.UsedChats, level) is not { } chat) return null;
 
-        bond.ChatsToday++;
-        return Said(pair, couple || pair.Encouraged, today, now, Play(world, speech, pair, chat.Lines, TemperNames(pair), m => m.Temper.ToString()));
+        return SmallTalk(world, speech, pair, level) is { } chat ? Said(pair, uncounted, today, now, chat) : null;
     }
 
     /// <summary>
