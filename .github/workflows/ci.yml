@@ -44,6 +44,18 @@ jobs:
         for name in $(python3 -c 'import json; print(\" \".join(f[\"folder\"] for f in json.load(open(\"meitou.lock.json\"\
         ))[\"frameworks\"]))'); do\n  for file in \"$name.dll\" meitou.json; do\n    test -f \"$mods/$name/$file\" || { echo\
         \ \"missing $mods/$name/$file\"; ls -R \"$mods\"; exit 1; }\n  done\ndone\n"
+    - name: Check the Play deploy carried each mod's level data
+      run: |
+        mods="$RUNNER_TEMP/mods"
+        for mod in */meitou.json; do
+          name=$(dirname "$mod")
+          for dir in leveldata newland; do
+            [ -d "$name/$dir" ] || continue
+            (cd "$name" && find "$dir" -type f) | while read -r f; do
+              cmp -s "$name/$f" "$mods/$name/$f" || { echo "level data $name/$f missing from the deploy or different there"; exit 1; }
+            done
+          done
+        done
   engine-references:
     name: Engine references
     if: ${{ github.repository_owner == 'Meitou-Modding-Ecosystem' || github.event_name == 'workflow_dispatch' }}

@@ -74,6 +74,15 @@ jobs:
             dotnet run --project tools/StructureImport -c Release -- "$MOD_FOLDER/Structures" "$out"
           fi
 
+          # Level data as the level editor's SAVE MOD writes it (docs/level-data.md), every file of it, or the package fails.
+          for dir in leveldata newland; do
+            [ -d "$MOD_FOLDER/$dir" ] || continue
+            cp -R "$MOD_FOLDER/$dir" "$out/$dir"
+            (cd "$MOD_FOLDER" && find "$dir" -type f) | while read -r f; do
+              cmp -s "$MOD_FOLDER/$f" "$out/$f" || { echo "$f missing from the package" >&2; exit 1; }
+            done
+          done
+
           # The game loads a code mod through its data mod. An empty one is an FCS V17 header with no records: type 17, header
           # length 20, version 1, four empty strings (author, description, dependencies, references), next id 0, record count 0.
           if [ ! -f "$out/$MOD_FOLDER.mod" ]; then
