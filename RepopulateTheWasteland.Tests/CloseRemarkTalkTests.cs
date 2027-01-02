@@ -91,6 +91,71 @@ public sealed class CloseRemarkTalkTests
         Assert.True(CloseRemarks.Rested(23.65, 47.65));
     }
 
+    /// <summary>
+    /// On a day whose chance lets it, the remark comes at once in bed together or at a shared meal, with no wait for a while together.
+    /// </summary>
+    [Theory]
+    [InlineData("bed")]
+    [InlineData("meal")]
+    public void RemarkInBedOrAtAMeal(string moment)
+    {
+        var scene = new Scene();
+        long day = scene.RolledDay();
+        scene.Invex = scene.Invex with { Asleep = moment == "bed", Dining = moment == "meal" };
+        scene.Berdo = scene.Berdo with { Asleep = moment == "bed", Dining = moment == "meal" };
+
+        Assert.Contains(scene.Run(3, day * 24 + 10), s => s.Contains("have gotten close"));
+    }
+
+    /// <summary>
+    /// Awake and apart from a meal, the same few checks bring no remark: it waits for a while together.
+    /// </summary>
+    [Fact]
+    public void NoRemarkBeforeAWhileTogether()
+    {
+        var scene = new Scene();
+        long day = scene.RolledDay();
+
+        Assert.DoesNotContain(scene.Run(3, day * 24 + 10), s => s.Contains("have gotten close"));
+    }
+
+    /// <summary>
+    /// Meilan, paired with Berdo but never near him, says her away line once three days have passed since she could first remark, and not before.
+    /// </summary>
+    [Fact]
+    public void AwayLineAfterThreeDays()
+    {
+        var scene = new Scene();
+        const string away = "I hope Berdo and Lemon are getting along okay.";
+
+        Assert.DoesNotContain(scene.Run(3, 30), s => s.Contains(away));
+        Assert.DoesNotContain(scene.Run(3, 30 + CloseRemarks.AwayHours - 1), s => s.Contains(away));
+        Assert.Contains(scene.Run(3, 30 + CloseRemarks.AwayHours + 0.1), s => s.Contains(away));
+
+        var bond = scene.Bonds.Find(scene.Berdo.Lasting, scene.Meilan.Lasting)!;
+        Assert.Equal(double.NegativeInfinity, bond.RemarkWait(scene.Meilan.Lasting));
+    }
+
+    /// <summary>
+    /// The away line waits while the partner is near, and is forgotten when the partner courts no one.
+    /// </summary>
+    [Fact]
+    public void AwayLineWaitsForAPartnerOutOfReach()
+    {
+        var scene = new Scene();
+        var bond = scene.Bonds.Find(scene.Invex.Lasting, scene.Berdo.Lasting)!;
+        scene.Run(1, 30);
+        Assert.Equal(30, bond.RemarkWait(scene.Invex.Lasting));
+
+        scene.Run(3, 30 + CloseRemarks.AwayHours + 0.1);
+        Assert.Equal(30, bond.RemarkWait(scene.Invex.Lasting));
+
+        scene.Bonds.Get(scene.Berdo.Lasting, scene.Lemon.Lasting).Days = 0;
+        scene.Bonds.Encourage(scene.Berdo.Lasting, scene.Meilan.Lasting, false);
+        scene.Run(60, 200);
+        Assert.Equal(double.NegativeInfinity, bond.RemarkWait(scene.Invex.Lasting));
+    }
+
     sealed class Scene
     {
         public readonly World World;
@@ -99,7 +164,7 @@ public sealed class CloseRemarkTalkTests
         public readonly BondBook Bonds = new();
         public readonly FamilyBook Families = new();
         public readonly FamilySettings Settings = new();
-        public readonly BondMember Invex, Berdo, Meilan, Lemon;
+        public BondMember Invex, Berdo, Meilan, Lemon;
 
         public Scene()
         {
@@ -120,6 +185,12 @@ public sealed class CloseRemarkTalkTests
             Bonds.Encourage(Berdo.Lasting, Meilan.Lasting, true);
             Bonds.Get(Berdo.Lasting, Lemon.Lasting).Days = Settings.CourtingDays;
         }
+
+        /// <summary>
+        /// A day on which Invex's chance lets the remark come.
+        /// </summary>
+        public long RolledDay() =>
+            Enumerable.Range(1, 50).First(d => CloseRemarks.Rolls(World.Seed, Invex.Lasting, Berdo.Lasting, d, RngPurpose.Test));
 
         /// <summary>
         /// Runs <paramref name="checks"/> talk checks a game minute apart, returning every line the chains showed.
