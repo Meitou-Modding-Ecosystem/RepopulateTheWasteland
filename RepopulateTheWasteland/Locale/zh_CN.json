@@ -391,5 +391,8 @@
   "Hide this branch": "隐藏此分支",
   "Titles: {1}": "称号：{1}",
   "From {1}": "来自{1}",
-  "There was no room to carry the baby of {1} and {2}, so it was laid on the ground beside {1}. Pick it up or put it in a crib.": "没有地方抱{1}和{2}的婴儿,所以把它放在了{1}身边的地上。把它抱起来,或者放进摇篮里。"
+  "There was no room to carry the baby of {1} and {2}, so it was laid on the ground beside {1}. Pick it up or put it in a crib.": "没有地方抱{1}和{2}的婴儿,所以把它放在了{1}身边的地上。把它抱起来,或者放进摇篮里。",
+  "Search": "搜索",
+  "Nobody matches the search.": "没有人符合搜索。",
+  "Type any part of a name or a race.": "输入名字或种族的一部分。"
 }
