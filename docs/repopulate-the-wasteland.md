@@ -158,10 +158,13 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
 ## Partners courting someone else
 
 - A character whose partner is courting a third (encouraged with them, or at Courting with them and not yet their couple) may say so once a
-  game day, at the couple's first moment together, with a 1 in 2 roll fixed per world, pair and day (`Bonds/CloseRemarks.cs`): "I see you and
+  game day, at the couple's first moment together (a while near, calm and awake, in bed together, or at a shared meal), with a 1 in 2 roll fixed per world, pair and day (`Bonds/CloseRemarks.cs`): "I see you and
   <third> have gotten close." (the Hive's "This one sees you..."). The third must be in the squad and not the speaker's partner or child. Each
   direction of a couple remarks at most once in a full game day: after a remark that partner waits 24 game hours, so one late in a day and
   another just after midnight can't both come (`CloseRemarks.Gap`, saved).
+- A character who could have remarked for 3 game days and had no such moment says aloud, awake and calm with the partner out of talking
+  distance: "I hope <partner> and <third> are getting along okay." (the Hive's "This one hopes..."). That counts as the remark: the full day
+  and the 3 days start again (`CloseRemarks.AwayHours`, saved). The wait is forgotten once the partner courts no one.
 - Other mods add remarks with `AddCloseRemark` (docs/depending-on-repopulate-the-wasteland.md, "Close remarks"); one is picked per remark.
 
 ## Double beds
@@ -570,7 +573,7 @@ Then commit the files. `BondTextTests` checks every key is a shipped line and no
 
 Couples (with their animation choices), pregnancies, babies (with their crib), children, waits and overrides save with the game in the mod's own
 save data (`FamilyBook`, version 9 with each baby's health and the hour it is safe on the ground until; version 7 added each baby's food and time hungry; version 6 added what other mods registered: each line's mod and held age, and the names and keys of relatives not in the world; versions 1 to 6 read); bonds, what
-each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 5 with the game hour of each couple's last remarks; version 4 kept their days, read as the day's start; version 3 added the encouraged pairs; versions 1 to 4 read). Each character's hidden lineage branches and each person's picked first title save in the lineage system's (`LineageSystem`, version 1). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
+each pair has said and each character's arcs and last paced bond day in the bond system's (`BondBook`, version 6 with since when each side has waited to remark; version 5 with the game hour of each couple's last remarks; version 4 kept their days, read as the day's start; version 3 added the encouraged pairs; versions 1 to 4 read). Each character's hidden lineage branches and each person's picked first title save in the lineage system's (`LineageSystem`, version 1). Fights under way, walks to a crib, Feed babies errands and the talk's timers are not
 saved. The status effects save with the character and are put right on load.
 
 ## What's new

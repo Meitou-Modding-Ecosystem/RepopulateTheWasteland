@@ -201,12 +201,37 @@ public sealed class Bond(LastingId a, LastingId b)
     public double RemarkAt(LastingId noticer) => noticer == A ? RemarkAtA : RemarkAtB;
 
     /// <summary>
+    /// The game hours since which <see cref="A"/> could remark on <see cref="B"/> courting someone else and has not (negative infinity: not waiting).
+    /// </summary>
+    public double RemarkWaitA { get; set; } = double.NegativeInfinity;
+
+    /// <summary>
+    /// The game hours since which <see cref="B"/> could remark on <see cref="A"/> courting someone else and has not.
+    /// </summary>
+    public double RemarkWaitB { get; set; } = double.NegativeInfinity;
+
+    /// <summary>
+    /// Since when <paramref name="noticer"/> (one of the two) could remark and has not.
+    /// </summary>
+    public double RemarkWait(LastingId noticer) => noticer == A ? RemarkWaitA : RemarkWaitB;
+
+    /// <summary>
+    /// Sets since when <paramref name="noticer"/> could remark (negative infinity: not waiting).
+    /// </summary>
+    public void Waiting(LastingId noticer, double hours)
+    {
+        if (noticer == A) RemarkWaitA = hours;
+        else RemarkWaitB = hours;
+    }
+
+    /// <summary>
     /// Notes that <paramref name="noticer"/> (one of the two) remarked at <paramref name="hours"/>.
     /// </summary>
     public void Remarked(LastingId noticer, double hours)
     {
         if (noticer == A) RemarkAtA = hours;
         else RemarkAtB = hours;
+        Waiting(noticer, double.NegativeInfinity);
     }
 
     #endregion
@@ -231,7 +256,7 @@ public sealed class BondBook
     /// <summary>
     /// The save layout's version.
     /// </summary>
-    public const int SaveVersion = 5;
+    public const int SaveVersion = 6;
 
     /// <summary>
     /// The bonds by their ids, lower first.
@@ -347,11 +372,11 @@ public sealed class BondBook
     }
 
     /// <summary>
-    /// Writes the game hours each side of a pair last made a close remark (layout 5; layout 4 held game days): only the pairs with one.
+    /// Writes each side of a pair's last close remark and since when it has waited for one, in game hours (layout 6; 5 had no waits, 4 held days), only the pairs with one.
     /// </summary>
     void WriteRemarks(BinaryWriter w)
     {
-        var remarked = Bonds.Values.Where(b => Made(b.RemarkAtA) || Made(b.RemarkAtB)).ToList();
+        var remarked = Bonds.Values.Where(b => Made(b.RemarkAtA) || Made(b.RemarkAtB) || Made(b.RemarkWaitA) || Made(b.RemarkWaitB)).ToList();
         w.Write(remarked.Count);
         foreach (var b in remarked)
         {
@@ -359,6 +384,8 @@ public sealed class BondBook
             w.Write(b.B.Value);
             w.Write(b.RemarkAtA);
             w.Write(b.RemarkAtB);
+            w.Write(b.RemarkWaitA);
+            w.Write(b.RemarkWaitB);
         }
     }
 
@@ -373,9 +400,10 @@ public sealed class BondBook
         {
             var key = (r.ReadUInt64(), r.ReadUInt64());
             var (atA, atB) = version >= 5 ? (r.ReadDouble(), r.ReadDouble()) : (FromDay(r.ReadInt64()), FromDay(r.ReadInt64()));
+            var (waitA, waitB) = version >= 6 ? (r.ReadDouble(), r.ReadDouble()) : (double.NegativeInfinity, double.NegativeInfinity);
             if (!Bonds.TryGetValue(key, out var bond)) continue;
 
-            (bond.RemarkAtA, bond.RemarkAtB) = (atA, atB);
+            (bond.RemarkAtA, bond.RemarkAtB, bond.RemarkWaitA, bond.RemarkWaitB) = (atA, atB, waitA, waitB);
         }
     }
 
