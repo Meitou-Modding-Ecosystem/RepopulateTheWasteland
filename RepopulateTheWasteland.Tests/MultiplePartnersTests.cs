@@ -198,6 +198,30 @@ public sealed class MultiplePartnersTests
     }
 
     /// <summary>
+    /// Since when a partner has waited to remark is saved, and a remark clears it.
+    /// </summary>
+    [Fact]
+    public void RemarkWaitsSave()
+    {
+        var book = new BondBook();
+        var bond = book.Get(Bo, Ana);
+        bond.Waiting(Bo, 40);
+
+        using var stream = new MemoryStream();
+        book.Write(stream);
+        stream.Position = 0;
+        var read = new BondBook();
+        read.Read(stream);
+
+        var back = read.Find(Ana, Bo)!;
+        Assert.Equal(40, back.RemarkWait(Bo));
+        Assert.Equal(double.NegativeInfinity, back.RemarkWait(Ana));
+
+        back.Remarked(Bo, 60);
+        Assert.Equal(double.NegativeInfinity, back.RemarkWait(Bo));
+    }
+
+    /// <summary>
     /// A version 4 book's remark days read as the start of that day, and -1 as none.
     /// </summary>
     [Fact]
