@@ -391,5 +391,8 @@
   "Hide this branch": "Скрыть эту ветвь",
   "Titles: {1}": "Титулы: {1}",
   "From {1}": "Из мода {1}",
-  "There was no room to carry the baby of {1} and {2}, so it was laid on the ground beside {1}. Pick it up or put it in a crib.": "Младенца {1} и {2} некуда было взять, поэтому его положили на землю рядом с {1}. Подними его или положи в колыбель."
+  "There was no room to carry the baby of {1} and {2}, so it was laid on the ground beside {1}. Pick it up or put it in a crib.": "Младенца {1} и {2} некуда было взять, поэтому его положили на землю рядом с {1}. Подними его или положи в колыбель.",
+  "Search": "Поиск",
+  "Nobody matches the search.": "Никто не подходит под поиск.",
+  "Type any part of a name or a race.": "Введите часть имени или расы."
 }
