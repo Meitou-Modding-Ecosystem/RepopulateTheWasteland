@@ -259,7 +259,11 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
         else _together.Remove(key);
 
         return new Moment(near && calm, near && calm && awake, together >= TogetherChecks, near && calm && a.Asleep && b.Asleep,
-            a.InTown && b.InTown, _fightEnded.GetValueOrDefault(key, double.NegativeInfinity));
+            a.InTown && b.InTown, _fightEnded.GetValueOrDefault(key, double.NegativeInfinity))
+        {
+            Near = near,
+            Meal = near && calm && a.Dining && b.Dining,
+        };
     }
 
     static BondMember Low(BondMember a, BondMember b) => a.Lasting.Value <= b.Lasting.Value ? a : b;
@@ -356,7 +360,8 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
             return Play(world, speech, pair, beat, pair.Arc!.Pair, m => m.Temper.ToString());
         }
 
-        if (pair.Bond.PairedDay >= 0 && pair.Moment.Together && Remark(world, speech, pair, today) is { } remark) return remark;
+        if (pair.Bond.PairedDay >= 0 && pair.Moment.ForRemark && Remark(world, speech, pair, today) is { } remark) return remark;
+        if (pair.Bond.PairedDay >= 0 && Away(world, speech, pair, now) is { } away) return away;
 
         if (!pair.MayChat || !pair.Moment.Together || now - pair.Bond.LastChat < settings.SmallTalkGapHours) return null;
 
@@ -449,6 +454,64 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
     }
 
     /// <summary>
+    /// A partner's away line (<see cref="CloseRemark.Away"/>) when the remark has waited <see cref="CloseRemarks.AwayHours"/> for a moment with
+    /// the other: said by the noticer alone, awake, calm and out of the other's reach. Notes since when each side could remark, and forgets it
+    /// when the other courts no one. Returns the chain started, or null.
+    /// </summary>
+    int? Away(World world, DialogueSystem speech, Pair pair, double now)
+    {
+        if (_now is not { } state) return null;
+
+        foreach (var (noticer, partner) in new[] { (pair.Low, pair.High), (pair.High, pair.Low) })
+        {
+            var bond = pair.Bond;
+            if (CloseRemarks.Third(state.Bonds, state.Families, noticer.Lasting, partner.Lasting, state.Courting, state.People.ContainsKey)
+                is not { } third)
+            {
+                bond.Waiting(noticer.Lasting, double.NegativeInfinity);
+                continue;
+            }
+
+            if (!CloseRemarks.Rested(bond.RemarkAt(noticer.Lasting), now)) continue;
+
+            if (double.IsNegativeInfinity(bond.RemarkWait(noticer.Lasting))) bond.Waiting(noticer.Lasting, now);
+            if (!CloseRemarks.AwayDue(bond.RemarkWait(noticer.Lasting), now) || pair.Moment.Near) continue;
+            if (!noticer.Conscious || noticer.Fighting || noticer.Asleep) continue;
+
+            var chain = PlayAway(world, speech, noticer, partner, state.People[third], BondRules.Day(now));
+            if (chain is null) continue;
+
+            bond.Remarked(noticer.Lasting, now);
+            LogRemark(pair, noticer, third, chain, now, "the away line, three days with no moment together");
+            return chain;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Starts the chain of <paramref name="noticer"/>'s away line on <paramref name="partner"/> and <paramref name="third"/>: today's pick among
+    /// the remarks with one, the noticer's lines only. Null when none has one or the chain didn't start.
+    /// </summary>
+    int? PlayAway(World world, DialogueSystem speech, BondMember noticer, BondMember partner, BondMember third, long today)
+    {
+        var all = (remarks?.All ?? [RemarkBook.Own]).Where(r => r.Away.Any(l => l.ByNoticer)).ToList();
+        if (all.Count == 0) return null;
+
+        var remark = CloseRemarks.Pick(all, world.Seed, noticer.Lasting, today, purpose);
+        var turns = remark.Away
+            .Where(l => l.ByNoticer)
+            .Select(l => new SpeechTurn(noticer.Id, CloseRemarks.Said(remark, l, noticer.Kin == Kin.Hive, third.Name, partner.Name, noticer.Name))
+            {
+                Options = new SpeechOptions { Logged = true },
+                PauseAfter = Pause,
+            })
+            .ToList();
+        int chain = speech.StartChain(world, turns);
+        return chain == 0 ? null : chain;
+    }
+
+    /// <summary>
     /// A teed-up couple's close remark (<see cref="TeeUpRemark"/>) when they are together and one of them has someone to remark on; null
     /// otherwise.
     /// </summary>
@@ -461,9 +524,9 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
             return null;
         }
 
-        if (!pair.Moment.Together)
+        if (!pair.Moment.ForRemark)
         {
-            RemarkWaits(key, pair.Moment.Awake ? "together for a while (near, calm and awake)" : "near, calm and awake");
+            RemarkWaits(key, pair.Moment.Awake ? "together for a while (near, calm and awake)" : "near, calm and awake, in bed together or at a meal");
             return null;
         }
 
@@ -680,7 +743,23 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
 /// A pair's moment in one check: near and calm, also awake, together long enough, both in bed, both in a town, and when their last counted fight
 /// ended.
 /// </summary>
-public readonly record struct Moment(bool Calm, bool Awake, bool Together, bool Bed, bool Town, double FightEnded);
+public readonly record struct Moment(bool Calm, bool Awake, bool Together, bool Bed, bool Town, double FightEnded)
+{
+    /// <summary>
+    /// Within talking distance, whatever they are doing.
+    /// </summary>
+    public bool Near { get; init; }
+
+    /// <summary>
+    /// Near, calm and both eating a meal.
+    /// </summary>
+    public bool Meal { get; init; }
+
+    /// <summary>
+    /// A moment for the close remark (<see cref="CloseRemarks"/>): together long enough, in bed together or at a shared meal.
+    /// </summary>
+    public bool ForRemark => Together || Bed || Meal;
+}
 
 /// <summary>
 /// A pair as one check speaks for it: its bond, the one with the lower id and the other, the moment, and its arc once looked up.
