@@ -542,6 +542,34 @@ public sealed class FamiliesTests
     }
 
     /// <summary>
+    /// A Shek child stands up with the shortest horns its editor allows, the end of each horn length slider (a woman's body length goes to 200),
+    /// and grows them to its adult's; the curve and thickness sliders are no lengths and stay as inherited. A race without horns gets none.
+    /// </summary>
+    [Fact]
+    public void AShekChildStartsWithTheShortestHorns()
+    {
+        var limits = new Meitou.Data.Characters.AppearanceLimits();
+        foreach (var (pose, max) in new[] { ("bone_horns_curved", 100), ("bone_horns_top_short", 100), ("bone_horns_bottom_short", 100),
+                     ("bone_horns_body_short", 200) })
+            limits.Ranges.Add(new(pose, Meitou.Data.Characters.AppearanceCategory.Face, 0, max, max / 2, -1, 0) { Target = pose });
+        limits.Ranges.Add(new("Horns thickness", Meitou.Data.Characters.AppearanceCategory.Face, -100, 100, 0, -1, 0)
+            { Target = "bone_horns_thin", TargetOpposite = "bone_horns_thick" });
+        var shek = new FcsRecord { StringId = "s", RecordType = FcsRecordType.Character };
+        shek.Floats["bone_horns_top_short"] = 0.2f;
+        shek.Floats["bone_horns_curved"] = 0.7f;
+
+        var growing = ToddlerBody.Growing(shek, ToddlerBody.ShortestHorns(limits));
+
+        Assert.Equal((1f, 0.2f), growing["bone_horns_top_short"]);
+        Assert.Equal((1f, 0f), growing["bone_horns_bottom_short"]);
+        Assert.Equal((2f, 0f), growing["bone_horns_body_short"]);
+        Assert.False(growing.ContainsKey("bone_horns_curved"));
+        Assert.False(growing.ContainsKey("bone_horns_thin"));
+        Assert.Empty(ToddlerBody.ShortestHorns(null));
+        Assert.DoesNotContain(ToddlerBody.Growing(shek).Keys, k => k.Contains("horns"));
+    }
+
+    /// <summary>
     /// A child growing from the older Chubby body moves onto the current one: what it grew keeps its adult value from the current toddler's
     /// start, and the new sliders grow from the toddler's to the look it has now (which they never changed). It is moved only once.
     /// </summary>

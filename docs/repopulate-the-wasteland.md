@@ -488,7 +488,8 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   Frame 72, Shoulders 68, Arm bulk 92, Legs bulk 98, Stomach 118, Waist 105, Hands 70, Feet 70, Neck length 70, Head size 120, Chest 80,
   Hips 92, Breast size 40, Breast height 100, Breast spacing 100 (100 neutral; the bust sliders only on a look that has them; a bust of 0
   squeezes the breast bones flat and draws a point). Its face poses start moved from the adult's: big_eyes +0.9, long_nose -0.9,
-  tiltup_nose +0.6, high_nose -0.45, wide_cheeks +0.75, narrow_jaw +0.75. Look bulges of its own on `Bip01 Head` (`Families/ChildHead.cs`,
+  tiltup_nose +0.6, high_nose -0.45, wide_cheeks +0.75, narrow_jaw +0.75. Its horn length sliders (a Shek's top, bottom and body length, the editor's `bone_horns_*_short` poses) start at the end of the race's editor
+  limits with the shortest horns and grow to the adult's. Look bulges of its own on `Bip01 Head` (`Families/ChildHead.cs`,
   a layer apart from the belly's, Meitou 0.34+) give high round cheeks, a fuller forehead and a smaller chin and jaw, at full strength for a
   toddler and none once grown, in 20 steps; they are not saved and are set again at every check. A child growing from the older Chubby
   body moves onto this one at its next check, keeping the adult look it grows to. Muscle drawn from stats is the engine's and still shows.
