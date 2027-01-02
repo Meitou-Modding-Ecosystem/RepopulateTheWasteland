@@ -6,6 +6,7 @@ using Meitou.Game.Ui;
 using Meitou.Modding;
 using Meitou.Simulation;
 using RepopulateTheWasteland.Families;
+using RepopulateTheWasteland.Records;
 
 namespace RepopulateTheWasteland.Ui;
 
@@ -415,7 +416,13 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
     {
         float size = LineageLayout.PortraitSize;
         bool drawn = !person.Character.IsNone && PortraitOf is not null;
-        if (!drawn) canvas.Children.Add(TreeLabel(Initials(person.Baby ? ModText.Get("Baby") : person.Name), x, y, size, size, _initials));
+        if (person.Baby)
+        {
+            BabyIcon(canvas, person, x, y);
+            return;
+        }
+
+        if (!drawn) canvas.Children.Add(TreeLabel(Initials(person.Name), x, y, size, size, _initials));
 
         var picture = new UiNode($"rtw-lineage-n{_made++}", UiNodeKind.Image)
         {
@@ -430,6 +437,26 @@ public sealed class LineageWindow(Func<LineageSystem?> lineage, ModContext conte
         if (drawn) PortraitOf!.SetValue(picture, (CharacterId?)person.Character);
         canvas.Children.Add(picture);
     }
+
+    /// <summary>
+    /// A baby's card picture: the inventory icon of the Baby item it is (the basket, the tengu mask, the ninja), its tooltip saying what a newborn is.
+    /// </summary>
+    void BabyIcon(UiNode canvas, LineagePerson person, float x, float y)
+    {
+        float size = LineageLayout.PortraitSize;
+        canvas.Children.Add(new UiNode($"rtw-lineage-n{_made++}", UiNodeKind.Image)
+        {
+            Placement = TreeAt(x, y, size, size),
+            Image = Path.Combine(context.Folder, "items", "icons", BabyIconOf(person.Look)),
+            Tooltip = Tooltip(person),
+            Pickable = true,
+        });
+    }
+
+    /// <summary>
+    /// The inventory icon's file of the Baby item <paramref name="item"/>; the basket's for any other.
+    /// </summary>
+    public static string BabyIconOf(string item) => Ids.Newborns.FirstOrDefault(n => n.Item == item, Ids.Newborns[0]).Icon;
 
     /// <summary>
     /// Up to two initials of a name; "?" for none.

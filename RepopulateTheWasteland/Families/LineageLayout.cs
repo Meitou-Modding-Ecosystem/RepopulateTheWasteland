@@ -40,9 +40,20 @@ public sealed class LineageLayout
         CardHeight = ButtonsTop + ButtonsHeight;
 
     /// <summary>
-    /// The room between a person and a partner beside them, between two branches, and under a generation for the lines to the next.
+    /// The room between a person and a partner beside them (their couple line crosses it), between two branches, and under a generation for the lines to the next.
     /// </summary>
-    public const float PartnerGap = 10, BranchGap = 28, LinesHeight = 52;
+    public const float CoupleGap = 40, BranchGap = 28, LinesHeight = 64;
+
+    /// <summary>
+    /// How much higher each step out a partner's couple line runs over the cards, how far from the person's middle the first such line leaves
+    /// their card and the least it may (the +/- button sits in the middle), and the room between the lowest couple line and the children's bars.
+    /// </summary>
+    const float CoupleStep = 7, CoupleOffset = 46, MinCoupleOffset = 18, BarGap = 12;
+
+    /// <summary>
+    /// The room over a row kept for its outer couple lines (three steps out; further ones share the highest).
+    /// </summary>
+    const float OverCards = CoupleStep * 3 + 4;
 
     /// <summary>
     /// How far apart two generations' rows are.
@@ -57,7 +68,7 @@ public sealed class LineageLayout
     /// <summary>
     /// How far a second and further group's line from the same person is lowered, so their lines don't run on top of each other.
     /// </summary>
-    const float GroupStagger = 10;
+    const float GroupStagger = 8;
 
     #endregion
 
@@ -119,7 +130,27 @@ public sealed class LineageLayout
 
         public IEnumerable<Group> Shown => Folded ? [] : Groups.Where(g => g.Children.Count > 0);
 
-        public float UnitWidth => CardWidth * (1 + Partners.Count) + PartnerGap * Partners.Count;
+        /// <summary>
+        /// Where the person's card, each partner's card and the children's row start, from the branch's left edge; set by <see cref="Measure"/>.
+        /// </summary>
+        public float PersonX { get; set; }
+
+        /// <inheritdoc cref="PersonX"/>
+        public List<float> PartnerX { get; } = [];
+
+        /// <inheritdoc cref="PersonX"/>
+        public float ChildrenX { get; set; }
+
+        /// <summary>
+        /// Which side partner <paramref name="index"/> stands on (-1 left, 1 right): one partner on the right, several alternating from the left.
+        /// </summary>
+        public int Side(int index) => Partners.Count == 1 || index % 2 == 1 ? 1 : -1;
+
+        /// <summary>
+        /// How many places out from the person partner <paramref name="index"/> stands, 0 next to them.
+        /// </summary>
+        public int Level(int index) => Partners.Count == 1 ? 0 : index / 2;
+
     }
 
     #endregion
@@ -234,21 +265,133 @@ public sealed class LineageLayout
     }
 
     /// <summary>
-    /// Works out the width of <paramref name="branch"/> and everything shown under it.
+    /// Works out the width of <paramref name="branch"/> and everything shown under it, and where its cards and children's row stand in it: each
+    /// partner as near over their own children as the couple line lets, the person over the children they have with no partner beside them.
     /// </summary>
     static float Measure(Branch branch)
     {
-        float children = 0;
-        int count = 0;
-        foreach (var child in branch.Shown.SelectMany(g => g.Children))
+        foreach (var child in branch.Shown.SelectMany(g => g.Children)) Measure(child);
+
+        var targets = Targets(branch, out float row);
+        var own = targets.GetValueOrDefault(LastingId.None, float.NaN);
+        branch.PersonX = PersonTarget(branch, targets, own) - CardWidth / 2;
+        branch.PartnerX.Clear();
+        branch.PartnerX.AddRange(branch.Partners.Select(_ => 0f));
+        foreach (int side in (int[])[-1, 1]) PlaceSide(branch, targets, side);
+
+        float min = Math.Min(0, branch.PartnerX.Append(branch.PersonX).Min());
+        float max = Math.Max(row, branch.PartnerX.Append(branch.PersonX).Max() + CardWidth);
+        branch.PersonX -= min;
+        for (int i = 0; i < branch.PartnerX.Count; i++) branch.PartnerX[i] -= min;
+        branch.ChildrenX = -min;
+        branch.Width = max - min;
+        return branch.Width;
+    }
+
+    /// <summary>
+    /// The middle of each group's children in the children's row (from its start), by partner (none: the person's own groups together), and
+    /// the row's width.
+    /// </summary>
+    static Dictionary<LastingId, float> Targets(Branch branch, out float row)
+    {
+        var spans = new Dictionary<LastingId, (float Min, float Max)>();
+        float x = 0;
+        foreach (var group in Ordered(branch))
         {
-            children += Measure(child);
-            count++;
+            var key = group.Beside ? group.Other : LastingId.None;
+            foreach (var child in group.Children)
+            {
+                float centre = x + child.PersonX + CardWidth / 2;
+                spans[key] = spans.TryGetValue(key, out var s) ? (Math.Min(s.Min, centre), Math.Max(s.Max, centre)) : (centre, centre);
+                x += child.Width + BranchGap;
+            }
         }
 
-        if (count > 1) children += BranchGap * (count - 1);
-        branch.Width = Math.Max(branch.UnitWidth, children);
-        return branch.Width;
+        row = Math.Max(0, x - BranchGap);
+        return spans.ToDictionary(s => s.Key, s => (s.Value.Min + s.Value.Max) / 2);
+    }
+
+    /// <summary>
+    /// Where the person's card's middle goes: over their own children, else midway between the drops wanted by the partners next to them, else
+    /// a couple's gap left of the one partner's, else at the row's start.
+    /// </summary>
+    static float PersonTarget(Branch branch, Dictionary<LastingId, float> targets, float own)
+    {
+        if (!float.IsNaN(own)) return own;
+
+        float? left = Next(branch, targets, -1), right = Next(branch, targets, 1);
+        if (left is { } l && right is { } r) return (l + r) / 2;
+        if (right is { } only) return only - CoupleGap / 2 - CardWidth / 2;
+        if (left is { } lone) return lone + CoupleGap / 2 + CardWidth / 2;
+        return CardWidth / 2;
+    }
+
+    /// <summary>
+    /// The drop wanted by the partner next to the person on <paramref name="side"/>, if they have children shown.
+    /// </summary>
+    static float? Next(Branch branch, Dictionary<LastingId, float> targets, int side)
+    {
+        for (int i = 0; i < branch.Partners.Count; i++)
+        {
+            if (branch.Side(i) == side && branch.Level(i) == 0 && targets.TryGetValue(branch.Partners[i], out float t)) return t;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Places the partners on one side, nearest first: each where their couple line's drop falls over their children, but never nearer the
+    /// person or the partner before them than a couple's gap.
+    /// </summary>
+    static void PlaceSide(Branch branch, Dictionary<LastingId, float> targets, int side)
+    {
+        float edge = side > 0 ? branch.PersonX + CardWidth : branch.PersonX;
+        foreach (int i in Enumerable.Range(0, branch.Partners.Count).Where(i => branch.Side(i) == side).OrderBy(branch.Level))
+        {
+            float least = side > 0 ? edge + CoupleGap : edge - CoupleGap - CardWidth;
+            float x = targets.TryGetValue(branch.Partners[i], out float t) ? PartnerFor(branch, i, t) : least;
+            x = side > 0 ? Math.Max(x, least) : Math.Min(x, least);
+            branch.PartnerX[i] = x;
+            edge = side > 0 ? x + CardWidth : x;
+        }
+    }
+
+    /// <summary>
+    /// Where partner <paramref name="index"/>'s card goes for their couple line to drop at <paramref name="drop"/>.
+    /// </summary>
+    static float PartnerFor(Branch branch, int index, float drop)
+    {
+        int side = branch.Side(index), level = branch.Level(index);
+        if (level == 0) return side > 0 ? 2 * drop - (branch.PersonX + CardWidth) : 2 * drop - branch.PersonX - CardWidth;
+
+        return side > 0 ? drop + CoupleGap / 2 : drop - CoupleGap / 2 - CardWidth;
+    }
+
+    /// <summary>
+    /// Where an outer couple's children's line drops: from their couple line at the gap on the person's side of the partner, as a partner next to
+    /// the person's does (from the middle of a long line, the partner stood far out).
+    /// </summary>
+    static float OuterDrop(float partnerX, int side) => side > 0 ? partnerX - CoupleGap / 2 : partnerX + CardWidth + CoupleGap / 2;
+
+    /// <summary>
+    /// Where an outer couple line leaves the person's card (<paramref name="personX"/>): off its middle on the partner's side, nearer it the
+    /// further out the partner stands.
+    /// </summary>
+    static float OwnEnd(float personX, int side, int level) =>
+        personX + CardWidth / 2 + side * Math.Max(MinCoupleOffset, CoupleOffset - CoupleStep * 1.5f * (level - 1));
+
+    /// <summary>
+    /// The groups of children shown, left to right: the outermost left partner's first, in to the person's own groups, then out to the right.
+    /// </summary>
+    static IEnumerable<Group> Ordered(Branch branch)
+    {
+        int Key(Group g)
+        {
+            int i = g.Beside ? branch.Partners.IndexOf(g.Other) : -1;
+            return i < 0 ? 0 : branch.Side(i) * (branch.Level(i) + 1) * 10;
+        }
+
+        return branch.Shown.OrderBy(Key).ThenBy(Rank);
     }
 
     /// <summary>
@@ -258,64 +401,84 @@ public sealed class LineageLayout
     int Place(Branch branch, float left, int depth)
     {
         float top = Margin + depth * RowHeight;
-        float unitLeft = left + (branch.Width - branch.UnitWidth) / 2;
-        Cards.Add(new LineageCard(branch.Person, unitLeft, top, false, branch.HasChildren, branch.Folded));
-        for (int i = 0; i < branch.Partners.Count; i++)
-            Cards.Add(new LineageCard(branch.Partners[i], unitLeft + (i + 1) * (CardWidth + PartnerGap), top, true, false, false));
+        float personX = left + branch.PersonX;
+        Cards.Add(new LineageCard(branch.Person, personX, top, false, branch.HasChildren, branch.Folded));
 
-        return PlaceChildren(branch, left, depth, unitLeft);
+        var drops = new Dictionary<LastingId, (float X, float Y)>();
+        for (int i = 0; i < branch.Partners.Count; i++)
+        {
+            Cards.Add(new LineageCard(branch.Partners[i], left + branch.PartnerX[i], top, true, false, false));
+            drops[branch.Partners[i]] = Couple(branch, i, personX, left + branch.PartnerX[i], top);
+        }
+
+        return PlaceChildren(branch, left, depth, personX, drops);
     }
 
     /// <summary>
-    /// Places the children shown under <paramref name="branch"/> in the row below and draws the lines to them; returns the deepest generation.
+    /// Draws the couple line joining <paramref name="branch"/>'s person to partner <paramref name="index"/> and returns the point on it their
+    /// children's line drops from. A partner next to the person is joined straight across the gap at the portraits' middle, the line dropping
+    /// from its middle; one further out by a line just over the cards, higher for each step out, which leaves the person's card nearer its middle
+    /// the further out it goes (their parents' line comes down to the very middle), the children's line dropping from it through the gap beside
+    /// the partner. Under the cards, those lines crossed the drops of the partners nearer in; over them, no two lines cross.
     /// </summary>
-    int PlaceChildren(Branch branch, float left, int depth, float unitLeft)
+    (float X, float Y) Couple(Branch branch, int index, float personX, float partnerX, float top)
     {
-        var groups = branch.Shown.ToList();
-        float width = groups.SelectMany(g => g.Children).Sum(c => c.Width) + BranchGap * Math.Max(0, groups.Sum(g => g.Children.Count) - 1);
-        float x = left + (branch.Width - width) / 2;
+        int side = branch.Side(index), level = branch.Level(index);
+        if (level == 0)
+        {
+            float y0 = top + PortraitTop + PortraitSize / 2;
+            float from = side > 0 ? personX + CardWidth : personX, to = side > 0 ? partnerX : partnerX + CardWidth;
+            Lines.Add(new LineageLine(Math.Min(from, to), y0, Math.Max(from, to), y0));
+            return ((from + to) / 2, y0);
+        }
+
+        float y = top - CoupleStep * Math.Min(level, 3);
+        float own = OwnEnd(personX, side, level), theirs = partnerX + CardWidth / 2;
+        Lines.Add(new LineageLine(own, y, own, top));
+        Lines.Add(new LineageLine(Math.Min(own, theirs), y, Math.Max(own, theirs), y));
+        Lines.Add(new LineageLine(theirs, y, theirs, top));
+        return (OuterDrop(partnerX, side), y);
+    }
+
+    /// <summary>
+    /// Places the children shown under <paramref name="branch"/> in the row below and draws the lines to them, each group under the couple line
+    /// it drops from (<paramref name="drops"/>, by partner) or under the person; returns the deepest generation.
+    /// </summary>
+    int PlaceChildren(Branch branch, float left, int depth, float personX, Dictionary<LastingId, (float X, float Y)> drops)
+    {
+        float top = Margin + depth * RowHeight;
+        var from = (X: personX + CardWidth / 2, Y: top + CardHeight);
+        var groups = Ordered(branch).ToList();
+        float x = left + branch.ChildrenX;
+        float barTop = top + CardHeight + BarGap;
+        float room = LinesHeight - BarGap - OverCards;
+        float stagger = groups.Count > 1 ? Math.Min(GroupStagger, room / (groups.Count - 1)) : 0;
         int deepest = depth;
         for (int i = 0; i < groups.Count; i++)
         {
             var centres = new List<float>();
             foreach (var child in groups[i].Children)
             {
-                centres.Add(x + (child.Width - child.UnitWidth) / 2 + CardWidth / 2);
+                centres.Add(x + child.PersonX + CardWidth / 2);
                 deepest = Math.Max(deepest, Place(child, x, depth + 1));
                 x += child.Width + BranchGap;
             }
 
-            Connect(groups[i], branch.Partners.Count, DropX(branch, groups[i], unitLeft), Margin + depth * RowHeight, centres, i);
+            var drop = groups[i].Beside && drops.TryGetValue(groups[i].Other, out var d) ? d : from;
+            Connect(groups[i], branch.Partners.Count, drop, barTop + i * stagger, top + RowHeight, centres);
         }
 
         return deepest;
     }
 
     /// <summary>
-    /// Where a group's line leaves its parents: between the person and the one partner beside them, under that partner when several stand beside
-    /// (from between them, a farther partner's line started under a nearer one), else under the person.
+    /// The lines of one group: down from its couple line (or its person) to a bar over the children, along the bar, and down to each child; a note
+    /// names the other parent when they stand elsewhere or are one of several partners.
     /// </summary>
-    static float DropX(Branch branch, Group group, float unitLeft)
+    void Connect(Group group, int partners, (float X, float Y) drop, float bar, float to, List<float> centres)
     {
-        float person = unitLeft + CardWidth / 2;
-        int beside = group.Beside ? branch.Partners.IndexOf(group.Other) : -1;
-        if (beside < 0) return person;
-
-        float partner = unitLeft + (beside + 1) * (CardWidth + PartnerGap) + CardWidth / 2;
-        return branch.Partners.Count > 1 ? partner : (person + partner) / 2;
-    }
-
-    /// <summary>
-    /// The lines of one group: down from its parents to a bar over the children, along the bar, and down to each child; a note names the other
-    /// parent when they stand elsewhere.
-    /// </summary>
-    void Connect(Group group, int partners, float dropX, float top, List<float> centres, int index)
-    {
-        float from = top + CardHeight;
-        float bar = from + LinesHeight / 2 + index * GroupStagger;
-        float to = top + RowHeight;
-        Lines.Add(new LineageLine(dropX, from, dropX, bar));
-        Lines.Add(new LineageLine(Math.Min(dropX, centres.Min()), bar, Math.Max(dropX, centres.Max()), bar));
+        Lines.Add(new LineageLine(drop.X, drop.Y, drop.X, bar));
+        Lines.Add(new LineageLine(Math.Min(drop.X, centres.Min()), bar, Math.Max(drop.X, centres.Max()), bar));
         foreach (float centre in centres) Lines.Add(new LineageLine(centre, bar, centre, to));
 
         if (Named(group, partners)) Tags.Add(new LineageTag(group.Other, (centres.Min() + centres.Max()) / 2, bar));
