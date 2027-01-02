@@ -5,9 +5,9 @@ namespace RepopulateTheWasteland.Families;
 /// <summary>
 /// One person of the family book as the My Lineage screen shows them: lasting id (an absent relative's own, <see cref="FamilyBook.Absent"/>), the
 /// character while the world has one, the name (blank: unknown) and whether they are alive in this world. A baby not yet aged up has no character and
-/// an id of its own (<see cref="LineageGraph.BabyId"/>).
+/// an id of its own (<see cref="LineageGraph.BabyId"/>) and the Baby item it is (<paramref name="Look"/>, one of <see cref="Records.Ids.Newborns"/>).
 /// </summary>
-public sealed record LineagePerson(LastingId Id, CharacterId Character, string Name, bool Alive, bool Baby = false);
+public sealed record LineagePerson(LastingId Id, CharacterId Character, string Name, bool Alive, bool Baby = false, string Look = "");
 
 /// <summary>
 /// A child's parents as the book has them (<see cref="Lineage"/>), and when the child was born (game hours) for the order of siblings.
@@ -152,7 +152,7 @@ public sealed class LineageGraph
         var ids = links.SelectMany(l => (LastingId[])[l.BirthParent, l.OtherParent]).Concat(book.Lineages.Values.Select(l => l.Child))
             .Where(id => !id.IsNone)
             .Distinct();
-        var people = ids.Select(person).Concat(babies.Select(b => new LineagePerson(BabyId(b.Key), CharacterId.None, "", true, Baby: true)));
+        var people = ids.Select(person).Concat(babies.Select(b => new LineagePerson(BabyId(b.Key), CharacterId.None, "", true, Baby: true, Look: Babies.ItemOf(b.Key, b.BirthParent))));
         return new LineageGraph(people, links);
     }
 

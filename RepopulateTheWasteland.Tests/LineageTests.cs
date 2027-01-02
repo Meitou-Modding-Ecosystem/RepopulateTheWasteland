@@ -84,7 +84,10 @@ public sealed class LineageTests
         var founder = layout.CardOf(L(1))!;
         var partners = layout.Cards.Where(c => c.Partner && c.Y == founder.Y).Select(c => c.Person.Value).ToList();
         Assert.Equal((ulong[])[2, 3, 4], partners.Order());
-        Assert.All(partners, p => Assert.True(layout.CardOf(L(p))!.X > founder.X));
+        // The shared person stands between their partners: the first on the left, the second on the right, the third further left.
+        Assert.True(layout.CardOf(L(2))!.X < founder.X);
+        Assert.True(layout.CardOf(L(3))!.X > founder.X);
+        Assert.True(layout.CardOf(L(4))!.X < layout.CardOf(L(2))!.X);
 
         // Each child of the founder sits a row lower.
         Assert.All((ulong[])[10, 11, 12, 13], c => Assert.Equal(founder.Y + LineageLayout.RowHeight, layout.CardOf(L(c))!.Y));
@@ -140,12 +143,14 @@ public sealed class LineageTests
     }
 
     [Fact]
-    public void Folding_the_founder_leaves_the_founder_and_partners()
+    public void Folding_the_founder_leaves_the_founder_partners_and_couple_lines()
     {
         var layout = LineageLayout.Of(Family(), L(1), new HashSet<LastingId> { L(1) });
 
         Assert.Equal((ulong[])[1, 2, 3, 4], layout.Cards.Select(c => c.Person.Value).Order());
-        Assert.Empty(layout.Lines);
+        Assert.Equal(3, layout.Lines.Count(l => l.Y1 == l.Y2));
+        Assert.All(layout.Lines, l => Assert.True(Math.Max(l.Y1, l.Y2) < LineageLayout.Margin + LineageLayout.RowHeight - 20));
+        Assert.Empty(layout.Tags);
     }
 
     [Fact]
@@ -171,16 +176,61 @@ public sealed class LineageTests
     }
 
     [Fact]
-    public void Each_of_several_partners_beside_a_parent_starts_their_childrens_line_under_themselves_and_is_named()
+    public void A_couple_line_joins_each_partner_to_the_person_and_their_children_drop_from_its_middle()
     {
         var layout = LineageLayout.Of(Family(), L(1), None);
+        var founder = layout.CardOf(L(1))!;
 
-        foreach (ulong partner in (ulong[])[2, 3, 4])
+        // Next to the founder: straight across the gap at the portraits' middle, the children's line dropping from its middle.
+        foreach (ulong partner in (ulong[])[2, 3])
         {
             var card = layout.CardOf(L(partner))!;
-            float centre = card.X + LineageLayout.CardWidth / 2;
-            Assert.Contains(layout.Lines, l => l.X1 == centre && l.X2 == centre && l.Y1 == card.Y + LineageLayout.CardHeight);
+            float y = founder.Y + LineageLayout.PortraitTop + LineageLayout.PortraitSize / 2;
+            float from = Math.Min(card.X, founder.X) + LineageLayout.CardWidth, to = Math.Max(card.X, founder.X);
+            Assert.Contains(layout.Lines, l => l.Y1 == y && l.Y2 == y && l.X1 == from && l.X2 == to);
+            Assert.Contains(layout.Lines, l => l.X1 == (from + to) / 2 && l.X2 == l.X1 && l.Y1 == y && l.Y2 > y);
             Assert.Contains(layout.Tags, t => t.Partner == L(partner));
+        }
+
+        // Further out: a line over the cards, down into the partner's card, the children's line dropping through the gap beside the partner.
+        var outer = layout.CardOf(L(4))!;
+        float centre = outer.X + LineageLayout.CardWidth / 2;
+        Assert.Contains(layout.Lines, l => l.X1 == centre && l.X2 == centre && l.Y2 == outer.Y && l.Y1 < l.Y2);
+        float gap = outer.X + LineageLayout.CardWidth + LineageLayout.CoupleGap / 2;
+        Assert.Contains(layout.Lines, l => l.X1 == gap && l.X2 == gap && l.Y1 < outer.Y && l.Y2 > outer.Y + LineageLayout.CardHeight);
+    }
+
+    [Fact]
+    public void Siblings_are_never_joined_side_by_side_at_card_height()
+    {
+        var layout = LineageLayout.Of(Family(), L(1), None);
+        var row = layout.Cards.Where(c => c.Y == layout.CardOf(L(10))!.Y).ToList();
+        float y = row[0].Y + LineageLayout.PortraitTop + LineageLayout.PortraitSize / 2;
+
+        foreach (var line in layout.Lines.Where(l => l.Y1 == y && l.Y2 == y))
+        {
+            var left = row.Single(c => c.X + LineageLayout.CardWidth == line.X1);
+            var right = row.Single(c => c.X == line.X2);
+            Assert.True(left.Partner || right.Partner);
+        }
+    }
+
+    [Fact]
+    public void Couple_lines_of_one_person_never_cross()
+    {
+        // Founder 1 with five partners (2 to 6), a child by each.
+        var ids = Enumerable.Range(1, 6).Select(i => (ulong)i).Concat(Enumerable.Range(102, 5).Select(i => (ulong)i));
+        var graph = new LineageGraph(ids.Select(id => P(id)), [.. Enumerable.Range(2, 5).Select(i => Child((ulong)(100 + i), (ulong)i, 1, i))]);
+        var layout = LineageLayout.Of(graph, L(1), None);
+        var founder = layout.CardOf(L(1))!;
+        float bottom = founder.Y + LineageLayout.CardHeight;
+
+        var across = layout.Lines.Where(l => l.Y1 == l.Y2 && l.Y1 < bottom).ToList();
+        var downs = layout.Lines.Where(l => l.X1 == l.X2).ToList();
+        foreach (var h in across)
+        {
+            foreach (var v in downs)
+                Assert.False(v.X1 > h.X1 && v.X1 < h.X2 && Math.Min(v.Y1, v.Y2) < h.Y1 && Math.Max(v.Y1, v.Y2) > h.Y1, $"{v} crosses {h}");
         }
     }
 
@@ -321,6 +371,22 @@ public sealed class LineageTests
     #endregion
 
     #region Window
+
+    [Fact]
+    public void A_baby_card_shows_its_baby_items_own_icon()
+    {
+        Assert.Equal("rtw_baby_tengu.png", LineageWindow.BabyIconOf(Records.Ids.NewbornTengu));
+        Assert.Equal("rtw_baby_ninja.png", LineageWindow.BabyIconOf(Records.Ids.NewbornNinja));
+        Assert.Equal("rtw_baby_basket.png", LineageWindow.BabyIconOf("not a baby"));
+        Assert.All(Records.Ids.Newborns, n => Assert.True(File.Exists(Path.Combine(Root(), "RepopulateTheWasteland", "items", "icons", n.Icon)), n.Icon));
+    }
+
+    static string Root()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "RepopulateTheWasteland", "meitou.json"))) dir = dir.Parent;
+        return dir!.FullName;
+    }
 
     [Fact]
     public void Folds_clicked_while_paused_stay_shown_until_the_world_has_them()
