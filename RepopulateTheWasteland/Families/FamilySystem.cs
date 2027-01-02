@@ -220,6 +220,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public Func<string, bool, float?> AdultMinHeight { get; init; } = (_, _) => null;
 
     /// <summary>
+    /// A race's character editor limits for a man (false) or woman (true), by race id; null when they aren't known (<see cref="EditorLimits"/>).
+    /// </summary>
+    public Func<string, bool, Meitou.Data.Characters.AppearanceLimits?> RaceLimits { get; init; } = (_, _) => null;
+
+    /// <summary>
     /// Why each couple's chosen animation did not play the last time they lay together (by the couple's lasting ids); none while it plays.
     /// </summary>
     readonly Dictionary<(ulong, ulong), string?> _staging = [];
@@ -1115,7 +1120,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         line.AdultHeight = HeightOf(world, child);
 
         if (LookOf(world, child) is not { } adult) return;
-        var growing = ToddlerBody.Growing(adult);
+        var growing = ToddlerBody.Growing(adult, ToddlerBody.ShortestHorns(LimitsOf(world, child)));
         var toddler = Meitou.Data.Characters.CharacterDraft.Copy(adult);
         foreach (var (slider, (value, _)) in growing) toddler.Floats[slider] = value;
         Give(world, child, toddler);
@@ -1125,6 +1130,12 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         foreach (var (slider, (_, end)) in growing)
             if (slider != Inheritance.HeightSlider && start.Floats.TryGetValue(slider, out float from)) line.Body[slider] = (from, end);
     }
+
+    /// <summary>
+    /// The editor limits of <paramref name="who"/>'s race and sex, null when they aren't known.
+    /// </summary>
+    Meitou.Data.Characters.AppearanceLimits? LimitsOf(World world, CharacterId who) =>
+        world.Characters.Cold(who.Slot)?.Appearance is { } look ? RaceLimits(look.Race.StringId, look.Female) : null;
 
     /// <summary>
     /// Gives a growing child <paramref name="look"/> past the editor's limits where the engine can (a toddler is smaller than any grown body),

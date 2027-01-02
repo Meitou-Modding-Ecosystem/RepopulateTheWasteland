@@ -163,6 +163,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
         context.Log($"{shared} of {_beds.All.Count} double beds give each sleeper a spot of their own");
         if (BedRecords.Frame(context.Data) is { } frame) _frames.Add(frame);
         var data = context.Data;
+        var limits = EditorLimits.Of(data, context.Folder);
         var clips = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
         string? laborClip = OwnAnimations(context);
         foreach (var effect in (Meitou.Simulation.Bodies.StatusEffect[])[FamilySystem.Pregnant, FamilySystem.PregnantMiddle, FamilySystem.PregnantLate,
@@ -178,7 +179,7 @@ public sealed class RepopulateTheWastelandEntry : IMod, IModDataPhase, IRepopula
             LaborClip = laborClip, Beds = _beds, Frames = _frames,
             BuildingScale = id => data.Find(id)?.GetFloat("scale", 1) is > 0 and var s ? s : 1,
             ClipExists = name => clips.GetOrAdd(name, n => OwnClips.Has(data, n)),
-            AdultMinHeight = AdultHeights.Of(data, context.Folder),
+            AdultMinHeight = AdultHeights.Of(limits), RaceLimits = limits,
             PostSound = (sounds, name, at) => PostSound(sounds.Mod ?? context, name, at, sounds.Volume),
         }, SystemAnchor.End);
         context.AddSystem("bonds", build => _bonds = Bonds(build, purpose, context), SystemAnchor.End);
