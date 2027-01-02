@@ -134,6 +134,22 @@ public sealed class ToddlerTests
     }
 
     /// <summary>
+    /// A stumbling child is held still by a fixed speed under the walking speed, so its clip plays in a fight too, and the hold goes once the stumble
+    /// is over; another fixed speed is never taken or cleared.
+    /// </summary>
+    [Fact]
+    public void AStumbleHoldsTheChildStillAndLetsGo()
+    {
+        Assert.InRange(Toddler.StumbleHold, float.Epsilon, Toddler.MovingSpeed);
+        Assert.Equal(Toddler.StumbleHold, Toddler.HeldSpeed(0, true, false));
+        Assert.Equal(Toddler.StumbleHold, Toddler.HeldSpeed(Toddler.StumbleHold, true, true));
+        Assert.Equal(0, Toddler.HeldSpeed(Toddler.StumbleHold, false, true));
+        Assert.Equal(25, Toddler.HeldSpeed(25, true, false));
+        Assert.Equal(25, Toddler.HeldSpeed(25, false, false));
+        Assert.Equal(0, Toddler.HeldSpeed(0, false, false));
+    }
+
+    /// <summary>
     /// A stumble is asked from behind, so it throws the child forwards: first a big one for a leg, going round the legs from the rolled one, then a
     /// light one for any part; none when no part has one.
     /// </summary>
