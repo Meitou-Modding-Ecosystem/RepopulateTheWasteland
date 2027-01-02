@@ -262,6 +262,63 @@ public sealed class BoardTests
         Assert.Equal("name|3.0", family[1].Cells[1].Argument);
     }
 
+    /// <summary>
+    /// The search matches any part of any text, ignoring case and outer spaces, and an empty search matches everything.
+    /// </summary>
+    [Fact]
+    public void SearchMatchesAnyPartIgnoringCase()
+    {
+        Assert.True(BoardWindow.Matches("", "Ana"));
+        Assert.True(BoardWindow.Matches("   ", (string?)null));
+        Assert.True(BoardWindow.Matches(" NA ", "Ana"));
+        Assert.True(BoardWindow.Matches("shek", "Ana", "Shek"));
+        Assert.False(BoardWindow.Matches("bo", "Ana", null, "Shek"));
+    }
+
+    /// <summary>
+    /// The People tab's search keeps those whose name, race or partner holds it.
+    /// </summary>
+    [Fact]
+    public void PeopleSearchKeepsNameRaceOrPartner()
+    {
+        var view = new FamilyView(new Dictionary<CharacterId, PersonView>
+        {
+            [new(1, 0)] = Person("Zed", null, null) with { Race = "Shek" },
+            [new(2, 0)] = Person("Ana", null, null),
+            [new(3, 0)] = Person("Bo", null, null),
+        }.ToFrozenDictionary());
+
+        Assert.Equal(["Ana", "Bo", "Zed"], BoardWindow.People(view, "").Select(r => r.Cells[0].Text));
+        Assert.Equal(["Zed"], BoardWindow.People(view, "sHe").Select(r => r.Cells[0].Text));
+        Assert.Equal(["Ana"], BoardWindow.People(view, "ANA").Select(r => r.Cells[0].Text));
+        Assert.Equal(["Ana", "Bo"], BoardWindow.People(view, "green").Select(r => r.Cells[0].Text));
+        Assert.Empty(BoardWindow.People(view, "Cy"));
+    }
+
+    /// <summary>
+    /// A Bonds side's search keeps the squad's people whose name or race holds it, in the squad's order, and an open squad list keeps the squads
+    /// named so or holding such a person.
+    /// </summary>
+    [Fact]
+    public void BondsSideSearchFiltersPeopleAndSquads()
+    {
+        var ana = new BondPerson(new CharacterId(1, 0), "Ana", Temper.Honorable, Kin.Greenlander, "Greenlander");
+        var bo = new BondPerson(new CharacterId(2, 0), "Bo", Temper.Brave, Kin.Scorchlander, "Scorchlander");
+        var cy = new BondPerson(new CharacterId(3, 0), "Cy", Temper.Smart, Kin.Shek, "Shek");
+        var first = new BondSquad(1, "Diggers", [ana, bo]);
+        var second = new BondSquad(2, "Guards", [cy]);
+        var view = BondView.Empty with { Squads = [first, second] };
+
+        Assert.Equal([ana, bo], BoardWindow.PeopleFound(first, ""));
+        Assert.Equal([bo], BoardWindow.PeopleFound(first, "scorch"));
+        Assert.Empty(BoardWindow.PeopleFound(first, "Cy"));
+
+        Assert.Equal([first, second], BoardWindow.SquadsFound(view, ""));
+        Assert.Equal([second], BoardWindow.SquadsFound(view, "cy"));
+        Assert.Equal([first], BoardWindow.SquadsFound(view, "dig"));
+        Assert.Empty(BoardWindow.SquadsFound(view, "zzz"));
+    }
+
     static PersonView Person(string name, int? daysLeft, int? growing) =>
         new([], daysLeft, daysLeft is null ? null : Stage.Early, growing, null, null, [], [], default, null, name, "Greenlander");
 }

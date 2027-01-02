@@ -51,12 +51,12 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   short for it) so its bottom row stays clear of the game's message strip, with six tabs (`Ui/BoardWindow.cs`). It is drawn 1120 by 660
   design units, scaled with the player's text (the engine draws text at the screen's size) and by the setting **Family planning window size
   (%)**, which its **−** and **+** buttons beside the close button also change (50 to 300%, never past the screen; `Ui/WindowZoom.cs`, the
-  same rule as the Storage mod's window).
+  same rule as the Storage mod's window). A search (any part, ignoring case) stays while the window is closed; typing in a box sends no game hotkeys.
 
   | Tab | Shows | Actions |
   | --- | --- | --- |
-  | People | every grown player character: race, sire and birth roles, partners | cycle **Sire** / **Birth**: the race's default, yes, no |
-  | Bonds | a squad picker and its people on each side (each with their level with the person picked across); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner, any encouragement | **Encourage them** / **Stop encouraging**; **Pair as a couple**, once courting (any level with the setting) |
+  | People | every grown player character: race, sire and birth roles, partners | cycle **Sire** / **Birth**: the race's default, yes, no; **Search** right of the tabs keeps those whose name, race or partner holds the text |
+  | Bonds | a squad picker, a **Search** box and its people on each side (each with their level with the person picked across; the search keeps those whose name or race holds the text, and an open squad list the squads named so or holding such a person); between them the picked pair: personalities and races and how each takes to the other, level, bond days, days to courting, what last raised it, any partner, any encouragement | **Encourage them** / **Stop encouraging**; **Pair as a couple**, once courting (any level with the setting) |
   | Couples | each couple once: trying, bed animation; a couple's animations beside the furniture panel | switch trying, open the couple's animations (On/Off, Swap parts), **Unpair** |
   | Family | pregnancies, growing children and their parents | **Name** opens the character editor on the child |
   | Animations | every couple animation, the mod it comes from, its clips by part, beside the furniture panel | **On/Off** and **Swap parts** for everyone (Settings) |

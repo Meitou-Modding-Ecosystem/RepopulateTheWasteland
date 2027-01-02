@@ -391,5 +391,8 @@
   "Hide this branch": "Ocultar este ramo",
   "Titles: {1}": "Títulos: {1}",
   "From {1}": "De {1}",
-  "There was no room to carry the baby of {1} and {2}, so it was laid on the ground beside {1}. Pick it up or put it in a crib.": "Não havia espaço para carregar o bebê de {1} e {2}, então ele foi deitado no chão ao lado de {1}. Pegue-o ou coloque-o num berço."
+  "There was no room to carry the baby of {1} and {2}, so it was laid on the ground beside {1}. Pick it up or put it in a crib.": "Não havia espaço para carregar o bebê de {1} e {2}, então ele foi deitado no chão ao lado de {1}. Pegue-o ou coloque-o num berço.",
+  "Search": "Buscar",
+  "Nobody matches the search.": "Ninguém corresponde à busca.",
+  "Type any part of a name or a race.": "Digite parte de um nome ou de uma raça."
 }
