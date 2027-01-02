@@ -121,6 +121,19 @@ public sealed class ToddlerTests
     }
 
     /// <summary>
+    /// A fighter runs at its foe both near it and on a long path chase: the child on a long run at a bandit never tripped while only the near run
+    /// counted.
+    /// </summary>
+    [Fact]
+    public void ALongChaseCountsAsRunningAtTheFoe()
+    {
+        Assert.True(Toddler.Charging(true, -1));
+        Assert.True(Toddler.Charging(false, 12));
+        Assert.True(Toddler.Charging(false, 0));
+        Assert.False(Toddler.Charging(false, -1));
+    }
+
+    /// <summary>
     /// A stumble is asked from behind, so it throws the child forwards: first a big one for a leg, going round the legs from the rolled one, then a
     /// light one for any part; none when no part has one.
     /// </summary>

@@ -122,10 +122,16 @@ public static class Toddler
 
     /// <summary>
     /// Whether a child may stumble now: on its own feet, out of a bed, cage or seat, not carried, not trading blows and walking. Running at a
-    /// foe (<paramref name="charging"/>, out of the combat stance) counts as walking, not as fighting.
+    /// foe (<paramref name="charging"/>: out of the combat stance near it, or on a path chase from afar) counts as walking, not as fighting.
     /// </summary>
     public static bool MayStumble(bool standing, bool held, bool carried, bool fighting, bool charging, float speed) =>
         standing && !held && !carried && (!fighting || charging) && speed > MovingSpeed;
+
+    /// <summary>
+    /// Whether a fighter is running at its foe: out of the combat stance near it (<c>CharacterCold.CombatRunning</c>) or on a path chase from afar
+    /// (<paramref name="chaseTarget"/>, <c>SteerState.ChaseTarget</c>, -1: none), as the engine's own approach test reads it.
+    /// </summary>
+    public static bool Charging(bool combatRunning, int chaseTarget) => combatRunning || chaseTarget >= 0;
 
     /// <summary>
     /// The speed, units a second, over which a child counts as walking for a stumble.

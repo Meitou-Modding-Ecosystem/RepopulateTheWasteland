@@ -516,7 +516,7 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
     its race's running speed range (character modifier, same key, `BodyNumber.RunSpeed` Cap), which holds its top speed running at a foe too
     and shows in the stats panel once the engine recomputes it.
   - Stumbles: every 10 to 30 seconds while it walks on its own feet (not in a bed, cage or seat, carried or trading blows; running at a foe
-    counts as walking), for 2 game days (setting "First steps (days)"; 0: none) or until its Athletics reaches 10, whichever comes first. A
+    counts as walking, near it (`CombatRunning`) or on a path chase from afar (`Steer.ChaseTarget`)), for 2 game days (setting "First steps (days)"; 0: none) or until its Athletics reaches 10, whichever comes first. A
     stumble is the engine's hit reaction from behind (`CombatSystem.StumbleChooser`, side 1), which throws the body forwards: a big one for a
     leg ("back blow low", about 2 m forwards), else a light one for any part ("back blow light"), from a part rolled per stumble; played as a
     mod clip for its length while the cap stops it out of a fight. The front reactions knock the body backwards, so they are not used.

@@ -1475,7 +1475,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         float speed = world.Characters.Next[who.Slot].Velocity.Length();
         bool standing = cold.Medical is { Standing: true };
         bool held = cold.InSomething != HeldState.None;
-        if (!Toddler.MayStumble(standing, held, !cold.CarriedBy.IsNone, cold.InCombat, cold.CombatRunning, speed)) return false;
+        bool charging = Toddler.Charging(cold.CombatRunning, cold.Steer?.ChaseTarget ?? -1);
+        if (!Toddler.MayStumble(standing, held, !cold.CarriedBy.IsNone, cold.InCombat, charging, speed)) return false;
         if (cold.ModClip is { } playing && playing.Until >= tick) return false;
         if (world.SystemOf<CombatSystem>()?.StumbleChooser is not { } choose || world.SystemOf<Meitou.Simulation.Movement.AnimationSystem>()?.Library is not { } library)
             return false;
