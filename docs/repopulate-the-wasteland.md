@@ -75,11 +75,14 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   selected one) in a window the size of the board's, scaled by the same setting (`Ui/LineageWindow.cs`). Esc closes a title menu, then the
   window.
 - The tree is everyone joined to that character through any line of the family book, the dead and relatives other mods registered without a
-  character included, and babies not yet aged up (a card named Baby under both parents, id `LineageGraph.BabyId`) (`Families/LineageGraph.cs`). Founders (people with no parents in the tree) head it, the viewer's ancestors first.
+  character included, and babies not yet aged up (a card named Baby under both parents showing its Baby item's inventory icon, id `LineageGraph.BabyId`) (`Families/LineageGraph.cs`). Founders (people with no parents in the tree) head it, the viewer's ancestors first.
   Each person's children hang below them in one group per other parent, oldest first. A partner with no parents in the tree who is not placed
-  elsewhere stands beside the person. One partner beside: the group's line drops from between the two. Several: each group's line drops from
-  under its own partner, each bar a little lower than the last, and the bar names the partner ("with ..."), as it names a child's other parent
-  placed elsewhere. Everyone appears once
+  elsewhere stands beside the person, joined to them by a couple line; siblings are never joined side by side. One partner stands on the
+  right; several alternate outward from the left (the first left, the second right, the third further left). A partner next to the person is
+  joined straight across at the portraits' middle and their children's line drops from its middle; one further out by a line over the cards,
+  higher for each step out (so no lines cross), their children's line dropping through the gap beside them. Each partner stands as near over
+  their own children as that allows, the person over the children they have with no partner beside them. With several partners each bar names
+  its partner ("with ..."), as it names a child's other parent placed elsewhere. Everyone appears once
   (`Families/LineageLayout.cs`).
 - A card: the first title, the portrait (`UiNode.PortraitOf`, Meitou 0.42.0, set by reflection; initials on older Meitou and for people with no
   character), the name, and a row of buttons. The viewer's card is blue (#243D56). The dead (the game's dead mark, not only a body gone) and people not in the world are greyed. Clicking a
