@@ -130,6 +130,9 @@
       <_PlayLevelRoot Include="@(PlayMod->'%(RootDir)%(Directory)leveldata')" Folder="leveldata" />
       <_PlayLevelRoot Include="@(PlayMod->'%(RootDir)%(Directory)newland')" Folder="newland" />
       <_PlayLevelRoot Remove="@(_PlayLevelRoot)" Condition="!Exists('%(Identity)')" />
+    </ItemGroup>
+    <!-- Only with a folder to read: an empty batch would make the wildcard the whole drive's. -->
+    <ItemGroup Condition="'@(_PlayLevelRoot)' != ''">
       <_PlayLevelFile Include="%(_PlayLevelRoot.Identity)/**/*" ModName="%(_PlayLevelRoot.ModName)" Folder="%(_PlayLevelRoot.Folder)" />
       <_PlayLevelFile>
         <Deployed>$(KenshiModsDir)%(ModName)/%(Folder)/%(RecursiveDir)%(Filename)%(Extension)</Deployed>
