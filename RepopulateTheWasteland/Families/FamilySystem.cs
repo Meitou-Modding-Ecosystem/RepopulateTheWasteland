@@ -220,6 +220,11 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     public Func<string, bool, float?> AdultMinHeight { get; init; } = (_, _) => null;
 
     /// <summary>
+    /// A race's character editor limits for a man (false) or woman (true), by race id; null when they aren't known (<see cref="EditorLimits"/>).
+    /// </summary>
+    public Func<string, bool, Meitou.Data.Characters.AppearanceLimits?> RaceLimits { get; init; } = (_, _) => null;
+
+    /// <summary>
     /// Why each couple's chosen animation did not play the last time they lay together (by the couple's lasting ids); none while it plays.
     /// </summary>
     readonly Dictionary<(ulong, ulong), string?> _staging = [];
@@ -1115,7 +1120,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         line.AdultHeight = HeightOf(world, child);
 
         if (LookOf(world, child) is not { } adult) return;
-        var growing = ToddlerBody.Growing(adult);
+        var growing = ToddlerBody.Growing(adult, ToddlerBody.ShortestHorns(LimitsOf(world, child)));
         var toddler = Meitou.Data.Characters.CharacterDraft.Copy(adult);
         foreach (var (slider, (value, _)) in growing) toddler.Floats[slider] = value;
         Give(world, child, toddler);
@@ -1125,6 +1130,12 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         foreach (var (slider, (_, end)) in growing)
             if (slider != Inheritance.HeightSlider && start.Floats.TryGetValue(slider, out float from)) line.Body[slider] = (from, end);
     }
+
+    /// <summary>
+    /// The editor limits of <paramref name="who"/>'s race and sex, null when they aren't known.
+    /// </summary>
+    Meitou.Data.Characters.AppearanceLimits? LimitsOf(World world, CharacterId who) =>
+        world.Characters.Cold(who.Slot)?.Appearance is { } look ? RaceLimits(look.Race.StringId, look.Female) : null;
 
     /// <summary>
     /// Gives a growing child <paramref name="look"/> past the editor's limits where the engine can (a toddler is smaller than any grown body),
@@ -1353,6 +1364,16 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     readonly Dictionary<CharacterId, long> _stumbleUntil = [];
 
     /// <summary>
+    /// The children whose fixed speed the mod holds at <see cref="Toddler.StumbleHold"/> for a stumble (not saved: the engine does not save it).
+    /// </summary>
+    readonly HashSet<CharacterId> _heldStill = [];
+
+    /// <summary>
+    /// The races as their records have them, before any modifier, by RACE string id: a child's own running value is read from these.
+    /// </summary>
+    readonly Dictionary<string, Meitou.Data.Gameplay.Bodies.RaceData?> _ownRaces = new(StringComparer.Ordinal);
+
+    /// <summary>
     /// Keeps the Toddler effect on each growing child and First steps on each still walking up to speed or stumbling after standing up, then
     /// caps their speed and trips them up (docs/repopulate-the-wasteland.md "Growing up").
     /// </summary>
@@ -1389,7 +1410,8 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
 
     /// <summary>
     /// One check of a child's first steps: a stumble when one is due, it still stumbles and it walks, and its speed cap (none at all while it
-    /// stumbles), <paramref name="hours"/> after it stood up.
+    /// stumbles), <paramref name="hours"/> after it stood up. The cap is put on twice: as an engine speed cap, which holds at once but only out
+    /// of a fight, and as a cap on the running speed range, which holds the top speed itself, running at a foe included.
     /// </summary>
     void Step(World world, FamilySettings settings, CharacterId who, LastingId id, double hours, bool stumbles)
     {
@@ -1407,8 +1429,51 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
             _nextStumble[who] = NextStumble(world, id, tick);
         }
 
-        float cap = Toddler.Cap(world.Characters.Next[who.Slot].MaxSpeed, hours, settings.WalkUpDays);
+        float cap = Toddler.Cap(OwnRunValue(cold), hours, settings.WalkUpDays);
         cold.SpeedCaps.Set(Toddler.CapKey, stumbling ? 0 : cap);
+        HoldStill(who, cold, stumbling);
+        if (cold.Stats is { } stats)
+            world.Modifiers.ForCharacter(who).Set(Toddler.CapKey, RunSpeed, ModifierOp.Cap, Toddler.RangeCap(cap, stats.Scale));
+    }
+
+    /// <summary>
+    /// Holds a stumbling child still in a fight too, where the engine's speed caps do not reach: its fixed speed (<c>SpeedOverride</c>) at
+    /// <see cref="Toddler.StumbleHold"/>, so it stops and the stumble clip plays and throws it forwards (the engine plays a held clip only on a
+    /// character standing still). Gives the fixed speed back once the stumble is over; never takes one the mod did not set.
+    /// </summary>
+    void HoldStill(CharacterId who, CharacterCold cold, bool stumbling)
+    {
+        bool ours = _heldStill.Contains(who);
+        cold.SpeedOverride = Toddler.HeldSpeed(cold.SpeedOverride, stumbling, ours);
+        if (stumbling && cold.SpeedOverride == Toddler.StumbleHold) _heldStill.Add(who);
+        else _heldStill.Remove(who);
+    }
+
+    /// <summary>
+    /// The target of the first steps cap on the running speed range.
+    /// </summary>
+    static ModifierTarget RunSpeed => ModifierTarget.Of(BodyNumber.RunSpeed);
+
+    /// <summary>
+    /// The character's running value (its top speed unhurt, fed and unladen) from its race's own record, so the mod's cap on the range does not
+    /// feed back into it; its mover's top speed when the race is not a record.
+    /// </summary>
+    float OwnRunValue(CharacterCold cold)
+    {
+        var race = cold.Race is { StringId.Length: > 0 } now ? OwnRace(now.StringId) : null;
+        return race is not null && cold.Stats is { } stats ? Speed.RunValue(race, stats) : cold.MoverTopSpeed ?? TopSpeedDelay.NewMoverSpeed;
+    }
+
+    /// <summary>
+    /// The race of RACE string id <paramref name="raceId"/> as its record has it, read once; null when the id is not a race.
+    /// </summary>
+    Meitou.Data.Gameplay.Bodies.RaceData? OwnRace(string raceId)
+    {
+        if (_ownRaces.TryGetValue(raceId, out var known)) return known;
+
+        var race = data.Db.Find(raceId) is { Type: FcsRecordType.Race } record ? Meitou.Data.Gameplay.Bodies.RaceData.From(record, data.Db) : null;
+        _ownRaces[raceId] = race;
+        return race;
     }
 
     /// <summary>
@@ -1428,16 +1493,20 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
     {
         float speed = world.Characters.Next[who.Slot].Velocity.Length();
         bool standing = cold.Medical is { Standing: true };
-        if (!Toddler.MayStumble(standing, cold.InSomething != HeldState.None, !cold.CarriedBy.IsNone, cold.InCombat, speed)) return false;
+        bool held = cold.InSomething != HeldState.None;
+        bool charging = Toddler.Charging(cold.CombatRunning, cold.Steer?.ChaseTarget ?? -1);
+        if (!Toddler.MayStumble(standing, held, !cold.CarriedBy.IsNone, cold.InCombat, charging, speed)) return false;
         if (cold.ModClip is { } playing && playing.Until >= tick) return false;
         if (world.SystemOf<CombatSystem>()?.StumbleChooser is not { } choose || world.SystemOf<Meitou.Simulation.Movement.AnimationSystem>()?.Library is not { } library)
             return false;
 
         var parts = cold.Medical!.Parts.Select(p => p.Template.StringId).ToArray();
         if (parts.Length == 0) return false;
+        var legs = cold.Medical.Parts.Where(p => p.Template.Type == Meitou.Data.Gameplay.Bodies.BodyPartType.Leg).Select(p => p.Template.StringId).ToArray();
         int start = (int)(Roll(world, id.Value, StumbleSalt + 1, (int)(tick & int.MaxValue)) * parts.Length) % parts.Length;
         float roll = Roll(world, id.Value, StumbleSalt + 2, (int)(tick & int.MaxValue));
-        if (Toddler.Stumble(parts, start, part => choose(cold, part, false, 0, roll)) is not { } clip) return false;
+        var stumble = Toddler.Stumble(legs, parts, start, (part, big) => choose(cold, part, big, Toddler.StumbleFromBehind, roll));
+        if (stumble is not { } clip) return false;
 
         long end = tick + Math.Max(1, (long)MathF.Ceiling(clip.Seconds / world.TickSeconds));
         cold.ModClip = new Meitou.Simulation.Carriers.ModClip(library.Definitions[clip.Clip].Name, end);
@@ -1453,7 +1522,15 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         _firstSteps.Remove(who);
         _nextStumble.Remove(who);
         _stumbleUntil.Remove(who);
-        if (world.Characters.TryResolveNext(who, out int slot)) world.Characters.Cold(slot)?.SpeedCaps.Remove(Toddler.CapKey);
+        if (!world.Characters.TryResolveNext(who, out int slot) || world.Characters.Cold(slot) is not { } cold)
+        {
+            _heldStill.Remove(who);
+            return;
+        }
+
+        HoldStill(who, cold, false);
+        cold.SpeedCaps.Remove(Toddler.CapKey);
+        if (cold.Stats is not null) world.Modifiers.ForCharacter(who).Remove(Toddler.CapKey, RunSpeed, ModifierOp.Cap);
     }
 
     #endregion
@@ -1719,6 +1796,7 @@ public sealed class FamilySystem(PopulationData data, PopulationSystem? populati
         _firstSteps.Clear();
         _nextStumble.Clear();
         _stumbleUntil.Clear();
+        _heldStill.Clear();
         Nursery.Loaded();
         Recovery(world, settings, world.GameHours);
         Publish(world, settings, world.GameHours);

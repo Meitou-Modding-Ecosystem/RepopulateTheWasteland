@@ -1,5 +1,6 @@
 using System.Reflection;
 using Meitou.Data;
+using Meitou.Data.Characters;
 using Meitou.Data.Fcs;
 using Meitou.Simulation;
 using Meitou.Simulation.Population;
@@ -40,10 +41,32 @@ public static class ToddlerBody
     };
 
     /// <summary>
-    /// The sliders a toddler grows from: the body's (where <paramref name="adult"/> has them, or <see cref="AlwaysSet"/>) and the face's, each
-    /// with its toddler value and the adult value it grows to.
+    /// The horn length poses of a race's editor (a Shek's <c>bone_horns_top_short</c>, <c>bone_horns_bottom_short</c> and
+    /// <c>bone_horns_body_short</c>), each at the weight of its slider's end with the shortest horns (its <c>max</c>; a pose's weight is the
+    /// slider × 0.01); empty for a race without horns or unknown limits.
     /// </summary>
-    public static Dictionary<string, (float Start, float Adult)> Growing(FcsRecord adult)
+    public static Dictionary<string, float> ShortestHorns(AppearanceLimits? limits)
+    {
+        var horns = new Dictionary<string, float>(StringComparer.Ordinal);
+        if (limits is null) return horns;
+
+        foreach (var range in limits.Ranges)
+            if (range.Target is { } pose && IsHornLength(pose)) horns[pose] = range.Max * 0.01f;
+        return horns;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="pose"/> shortens horns as it grows (a Shek's <c>bone_horns_*_short</c>).
+    /// </summary>
+    static bool IsHornLength(string pose) =>
+        pose.Contains("horns", StringComparison.OrdinalIgnoreCase) && pose.EndsWith("_short", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The sliders a toddler grows from: the body's (where <paramref name="adult"/> has them, or <see cref="AlwaysSet"/>), the face's and the
+    /// horns' (<paramref name="horns"/>, <see cref="ShortestHorns"/>: a newborn Shek starts with the shortest), each with its toddler value and
+    /// the adult value it grows to.
+    /// </summary>
+    public static Dictionary<string, (float Start, float Adult)> Growing(FcsRecord adult, IReadOnlyDictionary<string, float>? horns = null)
     {
         var growing = new Dictionary<string, (float, float)>(StringComparer.Ordinal);
         foreach (var (slider, value) in Start)
@@ -53,6 +76,8 @@ public static class ToddlerBody
             float own = Own(adult, pose, 0);
             growing[pose] = (own + offset, own);
         }
+
+        foreach (var (pose, shortest) in horns ?? new Dictionary<string, float>()) growing[pose] = (shortest, Own(adult, pose, 0));
 
         return growing;
     }
