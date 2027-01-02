@@ -511,11 +511,15 @@ Pregnancy, children and families. Design and decisions: the design doc linked in
   building, repairing doors and dismantling, through the postpartum prefixes (`Families/PostpartumWork.cs`; with Postpartum too, both apply).
 - First steps (`Families/Toddler.cs`), counted from standing up, with the First steps effect (`rtw.first.steps`, plain) while either lasts:
   - Speed: a speed cap (key `repopulate.the.wasteland.first.steps`) starting at 3 of the game's mph and rising evenly to the child's own top
-    speed over 5 game days (setting "Walking up to speed (days)"; 0: none); never above its own top speed. The engine's run speed line in the
-    stats panel leaves mods' caps out, so the effect's description says it.
-  - Stumbles: every 10 to 30 seconds while it walks on its own feet (not in a bed, cage or seat, carried or fighting), for 2 game days (setting
-    "First steps (days)"; 0: none) or until its Athletics reaches 10, whichever comes first. A stumble is the engine's light hit reaction from
-    the front (`CombatSystem.StumbleChooser`, for a body part rolled per stumble), played as a mod clip for its length while the cap stops it.
+    speed over 5 game days (setting "Walking up to speed (days)"; 0: none); never above its own top speed. "Its own" is the running value its
+    race's record and its Athletics give (unhurt, fed, unladen). The engine's speed caps hold only out of a fight, so the same cap is also put on
+    its race's running speed range (character modifier, same key, `BodyNumber.RunSpeed` Cap), which holds its top speed running at a foe too
+    and shows in the stats panel once the engine recomputes it.
+  - Stumbles: every 10 to 30 seconds while it walks on its own feet (not in a bed, cage or seat, carried or trading blows; running at a foe
+    counts as walking), for 2 game days (setting "First steps (days)"; 0: none) or until its Athletics reaches 10, whichever comes first. A
+    stumble is the engine's hit reaction from behind (`CombatSystem.StumbleChooser`, side 1), which throws the body forwards: a big one for a
+    leg ("back blow low", about 2 m forwards), else a light one for any part ("back blow light"), from a part rolled per stumble; played as a
+    mod clip for its length while the cap stops it out of a fight. The front reactions knock the body backwards, so they are not used.
     A stumble due while it stands still waits until it walks. The stumble clock is not saved: a load rolls it again.
 
 ## Settings
