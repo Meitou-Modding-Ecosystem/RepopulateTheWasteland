@@ -426,9 +426,9 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
     {
         foreach (var (noticer, partner) in new[] { (pair.Low, pair.High), (pair.High, pair.Low) })
         {
-            if (RemarkDue(world.Seed, pair.Bond, noticer.Lasting, partner.Lasting, today) is not { } third) continue;
+            if (RemarkDue(world.Seed, pair.Bond, noticer.Lasting, partner.Lasting, today, world.GameHours) is not { } third) continue;
 
-            pair.Bond.Remarked(noticer.Lasting, today);
+            pair.Bond.Remarked(noticer.Lasting, world.GameHours);
             var chain = PlayRemark(world, speech, pair, noticer, third, today);
             LogRemark(pair, noticer, third.Lasting, chain, world.GameHours, "the day's chance");
             return chain;
@@ -473,7 +473,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
             if (CloseRemarks.Third(state.Bonds, state.Families, noticer.Lasting, partner.Lasting, state.Courting, state.People.ContainsKey)
                 is not { } third) continue;
 
-            pair.Bond.Remarked(noticer.Lasting, today);
+            pair.Bond.Remarked(noticer.Lasting, now);
             var chain = PlayRemark(world, speech, pair, noticer, state.People[third], today);
             LogRemark(pair, noticer, third, chain, now, "teed up");
             return chain;
@@ -484,13 +484,14 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
     }
 
     /// <summary>
-    /// The third character <paramref name="noticer"/> remarks on today, when the remark is due: none made today, today's roll
+    /// The third character <paramref name="noticer"/> remarks on today, when the remark is due: none made in the last day
+    /// (<see cref="CloseRemarks.Rested"/>), today's roll
     /// (<see cref="CloseRemarks.Rolls"/>) lets it come, and <paramref name="partner"/> is courting someone (<see cref="CloseRemarks.Third"/>).
     /// Null otherwise.
     /// </summary>
-    BondMember? RemarkDue(ulong seed, Bond bond, LastingId noticer, LastingId partner, long today)
+    BondMember? RemarkDue(ulong seed, Bond bond, LastingId noticer, LastingId partner, long today, double hours)
     {
-        if (_now is not { } now || bond.RemarkDay(noticer) >= today) return null;
+        if (_now is not { } now || !CloseRemarks.Rested(bond.RemarkAt(noticer), hours)) return null;
         if (!CloseRemarks.Rolls(seed, noticer, partner, today, purpose)) return null;
 
         return CloseRemarks.Third(now.Bonds, now.Families, noticer, partner, now.Courting, now.People.ContainsKey) is { } third

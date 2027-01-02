@@ -171,7 +171,7 @@ public sealed class MultiplePartnersTests
     {
         var book = new BondBook();
         var bond = book.Get(Bo, Ana);
-        bond.Remarked(Bo, 9);
+        bond.Remarked(Bo, 9.5);
         book.Get(Cy, Di).Days = 2;
 
         using var stream = new MemoryStream();
@@ -181,9 +181,9 @@ public sealed class MultiplePartnersTests
         read.Read(stream);
 
         var back = read.Find(Ana, Bo)!;
-        Assert.Equal((-1L, 9L), (back.RemarkDayA, back.RemarkDayB));
-        Assert.Equal(9L, back.RemarkDay(Bo));
-        Assert.Equal(-1L, read.Find(Cy, Di)!.RemarkDayA);
+        Assert.Equal((double.NegativeInfinity, 9.5), (back.RemarkAtA, back.RemarkAtB));
+        Assert.Equal(9.5, back.RemarkAt(Bo));
+        Assert.Equal(double.NegativeInfinity, read.Find(Cy, Di)!.RemarkAtA);
 
         using var old = new MemoryStream();
         using (var w = new BinaryWriter(old, System.Text.Encoding.UTF8, leaveOpen: true))
@@ -195,6 +195,38 @@ public sealed class MultiplePartnersTests
         old.Position = 0;
         read.Read(old);
         Assert.Empty(read.Bonds);
+    }
+
+    /// <summary>
+    /// A version 4 book's remark days read as the start of that day, and -1 as none.
+    /// </summary>
+    [Fact]
+    public void Version4RemarkDaysReadAsHours()
+    {
+        var book = new BondBook();
+        var bond = book.Get(Ana, Bo);
+        using var v5 = new MemoryStream();
+        book.Write(v5);
+        var bytes = v5.ToArray();
+
+        using var v4 = new MemoryStream();
+        using (var w = new BinaryWriter(v4, System.Text.Encoding.UTF8, leaveOpen: true))
+        {
+            w.Write(4);
+            w.Write(bytes, 4, bytes.Length - 8);
+            w.Write(1);
+            w.Write(bond.A.Value);
+            w.Write(bond.B.Value);
+            w.Write(3L);
+            w.Write(-1L);
+        }
+
+        v4.Position = 0;
+        var read = new BondBook();
+        read.Read(v4);
+
+        var back = read.Find(Ana, Bo)!;
+        Assert.Equal((72.0, double.NegativeInfinity), (back.RemarkAtA, back.RemarkAtB));
     }
 
     #endregion

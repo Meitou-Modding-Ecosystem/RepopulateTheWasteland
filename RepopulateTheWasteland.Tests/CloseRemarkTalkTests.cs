@@ -64,6 +64,33 @@ public sealed class CloseRemarkTalkTests
         Assert.Equal(1, shown);
     }
 
+    /// <summary>
+    /// A remark late one day doesn't come again just after midnight, even on a day whose chance would let it: a partner waits a full day.
+    /// </summary>
+    [Fact]
+    public void NoSecondRemarkAfterMidnight()
+    {
+        var scene = new Scene();
+        long day = Enumerable.Range(1, 50).First(d => CloseRemarks.Rolls(scene.World.Seed, scene.Invex.Lasting, scene.Berdo.Lasting, d, RngPurpose.Test));
+        scene.Talk.TeeUpRemark(BondBook.Key(scene.Invex.Lasting, scene.Berdo.Lasting));
+
+        var said = scene.Run(120, day * 24 - 0.5);
+        int shown = said.Where((s, i) => s.Contains("Lemon") && (i == 0 || !said[i - 1].Contains("Lemon"))).Count();
+
+        Assert.Equal(1, shown);
+    }
+
+    /// <summary>
+    /// The rule: a remark waits a full day after the last, and a partner who never remarked may remark now.
+    /// </summary>
+    [Fact]
+    public void RemarksWaitAFullDay()
+    {
+        Assert.True(CloseRemarks.Rested(double.NegativeInfinity, 0));
+        Assert.False(CloseRemarks.Rested(23.65, 24.2));
+        Assert.True(CloseRemarks.Rested(23.65, 47.65));
+    }
+
     sealed class Scene
     {
         public readonly World World;
@@ -97,12 +124,12 @@ public sealed class CloseRemarkTalkTests
         /// <summary>
         /// Runs <paramref name="checks"/> talk checks a game minute apart, returning every line the chains showed.
         /// </summary>
-        public List<string> Run(int checks)
+        public List<string> Run(int checks, double from = 30)
         {
             var said = new List<string>();
             for (int i = 0; i < checks; i++)
             {
-                Talk.Check(World, Speech, Bonds, Families, [Invex, Berdo, Meilan, Lemon], Settings, 30 + i / 60.0);
+                Talk.Check(World, Speech, Bonds, Families, [Invex, Berdo, Meilan, Lemon], Settings, from + i / 60.0);
                 for (int t = 0; t < 10; t++) World.RunTick();
                 said.Add(string.Join(" | ", Speech.PublishSpeech().Select(b => b.Text)));
             }
