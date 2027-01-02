@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.65.1",
+    "lines": [
+      "The Family planning search label is no longer cut short at the smallest window size, and picking a squad on the Bonds tab clears that side's search."
+    ]
+  },
+  {
+    "version": "0.65.0",
+    "lines": [
+      "The Family planning window has search boxes: one on the People tab, and one on each side of the Bonds tab. Type part of a name or a race to find someone."
+    ]
+  },
+  {
     "version": "0.64.6",
     "lines": [
       "A child on its first steps now really stumbles when it runs at a foe: it stops and lurches forwards instead of running on."

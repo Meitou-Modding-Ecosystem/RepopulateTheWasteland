@@ -102,7 +102,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// <summary>
     /// The registered styles and action.
     /// </summary>
-    string _window = "", _title = "", _text = "", _dim = "", _button = "", _active = "", _row = "", _rowOn = "", _action = "";
+    string _window = "", _title = "", _text = "", _dim = "", _button = "", _active = "", _row = "", _rowOn = "", _field = "", _action = "";
 
     /// <summary>
     /// Nodes made this frame, for unique ids.
@@ -190,6 +190,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         SizeButtons(panel);
         panel.Children.Add(Button("×", "close", Width - Margin - 32, 12, 32));
         Tabs(panel);
+        if (_tab == Tab.People) PeopleSearch(panel);
         if (_tab == Tab.Bonds) BondsTab(panel, bonds()?.View ?? BondView.Empty, family.View);
         else Page(panel, rows, pages);
         if (ShowsFurniture) FurniturePanel(panel, family);
@@ -239,7 +240,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// </summary>
     void Page(UiNode panel, List<Row> rows, int pages)
     {
-        if (rows.Count == 0) panel.Children.Add(Label(Empty(_tab), Margin, ListTop, ShowsFurniture ? ListWidth : Width - Margin * 2, RowHeight, _dim));
+        if (rows.Count == 0) panel.Children.Add(Label(_tab == Tab.People && _peopleSearch.Trim().Length > 0 ? NoMatch : Empty(_tab), Margin, ListTop, ShowsFurniture ? ListWidth : Width - Margin * 2, RowHeight, _dim));
 
         var shown = rows.Skip(_page * PerPage).Take(PerPage).ToList();
         if (_tab == Tab.Races && rows.Count > 0) shown.Insert(0, RaceHeader());
@@ -327,6 +328,94 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
 
     #endregion
 
+    #region Search
+
+    /// <summary>
+    /// The People tab's search, and each Bonds side's (left, right): what the player typed, kept while the window is closed.
+    /// </summary>
+    string _peopleSearch = "";
+
+    readonly string[] _sideSearch = ["", ""];
+
+    /// <summary>
+    /// The longest search a box takes.
+    /// </summary>
+    const int MaxSearch = 40;
+
+    /// <summary>
+    /// The least width of a search box's Search label.
+    /// </summary>
+    const float SearchLabel = 76;
+
+    /// <summary>
+    /// The width the Search label <paramref name="text"/> takes at the player's <paramref name="size"/>: the engine draws no text under the
+    /// screen's size, so under 100% the label shrinks less than the window and was cut to "Searc" at the smallest size.
+    /// </summary>
+    public static float SearchLabelWidth(string text, float size) =>
+        Math.Max(SearchLabel, text.Length * CharWidth * 0.9f / Math.Clamp(size, 0.1f, 1) + CellRoom);
+
+    /// <summary>
+    /// The Search label and its box from <paramref name="left"/> at <paramref name="top"/>, <paramref name="width"/> wide in all.
+    /// </summary>
+    void SearchRow(UiNode panel, string id, string text, string argument, float left, float top, float width)
+    {
+        string label = ModText.Get("Search");
+        float labelWidth = Math.Min(SearchLabelWidth(label, _zoom.Size), width / 2);
+        panel.Children.Add(Label(label, left, top, labelWidth, 28, _dim));
+        panel.Children.Add(SearchBox(id, text, argument, left + labelWidth, top, width - labelWidth));
+    }
+
+    /// <summary>
+    /// What an empty list says when a search hides everyone.
+    /// </summary>
+    static string NoMatch => ModText.Get("Nobody matches the search.");
+
+    /// <summary>
+    /// Whether any of <paramref name="texts"/> holds <paramref name="search"/> (any part, ignoring case and the search's outer spaces); everything
+    /// matches an empty search.
+    /// </summary>
+    public static bool Matches(string search, params string?[] texts)
+    {
+        string wanted = search.Trim();
+        return wanted.Length == 0 || texts.Any(t => t is not null && t.Contains(wanted, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// The People tab's search, right of the tab buttons.
+    /// </summary>
+    void PeopleSearch(UiNode panel)
+    {
+        float left = Margin + Enum.GetValues<Tab>().Length * 138 + 8;
+        SearchRow(panel, "rtw-board-search-people", _peopleSearch, "search|people", left, TabsTop, Width - Margin - left);
+    }
+
+    /// <summary>
+    /// A search box with a steady id (the box keeps the keys while the window is drawn again) whose every change runs <paramref name="argument"/>.
+    /// While it has the keys the game's hotkeys stay off: the engine gives them to the box.
+    /// </summary>
+    UiNode SearchBox(string id, string text, string argument, float x, float y, float w) => new(id, UiNodeKind.TextBox)
+    {
+        Placement = _zoom.At(x, y, w, 28),
+        Text = text,
+        Style = _field,
+        TextScale = TextScale(_field),
+        MaxLength = MaxSearch,
+        Action = _action,
+        Argument = argument,
+        Tooltip = ModText.Get("Type any part of a name or a race."),
+    };
+
+    /// <summary>
+    /// Keeps a search box's text: <paramref name="which"/> is <c>people</c> or a Bonds side.
+    /// </summary>
+    void Search(string which, string text)
+    {
+        if (which == "people") (_peopleSearch, _page) = (text, 0);
+        else if (int.TryParse(which, out int side) && side is 0 or 1) _sideSearch[side] = text;
+    }
+
+    #endregion
+
     #region Bonds tab
 
     /// <summary>
@@ -374,9 +463,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         panel.Children.Add(Button(ModText.Format("Squad: {1}", squad.Name), $"open|{side}", x, ListTop, SideWidth, tooltip: ModText.Get("Click to choose a squad."),
             style: _open == side ? _active : null));
 
+        SearchRow(panel, $"rtw-board-search-{side}", _sideSearch[side], $"search|{side}", x, ListTop + 36, SideWidth);
+
         var list = new UiNode($"rtw-board-side{side}", UiNodeKind.ScrollView)
         {
-            Placement = _zoom.At(x, ListTop + 40, SideWidth, Height - ListTop - 40 - Margin),
+            Placement = _zoom.At(x, ListTop + 72, SideWidth, Height - ListTop - 72 - Margin),
             ScrollStep = RowHeight * _zoom.Scale,
         };
         if (_open == side) SquadButtons(list, view, side);
@@ -389,12 +480,30 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// </summary>
     void SquadButtons(UiNode list, BondView view, int side)
     {
-        for (int i = 0; i < view.Squads.Count; i++)
+        var squads = SquadsFound(view, _sideSearch[side]);
+        if (squads.Count == 0) list.Children.Add(Label(NoMatch, 0, 0, SideWidth - 18, RowHeight, _dim));
+        for (int i = 0; i < squads.Count; i++)
         {
-            var squad = view.Squads[i];
+            var squad = squads[i];
             list.Children.Add(Button($"{squad.Name} ({squad.People.Count})", $"squad|{side}|{squad.Id}", 0, i * RowHeight, SideWidth - 18));
         }
     }
+
+    /// <summary>
+    /// The squads an open squad list shows for <paramref name="search"/>: those whose name or someone's name or race holds it.
+    /// </summary>
+    public static List<BondSquad> SquadsFound(BondView view, string search) =>
+        [.. view.Squads.Where(q => Matches(search, q.Name) || q.People.Any(p => PersonFound(p, search)))];
+
+    /// <summary>
+    /// The people of <paramref name="squad"/> a side shows for <paramref name="search"/>, in the squad's order.
+    /// </summary>
+    public static List<BondPerson> PeopleFound(BondSquad squad, string search) => [.. squad.People.Where(p => PersonFound(p, search))];
+
+    /// <summary>
+    /// Whether <paramref name="person"/>'s name or race holds <paramref name="search"/>.
+    /// </summary>
+    static bool PersonFound(BondPerson person, string search) => Matches(search, person.Name, Race(person));
 
     /// <summary>
     /// The squad's people, the picked one highlighted.
@@ -402,9 +511,11 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     void PeopleButtons(UiNode list, BondView view, BondSquad squad, int side)
     {
         var other = _pick[1 - side];
-        for (int i = 0; i < squad.People.Count; i++)
+        var people = PeopleFound(squad, _sideSearch[side]);
+        if (people.Count == 0 && squad.People.Count > 0) list.Children.Add(Label(NoMatch, 0, 0, SideWidth - 18, RowHeight, _dim));
+        for (int i = 0; i < people.Count; i++)
         {
-            var person = squad.People[i];
+            var person = people[i];
             string text = PersonText(view, person, other);
             list.Children.Add(Button(text, $"pick|{side}|{Arg(person.Id)}", 0, i * RowHeight, SideWidth - 18,
                 style: person.Id == _pick[side] ? _active : null));
@@ -552,12 +663,14 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         id.IsNone ? null : view.Squads.SelectMany(q => q.People).FirstOrDefault(p => p.Id == id);
 
     /// <summary>
-    /// Shows squad <paramref name="id"/> on <paramref name="side"/>, closing its list and clearing that side's pick.
+    /// Shows squad <paramref name="id"/> on <paramref name="side"/>, closing its list and clearing that side's pick and search (a squad found by
+    /// its name showed none of its people under the same search).
     /// </summary>
     void Choose(int side, int id)
     {
         _squad[side] = id;
         _pick[side] = CharacterId.None;
+        _sideSearch[side] = "";
         _open = -1;
     }
 
@@ -596,7 +709,7 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     /// </summary>
     List<Row> Rows(FamilySystem family, BondView view) => _tab switch
     {
-        Tab.People => People(family.View),
+        Tab.People => People(family.View, _peopleSearch),
         Tab.Bonds => [],
         Tab.Couples when !_couple.Who.IsNone && family.View.Of(_couple.Who) is { } person && person.With(_couple.Partner) is { } couple =>
             CoupleAnimationRows(family.Animations, family.Animations.Choices(), family.ClipExists, SourceOf, _couple.Who, person.Name, couple,
@@ -608,12 +721,14 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
     };
 
     /// <summary>
-    /// Every living player character with their race, roles and partner, by name.
+    /// Every living player character with their race, roles and partner, by name; with a <paramref name="search"/>, those whose name, race or
+    /// partner's name holds it.
     /// </summary>
-    public static List<Row> People(FamilyView view) =>
+    public static List<Row> People(FamilyView view, string search = "") =>
     [
         .. view.People
             .Where(p => p.Value.Name.Length > 0 && p.Value.GrowingDaysLeft is null)
+            .Where(p => Matches(search, p.Value.Name, p.Value.Race, p.Value.PartnerNames))
             .OrderBy(p => p.Value.Name, StringComparer.Ordinal)
             .Select(p => new Row(
             [
@@ -1149,6 +1264,9 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
             case "page":
                 _page += int.Parse(parts[1]);
                 break;
+            case "search" when parts.Length >= 2:
+                Search(parts[1], action.Text);
+                break;
             case "open":
                 _open = _open == int.Parse(parts[1]) ? -1 : int.Parse(parts[1]);
                 break;
@@ -1250,6 +1368,13 @@ public sealed class BoardWindow(Func<FamilySystem?> families, Func<BondSystem?> 
         _active = Style(r, "rtw-board-active", ButtonStyle(new Vector4(0.42f, 0.35f, 0.22f, 1)));
         _row = Style(r, "rtw-board-row", ButtonStyle(new Vector4(0.12f, 0.11f, 0.09f, 1)) with { TextAlign = "Left VCenter" });
         _rowOn = Style(r, "rtw-board-row-on", ButtonStyle(new Vector4(0.42f, 0.35f, 0.22f, 1)) with { TextAlign = "Left VCenter" });
+        // A search box's fill: the buttons' brown a step brighter, so it reads as a place to type (the Storage mod's field).
+        _field = Style(r, "rtw-board-field", new UiStyle
+        {
+            Background = new Vector4(0.3f, 0.27f, 0.2f, 1),
+            Text = new Vector4(0.95f, 0.95f, 0.9f, 1),
+            TextScale = 0.95f,
+        });
         _action = r.RegisterAction("rtw-board-act", Dispatch);
     }
 

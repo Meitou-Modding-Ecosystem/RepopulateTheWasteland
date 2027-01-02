@@ -391,5 +391,8 @@
   "Hide this branch": "이 가지 숨기기",
   "Titles: {1}": "칭호: {1}",
   "From {1}": "출처: {1}",
-  "There was no room to carry the baby of {1} and {2}, so it was laid on the ground beside {1}. Pick it up or put it in a crib.": "{1}와(과) {2}의 아기를 안을 자리가 없어서 {1} 옆 바닥에 눕혔다. 아기를 들어 올리거나 요람에 눕혀라."
+  "There was no room to carry the baby of {1} and {2}, so it was laid on the ground beside {1}. Pick it up or put it in a crib.": "{1}와(과) {2}의 아기를 안을 자리가 없어서 {1} 옆 바닥에 눕혔다. 아기를 들어 올리거나 요람에 눕혀라.",
+  "Search": "검색",
+  "Nobody matches the search.": "검색에 맞는 사람이 없습니다.",
+  "Type any part of a name or a race.": "이름이나 종족의 일부를 입력하세요."
 }
