@@ -49,6 +49,21 @@ public sealed class CloseRemarkTalkTests
         Assert.Contains(scene.Run(60), s => s.Contains("Lemon"));
     }
 
+    /// <summary>
+    /// A teed-up remark is said once: its bubble shows once, and the rest of the day brings no second one.
+    /// </summary>
+    [Fact]
+    public void TeedUpRemarkIsSaidOnce()
+    {
+        var scene = new Scene();
+        scene.Talk.TeeUpRemark(BondBook.Key(scene.Invex.Lasting, scene.Berdo.Lasting));
+
+        var said = scene.Run(600);
+        int shown = said.Where((s, i) => s.Contains("Lemon") && (i == 0 || !said[i - 1].Contains("Lemon"))).Count();
+
+        Assert.Equal(1, shown);
+    }
+
     sealed class Scene
     {
         public readonly World World;
@@ -89,7 +104,7 @@ public sealed class CloseRemarkTalkTests
             {
                 Talk.Check(World, Speech, Bonds, Families, [Invex, Berdo, Meilan, Lemon], Settings, 30 + i / 60.0);
                 for (int t = 0; t < 10; t++) World.RunTick();
-                said.AddRange(Speech.PublishSpeech().Select(b => b.Text));
+                said.Add(string.Join(" | ", Speech.PublishSpeech().Select(b => b.Text)));
             }
 
             return said;

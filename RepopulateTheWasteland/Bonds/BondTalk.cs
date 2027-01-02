@@ -429,10 +429,23 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
             if (RemarkDue(world.Seed, pair.Bond, noticer.Lasting, partner.Lasting, today) is not { } third) continue;
 
             pair.Bond.Remarked(noticer.Lasting, today);
-            return PlayRemark(world, speech, pair, noticer, third, today);
+            var chain = PlayRemark(world, speech, pair, noticer, third, today);
+            LogRemark(pair, noticer, third.Lasting, chain, world.GameHours, "the day's chance");
+            return chain;
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// Logs a close remark said (or its chain refused): who, about whom, when, and why it came.
+    /// </summary>
+    void LogRemark(Pair pair, BondMember noticer, LastingId third, int? chain, double hours, string why)
+    {
+        var key = BondBook.Key(pair.Low.Lasting, pair.High.Lasting);
+        string when = $"day {BondRules.Day(hours)}, hour {hours % 24:0.00}";
+        log?.Invoke(chain is null ? $"close remark {key.Item1}-{key.Item2}: the speech chain was refused ({why}, {when})"
+            : $"close remark {key.Item1}-{key.Item2}: said by {noticer.Lasting.Value} about {third.Value} ({why}, {when})");
     }
 
     /// <summary>
@@ -462,8 +475,7 @@ public sealed class BondTalk(BondLines lines, RngPurpose purpose, RemarkBook? re
 
             pair.Bond.Remarked(noticer.Lasting, today);
             var chain = PlayRemark(world, speech, pair, noticer, state.People[third], today);
-            log?.Invoke(chain is null ? $"close remark {key.Item1}-{key.Item2}: the speech chain was refused"
-                : $"close remark {key.Item1}-{key.Item2}: said by {noticer.Lasting.Value} about {third.Value}");
+            LogRemark(pair, noticer, third, chain, now, "teed up");
             return chain;
         }
 
